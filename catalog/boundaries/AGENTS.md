@@ -12,6 +12,7 @@
 - `bexar-county-school-districts` — Bexar County School Districts (`https://data.source.coop/isaaccorley/210maps/boundaries/bexar-county-school-districts/collection.json`)
 - `bexar-elections-2024` — Bexar County 2024 Presidential Election Results by Precinct (`https://data.source.coop/isaaccorley/210maps/boundaries/bexar-elections-2024/collection.json`)
 - `bexar-emergency-service-districts` — Bexar County Emergency Services Districts (ESDs) (`https://data.source.coop/isaaccorley/210maps/boundaries/bexar-emergency-service-districts/collection.json`)
+- `bexar-gazetteer` — San Antonio & Bexar County Cloud-Native Gazetteer & Address Index (`https://data.source.coop/isaaccorley/210maps/boundaries/bexar-gazetteer/collection.json`)
 - `bexar-green-book-sites` — San Antonio Historic Negro Motorist Green Book Sites (1938–1966) (`https://data.source.coop/isaaccorley/210maps/boundaries/bexar-green-book-sites/collection.json`)
 - `bexar-jp-precincts` — Bexar County Justice of the Peace (JP) Precincts & Court Locations (`https://data.source.coop/isaaccorley/210maps/boundaries/bexar-jp-precincts/collection.json`)
 - `bexar-polling-locations` — Bexar County Early Voting & Election Day Polling Locations (`https://data.source.coop/isaaccorley/210maps/boundaries/bexar-polling-locations/collection.json`)
