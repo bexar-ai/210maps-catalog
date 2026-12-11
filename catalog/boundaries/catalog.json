@@ -98,6 +98,12 @@
     },
     {
       "rel": "child",
+      "href": "./bexar-gazetteer/collection.json",
+      "type": "application/json",
+      "title": "San Antonio & Bexar County Cloud-Native Gazetteer & Address Index"
+    },
+    {
+      "rel": "child",
       "href": "./bexar-green-book-sites/collection.json",
       "type": "application/json",
       "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966)"
@@ -217,5 +223,5 @@
       "title": "Redistricted City Council Districts (2022)"
     }
   ],
-  "updated": "2026-12-07T02:47:06Z"
+  "updated": "2026-12-11T15:54:17Z"
 }

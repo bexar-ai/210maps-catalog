@@ -1,9 +1,9 @@
 {
   "id": "210maps",
   "title": "210maps — San Antonio Open Data",
-  "collection_count": 236,
-  "row_count": 22914116,
-  "updated": "2026-12-07T02:53:19Z",
+  "collection_count": 237,
+  "row_count": 23902800,
+  "updated": "2026-12-11T15:54:17Z",
   "subcatalogs": [
     {
       "id": "boundaries",
@@ -92,7 +92,7 @@
       ],
       "data": "./boundaries/annexation-ordinances/annexation-ordinances.parquet",
       "thumbnail": "./boundaries/annexation-ordinances/annexation-ordinances.thumb.jpg",
-      "updated": "2026-12-06T19:24:03Z"
+      "updated": "2026-12-06T15:23:40Z"
     },
     {
       "id": "bexar-constable-precincts",
@@ -147,7 +147,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 33577,
+      "bytes": 33510,
       "bbox": [
         -98.806323,
         29.11444,
@@ -156,7 +156,7 @@
       ],
       "data": "./boundaries/bexar-county-boundary/bexar-county-boundary.parquet",
       "thumbnail": "./boundaries/bexar-county-boundary/bexar-county-boundary.thumb.jpg",
-      "updated": "2026-12-06T19:31:01Z"
+      "updated": "2026-12-06T15:24:27Z"
     },
     {
       "id": "bexar-county-commissioner-precincts",
@@ -179,7 +179,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 4,
-      "bytes": 124691,
+      "bytes": 122980,
       "bbox": [
         -98.80656,
         29.11444,
@@ -188,7 +188,7 @@
       ],
       "data": "./boundaries/bexar-county-commissioner-precincts/bexar-county-commissioner-precincts.parquet",
       "thumbnail": "./boundaries/bexar-county-commissioner-precincts/bexar-county-commissioner-precincts.thumb.jpg",
-      "updated": "2026-12-06T19:30:34Z"
+      "updated": "2026-12-06T15:24:20Z"
     },
     {
       "id": "bexar-county-school-districts",
@@ -221,7 +221,7 @@
       ],
       "data": "./boundaries/bexar-county-school-districts/bexar-county-school-districts.parquet",
       "thumbnail": "./boundaries/bexar-county-school-districts/bexar-county-school-districts.thumb.jpg",
-      "updated": "2026-12-06T19:28:21Z"
+      "updated": "2026-12-06T15:24:04Z"
     },
     {
       "id": "bexar-elections-2024",
@@ -290,6 +290,39 @@
       "data": "./boundaries/bexar-emergency-service-districts/bexar-emergency-service-districts.parquet",
       "thumbnail": "./boundaries/bexar-emergency-service-districts/bexar-emergency-service-districts.thumb.jpg",
       "updated": "2026-12-06T22:25:03Z"
+    },
+    {
+      "id": "bexar-gazetteer",
+      "href": "./boundaries/bexar-gazetteer/collection.json",
+      "subcatalog": "boundaries",
+      "subcatalog_title": "Boundaries & Governance",
+      "title": "San Antonio & Bexar County Cloud-Native Gazetteer & Address Index",
+      "lead": "STAC Gazetteer v1.0.0 searchable index of San Antonio and Bexar County street addresses, street names, subdivisions, neighborhoods, council districts, ZIP codes, schools, parks, libraries, and historic landmarks.",
+      "description": "STAC Gazetteer v1.0.0 searchable index of San Antonio and Bexar County street addresses, street names, subdivisions, neighborhoods, council districts, ZIP codes, schools, parks, libraries, and historic landmarks compiled from official City of San Antonio address points and Bexar County Appraisal District parcels. Sorted byte-wise UTF-8 on name_norm in 4,096-row groups for zero-server browser prefix search over plain HTTP Range requests.",
+      "keywords": [
+        "gazetteer",
+        "geocoding",
+        "addresses",
+        "San Antonio",
+        "Bexar County",
+        "stac-gazetteer"
+      ],
+      "producer": "City of San Antonio & Bexar County Appraisal District",
+      "license": "CC0-1.0",
+      "spatial": false,
+      "format": "parquet",
+      "crs": null,
+      "rows": 997118,
+      "bytes": 26473586,
+      "bbox": [
+        -98.81,
+        29.11,
+        -98.12,
+        29.76
+      ],
+      "data": "./boundaries/bexar-gazetteer/bexar-gazetteer.parquet",
+      "thumbnail": null,
+      "updated": "2026-12-11T15:54:17Z"
     },
     {
       "id": "bexar-green-book-sites",
@@ -516,7 +549,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 4839,
+      "bytes": 4845,
       "bbox": [
         -98.495167,
         29.424652,
@@ -525,7 +558,7 @@
       ],
       "data": "./boundaries/city-hall/city-hall.parquet",
       "thumbnail": "./boundaries/city-hall/city-hall.thumb.jpg",
-      "updated": "2026-12-06T19:38:38Z"
+      "updated": "2026-12-06T15:24:29Z"
     },
     {
       "id": "community-organizations",
@@ -556,7 +589,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 137,
-      "bytes": 466637,
+      "bytes": 470190,
       "bbox": [
         -98.91288,
         29.183859,
@@ -565,7 +598,7 @@
       ],
       "data": "./boundaries/community-organizations/community-organizations.parquet",
       "thumbnail": "./boundaries/community-organizations/community-organizations.thumb.jpg",
-      "updated": "2026-12-06T19:25:35Z"
+      "updated": "2026-12-06T15:23:51Z"
     },
     {
       "id": "cosa-boundary",
@@ -598,7 +631,7 @@
       ],
       "data": "./boundaries/cosa-boundary/cosa-boundary.parquet",
       "thumbnail": "./boundaries/cosa-boundary/cosa-boundary.thumb.jpg",
-      "updated": "2026-12-06T19:30:59Z"
+      "updated": "2026-12-06T15:24:30Z"
     },
     {
       "id": "cosa-imagery-areas",
@@ -619,7 +652,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 54403,
+      "bytes": 54389,
       "bbox": [
         -98.896505,
         29.113656,
@@ -628,7 +661,7 @@
       ],
       "data": "./boundaries/cosa-imagery-areas/cosa-imagery-areas.parquet",
       "thumbnail": "./boundaries/cosa-imagery-areas/cosa-imagery-areas.thumb.jpg",
-      "updated": "2026-12-06T19:31:00Z"
+      "updated": "2026-12-06T15:24:32Z"
     },
     {
       "id": "council-districts",
@@ -663,7 +696,7 @@
       ],
       "data": "./boundaries/council-districts/council-districts.parquet",
       "thumbnail": "./boundaries/council-districts/council-districts.thumb.jpg",
-      "updated": "2026-12-06T19:38:46Z"
+      "updated": "2026-12-06T15:19:08Z"
     },
     {
       "id": "etj-cosa",
@@ -695,7 +728,7 @@
       ],
       "data": "./boundaries/etj-cosa/etj-cosa.parquet",
       "thumbnail": "./boundaries/etj-cosa/etj-cosa.thumb.jpg",
-      "updated": "2026-12-06T19:31:27Z"
+      "updated": "2026-12-06T15:24:33Z"
     },
     {
       "id": "etj-other-cities",
@@ -728,7 +761,7 @@
       ],
       "data": "./boundaries/etj-other-cities/etj-other-cities.parquet",
       "thumbnail": "./boundaries/etj-other-cities/etj-other-cities.thumb.jpg",
-      "updated": "2026-12-06T19:27:40Z"
+      "updated": "2026-12-06T15:24:02Z"
     },
     {
       "id": "interlocal-agreements",
@@ -762,7 +795,7 @@
       ],
       "data": "./boundaries/interlocal-agreements/interlocal-agreements.parquet",
       "thumbnail": "./boundaries/interlocal-agreements/interlocal-agreements.thumb.jpg",
-      "updated": "2026-12-06T19:29:31Z"
+      "updated": "2026-12-06T15:24:17Z"
     },
     {
       "id": "jbsa-military-compatibility",
@@ -833,7 +866,7 @@
       ],
       "data": "./boundaries/limited-annexation/limited-annexation.parquet",
       "thumbnail": "./boundaries/limited-annexation/limited-annexation.thumb.jpg",
-      "updated": "2026-12-06T19:31:15Z"
+      "updated": "2026-12-06T15:24:37Z"
     },
     {
       "id": "neighborhood-associations",
@@ -870,7 +903,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 326,
-      "bytes": 1197842,
+      "bytes": 1204194,
       "bbox": [
         -98.745837,
         29.213196,
@@ -879,7 +912,7 @@
       ],
       "data": "./boundaries/neighborhood-associations/neighborhood-associations.parquet",
       "thumbnail": "./boundaries/neighborhood-associations/neighborhood-associations.thumb.jpg",
-      "updated": "2026-12-06T19:39:18Z"
+      "updated": "2026-12-06T15:23:44Z"
     },
     {
       "id": "non-annexation-agreements",
@@ -913,7 +946,7 @@
       ],
       "data": "./boundaries/non-annexation-agreements/non-annexation-agreements.parquet",
       "thumbnail": "./boundaries/non-annexation-agreements/non-annexation-agreements.thumb.jpg",
-      "updated": "2026-12-06T19:25:31Z"
+      "updated": "2026-12-06T15:23:52Z"
     },
     {
       "id": "other-cities-towns",
@@ -946,7 +979,7 @@
       ],
       "data": "./boundaries/other-cities-towns/other-cities-towns.parquet",
       "thumbnail": "./boundaries/other-cities-towns/other-cities-towns.thumb.jpg",
-      "updated": "2026-12-06T19:26:45Z"
+      "updated": "2026-12-06T15:23:56Z"
     },
     {
       "id": "redistricted-council-districts-2022",
@@ -983,7 +1016,7 @@
       ],
       "data": "./boundaries/redistricted-council-districts-2022/redistricted-council-districts-2022.parquet",
       "thumbnail": "./boundaries/redistricted-council-districts-2022/redistricted-council-districts-2022.thumb.jpg",
-      "updated": "2026-12-06T19:29:14Z"
+      "updated": "2026-12-06T15:24:14Z"
     },
     {
       "id": "affordable-housing-pipeline",
@@ -1042,7 +1075,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 20540,
+      "bytes": 21159,
       "bbox": [
         -98.726206,
         29.23207,
@@ -1051,7 +1084,7 @@
       ],
       "data": "./zoning-land-use/airport-hazard-overlay-district/airport-hazard-overlay-district.parquet",
       "thumbnail": "./zoning-land-use/airport-hazard-overlay-district/airport-hazard-overlay-district.thumb.jpg",
-      "updated": "2026-12-06T19:31:35Z"
+      "updated": "2026-12-06T15:24:36Z"
     },
     {
       "id": "alamo-viewshed",
@@ -1074,7 +1107,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 5359,
+      "bytes": 5367,
       "bbox": [
         -98.486496,
         29.424729,
@@ -1083,7 +1116,7 @@
       ],
       "data": "./zoning-land-use/alamo-viewshed/alamo-viewshed.parquet",
       "thumbnail": "./zoning-land-use/alamo-viewshed/alamo-viewshed.thumb.jpg",
-      "updated": "2026-12-06T19:31:28Z"
+      "updated": "2026-12-06T15:24:41Z"
     },
     {
       "id": "bexar-suburban-zoning",
@@ -1145,7 +1178,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 8393,
+      "bytes": 8411,
       "bbox": [
         -98.507304,
         29.412016,
@@ -1154,7 +1187,7 @@
       ],
       "data": "./zoning-land-use/central-business-district/central-business-district.parquet",
       "thumbnail": "./zoning-land-use/central-business-district/central-business-district.thumb.jpg",
-      "updated": "2026-12-06T19:31:43Z"
+      "updated": "2026-12-06T15:24:39Z"
     },
     {
       "id": "corridor-plans",
@@ -1177,7 +1210,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 12,
-      "bytes": 70644,
+      "bytes": 70742,
       "bbox": [
         -98.716653,
         29.322347,
@@ -1186,7 +1219,7 @@
       ],
       "data": "./zoning-land-use/corridor-plans/corridor-plans.parquet",
       "thumbnail": "./zoning-land-use/corridor-plans/corridor-plans.thumb.jpg",
-      "updated": "2026-12-06T19:28:43Z"
+      "updated": "2026-12-06T15:24:09Z"
     },
     {
       "id": "corridors",
@@ -1209,7 +1242,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 20,
-      "bytes": 119967,
+      "bytes": 120941,
       "bbox": [
         -98.715982,
         29.322347,
@@ -1218,7 +1251,7 @@
       ],
       "data": "./zoning-land-use/corridors/corridors.parquet",
       "thumbnail": "./zoning-land-use/corridors/corridors.thumb.jpg",
-      "updated": "2026-12-06T19:27:45Z"
+      "updated": "2026-12-06T15:24:05Z"
     },
     {
       "id": "cosa-zoning",
@@ -1273,7 +1306,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 15,
-      "bytes": 11774,
+      "bytes": 11805,
       "bbox": [
         -98.511432,
         29.402515,
@@ -1282,7 +1315,7 @@
       ],
       "data": "./zoning-land-use/downtown-district-land-use/downtown-district-land-use.parquet",
       "thumbnail": "./zoning-land-use/downtown-district-land-use/downtown-district-land-use.thumb.jpg",
-      "updated": "2026-12-06T19:27:55Z"
+      "updated": "2026-12-06T15:24:08Z"
     },
     {
       "id": "fema-bexar-buildings",
@@ -1342,8 +1375,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:2278",
-      "rows": 115567,
-      "bytes": 35363438,
+      "rows": 115544,
+      "bytes": 36400478,
       "bbox": [
         -98.901839,
         29.158326,
@@ -1352,7 +1385,7 @@
       ],
       "data": "./zoning-land-use/future-land-use/future-land-use.parquet",
       "thumbnail": "./zoning-land-use/future-land-use/future-land-use.thumb.jpg",
-      "updated": "2026-12-06T19:19:59Z"
+      "updated": "2026-12-06T15:23:48Z"
     },
     {
       "id": "historic-districts",
@@ -1377,7 +1410,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 32,
-      "bytes": 45307,
+      "bytes": 45340,
       "bbox": [
         -98.629655,
         29.315784,
@@ -1386,7 +1419,7 @@
       ],
       "data": "./zoning-land-use/historic-districts/historic-districts.parquet",
       "thumbnail": "./zoning-land-use/historic-districts/historic-districts.thumb.jpg",
-      "updated": "2026-12-06T19:27:00Z"
+      "updated": "2026-12-06T15:23:58Z"
     },
     {
       "id": "historic-landmark-sites",
@@ -1411,7 +1444,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1459,
-      "bytes": 363013,
+      "bytes": 362840,
       "bbox": [
         -98.78941,
         29.230569,
@@ -1420,7 +1453,7 @@
       ],
       "data": "./zoning-land-use/historic-landmark-sites/historic-landmark-sites.parquet",
       "thumbnail": "./zoning-land-use/historic-landmark-sites/historic-landmark-sites.thumb.jpg",
-      "updated": "2026-12-06T19:23:39Z"
+      "updated": "2026-12-06T15:23:25Z"
     },
     {
       "id": "historic-san-antonio-1896",
@@ -1515,7 +1548,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 918,
-      "bytes": 1617906,
+      "bytes": 1623025,
       "bbox": [
         -98.827602,
         29.141564,
@@ -1524,7 +1557,7 @@
       ],
       "data": "./zoning-land-use/master-development-plans/master-development-plans.parquet",
       "thumbnail": "./zoning-land-use/master-development-plans/master-development-plans.thumb.jpg",
-      "updated": "2026-12-06T19:24:17Z"
+      "updated": "2026-12-06T15:23:36Z"
     },
     {
       "id": "military-airport-overlay-zone",
@@ -1549,7 +1582,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 6,
-      "bytes": 5803,
+      "bytes": 5814,
       "bbox": [
         -98.60562,
         29.328592,
@@ -1558,7 +1591,7 @@
       ],
       "data": "./zoning-land-use/military-airport-overlay-zone/military-airport-overlay-zone.parquet",
       "thumbnail": "./zoning-land-use/military-airport-overlay-zone/military-airport-overlay-zone.thumb.jpg",
-      "updated": "2026-12-06T19:29:51Z"
+      "updated": "2026-12-06T15:24:17Z"
     },
     {
       "id": "military-lighting-overlay-district",
@@ -1584,7 +1617,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 11,
-      "bytes": 145968,
+      "bytes": 146414,
       "bbox": [
         -98.738719,
         29.27847,
@@ -1593,7 +1626,7 @@
       ],
       "data": "./zoning-land-use/military-lighting-overlay-district/military-lighting-overlay-district.parquet",
       "thumbnail": "./zoning-land-use/military-lighting-overlay-district/military-lighting-overlay-district.thumb.jpg",
-      "updated": "2026-12-06T19:29:09Z"
+      "updated": "2026-12-06T15:24:11Z"
     },
     {
       "id": "military-protection-area",
@@ -1620,7 +1653,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 2,
-      "bytes": 47673,
+      "bytes": 47789,
       "bbox": [
         -98.738719,
         29.308817,
@@ -1629,7 +1662,7 @@
       ],
       "data": "./zoning-land-use/military-protection-area/military-protection-area.parquet",
       "thumbnail": "./zoning-land-use/military-protection-area/military-protection-area.thumb.jpg",
-      "updated": "2026-12-06T19:30:33Z"
+      "updated": "2026-12-06T15:24:25Z"
     },
     {
       "id": "mission-protection-overlay-district",
@@ -1653,7 +1686,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 4,
-      "bytes": 22646,
+      "bytes": 23386,
       "bbox": [
         -98.497347,
         29.313216,
@@ -1662,7 +1695,7 @@
       ],
       "data": "./zoning-land-use/mission-protection-overlay-district/mission-protection-overlay-district.parquet",
       "thumbnail": "./zoning-land-use/mission-protection-overlay-district/mission-protection-overlay-district.thumb.jpg",
-      "updated": "2026-12-06T19:30:03Z"
+      "updated": "2026-12-06T15:24:22Z"
     },
     {
       "id": "neighborhood-community-perimeter-plans",
@@ -1689,7 +1722,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 43,
-      "bytes": 231921,
+      "bytes": 233557,
       "bbox": [
         -98.704735,
         29.286018,
@@ -1698,7 +1731,7 @@
       ],
       "data": "./zoning-land-use/neighborhood-community-perimeter-plans/neighborhood-community-perimeter-plans.parquet",
       "thumbnail": "./zoning-land-use/neighborhood-community-perimeter-plans/neighborhood-community-perimeter-plans.thumb.jpg",
-      "updated": "2026-12-06T19:26:47Z"
+      "updated": "2026-12-06T15:23:54Z"
     },
     {
       "id": "neighborhood-conservation-districts",
@@ -1725,7 +1758,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 10,
-      "bytes": 20005,
+      "bytes": 20014,
       "bbox": [
         -98.602508,
         29.402258,
@@ -1734,7 +1767,7 @@
       ],
       "data": "./zoning-land-use/neighborhood-conservation-districts/neighborhood-conservation-districts.parquet",
       "thumbnail": "./zoning-land-use/neighborhood-conservation-districts/neighborhood-conservation-districts.thumb.jpg",
-      "updated": "2026-12-06T19:29:18Z"
+      "updated": "2026-12-06T15:24:14Z"
     },
     {
       "id": "preliminary-plats",
@@ -1757,7 +1790,7 @@
       "format": "geoparquet",
       "crs": "EPSG:6588",
       "rows": 1240,
-      "bytes": 714607,
+      "bytes": 708800,
       "bbox": [
         -98.848472,
         29.129317,
@@ -1766,7 +1799,7 @@
       ],
       "data": "./zoning-land-use/preliminary-plats/preliminary-plats.parquet",
       "thumbnail": "./zoning-land-use/preliminary-plats/preliminary-plats.thumb.jpg",
-      "updated": "2026-12-06T19:23:49Z"
+      "updated": "2026-12-06T15:23:30Z"
     },
     {
       "id": "recorded-plats",
@@ -1789,7 +1822,7 @@
       "format": "geoparquet",
       "crs": "EPSG:6588",
       "rows": 6880,
-      "bytes": 5592051,
+      "bytes": 5750641,
       "bbox": [
         -98.848488,
         29.143268,
@@ -1798,7 +1831,7 @@
       ],
       "data": "./zoning-land-use/recorded-plats/recorded-plats.parquet",
       "thumbnail": "./zoning-land-use/recorded-plats/recorded-plats.thumb.jpg",
-      "updated": "2026-12-06T19:23:10Z"
+      "updated": "2026-12-06T15:23:16Z"
     },
     {
       "id": "river-improvement-overlay-districts",
@@ -1823,7 +1856,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 11,
-      "bytes": 27369,
+      "bytes": 27434,
       "bbox": [
         -98.509254,
         29.316526,
@@ -1832,7 +1865,7 @@
       ],
       "data": "./zoning-land-use/river-improvement-overlay-districts/river-improvement-overlay-districts.parquet",
       "thumbnail": "./zoning-land-use/river-improvement-overlay-districts/river-improvement-overlay-districts.thumb.jpg",
-      "updated": "2026-12-06T19:29:05Z"
+      "updated": "2026-12-06T15:24:11Z"
     },
     {
       "id": "sa-tomorrow-subarea-plans",
@@ -1856,7 +1889,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 30,
-      "bytes": 594179,
+      "bytes": 589902,
       "bbox": [
         -98.813459,
         29.183859,
@@ -1865,7 +1898,7 @@
       ],
       "data": "./zoning-land-use/sa-tomorrow-subarea-plans/sa-tomorrow-subarea-plans.parquet",
       "thumbnail": "./zoning-land-use/sa-tomorrow-subarea-plans/sa-tomorrow-subarea-plans.thumb.jpg",
-      "updated": "2026-12-06T19:27:15Z"
+      "updated": "2026-12-06T15:24:00Z"
     },
     {
       "id": "sector-plan-land-use",
@@ -1888,8 +1921,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:2278",
-      "rows": 8511,
-      "bytes": 16549772,
+      "rows": 8503,
+      "bytes": 17994909,
       "bbox": [
         -98.903603,
         29.16552,
@@ -1898,7 +1931,7 @@
       ],
       "data": "./zoning-land-use/sector-plan-land-use/sector-plan-land-use.parquet",
       "thumbnail": "./zoning-land-use/sector-plan-land-use/sector-plan-land-use.thumb.jpg",
-      "updated": "2026-12-06T19:39:38Z"
+      "updated": "2026-12-06T15:23:06Z"
     },
     {
       "id": "txgio-bexar-parcels",
@@ -1996,7 +2029,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 3,
-      "bytes": 367935,
+      "bytes": 366801,
       "bbox": [
         -98.813459,
         29.183859,
@@ -2005,7 +2038,7 @@
       ],
       "data": "./zoning-land-use/vapor-case-zone/vapor-case-zone.parquet",
       "thumbnail": "./zoning-land-use/vapor-case-zone/vapor-case-zone.thumb.jpg",
-      "updated": "2026-12-06T19:30:33Z"
+      "updated": "2026-12-06T15:24:24Z"
     },
     {
       "id": "world-heritage-buffer",
@@ -2034,7 +2067,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 23076,
+      "bytes": 23128,
       "bbox": [
         -98.50089,
         29.299464,
@@ -2043,7 +2076,7 @@
       ],
       "data": "./zoning-land-use/world-heritage-buffer/world-heritage-buffer.parquet",
       "thumbnail": "./zoning-land-use/world-heritage-buffer/world-heritage-buffer.thumb.jpg",
-      "updated": "2026-12-06T19:31:43Z"
+      "updated": "2026-12-06T15:24:42Z"
     },
     {
       "id": "aampo-bike-stress",
@@ -2210,7 +2243,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 3446,
-      "bytes": 1143702,
+      "bytes": 1161513,
       "bbox": [
         -98.793498,
         29.244463,
@@ -2219,7 +2252,7 @@
       ],
       "data": "./transportation/bike-facilities/bike-facilities.parquet",
       "thumbnail": "./transportation/bike-facilities/bike-facilities.thumb.jpg",
-      "updated": "2026-12-06T19:23:21Z"
+      "updated": "2026-12-06T15:23:58Z"
     },
     {
       "id": "cosa-sidewalks",
@@ -2240,8 +2273,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:2278",
-      "rows": 141633,
-      "bytes": 29016749,
+      "rows": 141632,
+      "bytes": 30085587,
       "bbox": [
         -98.811941,
         29.199382,
@@ -2250,7 +2283,7 @@
       ],
       "data": "./transportation/cosa-sidewalks/cosa-sidewalks.parquet",
       "thumbnail": "./transportation/cosa-sidewalks/cosa-sidewalks.thumb.jpg",
-      "updated": "2026-12-06T19:18:30Z"
+      "updated": "2026-12-06T15:25:11Z"
     },
     {
       "id": "crosswalks",
@@ -2274,7 +2307,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 7624,
-      "bytes": 296382,
+      "bytes": 296665,
       "bbox": [
         -98.795921,
         29.21335,
@@ -2283,7 +2316,7 @@
       ],
       "data": "./transportation/crosswalks/crosswalks.parquet",
       "thumbnail": "./transportation/crosswalks/crosswalks.thumb.jpg",
-      "updated": "2026-12-06T19:22:47Z"
+      "updated": "2026-12-06T15:24:02Z"
     },
     {
       "id": "downtown-parking",
@@ -2306,7 +2339,7 @@
       "format": "geoparquet",
       "crs": "EPSG:3857",
       "rows": 14,
-      "bytes": 7561,
+      "bytes": 7568,
       "bbox": [
         -98.50418,
         29.417529,
@@ -2315,7 +2348,7 @@
       ],
       "data": "./transportation/downtown-parking/downtown-parking.parquet",
       "thumbnail": "./transportation/downtown-parking/downtown-parking.thumb.jpg",
-      "updated": "2026-12-06T19:38:48Z"
+      "updated": "2026-12-06T15:23:19Z"
     },
     {
       "id": "low-water-crossings",
@@ -2361,7 +2394,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 156,
-      "bytes": 17300,
+      "bytes": 17308,
       "bbox": [
         -98.691491,
         29.243017,
@@ -2370,7 +2403,7 @@
       ],
       "data": "./transportation/low-water-crossings/low-water-crossings.parquet",
       "thumbnail": "./transportation/low-water-crossings/low-water-crossings.thumb.jpg",
-      "updated": "2026-12-06T19:25:04Z"
+      "updated": "2026-12-06T15:23:36Z"
     },
     {
       "id": "major-thoroughfare-plan",
@@ -2396,7 +2429,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1405,
-      "bytes": 458259,
+      "bytes": 461622,
       "bbox": [
         -98.813016,
         29.125251,
@@ -2405,7 +2438,7 @@
       ],
       "data": "./transportation/major-thoroughfare-plan/major-thoroughfare-plan.parquet",
       "thumbnail": "./transportation/major-thoroughfare-plan/major-thoroughfare-plan.thumb.jpg",
-      "updated": "2026-12-06T19:23:44Z"
+      "updated": "2026-12-06T15:23:52Z"
     },
     {
       "id": "pavements",
@@ -2432,7 +2465,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 98674,
-      "bytes": 9302327,
+      "bytes": 10365606,
       "bbox": [
         -98.812019,
         29.11398,
@@ -2441,7 +2474,7 @@
       ],
       "data": "./transportation/pavements/pavements.parquet",
       "thumbnail": "./transportation/pavements/pavements.thumb.jpg",
-      "updated": "2026-12-06T19:20:52Z"
+      "updated": "2026-12-06T15:24:35Z"
     },
     {
       "id": "row-inspector-boundaries",
@@ -2465,7 +2498,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 5,
-      "bytes": 420374,
+      "bytes": 422523,
       "bbox": [
         -98.813459,
         29.186263,
@@ -2474,7 +2507,7 @@
       ],
       "data": "./transportation/row-inspector-boundaries/row-inspector-boundaries.parquet",
       "thumbnail": "./transportation/row-inspector-boundaries/row-inspector-boundaries.thumb.jpg",
-      "updated": "2026-12-06T19:29:54Z"
+      "updated": "2026-12-06T15:22:19Z"
     },
     {
       "id": "school-zones",
@@ -2495,8 +2528,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:6588",
-      "rows": 928,
-      "bytes": 1148297,
+      "rows": 926,
+      "bytes": 1144278,
       "bbox": [
         -98.745682,
         29.301994,
@@ -2505,7 +2538,7 @@
       ],
       "data": "./transportation/school-zones/school-zones.parquet",
       "thumbnail": "./transportation/school-zones/school-zones.thumb.jpg",
-      "updated": "2026-12-06T19:39:11Z"
+      "updated": "2026-12-06T15:23:47Z"
     },
     {
       "id": "severe-bicyclist-injury-areas",
@@ -2529,7 +2562,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 14,
-      "bytes": 8201,
+      "bytes": 8196,
       "bbox": [
         -98.727396,
         29.34566,
@@ -2538,7 +2571,7 @@
       ],
       "data": "./transportation/severe-bicyclist-injury-areas/severe-bicyclist-injury-areas.parquet",
       "thumbnail": "./transportation/severe-bicyclist-injury-areas/severe-bicyclist-injury-areas.thumb.jpg",
-      "updated": "2026-12-06T19:28:10Z"
+      "updated": "2026-12-06T15:23:22Z"
     },
     {
       "id": "severe-pedestrian-injury-areas",
@@ -2562,7 +2595,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 166,
-      "bytes": 32821,
+      "bytes": 32819,
       "bbox": [
         -98.711047,
         29.310181,
@@ -2571,7 +2604,7 @@
       ],
       "data": "./transportation/severe-pedestrian-injury-areas/severe-pedestrian-injury-areas.parquet",
       "thumbnail": "./transportation/severe-pedestrian-injury-areas/severe-pedestrian-injury-areas.thumb.jpg",
-      "updated": "2026-12-06T19:25:00Z"
+      "updated": "2026-12-06T15:23:39Z"
     },
     {
       "id": "streets",
@@ -2595,7 +2628,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 92216,
-      "bytes": 10579528,
+      "bytes": 11685384,
       "bbox": [
         -98.812019,
         29.11398,
@@ -2604,7 +2637,7 @@
       ],
       "data": "./transportation/streets/streets.parquet",
       "thumbnail": "./transportation/streets/streets.thumb.jpg",
-      "updated": "2026-12-06T19:21:48Z"
+      "updated": "2026-12-06T15:24:02Z"
     },
     {
       "id": "traffic-signs",
@@ -2631,7 +2664,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 180263,
-      "bytes": 5790341,
+      "bytes": 5777826,
       "bbox": [
         -98.949551,
         29.202928,
@@ -2640,7 +2673,7 @@
       ],
       "data": "./transportation/traffic-signs/traffic-signs.parquet",
       "thumbnail": "./transportation/traffic-signs/traffic-signs.thumb.jpg",
-      "updated": "2026-12-06T19:18:01Z"
+      "updated": "2026-12-06T15:25:14Z"
     },
     {
       "id": "traffic-speed-humps",
@@ -2668,7 +2701,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 2439,
-      "bytes": 163038,
+      "bytes": 163138,
       "bbox": [
         -98.709178,
         29.314807,
@@ -2677,7 +2710,7 @@
       ],
       "data": "./transportation/traffic-speed-humps/traffic-speed-humps.parquet",
       "thumbnail": "./transportation/traffic-speed-humps/traffic-speed-humps.thumb.jpg",
-      "updated": "2026-12-06T19:23:30Z"
+      "updated": "2026-12-06T15:23:58Z"
     },
     {
       "id": "traffic-supports",
@@ -2717,7 +2750,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 90535,
-      "bytes": 4290214,
+      "bytes": 4354899,
       "bbox": [
         -98.949759,
         29.202928,
@@ -2726,7 +2759,7 @@
       ],
       "data": "./transportation/traffic-supports/traffic-supports.parquet",
       "thumbnail": "./transportation/traffic-supports/traffic-supports.thumb.jpg",
-      "updated": "2026-12-06T19:21:42Z"
+      "updated": "2026-12-06T15:23:32Z"
     },
     {
       "id": "txdot-bridges",
@@ -2892,7 +2925,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 365,
-      "bytes": 13243,
+      "bytes": 13257,
       "bbox": [
         -98.709074,
         29.325505,
@@ -2901,7 +2934,7 @@
       ],
       "data": "./transportation/vision-zero-projects/vision-zero-projects.parquet",
       "thumbnail": "./transportation/vision-zero-projects/vision-zero-projects.thumb.jpg",
-      "updated": "2026-12-06T19:24:36Z"
+      "updated": "2026-12-06T15:23:43Z"
     },
     {
       "id": "atlas-14-precipitation-areas",
@@ -2925,7 +2958,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 5,
-      "bytes": 241413,
+      "bytes": 279234,
       "bbox": [
         -98.988482,
         29.11444,
@@ -2934,7 +2967,7 @@
       ],
       "data": "./infrastructure-utilities/atlas-14-precipitation-areas/atlas-14-precipitation-areas.parquet",
       "thumbnail": "./infrastructure-utilities/atlas-14-precipitation-areas/atlas-14-precipitation-areas.thumb.jpg",
-      "updated": "2026-12-06T19:30:03Z"
+      "updated": "2026-12-06T15:22:19Z"
     },
     {
       "id": "bexar-county-capital-projects",
@@ -2991,7 +3024,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 134,
-      "bytes": 108383,
+      "bytes": 109294,
       "bbox": [
         -98.707387,
         29.275927,
@@ -3000,7 +3033,7 @@
       ],
       "data": "./infrastructure-utilities/bond-project-line/bond-project-line.parquet",
       "thumbnail": "./infrastructure-utilities/bond-project-line/bond-project-line.thumb.jpg",
-      "updated": "2026-12-06T19:25:15Z"
+      "updated": "2026-12-06T15:22:40Z"
     },
     {
       "id": "bond-project-lines",
@@ -3026,7 +3059,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 138,
-      "bytes": 102118,
+      "bytes": 103042,
       "bbox": [
         -98.707387,
         29.275927,
@@ -3035,7 +3068,7 @@
       ],
       "data": "./infrastructure-utilities/bond-project-lines/bond-project-lines.parquet",
       "thumbnail": "./infrastructure-utilities/bond-project-lines/bond-project-lines.thumb.jpg",
-      "updated": "2026-12-06T19:25:09Z"
+      "updated": "2026-12-06T15:22:40Z"
     },
     {
       "id": "bond-project-lines-2012",
@@ -3060,7 +3093,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 60,
-      "bytes": 37272,
+      "bytes": 37852,
       "bbox": [
         -98.700305,
         29.322109,
@@ -3069,7 +3102,7 @@
       ],
       "data": "./infrastructure-utilities/bond-project-lines-2012/bond-project-lines-2012.parquet",
       "thumbnail": "./infrastructure-utilities/bond-project-lines-2012/bond-project-lines-2012.thumb.jpg",
-      "updated": "2026-12-06T19:26:12Z"
+      "updated": "2026-12-06T15:22:40Z"
     },
     {
       "id": "bond-project-points",
@@ -3094,7 +3127,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 308,
-      "bytes": 39562,
+      "bytes": 39609,
       "bbox": [
         -98.723538,
         29.253826,
@@ -3103,7 +3136,7 @@
       ],
       "data": "./infrastructure-utilities/bond-project-points/bond-project-points.parquet",
       "thumbnail": "./infrastructure-utilities/bond-project-points/bond-project-points.thumb.jpg",
-      "updated": "2026-12-06T19:24:45Z"
+      "updated": "2026-12-06T15:22:43Z"
     },
     {
       "id": "bond-project-points-2012",
@@ -3128,7 +3161,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 92,
-      "bytes": 23505,
+      "bytes": 23570,
       "bbox": [
         -98.692116,
         29.293605,
@@ -3137,7 +3170,7 @@
       ],
       "data": "./infrastructure-utilities/bond-project-points-2012/bond-project-points-2012.parquet",
       "thumbnail": "./infrastructure-utilities/bond-project-points-2012/bond-project-points-2012.thumb.jpg",
-      "updated": "2026-12-06T19:25:46Z"
+      "updated": "2026-12-06T15:22:43Z"
     },
     {
       "id": "bond-projects",
@@ -3159,7 +3192,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 370,
-      "bytes": 52049,
+      "bytes": 52054,
       "bbox": [
         -98.723538,
         29.253826,
@@ -3168,7 +3201,7 @@
       ],
       "data": "./infrastructure-utilities/bond-projects/bond-projects.parquet",
       "thumbnail": "./infrastructure-utilities/bond-projects/bond-projects.thumb.jpg",
-      "updated": "2026-12-06T19:24:33Z"
+      "updated": "2026-12-06T15:22:43Z"
     },
     {
       "id": "cchip",
@@ -3192,7 +3225,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 20365,
-      "bytes": 5052623,
+      "bytes": 5100361,
       "bbox": [
         -98.715204,
         29.236402,
@@ -3201,7 +3234,7 @@
       ],
       "data": "./infrastructure-utilities/cchip/cchip.parquet",
       "thumbnail": "./infrastructure-utilities/cchip/cchip.thumb.jpg",
-      "updated": "2026-12-06T19:22:48Z"
+      "updated": "2026-12-06T15:23:15Z"
     },
     {
       "id": "fcc-bexar-broadband",
@@ -3263,7 +3296,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 228,
-      "bytes": 27958,
+      "bytes": 27390,
       "bbox": [
         -98.689146,
         29.340978,
@@ -3272,7 +3305,7 @@
       ],
       "data": "./infrastructure-utilities/imp-alley-points/imp-alley-points.parquet",
       "thumbnail": "./infrastructure-utilities/imp-alley-points/imp-alley-points.thumb.jpg",
-      "updated": "2026-12-06T19:24:54Z"
+      "updated": "2026-12-06T15:22:46Z"
     },
     {
       "id": "imp-alleys",
@@ -3297,7 +3330,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 228,
-      "bytes": 39725,
+      "bytes": 39150,
       "bbox": [
         -98.689227,
         29.340978,
@@ -3306,7 +3339,7 @@
       ],
       "data": "./infrastructure-utilities/imp-alleys/imp-alleys.parquet",
       "thumbnail": "./infrastructure-utilities/imp-alleys/imp-alleys.thumb.jpg",
-      "updated": "2026-12-06T19:24:56Z"
+      "updated": "2026-12-06T15:22:46Z"
     },
     {
       "id": "imp-drainage",
@@ -3331,7 +3364,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 628,
-      "bytes": 604311,
+      "bytes": 615145,
       "bbox": [
         -98.805782,
         29.232503,
@@ -3340,7 +3373,7 @@
       ],
       "data": "./infrastructure-utilities/imp-drainage/imp-drainage.parquet",
       "thumbnail": "./infrastructure-utilities/imp-drainage/imp-drainage.thumb.jpg",
-      "updated": "2026-12-06T19:24:11Z"
+      "updated": "2026-12-06T15:22:47Z"
     },
     {
       "id": "imp-drainage-points",
@@ -3365,7 +3398,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 628,
-      "bytes": 57024,
+      "bytes": 56497,
       "bbox": [
         -98.805487,
         29.232911,
@@ -3374,7 +3407,7 @@
       ],
       "data": "./infrastructure-utilities/imp-drainage-points/imp-drainage-points.parquet",
       "thumbnail": "./infrastructure-utilities/imp-drainage-points/imp-drainage-points.thumb.jpg",
-      "updated": "2026-12-06T19:24:23Z"
+      "updated": "2026-12-06T15:22:49Z"
     },
     {
       "id": "imp-sidewalk-points",
@@ -3399,7 +3432,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 502,
-      "bytes": 54319,
+      "bytes": 53519,
       "bbox": [
         -98.704779,
         29.306221,
@@ -3408,7 +3441,7 @@
       ],
       "data": "./infrastructure-utilities/imp-sidewalk-points/imp-sidewalk-points.parquet",
       "thumbnail": "./infrastructure-utilities/imp-sidewalk-points/imp-sidewalk-points.thumb.jpg",
-      "updated": "2026-12-06T19:24:22Z"
+      "updated": "2026-12-06T15:22:49Z"
     },
     {
       "id": "imp-sidewalks",
@@ -3433,7 +3466,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 502,
-      "bytes": 354212,
+      "bytes": 356163,
       "bbox": [
         -98.706164,
         29.305848,
@@ -3442,7 +3475,7 @@
       ],
       "data": "./infrastructure-utilities/imp-sidewalks/imp-sidewalks.parquet",
       "thumbnail": "./infrastructure-utilities/imp-sidewalks/imp-sidewalks.thumb.jpg",
-      "updated": "2026-12-06T19:24:29Z"
+      "updated": "2026-12-06T15:22:50Z"
     },
     {
       "id": "imp-street-points",
@@ -3467,7 +3500,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 5453,
-      "bytes": 390100,
+      "bytes": 387446,
       "bbox": [
         -98.753226,
         29.266268,
@@ -3476,7 +3509,7 @@
       ],
       "data": "./infrastructure-utilities/imp-street-points/imp-street-points.parquet",
       "thumbnail": "./infrastructure-utilities/imp-street-points/imp-street-points.thumb.jpg",
-      "updated": "2026-12-06T19:22:59Z"
+      "updated": "2026-12-06T15:23:02Z"
     },
     {
       "id": "imp-streets",
@@ -3501,7 +3534,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 5453,
-      "bytes": 1095758,
+      "bytes": 1204043,
       "bbox": [
         -98.758778,
         29.265575,
@@ -3510,7 +3543,7 @@
       ],
       "data": "./infrastructure-utilities/imp-streets/imp-streets.parquet",
       "thumbnail": "./infrastructure-utilities/imp-streets/imp-streets.thumb.jpg",
-      "updated": "2026-12-06T19:23:23Z"
+      "updated": "2026-12-06T15:23:02Z"
     },
     {
       "id": "mandatory-detention-areas",
@@ -3534,7 +3567,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 19,
-      "bytes": 124739,
+      "bytes": 193733,
       "bbox": [
         -98.828074,
         29.270685,
@@ -3543,7 +3576,7 @@
       ],
       "data": "./infrastructure-utilities/mandatory-detention-areas/mandatory-detention-areas.parquet",
       "thumbnail": "./infrastructure-utilities/mandatory-detention-areas/mandatory-detention-areas.thumb.jpg",
-      "updated": "2026-12-06T19:27:55Z"
+      "updated": "2026-12-06T15:22:52Z"
     },
     {
       "id": "mandatory-lid-areas",
@@ -3571,7 +3604,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 10,
-      "bytes": 46910,
+      "bytes": 46885,
       "bbox": [
         -98.509083,
         29.317223,
@@ -3580,7 +3613,7 @@
       ],
       "data": "./infrastructure-utilities/mandatory-lid-areas/mandatory-lid-areas.parquet",
       "thumbnail": "./infrastructure-utilities/mandatory-lid-areas/mandatory-lid-areas.thumb.jpg",
-      "updated": "2026-12-06T19:29:13Z"
+      "updated": "2026-12-06T15:22:55Z"
     },
     {
       "id": "manholes",
@@ -3602,8 +3635,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:2278",
-      "rows": 33103,
-      "bytes": 1671005,
+      "rows": 33102,
+      "bytes": 1683384,
       "bbox": [
         -98.811714,
         29.21078,
@@ -3612,7 +3645,7 @@
       ],
       "data": "./infrastructure-utilities/manholes/manholes.parquet",
       "thumbnail": "./infrastructure-utilities/manholes/manholes.thumb.jpg",
-      "updated": "2026-12-06T19:22:15Z"
+      "updated": "2026-12-06T15:23:19Z"
     },
     {
       "id": "neighborhood-improvement-bond-areas",
@@ -3636,7 +3669,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 12,
-      "bytes": 22453,
+      "bytes": 22471,
       "bbox": [
         -98.611893,
         29.35093,
@@ -3645,7 +3678,7 @@
       ],
       "data": "./infrastructure-utilities/neighborhood-improvement-bond-areas/neighborhood-improvement-bond-areas.parquet",
       "thumbnail": "./infrastructure-utilities/neighborhood-improvement-bond-areas/neighborhood-improvement-bond-areas.thumb.jpg",
-      "updated": "2026-12-06T19:28:10Z"
+      "updated": "2026-12-06T15:22:55Z"
     },
     {
       "id": "outfalls",
@@ -3670,7 +3703,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 17069,
-      "bytes": 654756,
+      "bytes": 654220,
       "bbox": [
         -98.811728,
         29.204057,
@@ -3679,7 +3712,7 @@
       ],
       "data": "./infrastructure-utilities/outfalls/outfalls.parquet",
       "thumbnail": "./infrastructure-utilities/outfalls/outfalls.thumb.jpg",
-      "updated": "2026-12-06T19:22:36Z"
+      "updated": "2026-12-06T15:23:06Z"
     },
     {
       "id": "park-boundaries",
@@ -3703,7 +3736,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 337,
-      "bytes": 1266640,
+      "bytes": 1264442,
       "bbox": [
         -98.813179,
         29.243582,
@@ -3712,7 +3745,7 @@
       ],
       "data": "./infrastructure-utilities/park-boundaries/park-boundaries.parquet",
       "thumbnail": "./infrastructure-utilities/park-boundaries/park-boundaries.thumb.jpg",
-      "updated": "2026-12-06T19:24:46Z"
+      "updated": "2026-12-06T15:22:57Z"
     },
     {
       "id": "park-trailheads",
@@ -3747,7 +3780,7 @@
       ],
       "data": "./infrastructure-utilities/park-trailheads/park-trailheads.parquet",
       "thumbnail": "./infrastructure-utilities/park-trailheads/park-trailheads.thumb.jpg",
-      "updated": "2026-12-06T19:25:48Z"
+      "updated": "2026-12-06T15:22:58Z"
     },
     {
       "id": "park-trails",
@@ -3778,7 +3811,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 4976,
-      "bytes": 1920141,
+      "bytes": 1943817,
       "bbox": [
         -98.773457,
         29.243643,
@@ -3787,7 +3820,7 @@
       ],
       "data": "./infrastructure-utilities/park-trails/park-trails.parquet",
       "thumbnail": "./infrastructure-utilities/park-trails/park-trails.thumb.jpg",
-      "updated": "2026-12-06T19:23:17Z"
+      "updated": "2026-12-06T15:23:01Z"
     },
     {
       "id": "smart-streetlights-air-quality",
@@ -3817,7 +3850,7 @@
       ],
       "data": "./infrastructure-utilities/smart-streetlights-air-quality/smart-streetlights-air-quality.parquet",
       "thumbnail": "./infrastructure-utilities/smart-streetlights-air-quality/smart-streetlights-air-quality.thumb.jpg",
-      "updated": "2026-12-06T19:32:27Z"
+      "updated": "2026-12-06T15:27:51Z"
     },
     {
       "id": "smart-streetlights-flood",
@@ -3847,7 +3880,7 @@
       ],
       "data": "./infrastructure-utilities/smart-streetlights-flood/smart-streetlights-flood.parquet",
       "thumbnail": "./infrastructure-utilities/smart-streetlights-flood/smart-streetlights-flood.thumb.jpg",
-      "updated": "2026-12-06T19:32:31Z"
+      "updated": "2026-12-06T15:23:40Z"
     },
     {
       "id": "smart-streetlights-sound-level",
@@ -3877,7 +3910,7 @@
       ],
       "data": "./infrastructure-utilities/smart-streetlights-sound-level/smart-streetlights-sound-level.parquet",
       "thumbnail": "./infrastructure-utilities/smart-streetlights-sound-level/smart-streetlights-sound-level.thumb.jpg",
-      "updated": "2026-12-06T19:32:40Z"
+      "updated": "2026-12-06T15:29:44Z"
     },
     {
       "id": "smart-streetlights-weather",
@@ -3907,7 +3940,7 @@
       ],
       "data": "./infrastructure-utilities/smart-streetlights-weather/smart-streetlights-weather.parquet",
       "thumbnail": "./infrastructure-utilities/smart-streetlights-weather/smart-streetlights-weather.thumb.jpg",
-      "updated": "2026-12-06T19:32:49Z"
+      "updated": "2026-12-06T15:25:53Z"
     },
     {
       "id": "spark-sites",
@@ -3932,7 +3965,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 32,
-      "bytes": 7373,
+      "bytes": 7384,
       "bbox": [
         -98.679097,
         29.324046,
@@ -3941,7 +3974,7 @@
       ],
       "data": "./infrastructure-utilities/spark-sites/spark-sites.parquet",
       "thumbnail": "./infrastructure-utilities/spark-sites/spark-sites.thumb.jpg",
-      "updated": "2026-12-06T19:27:00Z"
+      "updated": "2026-12-06T15:22:58Z"
     },
     {
       "id": "storm-channels",
@@ -3963,7 +3996,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 12381,
-      "bytes": 5294060,
+      "bytes": 5701132,
       "bbox": [
         -98.822763,
         29.144455,
@@ -3972,7 +4005,7 @@
       ],
       "data": "./infrastructure-utilities/storm-channels/storm-channels.parquet",
       "thumbnail": "./infrastructure-utilities/storm-channels/storm-channels.thumb.jpg",
-      "updated": "2026-12-06T19:22:58Z"
+      "updated": "2026-12-06T15:23:10Z"
     },
     {
       "id": "storm-inlets",
@@ -3994,7 +4027,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 30212,
-      "bytes": 1360262,
+      "bytes": 1360352,
       "bbox": [
         -98.811714,
         29.177742,
@@ -4003,7 +4036,7 @@
       ],
       "data": "./infrastructure-utilities/storm-inlets/storm-inlets.parquet",
       "thumbnail": "./infrastructure-utilities/storm-inlets/storm-inlets.thumb.jpg",
-      "updated": "2026-12-06T19:22:20Z"
+      "updated": "2026-12-06T15:23:15Z"
     },
     {
       "id": "stormwater-underground",
@@ -4030,8 +4063,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:2278",
-      "rows": 39400,
-      "bytes": 2407132,
+      "rows": 39399,
+      "bytes": 2411072,
       "bbox": [
         -98.811938,
         29.177536,
@@ -4040,7 +4073,7 @@
       ],
       "data": "./infrastructure-utilities/stormwater-underground/stormwater-underground.parquet",
       "thumbnail": "./infrastructure-utilities/stormwater-underground/stormwater-underground.thumb.jpg",
-      "updated": "2026-12-06T19:22:26Z"
+      "updated": "2026-12-06T15:23:29Z"
     },
     {
       "id": "bexar-halt-flood-sensors",
@@ -5434,7 +5467,7 @@
       "format": "geoparquet",
       "crs": "EPSG:3857",
       "rows": 54,
-      "bytes": 9635,
+      "bytes": 9660,
       "bbox": [
         -98.69001,
         29.273889,
@@ -5443,7 +5476,7 @@
       ],
       "data": "./public-safety/fire-stations/fire-stations.parquet",
       "thumbnail": "./public-safety/fire-stations/fire-stations.thumb.jpg",
-      "updated": "2026-12-06T19:26:25Z"
+      "updated": "2026-12-06T15:22:47Z"
     },
     {
       "id": "good-neighbor-engagement-events",
@@ -5481,7 +5514,7 @@
       ],
       "data": "./public-safety/good-neighbor-engagement-events/good-neighbor-engagement-events.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:01Z"
+      "updated": "2026-12-06T15:22:48Z"
     },
     {
       "id": "public-safety-facilities",
@@ -5521,7 +5554,7 @@
       ],
       "data": "./public-safety/public-safety-facilities/public-safety-facilities.parquet",
       "thumbnail": "./public-safety/public-safety-facilities/public-safety-facilities.thumb.jpg",
-      "updated": "2026-12-06T19:25:40Z"
+      "updated": "2026-12-06T15:22:50Z"
     },
     {
       "id": "safd-areas",
@@ -5559,7 +5592,7 @@
       ],
       "data": "./public-safety/safd-areas/safd-areas.parquet",
       "thumbnail": "./public-safety/safd-areas/safd-areas.thumb.jpg",
-      "updated": "2026-12-06T19:28:47Z"
+      "updated": "2026-12-06T15:22:53Z"
     },
     {
       "id": "safd-areas-of-responsibility",
@@ -5586,7 +5619,7 @@
       "format": "geoparquet",
       "crs": "EPSG:4326",
       "rows": 53,
-      "bytes": 606792,
+      "bytes": 606783,
       "bbox": [
         -98.813459,
         29.183859,
@@ -5595,7 +5628,7 @@
       ],
       "data": "./public-safety/safd-areas-of-responsibility/safd-areas-of-responsibility.parquet",
       "thumbnail": "./public-safety/safd-areas-of-responsibility/safd-areas-of-responsibility.thumb.jpg",
-      "updated": "2026-12-06T19:26:38Z"
+      "updated": "2026-12-06T15:22:52Z"
     },
     {
       "id": "safd-arson-investigations",
@@ -5632,7 +5665,7 @@
       ],
       "data": "./public-safety/safd-arson-investigations/safd-arson-investigations.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:39Z"
+      "updated": "2026-12-06T15:22:52Z"
     },
     {
       "id": "safd-battalion-aor",
@@ -5659,7 +5692,7 @@
       "format": "geoparquet",
       "crs": "EPSG:4326",
       "rows": 8,
-      "bytes": 394768,
+      "bytes": 394759,
       "bbox": [
         -98.813459,
         29.183859,
@@ -5668,7 +5701,7 @@
       ],
       "data": "./public-safety/safd-battalion-aor/safd-battalion-aor.parquet",
       "thumbnail": "./public-safety/safd-battalion-aor/safd-battalion-aor.thumb.jpg",
-      "updated": "2026-12-06T19:29:36Z"
+      "updated": "2026-12-06T15:22:55Z"
     },
     {
       "id": "safd-calls-for-service",
@@ -5744,7 +5777,7 @@
       ],
       "data": "./public-safety/safd-inspections/safd-inspections.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:26Z"
+      "updated": "2026-12-06T15:22:53Z"
     },
     {
       "id": "sapd-arrests",
@@ -5774,8 +5807,8 @@
       "spatial": false,
       "format": "parquet",
       "crs": null,
-      "rows": 217969,
-      "bytes": 1753172,
+      "rows": 216813,
+      "bytes": 1742035,
       "bbox": [
         -98.806,
         29.114,
@@ -5784,7 +5817,7 @@
       ],
       "data": "./public-safety/sapd-arrests/sapd-arrests.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:16:10Z"
+      "updated": "2026-12-06T15:23:02Z"
     },
     {
       "id": "sapd-bike-patrol-districts",
@@ -5810,7 +5843,7 @@
       "format": "geoparquet",
       "crs": "EPSG:4326",
       "rows": 12,
-      "bytes": 9267,
+      "bytes": 9258,
       "bbox": [
         -98.512287,
         29.409629,
@@ -5819,7 +5852,7 @@
       ],
       "data": "./public-safety/sapd-bike-patrol-districts/sapd-bike-patrol-districts.parquet",
       "thumbnail": "./public-safety/sapd-bike-patrol-districts/sapd-bike-patrol-districts.thumb.jpg",
-      "updated": "2026-12-06T19:28:36Z"
+      "updated": "2026-12-06T15:22:58Z"
     },
     {
       "id": "sapd-calls-for-service",
@@ -5920,7 +5953,7 @@
       "format": "geoparquet",
       "crs": "EPSG:4326",
       "rows": 115,
-      "bytes": 358999,
+      "bytes": 358990,
       "bbox": [
         -98.813459,
         29.183859,
@@ -5929,7 +5962,7 @@
       ],
       "data": "./public-safety/sapd-districts/sapd-districts.parquet",
       "thumbnail": "./public-safety/sapd-districts/sapd-districts.thumb.jpg",
-      "updated": "2026-12-06T19:25:35Z"
+      "updated": "2026-12-06T15:22:56Z"
     },
     {
       "id": "sapd-offenses",
@@ -5995,7 +6028,7 @@
       "format": "geoparquet",
       "crs": "EPSG:4326",
       "rows": 88,
-      "bytes": 347605,
+      "bytes": 347596,
       "bbox": [
         -98.813459,
         29.183859,
@@ -6004,7 +6037,7 @@
       ],
       "data": "./public-safety/sapd-saffe-zones/sapd-saffe-zones.parquet",
       "thumbnail": "./public-safety/sapd-saffe-zones/sapd-saffe-zones.thumb.jpg",
-      "updated": "2026-12-06T19:25:50Z"
+      "updated": "2026-12-06T15:22:58Z"
     },
     {
       "id": "sapd-service-areas",
@@ -6029,7 +6062,7 @@
       "format": "geoparquet",
       "crs": "EPSG:4326",
       "rows": 7,
-      "bytes": 120764,
+      "bytes": 120755,
       "bbox": [
         -98.813459,
         29.183859,
@@ -6038,7 +6071,7 @@
       ],
       "data": "./public-safety/sapd-service-areas/sapd-service-areas.parquet",
       "thumbnail": "./public-safety/sapd-service-areas/sapd-service-areas.thumb.jpg",
-      "updated": "2026-12-06T19:29:34Z"
+      "updated": "2026-12-06T15:23:00Z"
     },
     {
       "id": "schertz-pd-beats",
@@ -6361,7 +6394,7 @@
       ],
       "data": "./city-services-permits/board-of-adjustments/board-of-adjustments.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:43Z"
+      "updated": "2026-12-06T15:19:10Z"
     },
     {
       "id": "building-permit-applications",
@@ -6386,8 +6419,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:4326",
-      "rows": 72489,
-      "bytes": 3044879,
+      "rows": 65299,
+      "bytes": 2957580,
       "bbox": [
         -98.842912,
         29.129806,
@@ -6396,7 +6429,7 @@
       ],
       "data": "./city-services-permits/building-permit-applications/building-permit-applications.parquet",
       "thumbnail": "./city-services-permits/building-permit-applications/building-permit-applications.thumb.jpg",
-      "updated": "2026-12-06T19:37:21Z"
+      "updated": "2026-12-06T15:33:53Z"
     },
     {
       "id": "building-permits",
@@ -6462,7 +6495,7 @@
       ],
       "data": "./city-services-permits/daily-shelter-intake/daily-shelter-intake.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:42Z"
+      "updated": "2026-12-06T15:22:18Z"
     },
     {
       "id": "hhsc-bexar-childcare",
@@ -6520,7 +6553,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 30,
-      "bytes": 8967,
+      "bytes": 8972,
       "bbox": [
         -98.662645,
         29.334873,
@@ -6529,7 +6562,7 @@
       ],
       "data": "./city-services-permits/libraries/libraries.parquet",
       "thumbnail": "./city-services-permits/libraries/libraries.thumb.jpg",
-      "updated": "2026-12-06T19:27:11Z"
+      "updated": "2026-12-06T15:22:29Z"
     },
     {
       "id": "library-branches",
@@ -6554,7 +6587,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 31,
-      "bytes": 18441,
+      "bytes": 18450,
       "bbox": [
         -98.662703,
         29.334881,
@@ -6563,7 +6596,7 @@
       ],
       "data": "./city-services-permits/library-branches/library-branches.parquet",
       "thumbnail": "./city-services-permits/library-branches/library-branches.thumb.jpg",
-      "updated": "2026-12-06T19:27:04Z"
+      "updated": "2026-12-06T15:22:32Z"
     },
     {
       "id": "preliminary-plan-reviews",
@@ -6583,8 +6616,8 @@
       "spatial": true,
       "format": "geoparquet",
       "crs": "EPSG:4326",
-      "rows": 259,
-      "bytes": 58762,
+      "rows": 204,
+      "bytes": 52808,
       "bbox": [
         -98.760164,
         29.218196,
@@ -6593,7 +6626,7 @@
       ],
       "data": "./city-services-permits/preliminary-plan-reviews/preliminary-plan-reviews.parquet",
       "thumbnail": "./city-services-permits/preliminary-plan-reviews/preliminary-plan-reviews.thumb.jpg",
-      "updated": "2026-12-06T19:37:44Z"
+      "updated": "2026-12-06T15:33:48Z"
     },
     {
       "id": "service-calls-311",
@@ -6732,7 +6765,7 @@
       ],
       "data": "./city-services-permits/tree-variance-requests/tree-variance-requests.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:47Z"
+      "updated": "2026-12-06T15:22:36Z"
     },
     {
       "id": "access-to-capital",
@@ -6764,7 +6797,7 @@
       ],
       "data": "./economy-demographics/access-to-capital/access-to-capital.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:35Z"
+      "updated": "2026-12-06T15:22:29Z"
     },
     {
       "id": "business-by-zip-code",
@@ -6796,7 +6829,7 @@
       ],
       "data": "./economy-demographics/business-by-zip-code/business-by-zip-code.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:56Z"
+      "updated": "2026-12-06T15:22:28Z"
     },
     {
       "id": "businesses-by-industry",
@@ -6828,7 +6861,7 @@
       ],
       "data": "./economy-demographics/businesses-by-industry/businesses-by-industry.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:05Z"
+      "updated": "2026-12-06T15:22:28Z"
     },
     {
       "id": "capital-data",
@@ -6860,7 +6893,7 @@
       ],
       "data": "./economy-demographics/capital-data/capital-data.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:30Z"
+      "updated": "2026-12-06T15:22:30Z"
     },
     {
       "id": "census-tracts-equity-variables",
@@ -6884,7 +6917,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 375,
-      "bytes": 695443,
+      "bytes": 694370,
       "bbox": [
         -98.80656,
         29.11444,
@@ -6893,7 +6926,7 @@
       ],
       "data": "./economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.parquet",
       "thumbnail": "./economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.thumb.jpg",
-      "updated": "2026-12-06T19:24:49Z"
+      "updated": "2026-12-06T15:22:32Z"
     },
     {
       "id": "economic-development-incentive-metrics",
@@ -6925,7 +6958,7 @@
       ],
       "data": "./economy-demographics/economic-development-incentive-metrics/economic-development-incentive-metrics.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:12Z"
+      "updated": "2026-12-06T15:22:30Z"
     },
     {
       "id": "economic-development-incentives",
@@ -6953,8 +6986,8 @@
       "spatial": false,
       "format": "parquet",
       "crs": null,
-      "rows": 53,
-      "bytes": 23026,
+      "rows": 56,
+      "bytes": 23290,
       "bbox": [
         -98.806,
         29.114,
@@ -6963,7 +6996,7 @@
       ],
       "data": "./economy-demographics/economic-development-incentives/economic-development-incentives.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:29:19Z"
+      "updated": "2026-12-06T15:22:33Z"
     },
     {
       "id": "economic-performance-metrics",
@@ -6995,7 +7028,7 @@
       ],
       "data": "./economy-demographics/economic-performance-metrics/economic-performance-metrics.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:53Z"
+      "updated": "2026-12-06T15:22:31Z"
     },
     {
       "id": "education-levels",
@@ -7027,7 +7060,7 @@
       ],
       "data": "./economy-demographics/education-levels/education-levels.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:08Z"
+      "updated": "2026-12-06T15:22:32Z"
     },
     {
       "id": "employment-data",
@@ -7059,7 +7092,7 @@
       ],
       "data": "./economy-demographics/employment-data/employment-data.parquet",
       "thumbnail": "./economy-demographics/employment-data/employment-data.thumb.jpg",
-      "updated": "2026-12-06T19:27:38Z"
+      "updated": "2026-12-06T15:22:34Z"
     },
     {
       "id": "firm-ownership",
@@ -7091,7 +7124,7 @@
       ],
       "data": "./economy-demographics/firm-ownership/firm-ownership.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:53Z"
+      "updated": "2026-12-06T15:22:34Z"
     },
     {
       "id": "gdp-satx-and-peers",
@@ -7123,7 +7156,7 @@
       ],
       "data": "./economy-demographics/gdp-satx-and-peers/gdp-satx-and-peers.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:57Z"
+      "updated": "2026-12-06T15:22:34Z"
     },
     {
       "id": "graduates-satx-and-peers",
@@ -7155,7 +7188,7 @@
       ],
       "data": "./economy-demographics/graduates-satx-and-peers/graduates-satx-and-peers.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:57Z"
+      "updated": "2026-12-06T15:22:35Z"
     },
     {
       "id": "hud-chas-housing-burden",
@@ -7284,7 +7317,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 1,
-      "bytes": 125042,
+      "bytes": 125169,
       "bbox": [
         -98.663418,
         29.21548,
@@ -7293,7 +7326,7 @@
       ],
       "data": "./economy-demographics/inclusive-growth-area/inclusive-growth-area.parquet",
       "thumbnail": "./economy-demographics/inclusive-growth-area/inclusive-growth-area.thumb.jpg",
-      "updated": "2026-12-06T19:31:16Z"
+      "updated": "2026-12-06T15:22:42Z"
     },
     {
       "id": "inclusive-growth-area-tiers",
@@ -7321,7 +7354,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 3,
-      "bytes": 153372,
+      "bytes": 152856,
       "bbox": [
         -98.663418,
         29.21548,
@@ -7330,7 +7363,7 @@
       ],
       "data": "./economy-demographics/inclusive-growth-area-tiers/inclusive-growth-area-tiers.parquet",
       "thumbnail": "./economy-demographics/inclusive-growth-area-tiers/inclusive-growth-area-tiers.thumb.jpg",
-      "updated": "2026-12-06T19:30:22Z"
+      "updated": "2026-12-06T15:22:47Z"
     },
     {
       "id": "income-computer-access",
@@ -7362,7 +7395,7 @@
       ],
       "data": "./economy-demographics/income-computer-access/income-computer-access.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:47Z"
+      "updated": "2026-12-06T15:22:36Z"
     },
     {
       "id": "median-income",
@@ -7394,7 +7427,7 @@
       ],
       "data": "./economy-demographics/median-income/median-income.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:00Z"
+      "updated": "2026-12-06T15:22:37Z"
     },
     {
       "id": "occupation-data",
@@ -7426,7 +7459,7 @@
       ],
       "data": "./economy-demographics/occupation-data/occupation-data.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:04Z"
+      "updated": "2026-12-06T15:22:38Z"
     },
     {
       "id": "opportunity-zones",
@@ -7449,7 +7482,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 24,
-      "bytes": 75740,
+      "bytes": 75612,
       "bbox": [
         -98.672415,
         29.140749,
@@ -7458,7 +7491,7 @@
       ],
       "data": "./economy-demographics/opportunity-zones/opportunity-zones.parquet",
       "thumbnail": "./economy-demographics/opportunity-zones/opportunity-zones.thumb.jpg",
-      "updated": "2026-12-06T19:27:32Z"
+      "updated": "2026-12-06T15:22:41Z"
     },
     {
       "id": "peer-city-industry-data",
@@ -7490,7 +7523,7 @@
       ],
       "data": "./economy-demographics/peer-city-industry-data/peer-city-industry-data.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:09Z"
+      "updated": "2026-12-06T15:22:43Z"
     },
     {
       "id": "satx-industry-clusters",
@@ -7522,7 +7555,7 @@
       ],
       "data": "./economy-demographics/satx-industry-clusters/satx-industry-clusters.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:28:12Z"
+      "updated": "2026-12-06T15:22:43Z"
     },
     {
       "id": "sbeda-annual-report",
@@ -7578,7 +7611,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 21,
-      "bytes": 131272,
+      "bytes": 128636,
       "bbox": [
         -98.657405,
         29.219247,
@@ -7587,7 +7620,7 @@
       ],
       "data": "./economy-demographics/tax-increment-reinvestment-zones/tax-increment-reinvestment-zones.parquet",
       "thumbnail": "./economy-demographics/tax-increment-reinvestment-zones/tax-increment-reinvestment-zones.thumb.jpg",
-      "updated": "2026-12-06T19:27:28Z"
+      "updated": "2026-12-06T15:22:47Z"
     },
     {
       "id": "tx-bexar-mixed-beverage-sales",
@@ -7760,7 +7793,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 35,
-      "bytes": 15775,
+      "bytes": 15679,
       "bbox": [
         -98.806,
         29.114,
@@ -7769,7 +7802,7 @@
       ],
       "data": "./public-health/covid-19-age-groups-tracker/covid-19-age-groups-tracker.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:26:42Z"
+      "updated": "2026-12-06T15:23:24Z"
     },
     {
       "id": "covid-19-cases-by-zip-code",
@@ -7797,7 +7830,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 73,
-      "bytes": 116417,
+      "bytes": 116378,
       "bbox": [
         -98.805858,
         29.113928,
@@ -7806,7 +7839,7 @@
       ],
       "data": "./public-health/covid-19-cases-by-zip-code/covid-19-cases-by-zip-code.parquet",
       "thumbnail": "./public-health/covid-19-cases-by-zip-code/covid-19-cases-by-zip-code.thumb.jpg",
-      "updated": "2026-12-06T19:26:25Z"
+      "updated": "2026-12-06T15:23:29Z"
     },
     {
       "id": "covid-19-daily-surveillance",
@@ -7833,7 +7866,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 1051,
-      "bytes": 70221,
+      "bytes": 70117,
       "bbox": [
         -98.806,
         29.114,
@@ -7842,7 +7875,7 @@
       ],
       "data": "./public-health/covid-19-daily-surveillance/covid-19-daily-surveillance.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:38:26Z"
+      "updated": "2026-12-06T15:33:52Z"
     },
     {
       "id": "covid-19-deaths-by-zip-code",
@@ -7870,7 +7903,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 66,
-      "bytes": 99261,
+      "bytes": 99199,
       "bbox": [
         -98.805858,
         29.113928,
@@ -7879,7 +7912,7 @@
       ],
       "data": "./public-health/covid-19-deaths-by-zip-code/covid-19-deaths-by-zip-code.parquet",
       "thumbnail": "./public-health/covid-19-deaths-by-zip-code/covid-19-deaths-by-zip-code.thumb.jpg",
-      "updated": "2026-12-06T19:26:18Z"
+      "updated": "2026-12-06T15:23:28Z"
     },
     {
       "id": "covid-19-deaths-by-zip-code-under-5",
@@ -7907,7 +7940,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 12,
-      "bytes": 35857,
+      "bytes": 35849,
       "bbox": [
         -98.805678,
         29.218624,
@@ -7916,7 +7949,7 @@
       ],
       "data": "./public-health/covid-19-deaths-by-zip-code-under-5/covid-19-deaths-by-zip-code-under-5.parquet",
       "thumbnail": "./public-health/covid-19-deaths-by-zip-code-under-5/covid-19-deaths-by-zip-code-under-5.thumb.jpg",
-      "updated": "2026-12-06T19:28:27Z"
+      "updated": "2026-12-06T15:23:17Z"
     },
     {
       "id": "covid-19-event-dates",
@@ -7942,7 +7975,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 216,
-      "bytes": 6098,
+      "bytes": 5994,
       "bbox": [
         -98.806,
         29.114,
@@ -7951,7 +7984,7 @@
       ],
       "data": "./public-health/covid-19-event-dates/covid-19-event-dates.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:24:52Z"
+      "updated": "2026-12-06T15:23:40Z"
     },
     {
       "id": "covid-19-event-dates-public",
@@ -7978,7 +8011,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 953,
-      "bytes": 16842,
+      "bytes": 16750,
       "bbox": [
         -98.806,
         29.114,
@@ -7987,7 +8020,7 @@
       ],
       "data": "./public-health/covid-19-event-dates-public/covid-19-event-dates-public.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:23:44Z"
+      "updated": "2026-12-06T15:23:48Z"
     },
     {
       "id": "covid-19-race-ethnicity-tracker",
@@ -8016,7 +8049,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 35,
-      "bytes": 10393,
+      "bytes": 10297,
       "bbox": [
         -98.806,
         29.114,
@@ -8025,7 +8058,7 @@
       ],
       "data": "./public-health/covid-19-race-ethnicity-tracker/covid-19-race-ethnicity-tracker.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:26:47Z"
+      "updated": "2026-12-06T15:23:25Z"
     },
     {
       "id": "covid-19-vaccinations-by-zip-code",
@@ -8053,7 +8086,7 @@
       "format": "geoparquet",
       "crs": "EPSG:2278",
       "rows": 74,
-      "bytes": 120649,
+      "bytes": 120328,
       "bbox": [
         -98.805858,
         29.113928,
@@ -8062,7 +8095,7 @@
       ],
       "data": "./public-health/covid-19-vaccinations-by-zip-code/covid-19-vaccinations-by-zip-code.parquet",
       "thumbnail": "./public-health/covid-19-vaccinations-by-zip-code/covid-19-vaccinations-by-zip-code.thumb.jpg",
-      "updated": "2026-12-06T19:26:02Z"
+      "updated": "2026-12-06T15:23:32Z"
     },
     {
       "id": "covid-19-vaccinations-county-stats",
@@ -8089,7 +8122,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 28,
-      "bytes": 7885,
+      "bytes": 7781,
       "bbox": [
         -98.806,
         29.114,
@@ -8098,7 +8131,7 @@
       ],
       "data": "./public-health/covid-19-vaccinations-county-stats/covid-19-vaccinations-county-stats.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:07Z"
+      "updated": "2026-12-06T15:23:22Z"
     },
     {
       "id": "covid-19-vaccinations-county-stats-share",
@@ -8125,7 +8158,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 2099,
-      "bytes": 37199,
+      "bytes": 37095,
       "bbox": [
         -98.806,
         29.114,
@@ -8134,7 +8167,7 @@
       ],
       "data": "./public-health/covid-19-vaccinations-county-stats-share/covid-19-vaccinations-county-stats-share.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:23:25Z"
+      "updated": "2026-12-06T15:23:54Z"
     },
     {
       "id": "covid-19-vaccinations-county-summary",
@@ -8171,7 +8204,7 @@
       ],
       "data": "./public-health/covid-19-vaccinations-county-summary/covid-19-vaccinations-county-summary.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:27:15Z"
+      "updated": "2026-12-06T15:23:21Z"
     },
     {
       "id": "covid-19-vaccinations-weekly-totals",
@@ -8206,7 +8239,7 @@
       ],
       "data": "./public-health/covid-19-vaccinations-weekly-totals/covid-19-vaccinations-weekly-totals.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:25:19Z"
+      "updated": "2026-12-06T15:23:30Z"
     },
     {
       "id": "covid-19-weekly-data",
@@ -8232,7 +8265,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 144,
-      "bytes": 17426,
+      "bytes": 17413,
       "bbox": [
         -98.806,
         29.114,
@@ -8241,7 +8274,7 @@
       ],
       "data": "./public-health/covid-19-weekly-data/covid-19-weekly-data.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:25:00Z"
+      "updated": "2026-12-06T15:33:54Z"
     },
     {
       "id": "covid-19-weekly-lab-testing",
@@ -8267,7 +8300,7 @@
       "format": "parquet",
       "crs": null,
       "rows": 160,
-      "bytes": 20646,
+      "bytes": 20366,
       "bbox": [
         -98.806,
         29.114,
@@ -8276,7 +8309,7 @@
       ],
       "data": "./public-health/covid-19-weekly-lab-testing/covid-19-weekly-lab-testing.parquet",
       "thumbnail": null,
-      "updated": "2026-12-06T19:24:58Z"
+      "updated": "2026-12-06T15:33:55Z"
     },
     {
       "id": "covid-19-weekly-surveillance",
@@ -8304,7 +8337,7 @@
       "format": "geoparquet",
       "crs": "EPSG:4326",
       "rows": 211,
-      "bytes": 21480,
+      "bytes": 20586,
       "bbox": [
         -98.49424,
         29.42621,
@@ -8313,7 +8346,7 @@
       ],
       "data": "./public-health/covid-19-weekly-surveillance/covid-19-weekly-surveillance.parquet",
       "thumbnail": "./public-health/covid-19-weekly-surveillance/covid-19-weekly-surveillance.thumb.jpg",
-      "updated": "2026-12-06T19:38:42Z"
+      "updated": "2026-12-06T15:33:51Z"
     }
   ]
 }

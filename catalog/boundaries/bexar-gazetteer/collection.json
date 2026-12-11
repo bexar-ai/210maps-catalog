@@ -1,0 +1,246 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://cholmes.github.io/stac-gazetteer/gazetteer/v1.0.0/schema.json"
+  ],
+  "id": "bexar-gazetteer",
+  "title": "San Antonio & Bexar County Cloud-Native Gazetteer & Address Index",
+  "description": "STAC Gazetteer v1.0.0 searchable index of San Antonio and Bexar County street addresses, street names, subdivisions, neighborhoods, council districts, ZIP codes, schools, parks, libraries, and historic landmarks compiled from official City of San Antonio address points and Bexar County Appraisal District parcels. Sorted byte-wise UTF-8 on `name_norm` in 4,096-row groups for zero-server browser prefix search over plain HTTP Range requests.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "gazetteer",
+    "geocoding",
+    "addresses",
+    "San Antonio",
+    "Bexar County",
+    "stac-gazetteer"
+  ],
+  "providers": [
+    {
+      "name": "City of San Antonio & Bexar County Appraisal District",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.81,
+          29.11,
+          -98.12,
+          29.76
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:54:17Z",
+          "2026-12-11T15:54:17Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:54:17Z",
+  "gazetteer:levels": [
+    1,
+    2,
+    3
+  ],
+  "gazetteer:normalization": "nfd-strip-marks-lower/1",
+  "gazetteer:sort": [
+    "name_norm",
+    "level"
+  ],
+  "table:row_count": 997118,
+  "table:columns": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Display name or formatted street address."
+    },
+    {
+      "name": "name_norm",
+      "type": "string",
+      "description": "Normalized sort key (nfd-strip-marks-lower/1), sorted byte-wise UTF-8 ascending."
+    },
+    {
+      "name": "level",
+      "type": "int32",
+      "description": "Gazetteer hierarchy level: 0=municipality, 1=district/ZIP/neighborhood/subdivision, 2=street/civic POI, 3=street address."
+    },
+    {
+      "name": "feature_id",
+      "type": "string",
+      "description": "Stable feature identifier from the source layer."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "WGS84 (EPSG:4326) bounding box struct {xmin, ymin, xmax, ymax} as float32."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "description": "ISO country code (US)."
+    },
+    {
+      "name": "parent_name",
+      "type": "string",
+      "description": "Parent city, ZIP, or county context for dropdown display."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Catalog collection ID supplying this gazetteer row."
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "description": "Feature class (address, street, city, district, neighborhood, subdivision, school, park, zip, historic, civic)."
+    },
+    {
+      "name": "alt_of",
+      "type": "string",
+      "description": "Primary feature_id when this row is an alternate name alias."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-gazetteer.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "San Antonio & Bexar County sorted gazetteer index (Parquet)",
+      "roles": [
+        "data",
+        "gazetteer-index"
+      ],
+      "file:size": 26473586,
+      "file:checksum": "1220ac5a6bf84f335185055e37589b468176ed66ace70cd061ec3ceb63c3457e6c81",
+      "table:row_count": 997118,
+      "table:columns": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Display name or formatted street address."
+        },
+        {
+          "name": "name_norm",
+          "type": "string",
+          "description": "Normalized sort key (nfd-strip-marks-lower/1), sorted byte-wise UTF-8 ascending."
+        },
+        {
+          "name": "level",
+          "type": "int32",
+          "description": "Gazetteer hierarchy level: 0=municipality, 1=district/ZIP/neighborhood/subdivision, 2=street/civic POI, 3=street address."
+        },
+        {
+          "name": "feature_id",
+          "type": "string",
+          "description": "Stable feature identifier from the source layer."
+        },
+        {
+          "name": "bbox",
+          "type": "struct",
+          "description": "WGS84 (EPSG:4326) bounding box struct {xmin, ymin, xmax, ymax} as float32."
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "description": "ISO country code (US)."
+        },
+        {
+          "name": "parent_name",
+          "type": "string",
+          "description": "Parent city, ZIP, or county context for dropdown display."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "description": "Catalog collection ID supplying this gazetteer row."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Feature class (address, street, city, district, neighborhood, subdivision, school, park, zip, historic, civic)."
+        },
+        {
+          "name": "alt_of",
+          "type": "string",
+          "description": "Primary feature_id when this row is an alternate name alias."
+        }
+      ],
+      "gazetteer:feature_id_column": "feature_id",
+      "gazetteer:row_groups": 244,
+      "gazetteer:row_group_rows": 4096,
+      "gazetteer:footer_metadata_bytes": 210510
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent query guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/",
+      "type": "text/html",
+      "title": "City of San Antonio Open Data"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-gazetteer/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps"
+    }
+  ]
+}
