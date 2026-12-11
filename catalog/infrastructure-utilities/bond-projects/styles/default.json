@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Bond Projects (Current Points) — By Bond Proposition",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bond-projects.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bond-projects-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bond-projects",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Proposition"
+            ]
+          ],
+          "Parks",
+          "#A3FF73",
+          "Streets",
+          "#0070FF",
+          "Drainage",
+          "#00A9E6",
+          "Library",
+          "#FFAA00",
+          "Safety",
+          "#FF0000",
+          "Facility",
+          "#FFFFBE",
+          "Housing",
+          "#C7F3FC",
+          "Neighborhood",
+          "#EFB3FC",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "covid-19-deaths-by-zip-code",
+  "title": "COVID-19 Deaths by ZIP Code",
+  "description": "BexarCountyZipCodes_EnrichClip. Historical pandemic archive published by the San Antonio Metropolitan Health District (SAMHD) and Bexar County via the CoSA COVID-19 Data Hub. Mirrored from [City of San Antonio Open Data](https://cosacovid-cosagis.hub.arcgis.com/datasets/a39a0abe9bb246d0b2fe3334616e5bc3_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/covid-19-deaths-by-zip-code/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "COVID-19",
+    "CoSA",
+    "EOC",
+    "PSGIS",
+    "SAMHD",
+    "San Antonio",
+    "bexar county",
+    "public-health",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "COVID-19",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cosacovid-cosagis.hub.arcgis.com/datasets/a39a0abe9bb246d0b2fe3334616e5bc3_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805858,
+          29.113928,
+          -98.135777,
+          29.760618
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:28Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ZIP_CODE",
+      "type": "string",
+      "description": "5-digit zip code as text."
+    },
+    {
+      "name": "Positive",
+      "type": "integer",
+      "description": "Reported COVID-19 positive case count by home address zip code. Jail and Nursing Home facilities are home addresses for inmates and patients/residents respectively. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "CasesP100000",
+      "type": "double",
+      "description": "Reported COVID-19 positive case rate by zip code; Cases/100,000 population. The case rate is Case divided by the 2019 Population estimate, multiplied by 100,000. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "ActiveCases",
+      "type": "integer",
+      "description": "Active cases is an estimated figure derived from a calculation based on the Event date and Ever Hospitalized status of a case. For cases that are never Hospitalized they are considered active for 15 days after the Event Date. If a case has been hospitalized at any time it is considered active for 35 days after the Event Date. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "Deaths",
+      "type": "integer",
+      "description": "Publisher field `Deaths` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "ActiveCaseRate",
+      "type": "double",
+      "description": "Active Case Rate is an estimated figure derived from a calculation based on the Event date and Ever Hospitalized status of a case per 100,000 population. The rate is calculated by Active Cases divided by 2019 Total Population multiplied by 100,000. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "DeathRate",
+      "type": "double",
+      "description": "Death Rate (ArcGIS field `DeathRate`)."
+    },
+    {
+      "name": "CaseChange",
+      "type": "integer",
+      "description": "Case Change (ArcGIS field `CaseChange`)."
+    },
+    {
+      "name": "CaseChangeRate",
+      "type": "double",
+      "description": "Case Change Rate (ArcGIS field `CaseChangeRate`)."
+    },
+    {
+      "name": "Equity_Score",
+      "type": "integer",
+      "description": "Equity Score (ArcGIS field `Equity_Score`)."
+    },
+    {
+      "name": "OverallCoVIDScore",
+      "type": "integer",
+      "description": "Overall CoVID Score (ArcGIS field `OverallCoVIDScore`)."
+    },
+    {
+      "name": "TotPop2021",
+      "type": "integer",
+      "description": "2021 Total Population (ArcGIS field `TotPop2021`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 66,
+  "assets": {
+    "data": {
+      "href": "./covid-19-deaths-by-zip-code.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "COVID-19 Deaths by ZIP Code (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for COVID-19 Deaths by ZIP Code.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 99199,
+      "file:checksum": "1220a3c46040e4727da2c26840ba3319ce007d1a8f7d3c76afee488e9be7b0e7bef4"
+    },
+    "visual": {
+      "href": "./covid-19-deaths-by-zip-code.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Deaths by ZIP Code Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of COVID-19 Deaths by ZIP Code.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 616872,
+      "file:checksum": "12207aa4a6d2a698505009eb3bd654b4d13b26510f7bd28bee7e587ae3854b0899c9"
+    },
+    "thumbnail": {
+      "href": "./covid-19-deaths-by-zip-code.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "COVID-19 Deaths by ZIP Code Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for COVID-19 Deaths by ZIP Code.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 55166,
+      "file:checksum": "122007542f39b22f67b3eb0858a4bd49c7abc366c779e4ecda0f5d8594ab43d12fef"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Equity Score",
+      "description": "Data-driven MapLibre `match` style colored by `Equity_Score`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1244,
+      "file:checksum": "1220246e319c5b7c1e73800617dd6bb3efa0b5a3aa02f1e0afb9fba9316d22a0c0f5"
+    },
+    "style-by-positive": {
+      "href": "./styles/by-positive.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Positive",
+      "description": "Graduated MapLibre `step` style on `Positive` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1049,
+      "file:checksum": "122012a6ec4ced9b6ea7b8b0d32c97201297ff378e971171553a53467f6cb2a89e4a"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Deaths by ZIP Code README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Deaths by ZIP Code agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cosacovid-cosagis.hub.arcgis.com/datasets/a39a0abe9bb246d0b2fe3334616e5bc3_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./covid-19-deaths-by-zip-code.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Deaths by ZIP Code PMTiles",
+      "pmtiles:layers": [
+        "covid-19-deaths-by-zip-code"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/covid-19-deaths-by-zip-code/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 66,
+  "proj:code": "EPSG:2278"
+}

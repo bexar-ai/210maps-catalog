@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "name": "Corridor Overlay Districts — By Status",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../corridors.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "corridors-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "corridors",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Status"
+            ]
+          ],
+          "Adopted",
+          "#2F6F4E",
+          "Proposed",
+          "#B84A27",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "corridors-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "corridors",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

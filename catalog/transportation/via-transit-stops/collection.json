@@ -1,0 +1,249 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "via-transit-stops",
+  "title": "VIA Metropolitan Transit Stops",
+  "description": "Active VIA Metropolitan Transit bus stops and transit centers across San Antonio and Bexar County derived from VIA's daily GTFS feed (`stops.txt` joined with `stop_times.txt`, `trips.txt`, and `routes.txt`). Each stop includes the routes served, route count, scheduled stop events, and wheelchair boarding status. Mirrored from [VIA Metropolitan Transit](https://www.viainfo.net/developer-resources/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/via-transit-stops/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "transit",
+    "bus stops",
+    "gtfs",
+    "via",
+    "accessibility",
+    "san antonio",
+    "bexar county",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "VIA Metropolitan Transit",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.viainfo.net/developer-resources/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.743459,
+          29.27663,
+          -98.306831,
+          29.650497
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:01Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 6100,
+  "table:row_count": 6100,
+  "table:columns": [
+    {
+      "name": "stop_id",
+      "type": "string",
+      "description": "GTFS unique stop identifier assigned by VIA Metropolitan Transit."
+    },
+    {
+      "name": "stop_code",
+      "type": "string",
+      "description": "Public 5-digit VIA stop number posted on bus stop signs for SMS/phone arrival lookup."
+    },
+    {
+      "name": "stop_name",
+      "type": "string",
+      "description": "Intersection or landmark name of the VIA bus stop or transit center."
+    },
+    {
+      "name": "stop_desc",
+      "type": "string",
+      "description": "Additional stop location notes published in GTFS stops.txt."
+    },
+    {
+      "name": "routes_served",
+      "type": "string",
+      "description": "Comma-separated list of active VIA route numbers serving this stop."
+    },
+    {
+      "name": "route_count",
+      "type": "integer",
+      "description": "Number of distinct active VIA routes serving this stop."
+    },
+    {
+      "name": "scheduled_departures",
+      "type": "integer",
+      "description": "Total scheduled bus departures across active calendars in GTFS stop_times.txt."
+    },
+    {
+      "name": "wheelchair_boarding",
+      "type": "integer",
+      "description": "GTFS wheelchair_boarding code (0=no info, 1=accessible, 2=not accessible)."
+    },
+    {
+      "name": "wheelchair_label",
+      "type": "string",
+      "description": "Human-readable wheelchair accessibility status decoded from GTFS stops.txt."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./via-transit-stops.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "VIA Metropolitan Transit Stops (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 280360,
+      "file:checksum": "1220f39fe9f63e9bad00624a6d6ba24644cdbf6b83ecbd01407e08c74ee897d7318d"
+    },
+    "visual": {
+      "href": "./via-transit-stops.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "VIA Metropolitan Transit Stops Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of VIA Metropolitan Transit Stops.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 463183,
+      "file:checksum": "12207dcff12f54b64f6a07aaafa985a9215994b171cc7b1cd38b03639c6bc8ceb15f"
+    },
+    "thumbnail": {
+      "href": "./via-transit-stops.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "VIA Metropolitan Transit Stops Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for VIA Metropolitan Transit Stops.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 69923,
+      "file:checksum": "12207c90124535eaeda33986eb7d1c09634f282ea33135ffa806a98bcdefe757f787"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Scheduled Departures",
+      "description": "Data-verified MapLibre GL v8 style (By Scheduled Departures) for VIA Metropolitan Transit Stops.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1056,
+      "file:checksum": "12209f0143aad677a0178add86c4cd34df740a863e94562355c3d50fd32b900f02d5"
+    },
+    "style-routes": {
+      "href": "./styles/routes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Routes Served Count",
+      "description": "Data-verified MapLibre GL v8 style (By Routes Served Count) for VIA Metropolitan Transit Stops.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1352,
+      "file:checksum": "1220a6e321251121b4080271451b818aea6bbfcaadabe90e024cd383e113900e1f36"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "VIA Metropolitan Transit Stops README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "VIA Metropolitan Transit Stops agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.viainfo.net/developer-resources/",
+      "type": "text/html",
+      "title": "Upstream VIA Metropolitan Transit source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.viainfo.net/developers-license-agreement/",
+      "type": "text/html",
+      "title": "VIA Metropolitan Transit Developer's License Agreement"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./via-transit-stops.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "VIA Metropolitan Transit Stops PMTiles",
+      "pmtiles:layers": [
+        "via-transit-stops"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/via-transit-stops/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

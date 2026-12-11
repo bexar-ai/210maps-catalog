@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "EPA EJScreen v2.32 & National Walkability Index (Bexar County) — By EPA National Walkability Index (1–20)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../epa-bexar-ejscreen-walkability.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "epa-bexar-ejscreen-walkability-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "epa-bexar-ejscreen-walkability",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "nat_walk_ind"
+            ],
+            1
+          ],
+          "#991B1B",
+          5.76,
+          "#EA580C",
+          10.51,
+          "#FCD34D",
+          13.0,
+          "#14B8A6",
+          15.26,
+          "#0F766E"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "epa-bexar-ejscreen-walkability-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "epa-bexar-ejscreen-walkability",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

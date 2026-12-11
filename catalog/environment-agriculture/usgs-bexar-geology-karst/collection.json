@@ -1,0 +1,256 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "usgs-bexar-geology-karst",
+  "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County)",
+  "description": "Unified Bexar County bedrock geology, structural fault, and karst dataset combining 473 USGS/BEG Geologic Atlas of Texas (1:250,000) rock unit polygons enriched with full `tblRockUnit250K` formation names and lithologies, 141 Balcones Fault Zone lines, and 110 TPWD/USGS Carbonate Karst polygons. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/usgs-bexar-geology-karst/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "USGS",
+    "geology",
+    "Edwards Limestone",
+    "Balcones Fault Zone",
+    "karst",
+    "Austin Chalk",
+    "expansive clay",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Geological Survey (USGS) / UT Bureau of Economic Geology / TPWD",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://txgeo.usgs.gov/arcgis/rest/services/GDT/GeologicDatabaseOfTexas250K/MapServer"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806323,
+          29.11444,
+          -98.116888,
+          29.760527
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:56:59Z",
+  "table:columns": [
+    {
+      "name": "feature_layer",
+      "type": "string",
+      "description": "Source layer discriminator (`geologic_unit`, `carbonate_karst`, or `balcones_fault`)."
+    },
+    {
+      "name": "map_category",
+      "type": "string",
+      "description": "Curated Bexar County geologic/karst thematic category used for map styling and quick filtering."
+    },
+    {
+      "name": "unit_code",
+      "type": "string",
+      "description": "USGS/BEG geologic unit symbol (e.g., `Ked`, `Kau`, `Kgr`, `Qal`), SGMC karst link, or fault code."
+    },
+    {
+      "name": "unit_name",
+      "type": "string",
+      "description": "Full geologic formation name joined from `tblRockUnit250K` (e.g., `Edwards Limestone`, `Austin Chalk`, `Navarro Group and Marlbrook Marl`)."
+    },
+    {
+      "name": "geologic_period",
+      "type": "string",
+      "description": "Geologic period/age (e.g., `Cretaceous`, `Quaternary`, `Paleocene`, `Eocene`)."
+    },
+    {
+      "name": "geologic_group",
+      "type": "string",
+      "description": "Stratigraphic group/series or EPA Level III ecoregion for karst features."
+    },
+    {
+      "name": "lithology_or_desc",
+      "type": "string",
+      "description": "Official BEG/USGS lithologic description (rock types, chert/fossil notes, thickness) or karst host rock types."
+    },
+    {
+      "name": "karst_type",
+      "type": "string",
+      "description": "USGS National Karst Map carbonate karst classification (`carbonate_karst` rows only)."
+    },
+    {
+      "name": "fault_type",
+      "type": "string",
+      "description": "Mapped fault certainty/style (`balcones_fault` rows only)."
+    },
+    {
+      "name": "source_service",
+      "type": "string",
+      "description": "Exact originating ArcGIS MapServer layer."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Mixed (Polygon, LineString)) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 724,
+  "assets": {
+    "data": {
+      "href": "./usgs-bexar-geology-karst.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 899225,
+      "file:checksum": "12207b7846c9fcd1fe429ac3d2d483ea67eb51295cf1ba3a0618cdb3151064386b30"
+    },
+    "visual": {
+      "href": "./usgs-bexar-geology-karst.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2336267,
+      "file:checksum": "12204cb11f4be76f5a2426223ea8818539f2ba376bf8899ac09af06dcc7e18c13626"
+    },
+    "thumbnail": {
+      "href": "./usgs-bexar-geology-karst.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 84188,
+      "file:checksum": "122097a659fd537ec1ee146ccc05c4ddabca762a629e992d4f01d1ff6fe52f778845"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Geologic Formation, Karst & Faults",
+      "description": "Data-driven MapLibre `match` style coloring Bexar formations (Edwards Limestone, Glen Rose, Austin Chalk, Navarro/Taylor/Midway Clays, Wilcox/Carrizo Sands, Alluvium), Carbonate Karst Zones, and Balcones Fault lines via `map_category`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2327,
+      "file:checksum": "122071c174de811534478ecd047fc8f3cfcfba3e0a0ff133171ad6be7a361487897d"
+    },
+    "style-by-layer": {
+      "href": "./styles/by-layer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Feature Layer (Geology, Karst & Faults)",
+      "description": "Data-driven MapLibre `match` style separating `geologic_unit`, `carbonate_karst`, and `balcones_fault` layers via `feature_layer`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1893,
+      "file:checksum": "12203a0f32b37a5f2732ab4c6af3f43fba0e6cfc4a57f06128ded6d30ef58eadcdc5"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://txgeo.usgs.gov/arcgis/rest/services/GDT/GeologicDatabaseOfTexas250K/MapServer",
+      "type": "text/html",
+      "title": "USGS Geologic Database of Texas 1:250K MapServer (Layers 4, 10 & Table 12) + TPWD TXKarst Layer 14"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (USGS) / Texas State Public Data (TPWD)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./usgs-bexar-geology-karst.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "usgs-bexar-geology-karst"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/usgs-bexar-geology-karst/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 724,
+  "proj:code": "EPSG:4326"
+}

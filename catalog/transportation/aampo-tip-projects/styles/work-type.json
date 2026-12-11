@@ -1,0 +1,69 @@
+{
+  "version": 8,
+  "name": "AAMPO Transportation Improvement Program (TIP 2027\u20132030) & MTP Projects \u2014 By Project Work Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-tip-projects.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-tip-projects-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "aampo-tip-projects",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "TYPE_OF_WORK"
+            ]
+          ],
+          "Added Capacity: Non Toll",
+          "#2C5282",
+          "Bicycle/Pedestrian",
+          "#D97706",
+          "Operational Improvements",
+          "#2F6F4E",
+          "Program",
+          "#B84A27",
+          "TSMO: Operational",
+          "#7C3AED",
+          "Added Capacity/New Road",
+          "#0D9488",
+          "Transit",
+          "#DC2626",
+          "TSMO: TDM Program",
+          "#CA8A04",
+          "TSMO: Safety Service Patrol",
+          "#4F46E5",
+          "TSMO: ITS",
+          "#BE185D",
+          "Planning",
+          "#15803D",
+          "TSMO: Interchange",
+          "#4B5563",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

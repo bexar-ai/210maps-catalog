@@ -1,0 +1,249 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sara-flood-damage-centers",
+  "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County)",
+  "description": "89 prioritized Flood Damage Center polygons across Bexar County identified by the San Antonio River Authority (SARA) Watershed Master Plan (WMP), documenting flooding sources, watershed assignments, recommended mitigation actions, and engineering study/project status. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/sara-flood-damage-centers/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "SARA",
+    "flood damage centers",
+    "watershed master plan",
+    "flooding",
+    "mitigation",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "San Antonio River Authority (SARA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sariverauthority.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.73039,
+          29.284987,
+          -98.361587,
+          29.671948
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:43Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "Upstream ArcGIS sequential feature identifier."
+    },
+    {
+      "name": "DC_Name",
+      "type": "string",
+      "description": "SARA Watershed Master Plan Damage Center code (e.g., `SA25`, `LC12`)."
+    },
+    {
+      "name": "FloodingSo",
+      "type": "string",
+      "description": "Primary creek, tributary, or drainage channel causing localized flood risk."
+    },
+    {
+      "name": "Watershed",
+      "type": "string",
+      "description": "Major Bexar County watershed name (e.g., `Upper San Antonio`, `Salado`, `Leon`, `Medina`, `Cibolo`)."
+    },
+    {
+      "name": "CountyName",
+      "type": "string",
+      "description": "County jurisdiction (`Bexar County`)."
+    },
+    {
+      "name": "Action",
+      "type": "string",
+      "description": "Recommended mitigation, structural review, or finished-floor elevation action."
+    },
+    {
+      "name": "PrjctStat",
+      "type": "string",
+      "description": "Watershed Master Plan restudy or capital project tracking status."
+    },
+    {
+      "name": "A14_WMP_DC",
+      "type": "string",
+      "description": "Indicator of inclusion in the 2014/legacy Watershed Master Plan damage center inventory (`Yes`/`No`)."
+    },
+    {
+      "name": "area_acres",
+      "type": "double",
+      "description": "Damage center polygon area in acres computed in `EPSG:2278`."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 89,
+  "assets": {
+    "data": {
+      "href": "./sara-flood-damage-centers.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for SARA Watershed Master Plan Flood Damage Centers (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 25161,
+      "file:checksum": "1220353e705d8f942ef3eebe704631e5d453a12e35c9ff7266b41dfc9a2a913816bc"
+    },
+    "visual": {
+      "href": "./sara-flood-damage-centers.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of SARA Watershed Master Plan Flood Damage Centers (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 140581,
+      "file:checksum": "1220440e6e8f746ac618beaece283c4661f425a4929ddf0809c3678ab0603f46bebd"
+    },
+    "thumbnail": {
+      "href": "./sara-flood-damage-centers.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SARA Watershed Master Plan Flood Damage Centers (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 41694,
+      "file:checksum": "12206e4bf4a568562904a79e2c610dfbce0233b76753d9bd0c9555f1fa26cc9b5c24"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Watershed",
+      "description": "Data-driven MapLibre `match` style coloring flood damage centers by `Watershed`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1082,
+      "file:checksum": "12207a8ca35624f1dfc556e4c8dbb7c95d7dc9ad110a31a590b4e2e2fab6d6e39983"
+    },
+    "style-by-project-status": {
+      "href": "./styles/by-project-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Project Status",
+      "description": "Data-driven MapLibre `match` style coloring flood damage centers by engineering study/project status (`PrjctStat`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1206,
+      "file:checksum": "122050709353d261cc59abf046091041330e50714fd82e4d548e1d537ec000faaa85"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services2.arcgis.com/Eb8y2VjBgkqbQJwk/ArcGIS/rest/services/WMP_DamageCenters_PROD/FeatureServer/4",
+      "type": "text/html",
+      "title": "SARA WMP_DamageCenters_PROD FeatureServer Layer 4"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sariverauthority.org/data-hub/",
+      "type": "text/html",
+      "title": "San Antonio River Authority Public Engineering GIS Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sara-flood-damage-centers.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "sara-flood-damage-centers"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/sara-flood-damage-centers/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 89,
+  "proj:code": "EPSG:4326"
+}

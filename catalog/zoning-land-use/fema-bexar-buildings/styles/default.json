@@ -1,0 +1,74 @@
+{
+  "version": 8,
+  "name": "Bexar County Building Footprints (FEMA USA Structures) — By Occupancy Class",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fema-bexar-buildings.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fema-bexar-buildings-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "fema-bexar-buildings",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "OCC_CLS"
+            ]
+          ],
+          "Residential",
+          "#D97706",
+          "Commercial",
+          "#B84A27",
+          "Agriculture",
+          "#65A30D",
+          "Unclassified",
+          "#94A3B8",
+          "Government",
+          "#2C5282",
+          "Education",
+          "#7C3AED",
+          "Industrial",
+          "#475569",
+          "Utility and Misc",
+          "#0F766E",
+          "Assembly",
+          "#BE185D",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.78
+      }
+    },
+    {
+      "id": "fema-bexar-buildings-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "fema-bexar-buildings",
+      "minzoom": 13,
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.3,
+          16,
+          0.9
+        ],
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

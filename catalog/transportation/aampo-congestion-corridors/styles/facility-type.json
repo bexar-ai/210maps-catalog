@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "AAMPO Congestion Management Process (CMP) Corridors 2025 \u2014 By Roadway Facility Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-congestion-corridors.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-congestion-corridors-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "aampo-congestion-corridors",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "FacilityTp"
+            ]
+          ],
+          "Arterial",
+          "#1B5E63",
+          "Freeway/Expressway",
+          "#B84A27",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

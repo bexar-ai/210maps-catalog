@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Neighborhood Improvement Bond Areas — By Name",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-improvement-bond-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-improvement-bond-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-improvement-bond-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Name"
+            ]
+          ],
+          "Culebra at Callahan",
+          "#2F6F4E",
+          "East Southcross",
+          "#B84A27",
+          "Edgewood",
+          "#2B6CB0",
+          "Lincoln Park - Arena District",
+          "#C05621",
+          "Near East",
+          "#6B46C1",
+          "Near West Five Points",
+          "#0F766E",
+          "Pearsall",
+          "#B91C1C",
+          "Roosevelt-Mission Reach",
+          "#A16207",
+          "South Park",
+          "#1D4ED8",
+          "Southeast",
+          "#9D174D",
+          "Westside",
+          "#4D7C0F",
+          "Wurzbach",
+          "#52525B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-improvement-bond-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-improvement-bond-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

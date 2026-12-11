@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County Voter Precincts \u2014 By Precinct Area",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-voter-precincts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-voter-precincts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-voter-precincts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Shape.STArea()"
+            ],
+            24405.94160345146
+          ],
+          "#FDE68A",
+          7471241.3733,
+          "#F59E0B",
+          17526851.6319,
+          "#D97706",
+          32974641.9093,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-voter-precincts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-voter-precincts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

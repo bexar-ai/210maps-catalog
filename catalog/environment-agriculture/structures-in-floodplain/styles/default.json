@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Structures in the Floodplain (Bexar County) — By Structure Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../structures-in-floodplain.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "structures-in-floodplain-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "structures-in-floodplain",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Category"
+            ]
+          ],
+          "Residential",
+          "#B84A27",
+          "Commercial",
+          "#1B5E63",
+          "Other",
+          "#D97706",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          2.2,
+          14,
+          5.2
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 1.0,
+        "circle-opacity": 0.92
+      }
+    }
+  ]
+}

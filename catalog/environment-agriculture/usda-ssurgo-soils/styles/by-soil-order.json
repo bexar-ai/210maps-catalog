@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) — By Soil Taxonomic Order",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usda-ssurgo-soils.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usda-ssurgo-soils-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usda-ssurgo-soils",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "taxorder"
+            ]
+          ],
+          "Mollisols",
+          "#8C5A2B",
+          "Alfisols",
+          "#D97706",
+          "Vertisols",
+          "#9A3412",
+          "Inceptisols",
+          "#2F6F4E",
+          "Entisols",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.65
+      }
+    },
+    {
+      "id": "usda-ssurgo-soils-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usda-ssurgo-soils",
+      "paint": {
+        "line-color": "#475569",
+        "line-width": 0.35,
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "sapd-offenses",
+  "title": "SAPD Reported Offenses",
+  "description": "Police offense reports data. Published by the San Antonio Police Department (SAPD) and the Integrated Community Safety Office (ICSO) through Open Data SA and CoSA GIS. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/sapd-offenses) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/sapd-offenses/collection.json) or read [AGENTS.md](https://data.source.coop/isaaccorley/210maps/public-safety/sapd-offenses/AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "icso",
+    "integrated community safety office",
+    "offense reports",
+    "offenses",
+    "open",
+    "open data",
+    "police",
+    "police activity",
+    "public safety",
+    "public-safety",
+    "sapd"
+  ],
+  "providers": [
+    {
+      "name": "Public  Safety",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/sapd-offenses"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2023-01-01T00:00:00Z",
+          "2026-11-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T19:38:53Z",
+  "table:columns": [
+    {
+      "name": "Report_ID",
+      "type": "integer",
+      "description": "Publisher field `Report_ID` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Report_Date",
+      "type": "datetime",
+      "description": "Publisher field `Report_Date` (`DATE`); no separate upstream field definition published."
+    },
+    {
+      "name": "NIBRS_Code_Name",
+      "type": "string",
+      "description": "Publisher field `NIBRS_Code_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NIBRS_Crime_Against",
+      "type": "string",
+      "description": "Publisher field `NIBRS_Crime_Against` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Service_Area",
+      "type": "string",
+      "description": "Publisher field `Service_Area` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NIBRS_Group",
+      "type": "string",
+      "description": "Publisher field `NIBRS_Group` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zip_Code",
+      "type": "string",
+      "description": "Publisher field `Zip_Code` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "DateTime",
+      "type": "datetime",
+      "description": "Publisher field `DateTime` (`DATE`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 569748,
+  "assets": {
+    "data": {
+      "href": "./sapd-offenses.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAPD Reported Offenses (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for SAPD Reported Offenses.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3373134,
+      "file:checksum": "12206defcf71bf380e184112f052f078c08726dc7175c5cdf16eb8724869483d7182"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAPD Reported Offenses README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAPD Reported Offenses agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/sapd-offenses",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/sapd-offenses/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/04991fd6-25aa-47ed-946c-4ea204ab3558/resource/e84ac8bb-1905-49df-b7c1-2c418bd38b38/download/data-preparation-offenses.pdf",
+      "type": "application/pdf",
+      "title": "Upstream Data Dictionary / Guide (data-preparation-offenses.pdf)"
+    }
+  ]
+}

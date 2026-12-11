@@ -1,0 +1,337 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "tx-oag-bexar-officer-shootings",
+  "title": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024)",
+  "description": "Geocoded Bexar County peace officer-involved shooting (OIS) incidents from September 2015 through July 2024 compiled from statutory Texas Office of the Attorney General reports (Tex. Code Crim. Proc. Art. 2A.206 & 2A.207) as cleaned and published by the Texas Justice Initiative (`shot_civilians.csv` [185 Bexar records] and `shot_officers.csv` [33 Bexar records], 218 total incidents). Covers SAPD, BCSO, Texas DPS, Balcones Heights PD, Universal City PD, VIA Metro Transit PD, OAG, Constable Pct 4, Alamo Colleges PD, Alamo Heights PD, and Leon Valley PD. All personal officer, civilian, and filer names, emails, and free-text narratives are stripped for strict zero-PII hygiene. Mirrored from [Texas Office of the Attorney General / Texas Justice Initiative](https://oag.my.site.com/oisreports/apex/OISReportsPage) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/tx-oag-bexar-officer-shootings/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "officer-involved shootings",
+    "ois",
+    "use of force",
+    "oag",
+    "tji",
+    "sapd",
+    "bcso",
+    "bexar county",
+    "san antonio",
+    "public safety"
+  ],
+  "providers": [
+    {
+      "name": "Texas Office of the Attorney General / Texas Justice Initiative",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://texasjusticeinitiative.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.777775,
+          29.100039,
+          -98.257066,
+          29.71617
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:53:17Z",
+  "table:row_count": 218,
+  "table:columns": [
+    {
+      "name": "ois_report_no",
+      "type": "string",
+      "description": "Texas Office of the Attorney General Officer-Involved Shooting report number (synthetic row key where OAG report number was blank in legacy filings)."
+    },
+    {
+      "name": "shoot_type",
+      "type": "string",
+      "description": "Incident direction (`Civilian Shot by Officer` or `Officer Shot by Civilian`)."
+    },
+    {
+      "name": "incident_date",
+      "type": "string",
+      "description": "Date of the officer-involved shooting incident (`YYYY-MM-DD`)."
+    },
+    {
+      "name": "incident_year",
+      "type": "integer",
+      "description": "Calendar year of the incident (2015–2024)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Primary reporting law enforcement agency (standardized from OAG/TJI `agency_name_1`)."
+    },
+    {
+      "name": "agency_count",
+      "type": "integer",
+      "description": "Number of law enforcement agencies listed on the shooting report."
+    },
+    {
+      "name": "injured_or_deceased",
+      "type": "string",
+      "description": "Harm outcome for the shot individual (`Deceased`, `Injured`, or `Unknown`)."
+    },
+    {
+      "name": "incident_city",
+      "type": "string",
+      "description": "Municipality in which the shooting occurred."
+    },
+    {
+      "name": "incident_zip",
+      "type": "string",
+      "description": "5-digit ZIP code of the incident location."
+    },
+    {
+      "name": "incident_result_of",
+      "type": "string",
+      "description": "Call or encounter type leading to the shooting (populated for civilian-shot reports)."
+    },
+    {
+      "name": "deadly_weapon",
+      "type": "string",
+      "description": "Indicates whether the civilian was reported as carrying a deadly weapon (`TRUE`/`FALSE`)."
+    },
+    {
+      "name": "weapon_category",
+      "type": "string",
+      "description": "Standardized weapon category reported in TJI media/OAG review."
+    },
+    {
+      "name": "officer_on_duty",
+      "type": "string",
+      "description": "Indicates whether the involved officer was on duty (`TRUE`/`FALSE`)."
+    },
+    {
+      "name": "multiple_officers_involved",
+      "type": "string",
+      "description": "Indicates whether more than one officer discharged a firearm (`TRUE`/`FALSE`)."
+    },
+    {
+      "name": "num_officers_recorded",
+      "type": "integer",
+      "description": "Number of involved officers recorded on the report."
+    },
+    {
+      "name": "civilian_age",
+      "type": "integer",
+      "description": "Age of the involved civilian in years (all personal names removed for privacy)."
+    },
+    {
+      "name": "civilian_race",
+      "type": "string",
+      "description": "Reported race/ethnicity of the involved civilian."
+    },
+    {
+      "name": "civilian_gender",
+      "type": "string",
+      "description": "Reported gender of the involved civilian."
+    },
+    {
+      "name": "officer_age",
+      "type": "integer",
+      "description": "Age of the primary involved officer in years (all personal names removed for privacy)."
+    },
+    {
+      "name": "officer_race",
+      "type": "string",
+      "description": "Reported race/ethnicity of the primary involved officer."
+    },
+    {
+      "name": "officer_gender",
+      "type": "string",
+      "description": "Reported gender of the primary involved officer."
+    },
+    {
+      "name": "geocode_source",
+      "type": "string",
+      "description": "Geocoding provenance (`US Census Geocoder`, `Bexar Address Points`, `ArcGIS Geocoder`, `OAG Embedded GPS Coordinates`, or `Bexar ZIP Centroid`)."
+    },
+    {
+      "name": "latitude",
+      "type": "double",
+      "description": "Geocoded WGS84 latitude (decimal degrees)."
+    },
+    {
+      "name": "longitude",
+      "type": "double",
+      "description": "Geocoded WGS84 longitude (decimal degrees)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tx-oag-bexar-officer-shootings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 20859,
+      "file:checksum": "12205b2c5c3af447653f44105a3b759f9f218982c52959642d4f1e99d0a9347006f1"
+    },
+    "visual": {
+      "href": "./tx-oag-bexar-officer-shootings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 178434,
+      "file:checksum": "1220c30b9380ad7c29a7fb61495a8848a7daffa5741866e6ba6cd4bbd3cec35c385a"
+    },
+    "thumbnail": {
+      "href": "./tx-oag-bexar-officer-shootings.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 33137,
+      "file:checksum": "1220c7391a77071d1e8d887050b3e70d6e5cdc3147de1238055fb92d0d6ebcb7d8c8"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Shooting Type",
+      "description": "Data-verified MapLibre GL v8 style (By Shooting Type) for Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1105,
+      "file:checksum": "1220f0811369aadf09b350291f8f5b7f2c8fab456abdb0aa8c350274bc51ee6cde1f"
+    },
+    "style-outcome": {
+      "href": "./styles/outcome.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Injury / Fatality Outcome",
+      "description": "Data-verified MapLibre GL v8 style (By Injury / Fatality Outcome) for Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1093,
+      "file:checksum": "122078b5e214cb8d28800be1c68226444bf7b01b207a8f0504e022f7c97ef02f91bd"
+    },
+    "style-agency": {
+      "href": "./styles/agency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Law Enforcement Agency",
+      "description": "Data-verified MapLibre GL v8 style (By Law Enforcement Agency) for Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1801,
+      "file:checksum": "1220d94ebc80ba6eb7cf1495a1fd532212a080375dde21a2e3ef34d6eed0dbedbf15"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://oag.my.site.com/oisreports/apex/OISReportsPage",
+      "type": "text/html",
+      "title": "Upstream Texas Office of the Attorney General / Texas Justice Initiative source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.texasattorneygeneral.gov/",
+      "type": "text/html",
+      "title": "Texas Statutory Public Records (Texas OAG Art. 2A.206/2A.207, cleaned by Texas Justice Initiative)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./tx-oag-bexar-officer-shootings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024) PMTiles",
+      "pmtiles:layers": [
+        "tx-oag-bexar-officer-shootings"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/tx-oag-bexar-officer-shootings/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 218
+}

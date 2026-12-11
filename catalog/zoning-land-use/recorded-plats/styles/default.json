@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Recorded Plats — By Recordationdate",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../recorded-plats.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "recorded-plats-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "recorded-plats",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "RecordationDate"
+            ],
+            1046995200000.0
+          ],
+          "#E0E7FF",
+          1467936000000.0,
+          "#A5B4FC",
+          1578787200000.0,
+          "#6366F1",
+          1678147200000.0,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "recorded-plats-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "recorded-plats",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

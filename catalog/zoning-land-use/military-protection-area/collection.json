@@ -1,0 +1,234 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "military-protection-area",
+  "title": "Military Protection Area (MPA)",
+  "description": "Military_Protection_Area_MPA. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/a86e4ca81b244ce997eb1f84530080f9_7) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/military-protection-area/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "BRAC",
+    "Bexar County",
+    "Density",
+    "Land use",
+    "Military",
+    "San Antonio",
+    "Texas",
+    "Zoning",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/a86e4ca81b244ce997eb1f84530080f9_7"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.738719,
+          29.308817,
+          -98.625334,
+          29.739285
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:25Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "OverlayCode",
+      "type": "string",
+      "description": "Coded values (2): `ETJMPA-1`=ETJMPA-1, `ETJMPA-2`=ETJMPA-2."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance",
+      "type": "string",
+      "description": "Publisher field `Ordinance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 2,
+  "assets": {
+    "data": {
+      "href": "./military-protection-area.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Military Protection Area (MPA) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Military Protection Area (MPA).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 47789,
+      "file:checksum": "122016f829c3133a83f13a9f64dafc771905d692389a73e8464750c7b0c0310e0756"
+    },
+    "visual": {
+      "href": "./military-protection-area.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Military Protection Area (MPA) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Military Protection Area (MPA).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 35441,
+      "file:checksum": "12206d2ab1407c3736a50a562a8f289deb3c67fbacf93d19974bb9830c7d08662de5"
+    },
+    "thumbnail": {
+      "href": "./military-protection-area.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Military Protection Area (MPA) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Military Protection Area (MPA).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 24594,
+      "file:checksum": "122056afb8468d71ce535f95b3b366e9cea2a73a062bbdc3521de26e5be432b395c2"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Overlaycode",
+      "description": "Data-driven MapLibre `match` style colored by `OverlayCode`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 992,
+      "file:checksum": "12204b4e13a1e85a6aab9a8630c7381c581ee71943b250e230912d002dee08062321"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Military Protection Area (MPA) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Military Protection Area (MPA) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/a86e4ca81b244ce997eb1f84530080f9_7",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./military-protection-area.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Military Protection Area (MPA) PMTiles",
+      "pmtiles:layers": [
+        "military-protection-area"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/military-protection-area/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 2,
+  "proj:code": "EPSG:2278"
+}

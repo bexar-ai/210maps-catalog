@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "USFWS National Wetlands Inventory (Bexar County) — By Wetland Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usfws-bexar-wetlands.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usfws-bexar-wetlands-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usfws-bexar-wetlands",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "WETLAND_TYPE"
+            ]
+          ],
+          "Freshwater Pond",
+          "#0F766E",
+          "Riverine",
+          "#0284C7",
+          "Freshwater Emergent Wetland",
+          "#4D7C0F",
+          "Freshwater Forested/Shrub Wetland",
+          "#15803D",
+          "Lake",
+          "#1D4ED8",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.66
+      }
+    },
+    {
+      "id": "usfws-bexar-wetlands-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usfws-bexar-wetlands",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

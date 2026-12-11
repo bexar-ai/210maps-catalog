@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "COVID-19 Weekly Surveillance Data — By Reporting Date",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../covid-19-weekly-surveillance.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "covid-19-weekly-surveillance-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "covid-19-weekly-surveillance",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "reporting_date"
+            ],
+            1582018560000.0
+          ],
+          "#CCFBF1",
+          1613770560000.0,
+          "#5EEAD4",
+          1645466400000.0,
+          "#14B8A6",
+          1677218400000.0,
+          "#1B5E63"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

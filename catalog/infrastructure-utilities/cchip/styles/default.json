@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "CCHIP Capital Improvement Projects — By Name",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cchip.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cchip-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "cchip",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Name"
+            ]
+          ],
+          "Level 3",
+          "#1B5E63",
+          "Level 2",
+          "#C8643B",
+          "Level 1",
+          "#2F6F4E",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "cchip-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cchip",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

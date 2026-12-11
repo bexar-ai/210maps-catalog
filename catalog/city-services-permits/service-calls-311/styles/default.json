@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "311 Service Calls — By Service Department",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../service-calls-311.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "service-calls-311-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "service-calls-311",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Dept"
+            ]
+          ],
+          "Solid Waste Management",
+          "#B84A27",
+          "Development Services",
+          "#1B5E63",
+          "Animal Care Services",
+          "#D97706",
+          "Public Works",
+          "#3D7A5A",
+          "Parks and Recreation",
+          "#5B4B8A",
+          "Metro Health",
+          "#C43E5C",
+          "Human Services",
+          "#2B6CB0",
+          "311",
+          "#8C5A2B",
+          "Office of Historic Preservation",
+          "#0F766E",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

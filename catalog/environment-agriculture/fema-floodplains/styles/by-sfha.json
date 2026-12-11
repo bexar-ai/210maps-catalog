@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "FEMA National Flood Hazard Layer (Bexar County) — By 100-Year SFHA Status",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fema-floodplains.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fema-floodplains-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "fema-floodplains",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SFHA_TF"
+            ]
+          ],
+          "T",
+          "#0369A1",
+          "F",
+          "#CBD5E1",
+          "#94A3B8"
+        ],
+        "fill-opacity": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SFHA_TF"
+            ]
+          ],
+          "F",
+          0.12,
+          0.75
+        ]
+      }
+    },
+    {
+      "id": "fema-floodplains-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "fema-floodplains",
+      "paint": {
+        "line-color": "#1E3A5F",
+        "line-width": 0.4,
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

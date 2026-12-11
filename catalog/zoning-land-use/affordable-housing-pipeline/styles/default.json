@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline \u2014 By Pipeline Stage",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../affordable-housing-pipeline.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "affordable-housing-pipeline-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "affordable-housing-pipeline",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Category"
+            ]
+          ],
+          "Completed",
+          "#1B5E63",
+          "Construction",
+          "#C8643B",
+          "Complete",
+          "#2F6F4E",
+          "Pipeline",
+          "#9B2C2C",
+          "Cancelled",
+          "#B7791F",
+          "Pre-pipeline",
+          "#4C51BF",
+          "cancelled",
+          "#0E7490",
+          "COMPLETED",
+          "#9D174D",
+          "construction",
+          "#65A30D",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

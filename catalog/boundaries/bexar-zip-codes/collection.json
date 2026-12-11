@@ -1,0 +1,246 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-zip-codes",
+  "title": "Bexar County ZIP Code Areas",
+  "description": "Dedicated postal ZIP code polygon boundaries across Bexar County and the surrounding San Antonio metro area maintained by Bexar County GIS. Provides clean postal boundary geometry (`ZIP`, `PO_NAME`, `SQMI`) for joining ZIP-indexed datasets such as SAPD offenses, SAFD inspections, and business counts. Mirrored from [Bexar County GIS](https://gis-bexar.opendata.arcgis.com/datasets/371a6327cac044578db04e9ed0148b56_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-zip-codes/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "zip codes",
+    "postal",
+    "boundaries",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://gis-bexar.opendata.arcgis.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -99.032718,
+          28.792392,
+          -97.739633,
+          30.13895
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:02Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 87,
+  "table:row_count": 87,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "PO_NAME",
+      "type": "string",
+      "description": "Upstream field `PO_NAME` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "STATE",
+      "type": "string",
+      "description": "Upstream field `STATE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SQMI",
+      "type": "double",
+      "description": "Upstream field `SQMI` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "ZIP",
+      "type": "string",
+      "description": "Upstream field `ZIP` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lng",
+      "type": "string",
+      "description": "Upstream field `Lng` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lat",
+      "type": "string",
+      "description": "Upstream field `Lat` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape.STArea()",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-zip-codes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County ZIP Code Areas (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 890369,
+      "file:checksum": "12202a33a153425e0ba24761d8d0e8149ada6df128f37c5744a7824c1c316eb7d0be"
+    },
+    "visual": {
+      "href": "./bexar-zip-codes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County ZIP Code Areas Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County ZIP Code Areas.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 608540,
+      "file:checksum": "12207dc43f5c37c0057720cf978a86bccbd598714d6cc6dc74e29cacdcdd3d934c51"
+    },
+    "thumbnail": {
+      "href": "./bexar-zip-codes.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County ZIP Code Areas Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County ZIP Code Areas.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 49174,
+      "file:checksum": "12205ffadacbe261034338c273f96a4f50d24d2b1df1fac4e4be6e23005fae93aa2b"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Postal City",
+      "description": "Data-verified MapLibre GL v8 style (By Postal City) for Bexar County ZIP Code Areas.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1391,
+      "file:checksum": "1220d5b44b62e95bb39402ab0a7ae8c919609b9f8443445fd00ffdb3cd946ed7ff5c"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Area (Sq. Miles)",
+      "description": "Data-verified MapLibre GL v8 style (By Area (Sq. Miles)) for Bexar County ZIP Code Areas.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 989,
+      "file:checksum": "1220c362cde68addcf928a278e554754af35550e006baf7e92c6d8b5c23b62e5fe43"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County ZIP Code Areas README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County ZIP Code Areas agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/datasets/371a6327cac044578db04e9ed0148b56_0",
+      "type": "text/html",
+      "title": "Upstream Bexar County GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-zip-codes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County ZIP Code Areas PMTiles",
+      "pmtiles:layers": [
+        "bexar-zip-codes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-zip-codes/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

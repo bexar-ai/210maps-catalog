@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Stormwater Manholes — By Invertelevation",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../manholes.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "manholes-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "manholes",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "InvertElevation"
+            ],
+            -1.0
+          ],
+          "#DCFCE7",
+          0.0,
+          "#86EFAC"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

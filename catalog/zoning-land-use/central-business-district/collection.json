@@ -1,0 +1,216 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "central-business-district",
+  "title": "Central Business District (CBD)",
+  "description": "Central Business District. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/317fbc576d5643718268d8febed2c220_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/central-business-district/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Central Business District",
+    "Development",
+    "Downtown Business District",
+    "San Antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/317fbc576d5643718268d8febed2c220_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.507304,
+          29.412016,
+          -98.476191,
+          29.440544
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:39Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance",
+      "type": "string",
+      "description": "Publisher field `Ordinance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 1,
+  "assets": {
+    "data": {
+      "href": "./central-business-district.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Central Business District (CBD) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Central Business District (CBD).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8411,
+      "file:checksum": "1220f84301c10f9e460e823f45169f8a7b19aecd849349db7f80c5af20a61937bdbc"
+    },
+    "visual": {
+      "href": "./central-business-district.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Central Business District (CBD) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Central Business District (CBD).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4910,
+      "file:checksum": "1220971ce429c9b40ef3d133fd4f15282b55eaac026d172e2593c64d94140546125c"
+    },
+    "thumbnail": {
+      "href": "./central-business-district.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Central Business District (CBD) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Central Business District (CBD).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 55063,
+      "file:checksum": "1220456adbfe9357bde9681ae8906b7cf4802559d6eb5025745fa3973dcc483dd321"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Central Business District (CBD) — Civic Palette",
+      "description": "Clean San Antonio civic style for Central Business District (CBD).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 778,
+      "file:checksum": "1220f2cb97d93abb73c739a8a319ab5dba360d258fca37476e49ff3bdc197f811c3d"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Central Business District (CBD) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Central Business District (CBD) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/317fbc576d5643718268d8febed2c220_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./central-business-district.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Central Business District (CBD) PMTiles",
+      "pmtiles:layers": [
+        "central-business-district"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/central-business-district/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 1,
+  "proj:code": "EPSG:2278"
+}

@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Office of Historic Preservation Vacant Buildings Registry \u2014 By VBP Enforcement Tier",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../vacant-buildings.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "vacant-buildings-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "vacant-buildings",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "TIER_VBP_Status"
+            ]
+          ],
+          "Within 90 day initial notice period",
+          "#B84A27",
+          "In VBP Inventory more than 3 months",
+          "#1B5E63",
+          "Prior Municpal court cases filed",
+          "#D97706",
+          "N/A",
+          "#3D7A5A",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "vacant-buildings-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "vacant-buildings",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

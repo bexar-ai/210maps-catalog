@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "AAMPO Fatal & Serious Injury (KA) Crashes (2019\u20132024) \u2014 By Active Transportation User",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-severe-crashes.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-severe-crashes-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "aampo-severe-crashes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "AT_User_Type"
+            ]
+          ],
+          "N/A",
+          "#64748B",
+          "Pedestrian",
+          "#DC2626",
+          "Pedalcyclist",
+          "#2563EB",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

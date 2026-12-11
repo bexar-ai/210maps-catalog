@@ -1,0 +1,238 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sapd-service-areas",
+  "title": "SAPD Service Areas",
+  "description": "This is a polygon dataset depicting the polygon boundaries of the six substations for the San Antonio Police Department. Service areas created post-redistricting, January 2014. Published by the San Antonio Police Department (SAPD) and the Integrated Community Safety Office (ICSO) through Open Data SA and CoSA GIS. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/8a86d7923b0b45d7a3fe7e9268138d33_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/sapd-service-areas/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Public Safety",
+    "SAPD",
+    "SAPD Service Areas",
+    "San Antonio",
+    "boundaries",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/8a86d7923b0b45d7a3fe7e9268138d33_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813459,
+          29.183859,
+          -98.222964,
+          29.730894
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:00Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SUBSTN",
+      "type": "string",
+      "description": "Publisher field `SUBSTN` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SqMiles",
+      "type": "double",
+      "description": "Publisher field `SqMiles` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Website",
+      "type": "string",
+      "description": "Publisher field `Website` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "created_date",
+      "type": "integer",
+      "description": "Publisher field `created_date` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 7,
+  "assets": {
+    "data": {
+      "href": "./sapd-service-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAPD Service Areas (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for SAPD Service Areas.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 120755,
+      "file:checksum": "12205b787adaff3d29271c1b63ee7975e4eddfb6bbf0b96c3c436e4256dba6db0b67"
+    },
+    "visual": {
+      "href": "./sapd-service-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAPD Service Areas Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SAPD Service Areas.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 239835,
+      "file:checksum": "1220f509f8e8b50cc4950ecbf7d834719f9fdf22994a749c649b5c6ec19e86e2e9f6"
+    },
+    "thumbnail": {
+      "href": "./sapd-service-areas.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SAPD Service Areas Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SAPD Service Areas.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 44670,
+      "file:checksum": "12205e1d7401e6d72cb0c36f325777c8eb4daaa087829ef86d6e4c7810c596e07206"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Substn",
+      "description": "Data-driven MapLibre `match` style colored by `SUBSTN`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1135,
+      "file:checksum": "12206587eea8cc605f4379e6b54ffe99a4a753bed6d66497622a740576e50d82e271"
+    },
+    "style-by-sqmiles": {
+      "href": "./styles/by-sqmiles.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sqmiles",
+      "description": "Graduated MapLibre `step` style on `SqMiles` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 999,
+      "file:checksum": "1220ba89d8c0740f7ae6a6fb2d6cbbe69a3dad009d9d8b326e4bd3fa971a0c8a73d8"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAPD Service Areas README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAPD Service Areas agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/8a86d7923b0b45d7a3fe7e9268138d33_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sapd-service-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAPD Service Areas PMTiles",
+      "pmtiles:layers": [
+        "sapd-service-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/sapd-service-areas/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 7,
+  "proj:code": "EPSG:4326"
+}

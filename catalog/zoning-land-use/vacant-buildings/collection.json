@@ -1,0 +1,358 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "vacant-buildings",
+  "title": "Office of Historic Preservation Vacant Buildings Registry",
+  "description": "Public parcel registry of registered vacant buildings maintained by the City of San Antonio Office of Historic Preservation (OHP) under San Antonio's Vacant Building Registration Program. Tracks registered vacant structures across downtown, historic districts, and targeted commercial corridors. Mirrored from [CoSA Office of Historic Preservation (OHP)](https://www.sa.gov/Directory/Departments/OHP) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/vacant-buildings/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "vacant buildings",
+    "historic preservation",
+    "ohp",
+    "parcels",
+    "code compliance",
+    "san antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "CoSA Office of Historic Preservation (OHP)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sa.gov/Directory/Departments/OHP"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.674282,
+          29.31526,
+          -98.375368,
+          29.660562
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:04Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 965,
+  "table:row_count": 965,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "PropID",
+      "type": "integer",
+      "description": "Property ID (upstream field `PropID`)."
+    },
+    {
+      "name": "Situs",
+      "type": "string",
+      "description": "Upstream field `Situs` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Owner_Name",
+      "type": "string",
+      "description": "Owner Name (upstream field `Owner_Name`)."
+    },
+    {
+      "name": "addr_city",
+      "type": "string",
+      "description": "Address City (upstream field `addr_city`)."
+    },
+    {
+      "name": "addr_state",
+      "type": "string",
+      "description": "Address State (upstream field `addr_state`)."
+    },
+    {
+      "name": "country_cd",
+      "type": "string",
+      "description": "Country Code (upstream field `country_cd`)."
+    },
+    {
+      "name": "zip",
+      "type": "string",
+      "description": "Zip Code (upstream field `zip`)."
+    },
+    {
+      "name": "zip4",
+      "type": "string",
+      "description": "Zip 4 (upstream field `zip4`)."
+    },
+    {
+      "name": "RegistrationStatus",
+      "type": "string",
+      "description": "Registration Status (upstream field `RegistrationStatus`)."
+    },
+    {
+      "name": "Hse",
+      "type": "double",
+      "description": "House Number (upstream field `Hse`)."
+    },
+    {
+      "name": "StreetName",
+      "type": "string",
+      "description": "Street Name (upstream field `StreetName`)."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "Upstream field `City` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "Upstream field `State` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zip_1",
+      "type": "string",
+      "description": "Zip (upstream field `Zip_1`)."
+    },
+    {
+      "name": "BldgNumUnit",
+      "type": "string",
+      "description": "Building Number/Unit (upstream field `BldgNumUnit`)."
+    },
+    {
+      "name": "SingleFamily",
+      "type": "string",
+      "description": "Single Family (upstream field `SingleFamily`)."
+    },
+    {
+      "name": "Zone",
+      "type": "integer",
+      "description": "Upstream field `Zone` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProgramArea",
+      "type": "string",
+      "description": "Coded values (128): `TIRZB`=TIRZ Buffer, `HDB|TIRZB`=Historic District Buffer, TIRZ Buffer, `HD`=Historic District, `SBZ`=School Buffer, `HDB|NCD|NCDB`=HDB|NCD|NCDB (+123 more)."
+    },
+    {
+      "name": "HistoricDistrict",
+      "type": "string",
+      "description": "Historic District (upstream field `HistoricDistrict`)."
+    },
+    {
+      "name": "CouncilDistrict",
+      "type": "integer",
+      "description": "Council District (upstream field `CouncilDistrict`)."
+    },
+    {
+      "name": "MilitaryBase",
+      "type": "string",
+      "description": "Military Base (upstream field `MilitaryBase`)."
+    },
+    {
+      "name": "HDB",
+      "type": "string",
+      "description": "Upstream field `HDB` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NCD",
+      "type": "string",
+      "description": "Upstream field `NCD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NCDB",
+      "type": "string",
+      "description": "Upstream field `NCDB` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIRZ",
+      "type": "string",
+      "description": "Upstream field `TIRZ` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIRZB",
+      "type": "string",
+      "description": "Upstream field `TIRZB` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "py_owner_name",
+      "type": "string",
+      "description": "Property Owner Name (upstream field `py_owner_name`)."
+    },
+    {
+      "name": "LatestInspectionDate",
+      "type": "double",
+      "description": "Latest Inspection Date (upstream field `LatestInspectionDate`)."
+    },
+    {
+      "name": "TIER_VBP_Status",
+      "type": "string",
+      "description": "TIER VBP Status (upstream field `TIER_VBP_Status`)."
+    },
+    {
+      "name": "DelinquentTaxAmount",
+      "type": "double",
+      "description": "Delinquent Tax Amount (upstream field `DelinquentTaxAmount`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./vacant-buildings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Office of Historic Preservation Vacant Buildings Registry (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 167699,
+      "file:checksum": "12202614ecfcc09de77da04d3298afefd156259ed256398e213137d301db53552568"
+    },
+    "visual": {
+      "href": "./vacant-buildings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Office of Historic Preservation Vacant Buildings Registry Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Office of Historic Preservation Vacant Buildings Registry.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 860588,
+      "file:checksum": "1220aff8bc052f939c4ad5c0f6bd819a294fc7bcc75e0a48478f7715ed128815af7b"
+    },
+    "thumbnail": {
+      "href": "./vacant-buildings.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Office of Historic Preservation Vacant Buildings Registry Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Office of Historic Preservation Vacant Buildings Registry.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 37515,
+      "file:checksum": "1220f9ceefd30cf7dba59589a9c09ae64ea71cbc83c3fc5eac9967867ff2ab7033f0"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Registration Status",
+      "description": "Data-verified MapLibre GL v8 style (By Registration Status) for Office of Historic Preservation Vacant Buildings Registry.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1125,
+      "file:checksum": "12206d629c7cb1ee114faf6c1a0407fe4d7bdff0c81d2562ee2b1f48d49a2a1276b1"
+    },
+    "style-vbp-tier": {
+      "href": "./styles/vbp-tier.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By VBP Enforcement Tier",
+      "description": "Data-verified MapLibre GL v8 style (By VBP Enforcement Tier) for Office of Historic Preservation Vacant Buildings Registry.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1153,
+      "file:checksum": "12203d82e8c5c2d71fb09747c141b5aabff647de63d247aa49eb96cbb08f3b679974"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Office of Historic Preservation Vacant Buildings Registry README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Office of Historic Preservation Vacant Buildings Registry agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.sa.gov/Directory/Departments/OHP",
+      "type": "text/html",
+      "title": "Upstream CoSA Office of Historic Preservation (OHP) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./vacant-buildings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Office of Historic Preservation Vacant Buildings Registry PMTiles",
+      "pmtiles:layers": [
+        "vacant-buildings"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/vacant-buildings/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

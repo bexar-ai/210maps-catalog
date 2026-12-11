@@ -1,0 +1,48 @@
+{
+  "version": 8,
+  "name": "Major Thoroughfare Plan (MTP) — By Ordinance",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../major-thoroughfare-plan.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "major-thoroughfare-plan-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "major-thoroughfare-plan",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Ordinance"
+            ],
+            0.0
+          ],
+          "#CCFBF1",
+          101202020117.0,
+          "#5EEAD4"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

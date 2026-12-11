@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Non-Annexation Agreements — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../non-annexation-agreements.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "non-annexation-agreements-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "non-annexation-agreements",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Acres"
+            ],
+            0.00175133
+          ],
+          "#CCFBF1",
+          20.9734,
+          "#5EEAD4",
+          91.8829,
+          "#14B8A6",
+          258.0858,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "non-annexation-agreements-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "non-annexation-agreements",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

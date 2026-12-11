@@ -1,0 +1,272 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-constable-precincts",
+  "title": "Bexar County Constable Precincts & Office Locations",
+  "description": "Official jurisdictional boundary polygons for Bexar County's four Constable Precincts (`Precinct 1` through `Precinct 4`), enriched with each precinct's public office address, coordinates (`office_lon`, `office_lat`), operating hours, switchboard telephone, and official website from `Constables/MapServer/0`. Bexar County Constables serve civil process, writs, evictions, and warrants alongside Justice of the Peace courts and provide traffic enforcement across their precincts. Mirrored from [Bexar County GIS / Bexar County Constables](https://maps.bexar.org/arcgis/rest/services/Constables/MapServer/1) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-constable-precincts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "constables",
+    "constable precincts",
+    "civil process",
+    "law enforcement",
+    "bexar county",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County GIS / Bexar County Constables",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/1634/Constables"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806552,
+          29.114435,
+          -98.116902,
+          29.760713
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:47:04Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 4,
+  "table:row_count": 4,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Precinct",
+      "type": "string",
+      "description": "Official Bexar County Constable Precinct label (`Precinct 1`–`Precinct 4`)."
+    },
+    {
+      "name": "precinct_number",
+      "type": "integer",
+      "description": "Numeric Constable Precinct identifier (`1`–`4`)."
+    },
+    {
+      "name": "Constable",
+      "type": "string",
+      "description": "Elected Bexar County Precinct Constable published in Bexar County GIS."
+    },
+    {
+      "name": "office_address",
+      "type": "string",
+      "description": "Enriched from `Constables/MapServer/0`: street address and suite of the Precinct Constable office."
+    },
+    {
+      "name": "office_city",
+      "type": "string",
+      "description": "Enriched from `Constables/MapServer/0`: municipality of the Constable office."
+    },
+    {
+      "name": "office_state",
+      "type": "string",
+      "description": "Two-letter state code (`TX`)."
+    },
+    {
+      "name": "office_zip",
+      "type": "string",
+      "description": "Enriched from `Constables/MapServer/0`: 5-digit postal ZIP code of the Constable office."
+    },
+    {
+      "name": "office_telephone",
+      "type": "string",
+      "description": "Enriched from `Constables/MapServer/0`: public Bexar County Constable precinct office switchboard number."
+    },
+    {
+      "name": "office_hours",
+      "type": "string",
+      "description": "Enriched from `Constables/MapServer/0`: posted public office hours of operation."
+    },
+    {
+      "name": "office_lon",
+      "type": "double",
+      "description": "Enriched from `Constables/MapServer/0`: WGS84 longitude of the Precinct Constable office."
+    },
+    {
+      "name": "office_lat",
+      "type": "double",
+      "description": "Enriched from `Constables/MapServer/0`: WGS84 latitude of the Precinct Constable office."
+    },
+    {
+      "name": "website",
+      "type": "string",
+      "description": "Official Bexar County Constable Precinct webpage URL."
+    },
+    {
+      "name": "area_sq_miles",
+      "type": "double",
+      "description": "Precinct polygon area in square miles computed in native `EPSG:2278`."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-constable-precincts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Constable Precincts & Office Locations (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 128120,
+      "file:checksum": "1220a102bfd83da7945a9bc33eee71ddadf81146a4b1a447be7e6bc8a22bb7641f94"
+    },
+    "visual": {
+      "href": "./bexar-constable-precincts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Constable Precincts & Office Locations Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Constable Precincts & Office Locations.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 310182,
+      "file:checksum": "1220384ccd13fc07cc7130c47522308e249312ec8c9197feab9692a099df867ce794"
+    },
+    "thumbnail": {
+      "href": "./bexar-constable-precincts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Constable Precincts & Office Locations Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Constable Precincts & Office Locations.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 33039,
+      "file:checksum": "1220e80929a882c9d20b57dcd32cdb9e41b11bd16c381930158e6ebca58550d0fa52"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Constable Precinct",
+      "description": "Data-verified MapLibre GL v8 style (By Constable Precinct) for Bexar County Constable Precincts & Office Locations.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1118,
+      "file:checksum": "1220fcd3de395cc799a9175c55b4de6d3e8901cb669be31a1a883c83f42132602329"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Precinct Area (Sq. Miles)",
+      "description": "Data-verified MapLibre GL v8 style (By Precinct Area (Sq. Miles)) for Bexar County Constable Precincts & Office Locations.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1089,
+      "file:checksum": "12205e7895c5d1598a32d1b1a0c65993c580ed1a80ce6b9b24af4a514c5c006e58eb"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Constable Precincts & Office Locations README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Constable Precincts & Office Locations agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps.bexar.org/arcgis/rest/services/Constables/MapServer/1",
+      "type": "text/html",
+      "title": "Upstream Bexar County GIS / Bexar County Constables source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-constable-precincts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Constable Precincts & Office Locations PMTiles",
+      "pmtiles:layers": [
+        "bexar-constable-precincts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-constable-precincts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "SARA Water Quality Monitoring Stations (Bexar County) — By Watershed",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sara-water-quality-stations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sara-water-quality-stations-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "sara-water-quality-stations",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "watershed_name"
+            ]
+          ],
+          "Upper San Antonio River",
+          "#0F766E",
+          "Salado Creek",
+          "#B84A27",
+          "Leon Creek",
+          "#2C5282",
+          "Cibolo Creek",
+          "#D97706",
+          "Medina River",
+          "#4D7C0F",
+          "Medio Creek",
+          "#6D28D9",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          4.5,
+          14,
+          8.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

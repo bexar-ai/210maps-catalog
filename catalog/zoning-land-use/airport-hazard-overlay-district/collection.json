@@ -1,0 +1,212 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "airport-hazard-overlay-district",
+  "title": "Airport Hazard Overlay District (AHOD)",
+  "description": "This is a graphical polygon dataset depicts a zoning overlay district that imposes height restrictions near the San Antonio International Airport, Stinson Airport, Kelly Air Force Base and Randolph Air Force Base. (Unified Development Code; Section 35-311) Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/6d121f337dc84d309aca9b4471ecad3c_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/airport-hazard-overlay-district/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "AHOD",
+    "Airport",
+    "Airport Hazard Overlay District",
+    "Bexar County",
+    "San Antonio",
+    "Zoning",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/6d121f337dc84d309aca9b4471ecad3c_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.726206,
+          29.23207,
+          -98.122903,
+          29.674019
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:36Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 1,
+  "assets": {
+    "data": {
+      "href": "./airport-hazard-overlay-district.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Airport Hazard Overlay District (AHOD) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Airport Hazard Overlay District (AHOD).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 21159,
+      "file:checksum": "12201a6e8e9d68dd9f26b41940ed551dbc2d250bf316fc12bc0c192135d87c30385f"
+    },
+    "visual": {
+      "href": "./airport-hazard-overlay-district.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Airport Hazard Overlay District (AHOD) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Airport Hazard Overlay District (AHOD).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 62940,
+      "file:checksum": "1220b10583cb28d146f6fa9b3f9623ec42fe231d3711ed292f37934feb70fe4eec2d"
+    },
+    "thumbnail": {
+      "href": "./airport-hazard-overlay-district.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Airport Hazard Overlay District (AHOD) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Airport Hazard Overlay District (AHOD).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 30140,
+      "file:checksum": "1220e0f611f03494cff6322ed52bbc9d5e1dbbed961d589d4fb604bd515409b1dd44"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Airport Hazard Overlay District (AHOD) — Civic Palette",
+      "description": "Clean San Antonio civic style for Airport Hazard Overlay District (AHOD).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 822,
+      "file:checksum": "122072087d5ebae0310700af8c9b6a95f922c400c3fe213a360a41710d9751dad0fc"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Airport Hazard Overlay District (AHOD) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Airport Hazard Overlay District (AHOD) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/6d121f337dc84d309aca9b4471ecad3c_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./airport-hazard-overlay-district.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Airport Hazard Overlay District (AHOD) PMTiles",
+      "pmtiles:layers": [
+        "airport-hazard-overlay-district"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/airport-hazard-overlay-district/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 1,
+  "proj:code": "EPSG:2278"
+}

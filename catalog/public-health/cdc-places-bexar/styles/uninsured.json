@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) \u2014 By Uninsured Adults 18\u201364 (%)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cdc-places-bexar.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cdc-places-bexar-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "cdc-places-bexar",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "access2_pct"
+            ],
+            5.2
+          ],
+          "#FEE2E2",
+          14.95,
+          "#FCA5A5",
+          22.3,
+          "#EF4444",
+          31.95,
+          "#B91C1C"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "cdc-places-bexar-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cdc-places-bexar",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

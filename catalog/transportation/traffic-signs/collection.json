@@ -1,0 +1,265 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "traffic-signs",
+  "title": "Traffic Signs",
+  "description": "Traffic signs are placed to provide roadway users information. They include things such as stop, yield, street names and specialty signs, such as adopt-a-road signs. Published by the City of San Antonio Transportation Department and Public Works Department (PWD) supporting the Major Thoroughfare Plan (MTP), Vision Zero San Antonio, pavement management, and bicycle/pedestrian infrastructure. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/8b498e0c26c6400a8bf2acd7fc784003_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/traffic-signs/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "MUTCD",
+    "Regulatory Signs",
+    "San Antonio",
+    "Speed Limit signs",
+    "Stop Signs",
+    "Traffic Signs",
+    "Transportation",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/8b498e0c26c6400a8bf2acd7fc784003_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.949551,
+          29.202928,
+          -98.221315,
+          29.735544
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:25:14Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "TS_CartID",
+      "type": "string",
+      "description": "Publisher field `TS_CartID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TrafficSignType",
+      "type": "string",
+      "description": "Publisher field `TrafficSignType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Arrows",
+      "type": "string",
+      "description": "Coded values (9): `Diagonal`=Diagonal, `Double`=Double, `Left`=Left, `Modified`=Modified, `Multiple`=Multiple, `None`=None (+3 more in AGENTS.md)."
+    },
+    {
+      "name": "SignText",
+      "type": "string",
+      "description": "Publisher field `SignText` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FacingDirection",
+      "type": "string",
+      "description": "Coded values (9): `North`=North, `East`=East, `South`=South, `West`=West, `North East`=North East, `North West`=North West (+3 more in AGENTS.md)."
+    },
+    {
+      "name": "MSAG_Name",
+      "type": "string",
+      "description": "Publisher field `MSAG_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SS_CartID",
+      "type": "string",
+      "description": "Publisher field `SS_CartID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Coded values (54): `Alamo Heights`=Alamo Heights, `Atascosa County`=Atascosa County, `Balcones Heights`=Balcones Heights, `Bandera County`=Bandera County, `Bexar County`=Bexar County, `Boerne`=Boerne (+48 more in AGENTS.md)."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Valid numeric range: 0 to 10."
+    },
+    {
+      "name": "MaintenanceResponsibility",
+      "type": "string",
+      "description": "Publisher field `MaintenanceResponsibility` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 180263,
+  "assets": {
+    "data": {
+      "href": "./traffic-signs.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Traffic Signs (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Traffic Signs.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5777826,
+      "file:checksum": "12201c5565c80036912590c287a96eac99fc13e0c79c19e0dbec4647f650a27cd0f1"
+    },
+    "visual": {
+      "href": "./traffic-signs.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Traffic Signs Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Traffic Signs.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10189045,
+      "file:checksum": "1220c7e0aff72e19a0cf6793e31656efee8a32e41f48be13acb0ef3996bd0750a78b"
+    },
+    "thumbnail": {
+      "href": "./traffic-signs.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Traffic Signs Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Traffic Signs.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 84849,
+      "file:checksum": "122087a5dd7eb625bc9f29014831c73131d3dc870edec37c6fa48fb1b62f7c0aaa47"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Arrows",
+      "description": "Data-driven MapLibre `match` style colored by `Arrows`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1240,
+      "file:checksum": "12201b63e882b5efb3528370421199ae626dd79ce4a16132c988e05c7fc0cb5510b7"
+    },
+    "style-by-district": {
+      "href": "./styles/by-district.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District",
+      "description": "Graduated MapLibre `step` style on `District` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 996,
+      "file:checksum": "1220dd1f9c37460bf39d1c638dd400bd8d05ce41b9ff1974b1fd619206790cfff0e6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Traffic Signs README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Traffic Signs agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/8b498e0c26c6400a8bf2acd7fc784003_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./traffic-signs.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Traffic Signs PMTiles",
+      "pmtiles:layers": [
+        "traffic-signs"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/traffic-signs/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 180263,
+  "proj:code": "EPSG:2278"
+}

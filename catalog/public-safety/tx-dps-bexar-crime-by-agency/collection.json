@@ -1,0 +1,279 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "tx-dps-bexar-crime-by-agency",
+  "title": "Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025)",
+  "description": "Seven-year annual panel (2019–2025) of Texas Department of Public Safety (DPS) 'Crime in Texas' Crime by Jurisdiction statistics covering all Bexar County law enforcement agencies (39 agencies on the `BEXAR` tab in 2025) plus Bexar-straddling municipal agencies (`Schertz PD`, `Cibolo PD`, and `Lytle PD`, 42 total active agencies in 2025). Includes service population, Index Crime offense totals, crime rate per 100,000 residents, clearances, clearance percentage, arrests, months reported, offense category breakdowns (murder, rape, robbery, aggravated assault, burglary, larceny, auto theft, arson, human trafficking), and joined annual Family Violence, Sexual Assault, and Hate Crime incident totals. Mirrored from [Texas Department of Public Safety (Crime Records Division)](https://www.dps.texas.gov/section/crime-records/crime-texas) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/tx-dps-bexar-crime-by-agency/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "crime",
+    "dps",
+    "nibrs",
+    "ucr",
+    "police",
+    "clearances",
+    "family violence",
+    "bexar county",
+    "san antonio",
+    "public safety"
+  ],
+  "providers": [
+    {
+      "name": "Texas Department of Public Safety (Crime Records Division)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.dps.texas.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:52:51Z",
+  "table:row_count": 242,
+  "table:columns": [
+    {
+      "name": "year",
+      "type": "integer",
+      "description": "Reporting calendar year (2019–2025)."
+    },
+    {
+      "name": "ori",
+      "type": "string",
+      "description": "9-character FBI/DPS Originating Agency Identifier (ORI)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Canonical Texas DPS agency name (latest reported name per ORI, primary Parquet sort key)."
+    },
+    {
+      "name": "agency_name_raw",
+      "type": "string",
+      "description": "Exact agency name as printed in that year's Texas DPS Crime by Jurisdiction workbook."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "Primary Texas DPS reporting county (`Bexar`, plus Bexar-straddling `Guadalupe` [Schertz/Cibolo] and `Atascosa` [Lytle])."
+    },
+    {
+      "name": "population",
+      "type": "integer",
+      "description": "Jurisdiction resident population estimate used by Texas DPS (0 for non-municipal campus, ISD, transit, constable, and fire marshal agencies)."
+    },
+    {
+      "name": "offenses",
+      "type": "integer",
+      "description": "Total Index Crime offenses reported by the agency for the calendar year."
+    },
+    {
+      "name": "rate_per_100k",
+      "type": "double",
+      "description": "Total Index Crime rate per 100,000 residents (null where population is 0)."
+    },
+    {
+      "name": "clearances",
+      "type": "integer",
+      "description": "Total Index Crime offenses cleared by arrest or exceptional means."
+    },
+    {
+      "name": "clearance_pct",
+      "type": "double",
+      "description": "Percentage of reported Index Crime offenses cleared (`clearances / offenses * 100`)."
+    },
+    {
+      "name": "arrests",
+      "type": "integer",
+      "description": "Total Index Crime arrests reported by the agency."
+    },
+    {
+      "name": "months_reported",
+      "type": "integer",
+      "description": "Number of calendar months (0–12) the agency submitted NIBRS/UCR data during the year."
+    },
+    {
+      "name": "violent_offenses",
+      "type": "integer",
+      "description": "Sum of violent Index offenses (`murder + rape + robbery + aggravated_assault`)."
+    },
+    {
+      "name": "property_offenses",
+      "type": "integer",
+      "description": "Sum of property Index offenses (`burglary + larceny + auto_theft`)."
+    },
+    {
+      "name": "murder",
+      "type": "integer",
+      "description": "Reported murder and non-negligent manslaughter offenses."
+    },
+    {
+      "name": "rape",
+      "type": "integer",
+      "description": "Reported rape / forcible sex offenses."
+    },
+    {
+      "name": "robbery",
+      "type": "integer",
+      "description": "Reported robbery offenses."
+    },
+    {
+      "name": "aggravated_assault",
+      "type": "integer",
+      "description": "Reported aggravated assault offenses."
+    },
+    {
+      "name": "burglary",
+      "type": "integer",
+      "description": "Reported burglary offenses."
+    },
+    {
+      "name": "larceny",
+      "type": "integer",
+      "description": "Reported larceny-theft offenses."
+    },
+    {
+      "name": "auto_theft",
+      "type": "integer",
+      "description": "Reported motor vehicle theft offenses."
+    },
+    {
+      "name": "arson",
+      "type": "integer",
+      "description": "Reported arson offenses (included in DPS Crime by Jurisdiction totals starting 2023; null 2019–2022)."
+    },
+    {
+      "name": "human_trafficking",
+      "type": "integer",
+      "description": "Reported human trafficking offenses (included in DPS Crime by Jurisdiction totals starting 2023; null 2019–2022)."
+    },
+    {
+      "name": "family_violence_incidents",
+      "type": "integer",
+      "description": "Annual family violence incidents joined from the corresponding Texas DPS Family Violence tab (null if agency had 0 or did not appear on tab)."
+    },
+    {
+      "name": "sexual_assault_incidents",
+      "type": "integer",
+      "description": "Annual sexual assault incidents joined from the corresponding Texas DPS Sexual Assault tab (null if agency had 0 or did not appear on tab)."
+    },
+    {
+      "name": "hate_crime_incidents",
+      "type": "integer",
+      "description": "Annual hate crime incidents joined from the corresponding Texas DPS Hate Crime tab (null if agency had 0 or did not appear on tab)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tx-dps-bexar-crime-by-agency.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by (agency_name, year) with ROW_GROUP_SIZE=16384.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 26198,
+      "file:checksum": "12209b6ab99a1f75c7648ea8292c9bbf2306590ee0a854bd95b8d6f129aaf26d901d"
+    },
+    "thumbnail": {
+      "href": "./tx-dps-bexar-crime-by-agency.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025) Area of Interest Preview",
+      "description": "3:2 Bexar County area-of-interest locator preview for Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25992,
+      "file:checksum": "1220981ff3b7974c5cf8b8852ccfe24ecedac794fd70d2d7551cc416a523fe3edd81"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dps.texas.gov/section/crime-records/crime-texas",
+      "type": "text/html",
+      "title": "Upstream Texas Department of Public Safety (Crime Records Division) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.dps.texas.gov/section/crime-records/crime-texas",
+      "type": "text/html",
+      "title": "Texas Public Government Statistical Data (Texas DPS)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/tx-dps-bexar-crime-by-agency/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

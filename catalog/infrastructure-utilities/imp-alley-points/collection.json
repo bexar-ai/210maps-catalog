@@ -1,0 +1,308 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "imp-alley-points",
+  "title": "IMP Alley Projects (Points)",
+  "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure. Service needs are identified city wide and are scheduled for street maintenance, alley maintenance, drainage maintenance, sidewalks, traffic signals, pavement markings and Advanced Transportation District (ATD) related projects.Alley Maintenance ProgramThrough a collaborative effort between Public Works and Solid Waste Management departments, this program serves as a means to provide pavement surface maintenance for service alleys (alleys where residents receive garbage service). In executing this program, Public Works coordinates with utilities such as SAWS, CPS Energy and telecommunication companies to facilitate timely replacement of their infrastructure (if necessary). Published by the City of San Antonio Public Works Department (PWD) and Capital Delivery Department (CDD) tracking voter-approved municipal Bond programs and the Infrastructure Management Program (IMP). Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/d18099f347d94e36be0c55996db6aa73_10) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/imp-alley-points/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Alleys",
+    "Bexar County",
+    "IMP",
+    "Infrastructure Management Program",
+    "PWD",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/d18099f347d94e36be0c55996db6aa73_10"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.689146,
+          29.340978,
+          -98.389941,
+          29.596484
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:46Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SMPProjectID",
+      "type": "integer",
+      "description": "Publisher field `SMPProjectID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "SegmentCount",
+      "type": "integer",
+      "description": "Segment Count (ArcGIS field `SegmentCount`)."
+    },
+    {
+      "name": "ProjectCategory",
+      "type": "string",
+      "description": "Project Category (ArcGIS field `ProjectCategory`)."
+    },
+    {
+      "name": "ProjectType",
+      "type": "integer",
+      "description": "Project Type (ArcGIS field `ProjectType`)."
+    },
+    {
+      "name": "FiscalYear",
+      "type": "integer",
+      "description": "Fiscal Year (ArcGIS field `FiscalYear`)."
+    },
+    {
+      "name": "CouncilDistrict",
+      "type": "integer",
+      "description": "Council District (ArcGIS field `CouncilDistrict`)."
+    },
+    {
+      "name": "ProjectStreet",
+      "type": "string",
+      "description": "Project Street (ArcGIS field `ProjectStreet`)."
+    },
+    {
+      "name": "InBetween",
+      "type": "string",
+      "description": "In Between (ArcGIS field `InBetween`)."
+    },
+    {
+      "name": "StreetFrom",
+      "type": "string",
+      "description": "Street From (ArcGIS field `StreetFrom`)."
+    },
+    {
+      "name": "Application",
+      "type": "string",
+      "description": "Publisher field `Application` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EstTotalCost",
+      "type": "double",
+      "description": "Estimated Total Cost (ArcGIS field `EstTotalCost`)."
+    },
+    {
+      "name": "ScheduleStart",
+      "type": "double",
+      "description": "Schedule Start (ArcGIS field `ScheduleStart`)."
+    },
+    {
+      "name": "ScheduleFinish",
+      "type": "double",
+      "description": "Schedule Finish (ArcGIS field `ScheduleFinish`)."
+    },
+    {
+      "name": "ActualStart",
+      "type": "double",
+      "description": "Actual Start (ArcGIS field `ActualStart`)."
+    },
+    {
+      "name": "ActualFinish",
+      "type": "double",
+      "description": "Actual Finish (ArcGIS field `ActualFinish`)."
+    },
+    {
+      "name": "PercentComplete",
+      "type": "double",
+      "description": "% Complete (ArcGIS field `PercentComplete`)."
+    },
+    {
+      "name": "ProjectManager",
+      "type": "string",
+      "description": "Project Manager (ArcGIS field `ProjectManager`)."
+    },
+    {
+      "name": "Contact",
+      "type": "string",
+      "description": "Publisher field `Contact` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Classification",
+      "type": "integer",
+      "description": "Publisher field `Classification` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "ORIG_FID",
+      "type": "integer",
+      "description": "Publisher field `ORIG_FID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 228,
+  "assets": {
+    "data": {
+      "href": "./imp-alley-points.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "IMP Alley Projects (Points) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for IMP Alley Projects (Points).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 27390,
+      "file:checksum": "1220d54ec4486fe074107b1bc45426afd284f7ec1fe0ab218f8385d145fbab9da4ef"
+    },
+    "visual": {
+      "href": "./imp-alley-points.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IMP Alley Projects (Points) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of IMP Alley Projects (Points).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 92423,
+      "file:checksum": "12203fe78b4b3af08025dc7f99bf790602881872c216c379e98b50852b2983f8688d"
+    },
+    "thumbnail": {
+      "href": "./imp-alley-points.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "IMP Alley Projects (Points) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for IMP Alley Projects (Points).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 34876,
+      "file:checksum": "122018eb8381d394cf2912138cbb9292bd03fe853bf59a72796980915234230c29dc"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Segmentcount",
+      "description": "Data-driven MapLibre `match` style colored by `SegmentCount`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 975,
+      "file:checksum": "1220447b58b2a7dcb0bf6f0bf5f61af8adacf52bf61f5a266b986a3d11c3f44195be"
+    },
+    "style-by-smpprojectid": {
+      "href": "./styles/by-smpprojectid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Smpprojectid",
+      "description": "Graduated MapLibre `step` style on `SMPProjectID` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1045,
+      "file:checksum": "1220a636e147bef57b185bad478d3646020deac11f053410511e089a357b10acecd3"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "IMP Alley Projects (Points) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "IMP Alley Projects (Points) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/d18099f347d94e36be0c55996db6aa73_10",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./imp-alley-points.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IMP Alley Projects (Points) PMTiles",
+      "pmtiles:layers": [
+        "imp-alley-points"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/imp-alley-points/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 228,
+  "proj:code": "EPSG:2278"
+}

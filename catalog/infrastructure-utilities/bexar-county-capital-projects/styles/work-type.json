@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) \u2014 By Project Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-county-capital-projects.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-county-capital-projects-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-county-capital-projects",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "project_category"
+            ]
+          ],
+          "Roadway & Bridge",
+          "#B84A27",
+          "Flood Control & Drainage",
+          "#1B5E63",
+          "Intersection & Signal",
+          "#D97706",
+          "Other Capital Project",
+          "#64748B",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

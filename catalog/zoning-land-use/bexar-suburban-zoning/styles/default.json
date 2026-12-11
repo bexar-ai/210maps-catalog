@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Bexar County Suburban Municipal Zoning (6 Live Cities) \u2014 By Normalized Zone Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-suburban-zoning.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-suburban-zoning-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-suburban-zoning",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "zone_category"
+            ]
+          ],
+          "Single-Family Residential",
+          "#EAB308",
+          "Commercial & Retail",
+          "#DC2626",
+          "Mixed Use & PUD",
+          "#7C3AED",
+          "Multi-Family Residential",
+          "#F97316",
+          "Civic & Public",
+          "#1B5E63",
+          "Unzoned / ETJ",
+          "#94A3B8",
+          "Industrial & Logistics",
+          "#475569",
+          "Open Space & Rural",
+          "#16A34A",
+          "Office & Professional",
+          "#2563EB",
+          "Manufactured Home / Mobile",
+          "#A16207",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-suburban-zoning-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-suburban-zoning",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

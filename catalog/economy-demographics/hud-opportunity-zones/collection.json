@@ -1,0 +1,269 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "hud-opportunity-zones",
+  "title": "HUD Qualified Opportunity Zones (Bexar County)",
+  "description": "Official federal Qualified Opportunity Zone (QOZ) census tract boundaries designated in Bexar County, Texas under the 2017 Tax Cuts and Jobs Act (24 tracts), enriched with HUD Opportunity Zones 2.0 tract poverty rates, median family income (MFI), and CBSA income ratios. Mirrored from [U.S. Department of Housing and Urban Development (HUD)](https://opportunityzones.hud.gov/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/hud-opportunity-zones/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "opportunity zones",
+    "qoz",
+    "hud",
+    "economic development",
+    "tax incentives",
+    "census tracts",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Department of Housing and Urban Development (HUD)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.hud.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.672415,
+          29.140749,
+          -98.287028,
+          29.555703
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:52:17Z",
+  "table:row_count": 24,
+  "table:columns": [
+    {
+      "name": "GEOID10",
+      "type": "string",
+      "description": "11-digit Census tract FIPS code (2010 tract vintage used for TCJA Opportunity Zone designation)."
+    },
+    {
+      "name": "STATE",
+      "type": "string",
+      "description": "Two-digit state FIPS code (`48` for Texas)."
+    },
+    {
+      "name": "COUNTY",
+      "type": "string",
+      "description": "Three-digit county FIPS code (`029` for Bexar County)."
+    },
+    {
+      "name": "TRACT",
+      "type": "string",
+      "description": "Six-digit Census tract number."
+    },
+    {
+      "name": "STUSAB",
+      "type": "string",
+      "description": "Two-letter state postal abbreviation (`TX`)."
+    },
+    {
+      "name": "STATE_NAME",
+      "type": "string",
+      "description": "Full state name (`Texas`)."
+    },
+    {
+      "name": "Rural",
+      "type": "string",
+      "description": "HUD rural tract indicator (`Y` or `N`)."
+    },
+    {
+      "name": "poverty_rate_pct",
+      "type": "double",
+      "description": "Tract poverty rate (%) joined from HUD Opportunity Zones 2.0 ACS metrics."
+    },
+    {
+      "name": "median_family_income_usd",
+      "type": "double",
+      "description": "Tract Median Family Income (USD) joined from HUD Opportunity Zones 2.0."
+    },
+    {
+      "name": "cbsa_mfi_usd",
+      "type": "integer",
+      "description": "San Antonio-New Braunfels CBSA Median Family Income benchmark (USD)."
+    },
+    {
+      "name": "mfi_ratio_pct",
+      "type": "double",
+      "description": "Tract Median Family Income as a percentage of CBSA Median Family Income."
+    },
+    {
+      "name": "eligible_lic",
+      "type": "integer",
+      "description": "Low-Income Community (LIC) eligibility indicator from HUD OZ 2.0 (1=Eligible, 0=Not eligible)."
+    },
+    {
+      "name": "area_sq_miles",
+      "type": "double",
+      "description": "Polygon area in square miles computed in Texas South Central State Plane (`EPSG:2278`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./hud-opportunity-zones.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "HUD Qualified Opportunity Zones (Bexar County) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 69626,
+      "file:checksum": "12206d486ea11c911233cdc1c543e4c98cb0cb591204fed04cddc78c8696f4fc2035"
+    },
+    "visual": {
+      "href": "./hud-opportunity-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "HUD Qualified Opportunity Zones (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of HUD Qualified Opportunity Zones (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 145269,
+      "file:checksum": "1220c926dec735a8aa79835f1630891e5f5420ef2ba030e2db9c8c08affc54952f07"
+    },
+    "thumbnail": {
+      "href": "./hud-opportunity-zones.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "HUD Qualified Opportunity Zones (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for HUD Qualified Opportunity Zones (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 35247,
+      "file:checksum": "1220fff4cf4321ef2738d6dd66c6aa03c0aa4e22612f6584a597cca653074079ee77"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Tract Poverty Rate (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Tract Poverty Rate (%)) for HUD Qualified Opportunity Zones (Bexar County).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1057,
+      "file:checksum": "12200bd1b147360816ce8c433fea8e6a984ccc955656fdf4cbd45c59444f7aef17dd"
+    },
+    "style-mfi": {
+      "href": "./styles/mfi.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Median Family Income (USD)",
+      "description": "Data-verified MapLibre GL v8 style (By Median Family Income (USD)) for HUD Qualified Opportunity Zones (Bexar County).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1077,
+      "file:checksum": "122087e1a0e01de6a2427df6cf5305af66c0d60e625886e86a4a749fcd9408e84dfd"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "HUD Qualified Opportunity Zones (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "HUD Qualified Opportunity Zones (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opportunityzones.hud.gov/",
+      "type": "text/html",
+      "title": "Upstream U.S. Department of Housing and Urban Development (HUD) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Government Public Domain"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./hud-opportunity-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "HUD Qualified Opportunity Zones (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "hud-opportunity-zones"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/hud-opportunity-zones/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 24
+}

@@ -1,0 +1,278 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-polling-locations",
+  "title": "Bexar County Early Voting & Election Day Polling Locations",
+  "description": "Unified countywide point layer combining Bexar County Early Voting locations (`EL/PollingLocationsEarly`) and Election Day Vote Centers (`EL/PollingLocationsElectionDay`), tagged by `voting_type`. Because Bexar County operates countywide Vote Centers, registered voters can cast ballots at any active site during the respective voting period. Mirrored from [Bexar County Elections Department / Bexar County GIS](https://www.bexar.org/1568/Elections-Department) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-polling-locations/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "elections",
+    "polling locations",
+    "vote centers",
+    "early voting",
+    "bexar county",
+    "san antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County Elections Department / Bexar County GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/1568/Elections-Department"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.78658,
+          29.182117,
+          -98.225803,
+          29.730262
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:02Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 360,
+  "table:row_count": 360,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Polling facility or public venue name."
+    },
+    {
+      "name": "LABEL",
+      "type": "string",
+      "description": "Map display label for the polling site."
+    },
+    {
+      "name": "ADDRESS",
+      "type": "string",
+      "description": "Street address of the voting location."
+    },
+    {
+      "name": "CITY",
+      "type": "string",
+      "description": "Municipality of the polling site (title-cased)."
+    },
+    {
+      "name": "COUNTY",
+      "type": "string",
+      "description": "Upstream field `COUNTY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "STATE",
+      "type": "string",
+      "description": "Upstream field `STATE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ZIP",
+      "type": "string",
+      "description": "5-digit postal ZIP code."
+    },
+    {
+      "name": "ACTIVE",
+      "type": "string",
+      "description": "Whether the polling site is currently marked active by Bexar County Elections (`Yes`/`No`)."
+    },
+    {
+      "name": "DETAILS",
+      "type": "string",
+      "description": "Posted operating hours or site instructions from Bexar County Elections."
+    },
+    {
+      "name": "LINK",
+      "type": "string",
+      "description": "External map or directions URL provided by Bexar County Elections."
+    },
+    {
+      "name": "PCODE",
+      "type": "string",
+      "description": "Upstream field `PCODE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TEAMS_CODE",
+      "type": "string",
+      "description": "Upstream field `TEAMS_CODE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "voting_type",
+      "type": "string",
+      "description": "Merged election schedule type: `Early Voting` (EL/PollingLocationsEarly) or `Election Day` (EL/PollingLocationsElectionDay)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Upstream Bexar County GIS MapServer layer identifier."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-polling-locations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Early Voting & Election Day Polling Locations (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 48815,
+      "file:checksum": "1220864a83b7b8749fbe9b28051663b033f996db1df731ed82e7f5dfbbf1cef8e105"
+    },
+    "visual": {
+      "href": "./bexar-polling-locations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Early Voting & Election Day Polling Locations Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Early Voting & Election Day Polling Locations.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 491898,
+      "file:checksum": "12204bfa7ad9e5792d76a9669e0b7944447aa80a7aa47832ca994af1b2c952f900f0"
+    },
+    "thumbnail": {
+      "href": "./bexar-polling-locations.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Early Voting & Election Day Polling Locations Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Early Voting & Election Day Polling Locations.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 43737,
+      "file:checksum": "12201ea76fe541dc1c1188c965a36d4a7b0268682b4b8718b59bd3ea130b64b7f1a1"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Voting Type",
+      "description": "Data-verified MapLibre GL v8 style (By Voting Type) for Bexar County Early Voting & Election Day Polling Locations.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1050,
+      "file:checksum": "12209f46b214d358f4357cb43b2aa90990b8366f73a44496768a4484279740480df0"
+    },
+    "style-city": {
+      "href": "./styles/city.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Municipality",
+      "description": "Data-verified MapLibre GL v8 style (By Municipality) for Bexar County Early Voting & Election Day Polling Locations.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1486,
+      "file:checksum": "122093246f97bd14f9ee7cc7e262b365f528dbb1a1d39537f7c24bb73ac4aae084c5"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Early Voting & Election Day Polling Locations README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Early Voting & Election Day Polling Locations agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.bexar.org/1568/Elections-Department",
+      "type": "text/html",
+      "title": "Upstream Bexar County Elections Department / Bexar County GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-polling-locations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Early Voting & Election Day Polling Locations PMTiles",
+      "pmtiles:layers": [
+        "bexar-polling-locations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-polling-locations/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

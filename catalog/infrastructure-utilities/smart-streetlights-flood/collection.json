@@ -1,0 +1,274 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "smart-streetlights-flood",
+  "title": "SmartSA Street Light Sensors — Flood & Water Level",
+  "description": "The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of the three Innovation Zones: Downtown, Brooks and the Medical Center for a total of up to 120 streetlights. The goal of the program is to evaluate smart streetlights for their cost effectiveness, feasibility, and benefit to the public. Published by the City of San Antonio Office of Innovation under the SmartSA pilot program, recording streetlight-mounted flood and water-level sensor telemetry across pilot corridors. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/street-light-sensor-data) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/smart-streetlights-flood/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "SmartSA",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/street-light-sensor-data"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.586094,
+          29.34407,
+          -98.451583,
+          29.511164
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:40Z",
+  "table:columns": [
+    {
+      "name": "_id",
+      "type": "integer",
+      "description": "Publisher field `_id` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "DateTime",
+      "type": "string",
+      "description": "Date and Time when the value was read by the sensor in local time"
+    },
+    {
+      "name": "Sensor_id",
+      "type": "integer",
+      "description": "Sensor unique identifier"
+    },
+    {
+      "name": "Vendor",
+      "type": "string",
+      "description": "This field is meant to convey the vendor that owns the sensor."
+    },
+    {
+      "name": "SensorModel",
+      "type": "string",
+      "description": "This is meant to convey the actual manufacturer model number of the sensor."
+    },
+    {
+      "name": "Zone",
+      "type": "string",
+      "description": "Recognized pre-defined zone where sensor is installed."
+    },
+    {
+      "name": "Temp_C",
+      "type": "integer",
+      "description": "Publisher field `Temp_C` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Temp_F",
+      "type": "integer",
+      "description": "Publisher field `Temp_F` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "DistToWL_ft",
+      "type": "double",
+      "description": "Publisher field `DistToWL_ft` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "DistToWL_m",
+      "type": "double",
+      "description": "Publisher field `DistToWL_m` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "DistToDF_ft",
+      "type": "double",
+      "description": "Publisher field `DistToDF_ft` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "DistToDF_m",
+      "type": "double",
+      "description": "Publisher field `DistToDF_m` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "AlertTriggered",
+      "type": "string",
+      "description": "Y, N value if sensor supports water level alerts and alert was triggered."
+    },
+    {
+      "name": "SensorStatus",
+      "type": "string",
+      "description": "Indicates the status of the sensor when the reading was taken."
+    },
+    {
+      "name": "_source_resource",
+      "type": "string",
+      "description": "Name of the upstream CKAN resource file from which this row was ingested."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 439167,
+  "assets": {
+    "data": {
+      "href": "./smart-streetlights-flood.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for SmartSA Street Light Sensors — Flood & Water Level.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1375205,
+      "file:checksum": "1220f5f6128e11268b5000692816b25e98f04b8c69a7b3e92282a30151c8c674b4ba"
+    },
+    "visual": {
+      "href": "./smart-streetlights-flood.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SmartSA Street Light Sensors — Flood & Water Level.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1794811,
+      "file:checksum": "12202cabccad80d5f758af9221c5af9e292489e4a3f08ecb799ae863b7cfe9a24636"
+    },
+    "thumbnail": {
+      "href": "./smart-streetlights-flood.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SmartSA Street Light Sensors — Flood & Water Level.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 38398,
+      "file:checksum": "12208826bdad4f73a053b7d25b3baccad94442ab7b5df969377a385713b1c84df977"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sensor Id",
+      "description": "Data-driven MapLibre `match` style colored by `Sensor_id`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1189,
+      "file:checksum": "1220a5339d5e77dfe2ff6ba787a0e7881efbff8917ef301310dbd85a826c4ff0d495"
+    },
+    "style-by--id": {
+      "href": "./styles/by--id.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By  Id",
+      "description": "Graduated MapLibre `step` style on `_id` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1071,
+      "file:checksum": "122094234912cb4666646616ce528364f016f979d17ad16d1260f4bcba8c9b7c388b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/street-light-sensor-data",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./smart-streetlights-flood.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level PMTiles",
+      "pmtiles:layers": [
+        "smart-streetlights-flood"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/smart-streetlights-flood/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/c88a2d36-a0f7-479f-8b75-9edf4aead358/resource/3f15146f-1209-44f1-97f8-8593a6ca59b3/download/datadictionary-flood.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (datadictionary-flood.xlsx)"
+    }
+  ],
+  "geoparquet:feature_count": 439167,
+  "proj:code": "EPSG:4326"
+}

@@ -1,0 +1,235 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "recorded-plats",
+  "title": "Recorded Plats",
+  "description": "This dataset was created January 2018 and maintained to capture the approximate location of recorded plat boundaries within City of San Antonio Municipal boundaries and City of San Antonio Extra-Territorial Jurisdiction area. Data includes recorded plat boundaries recorded in 2016 to current. Maintained for land development, land permitting, land addressing, land zoning and land management GIS data. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/de8507d8f4ab45949b69e70b13d6c006_1) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/recorded-plats/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Development",
+    "Recorded Plats",
+    "San Antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/de8507d8f4ab45949b69e70b13d6c006_1"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.848488,
+          29.143268,
+          -98.170699,
+          29.741547
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:16Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "PlatNumber",
+      "type": "string",
+      "description": "Publisher field `PlatNumber` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PlatName",
+      "type": "string",
+      "description": "Publisher field `PlatName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "RecordationDate",
+      "type": "integer",
+      "description": "Publisher field `RecordationDate` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Engineer",
+      "type": "string",
+      "description": "Publisher field `Engineer` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "created_date",
+      "type": "integer",
+      "description": "Publisher field `created_date` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "integer",
+      "description": "Publisher field `last_edited_date` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:6588`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 6880,
+  "assets": {
+    "data": {
+      "href": "./recorded-plats.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Recorded Plats (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:6588 for Recorded Plats.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5750641,
+      "file:checksum": "12200753e9ba275bef4f6085a62a1cdef9de0aa41ca6574cc0e4945de25d0418831c"
+    },
+    "visual": {
+      "href": "./recorded-plats.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Recorded Plats Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Recorded Plats.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5387719,
+      "file:checksum": "1220c88434ed27a331cfd3a170fb56219796cfa407e9ff8401d6e0e65ba3fbfee1d5"
+    },
+    "thumbnail": {
+      "href": "./recorded-plats.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Recorded Plats Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Recorded Plats.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 86071,
+      "file:checksum": "1220e5e0c328accd17b19552f3c9ff9bfb7ac24005010f460cb42679de315b02eb6b"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Recordationdate",
+      "description": "Graduated MapLibre `step` style on `RecordationDate` using measured quartiles.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1019,
+      "file:checksum": "122034ea0f21aa1c609a5ee6697ade845d20b0e15977b4bb68cb0506e1b22dfe397b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Recorded Plats README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Recorded Plats agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/de8507d8f4ab45949b69e70b13d6c006_1",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./recorded-plats.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Recorded Plats PMTiles",
+      "pmtiles:layers": [
+        "recorded-plats"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/recorded-plats/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 6880,
+  "proj:code": "EPSG:6588"
+}

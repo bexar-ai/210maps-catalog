@@ -1,0 +1,285 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sara-water-quality-stations",
+  "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County)",
+  "description": "All 157 San Antonio River Authority (SARA) surface water quality monitoring stations in Bexar County from `WQviewer_Stations_PROD`, enriched with live E. coli bacteria (CFU/100mL) and USGS stream discharge (cfs) snapshots from SARA's Current Conditions feed (7 stations with live telemetry, including 3 bacteria stations). Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/sara-water-quality-stations/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "SARA",
+    "water quality",
+    "E. coli",
+    "river flow",
+    "USGS",
+    "watershed",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "San Antonio River Authority (SARA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sariverauthority.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.792401,
+          29.221944,
+          -98.168897,
+          29.709028
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:55:18Z",
+  "table:columns": [
+    {
+      "name": "station_id",
+      "type": "string",
+      "description": "TCEQ/SARA monitoring station identifier (or `USGS-<site>` for standalone Bexar live stream gauges)."
+    },
+    {
+      "name": "station_desc",
+      "type": "string",
+      "description": "Short geographic description of the creek, river, or road crossing monitoring location."
+    },
+    {
+      "name": "station_type",
+      "type": "string",
+      "description": "Monitoring status category (`Current`, `Historic`, or `Live USGS Flow`)."
+    },
+    {
+      "name": "watershed_name",
+      "type": "string",
+      "description": "Major San Antonio River Basin watershed name (e.g., `San Antonio River`, `Medina River`, `Cibolo Creek`)."
+    },
+    {
+      "name": "subwatershed_name",
+      "type": "string",
+      "description": "Subwatershed subdivision used by SARA Environmental Sciences."
+    },
+    {
+      "name": "waterbody_name",
+      "type": "string",
+      "description": "Named creek, river, or lake monitored at the station."
+    },
+    {
+      "name": "segment_id",
+      "type": "string",
+      "description": "TCEQ classified or unclassified stream segment identifier (e.g., `1911`, `1902A`)."
+    },
+    {
+      "name": "county_name",
+      "type": "string",
+      "description": "Texas county name (`Bexar`)."
+    },
+    {
+      "name": "has_live_telemetry",
+      "type": "boolean",
+      "description": "True when the station carries a live snapshot from SARA's `Current_Conditions_Flow_and_Bacteria` feed."
+    },
+    {
+      "name": "usgs_station_id",
+      "type": "string",
+      "description": "Paired 8-digit USGS NWIS stream gauge ID where co-located."
+    },
+    {
+      "name": "live_ecoli_cfu_100ml",
+      "type": "string",
+      "description": "Most recent E. coli bacteria concentration (CFU/100mL) captured at mirror time (Texas primary contact recreation criterion: 126 CFU/100mL geometric mean / 399 single sample)."
+    },
+    {
+      "name": "live_ecoli_collected",
+      "type": "string",
+      "description": "Local sample collection date/time label reported by SARA ESD."
+    },
+    {
+      "name": "live_precip_in",
+      "type": "string",
+      "description": "Recent rainfall measurement reported alongside the bacteria reading."
+    },
+    {
+      "name": "live_flow_cfs",
+      "type": "double",
+      "description": "Most recent USGS stream discharge (cubic feet per second) at mirror time."
+    },
+    {
+      "name": "live_flow_collected",
+      "type": "string",
+      "description": "Local timestamp label for the USGS discharge reading."
+    },
+    {
+      "name": "live_updated_utc",
+      "type": "string",
+      "description": "UTC ISO-8601 timestamp when SARA's live feature service last refreshed the reading."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 161,
+  "assets": {
+    "data": {
+      "href": "./sara-water-quality-stations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 14769,
+      "file:checksum": "1220e7e53de80aa5494d6eb86b791513467e1c912ffe3e5f743eba741445685c8498"
+    },
+    "visual": {
+      "href": "./sara-water-quality-stations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 63600,
+      "file:checksum": "12208623d3beb5a3e861e3465a5dd8202791333d097dbabe50066055da3bf7bb3266"
+    },
+    "thumbnail": {
+      "href": "./sara-water-quality-stations.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 36081,
+      "file:checksum": "122033b43dab60b03c95a7d9d1ff0c88816805b344913e1bf006ed8b164ee7699b2c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Watershed",
+      "description": "Data-driven MapLibre `match` style coloring Bexar County water quality stations by `watershed_name`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1251,
+      "file:checksum": "1220fbe2ee3cbabde9ff6390068dc6776baa9b14ba204e3e3fa299513c501981bc26"
+    },
+    "style-by-station-type": {
+      "href": "./styles/by-station-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Station Type",
+      "description": "Data-driven MapLibre `match` style distinguishing Current, Historic, and Live USGS Flow stations by `station_type`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1141,
+      "file:checksum": "122019ec12a56a49e30bf75199096b14d012cd82e795a7c0cb5b1dba90edb1cb4e7c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services2.arcgis.com/Eb8y2VjBgkqbQJwk/ArcGIS/rest/services/WQviewer_Stations_PROD/FeatureServer/0",
+      "type": "text/html",
+      "title": "SARA WQviewer_Stations_PROD FeatureServer Layer 0 (+ Current_Conditions_Flow_and_Bacteria)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sariverauthority.org/data-hub/",
+      "type": "text/html",
+      "title": "San Antonio River Authority Open Data / Texas Public Information Act"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sara-water-quality-stations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "sara-water-quality-stations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/sara-water-quality-stations/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 161,
+  "proj:code": "EPSG:4326"
+}

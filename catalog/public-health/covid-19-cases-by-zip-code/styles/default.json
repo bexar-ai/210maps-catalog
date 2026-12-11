@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County COVID-19 Cases by ZIP Code — By Populationtotals Totpop Cy",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../covid-19-cases-by-zip-code.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "covid-19-cases-by-zip-code-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "covid-19-cases-by-zip-code",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "populationtotals_totpop_cy"
+            ],
+            614.0
+          ],
+          "#FDE68A",
+          9807.0,
+          "#F59E0B",
+          24155.0,
+          "#D97706",
+          42065.0,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "covid-19-cases-by-zip-code-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "covid-19-cases-by-zip-code",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

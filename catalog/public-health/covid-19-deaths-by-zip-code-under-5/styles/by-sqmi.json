@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "COVID-19 Deaths by ZIP Code (Counts Under 5) — By Sqmi",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../covid-19-deaths-by-zip-code-under-5.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "covid-19-deaths-by-zip-code-under-5-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "covid-19-deaths-by-zip-code-under-5",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SQMI"
+            ],
+            1.05
+          ],
+          "#CCFBF1",
+          4.865,
+          "#5EEAD4",
+          32.975,
+          "#14B8A6",
+          65.1625,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "covid-19-deaths-by-zip-code-under-5-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "covid-19-deaths-by-zip-code-under-5",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

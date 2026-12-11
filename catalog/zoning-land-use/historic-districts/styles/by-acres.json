@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Historic Districts — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../historic-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "historic-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "historic-districts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "ACRES"
+            ],
+            0.59625078
+          ],
+          "#CCFBF1",
+          15.7203,
+          "#5EEAD4",
+          33.6794,
+          "#14B8A6",
+          85.5672,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "historic-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "historic-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

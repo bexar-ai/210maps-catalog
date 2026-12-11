@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "CoSA Sidewalks — By Sidewalktype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cosa-sidewalks.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cosa-sidewalks-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cosa-sidewalks",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SidewalkType"
+            ]
+          ],
+          "Existing",
+          "#2F6F4E",
+          "Non-Existing",
+          "#B84A27",
+          "Undesired",
+          "#2B6CB0",
+          "TBD",
+          "#C05621",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

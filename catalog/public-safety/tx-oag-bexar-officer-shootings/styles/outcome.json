@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Texas OAG Officer-Involved Shootings (Bexar County, 2015\u20132024) \u2014 By Injury / Fatality Outcome",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tx-oag-bexar-officer-shootings.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tx-oag-bexar-officer-shootings-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "tx-oag-bexar-officer-shootings",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "injured_or_deceased"
+            ]
+          ],
+          "Injured",
+          "#D97706",
+          "Deceased",
+          "#9B2C2C",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

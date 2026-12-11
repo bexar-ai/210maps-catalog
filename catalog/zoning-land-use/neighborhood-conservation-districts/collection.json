@@ -1,0 +1,255 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "neighborhood-conservation-districts",
+  "title": "Neighborhood Conservation Districts",
+  "description": "Neighborhood Conservation Districts. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/a531a2be7ba24e9f899be9e9b41ef801_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/neighborhood-conservation-districts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Conservation",
+    "Development",
+    "District",
+    "NCD",
+    "Neighborhood",
+    "San Antonio",
+    "Texas",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/a531a2be7ba24e9f899be9e9b41ef801_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.602508,
+          29.402258,
+          -98.453833,
+          29.551295
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:14Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ID",
+      "type": "integer",
+      "description": "Publisher field `ID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance",
+      "type": "string",
+      "description": "Publisher field `Ordinance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OrdinanceDate",
+      "type": "integer",
+      "description": "Publisher field `OrdinanceDate` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "OverlayCode",
+      "type": "string",
+      "description": "Coded values (9): `NCD-1`=NCD-1, `NCD-2`=NCD-2, `NCD-3`=NCD-3, `NCD-4`=NCD-4, `NCD-5`=NCD-5, `NCD-6`=NCD-6 (+3 more in AGENTS.md)."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Coded values (2): `Adopted`=Adopted, `Proposed`=Proposed."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 10,
+  "assets": {
+    "data": {
+      "href": "./neighborhood-conservation-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Neighborhood Conservation Districts (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Neighborhood Conservation Districts.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 20014,
+      "file:checksum": "1220d00bd2cee1a88dab25233fea375d2f776b00558d874a2bc74a544bfb552bf371"
+    },
+    "visual": {
+      "href": "./neighborhood-conservation-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Neighborhood Conservation Districts Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Neighborhood Conservation Districts.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 24788,
+      "file:checksum": "12204af2a3ccfda7392343e2460cc703f024c1ff8e41cb9ab0beb5215de2c3c8dc21"
+    },
+    "thumbnail": {
+      "href": "./neighborhood-conservation-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Neighborhood Conservation Districts Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Neighborhood Conservation Districts.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 42219,
+      "file:checksum": "1220469906acb927233a249435b8884cab75c533f7543b5c96be0f02a54358da0013"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Name",
+      "description": "Data-driven MapLibre `match` style colored by `Name`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1456,
+      "file:checksum": "1220db4e9e3b111bc28a2dca7bd90fc4cf92e84872bde662d113abf238694300a8bb"
+    },
+    "style-by-ordinancedate": {
+      "href": "./styles/by-ordinancedate.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Ordinancedate",
+      "description": "Graduated MapLibre `step` style on `OrdinanceDate` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1141,
+      "file:checksum": "1220cba0a4a9b960c21381cf66c0cfa5a52f76058793fa56f8b60e9cd9de26137061"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Neighborhood Conservation Districts README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Neighborhood Conservation Districts agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/a531a2be7ba24e9f899be9e9b41ef801_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./neighborhood-conservation-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Neighborhood Conservation Districts PMTiles",
+      "pmtiles:layers": [
+        "neighborhood-conservation-districts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/neighborhood-conservation-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 10,
+  "proj:code": "EPSG:2278"
+}

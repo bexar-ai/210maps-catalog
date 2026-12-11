@@ -1,0 +1,285 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "rrc-bexar-pipelines",
+  "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County)",
+  "description": "354 Railroad Commission of Texas (RRC) regulated transmission and gathering pipeline segments intersecting Bexar County (665.1 total mapped miles), carrying natural gas, refined liquid products, crude oil, and HVLs with operator names, T-4 permits, diameters, and interstate status. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/rrc-bexar-pipelines/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "RRC",
+    "pipelines",
+    "natural gas",
+    "refined products",
+    "energy infrastructure",
+    "T-4 permit",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "Railroad Commission of Texas (RRC)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.rrc.texas.gov/pipeline-safety/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.807449,
+          28.940872,
+          -97.705749,
+          29.755608
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:54:50Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "Upstream ArcGIS feature identifier."
+    },
+    {
+      "name": "OPERATOR",
+      "type": "string",
+      "description": "Pipeline operating company name registered with RRC."
+    },
+    {
+      "name": "P5_NUM",
+      "type": "string",
+      "description": "RRC Organization Report (Form P-5) operator ID."
+    },
+    {
+      "name": "COMMODITY_DESCRIPTION",
+      "type": "string",
+      "description": "Transported hydrocarbon or fluid commodity description (e.g., `NATURAL GAS`, `REFINED LIQUID PRODUCT`)."
+    },
+    {
+      "name": "COMMODITY",
+      "type": "string",
+      "description": "Commodity classification code/label."
+    },
+    {
+      "name": "SYSTEM_NAME",
+      "type": "string",
+      "description": "Operator pipeline system name."
+    },
+    {
+      "name": "SUBSYSTEM_NAME",
+      "type": "string",
+      "description": "Pipeline subsystem or lateral name."
+    },
+    {
+      "name": "SYSTEM_TYPE",
+      "type": "string",
+      "description": "Transmission, gathering, or distribution system class."
+    },
+    {
+      "name": "DIAMETER",
+      "type": "double",
+      "description": "Nominal outside pipe diameter in inches."
+    },
+    {
+      "name": "T4PERMIT",
+      "type": "string",
+      "description": "Texas RRC Form T-4 pipeline permit number."
+    },
+    {
+      "name": "T4PERMIT_MILES",
+      "type": "double",
+      "description": "Permitted line mileage reported on the T-4 filing."
+    },
+    {
+      "name": "INTERSTATE",
+      "type": "string",
+      "description": "Whether the segment is federally regulated as an interstate pipeline (`Yes`/`No`)."
+    },
+    {
+      "name": "STATUS",
+      "type": "string",
+      "description": "Operational status (`In Service`, `Idle`, `Abandoned`, etc.)."
+    },
+    {
+      "name": "COUNTY_FIPS",
+      "type": "string",
+      "description": "3-digit Texas county FIPS code (`029` for Bexar; border-crossing segments may carry adjacent county FIPS)."
+    },
+    {
+      "name": "COUNTY_NAME",
+      "type": "string",
+      "description": "Upstream county name attribute."
+    },
+    {
+      "name": "segment_miles",
+      "type": "double",
+      "description": "Mapped polyline length in miles computed in `EPSG:2278`."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 354,
+  "assets": {
+    "data": {
+      "href": "./rrc-bexar-pipelines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for Texas RRC Regulated Oil & Gas Pipelines (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 628382,
+      "file:checksum": "12204f5fbc8af90dfc84a1502ef948fce2836aee982b18f0a12de1e41d3d1d4db480"
+    },
+    "visual": {
+      "href": "./rrc-bexar-pipelines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of Texas RRC Regulated Oil & Gas Pipelines (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 569984,
+      "file:checksum": "1220ff46fa040ce6f8a1b1f95c2a074ebd5530a87575b310c5d956dc4d51da77245c"
+    },
+    "thumbnail": {
+      "href": "./rrc-bexar-pipelines.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Texas RRC Regulated Oil & Gas Pipelines (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 48343,
+      "file:checksum": "122048cc054f05118f5edfd7485f32134cbcb148f9632ab369b77beca6ba83dbf2f5"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Commodity",
+      "description": "Data-driven MapLibre `match` style coloring pipeline segments by `COMMODITY_DESCRIPTION` (Natural Gas amber, Refined Products crimson, Crude dark terracotta, HVL purple).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1060,
+      "file:checksum": "122035778726c4cd5a220b137d305594a063a0ead282a59b6cf61445c7330d69a3b1"
+    },
+    "style-by-diameter": {
+      "href": "./styles/by-diameter.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Pipe Diameter (Inches)",
+      "description": "Graduated MapLibre `step` style coloring pipeline segments by nominal pipe `DIAMETER` in inches.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1009,
+      "file:checksum": "12203cfffb555ed930287cc8cc073b9adc07a5cf054ac378bd2f572b833ef1e49ac6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/12",
+      "type": "text/html",
+      "title": "Texas RRC Public GIS Viewer MapServer Layer 12 (QPipelines)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.rrc.texas.gov/about-us/organization-activities/open-records/",
+      "type": "text/html",
+      "title": "Railroad Commission of Texas Public GIS Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./rrc-bexar-pipelines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "rrc-bexar-pipelines"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/rrc-bexar-pipelines/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 354,
+  "proj:code": "EPSG:4326"
+}

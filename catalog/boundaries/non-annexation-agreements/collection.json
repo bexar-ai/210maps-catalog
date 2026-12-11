@@ -1,0 +1,258 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "non-annexation-agreements",
+  "title": "Non-Annexation Agreements",
+  "description": "This is a graphical polygon dataset depicting Agreements authorized by Chapter 43 and 212 of the Texas Local Government Code and negotiated with property owners and adopted by City Council. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/4b65cce4d1484f2686f1ce30ba826818_9) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/non-annexation-agreements/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Agreements",
+    "Bexar County",
+    "Non Annexation",
+    "Non Annexation Agreements",
+    "Political Boundary",
+    "San Antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/4b65cce4d1484f2686f1ce30ba826818_9"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.893918,
+          29.214392,
+          -98.160539,
+          29.739303
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:52Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "description": "Publisher field `Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Publisher field `Acres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OrdYr",
+      "type": "double",
+      "description": "Publisher field `OrdYr` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance",
+      "type": "string",
+      "description": "Publisher field `Ordinance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TermsEffec",
+      "type": "string",
+      "description": "Publisher field `TermsEffec` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Publisher field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TermExt",
+      "type": "string",
+      "description": "Publisher field `TermExt` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 125,
+  "assets": {
+    "data": {
+      "href": "./non-annexation-agreements.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Non-Annexation Agreements (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Non-Annexation Agreements.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 105184,
+      "file:checksum": "122039dbf231e885b7d2df225fcdb445d2a16add0d0f0c31167eb18c78e30578c5ef"
+    },
+    "visual": {
+      "href": "./non-annexation-agreements.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Non-Annexation Agreements Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Non-Annexation Agreements.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 197650,
+      "file:checksum": "12206137ddc53ed9d6f1e4b0c2004b1fbc3ce691c4e4c3fbbf9b18a37581b9eb694a"
+    },
+    "thumbnail": {
+      "href": "./non-annexation-agreements.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Non-Annexation Agreements Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Non-Annexation Agreements.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 34961,
+      "file:checksum": "1220299e3438d1394cc6666f3c7fcb56c37d480e3327bf93c1c96d03a52c135755a7"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Type",
+      "description": "Data-driven MapLibre `match` style colored by `Type`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1236,
+      "file:checksum": "12204f8a64439fcb76d796e819e1399c8936ab7f921f182ed485221d32a103763ff7"
+    },
+    "style-by-acres": {
+      "href": "./styles/by-acres.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Acres",
+      "description": "Graduated MapLibre `step` style on `Acres` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1037,
+      "file:checksum": "122021eb06187f25a1a179bff94b61df349bfc22c18d803af527b9698b6cb5bbd079"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Non-Annexation Agreements README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Non-Annexation Agreements agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/4b65cce4d1484f2686f1ce30ba826818_9",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./non-annexation-agreements.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Non-Annexation Agreements PMTiles",
+      "pmtiles:layers": [
+        "non-annexation-agreements"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/non-annexation-agreements/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 125,
+  "proj:code": "EPSG:4326"
+}

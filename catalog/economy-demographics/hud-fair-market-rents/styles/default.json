@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "HUD Small Area Fair Market Rents by ZIP (Bexar County) \u2014 By 2-Bedroom SAFMR (USD/mo)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../hud-fair-market-rents.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "hud-fair-market-rents-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "hud-fair-market-rents",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SAFMR_2BR"
+            ],
+            910.0
+          ],
+          "#FDE68A",
+          1260.0,
+          "#F59E0B",
+          1470.0,
+          "#D97706",
+          1730.0,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "hud-fair-market-rents-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "hud-fair-market-rents",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

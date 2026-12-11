@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Neighborhood Associations — By Lastupdated",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-associations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-associations-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-associations",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "LastUpdated"
+            ],
+            1543712400000.0
+          ],
+          "#DCFCE7",
+          1772323200000.0,
+          "#86EFAC",
+          1775001600000.0,
+          "#22C55E",
+          1777590000000.0,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-associations-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-associations",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

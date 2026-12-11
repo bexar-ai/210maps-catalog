@@ -1,0 +1,284 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "building-permit-applications",
+  "title": "Building Permit Applications Submitted",
+  "description": "The City requires permits for commercial and residential development, such as new single-family homes, commercial construction, remodels, additions and related activity like trade (mechanical, electrical, and plumbing) work. City review ensures that construction projects adhere to the City’s adopted Building Codes and the Unified Development Code to enhance the health and safety for you, your family and our community. Published by the City of San Antonio Development Services Department (DSD / BuildSA) covering building permits, permit applications, preliminary plan reviews, Board of Adjustment cases, and tree variances. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/building-permits) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/building-permit-applications/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "building",
+    "city-services-permits",
+    "demolish",
+    "development",
+    "permits",
+    "property"
+  ],
+  "providers": [
+    {
+      "name": "Land and Building Development",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/building-permits"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.842912,
+          29.129806,
+          -98.166575,
+          29.735293
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:33:53Z",
+  "table:columns": [
+    {
+      "name": "PERMIT TYPE",
+      "type": "string",
+      "description": "The text description of the type of record. Note: Application and permit records in Hansen share the same description. For the Applications Submitted table, this is the name of the application record in Accela. For the Permits Issued table, this is the name of the permit record in Accela."
+    },
+    {
+      "name": "PERMIT #",
+      "type": "string",
+      "description": "The ID number assigned to either the application or the permit record in Accela. Note: In Hansen, applications and records share the unique ID number. Accela data includes combination permits that include more than one permit type in one ID. In these instances, the value in the \"Permit #\" column will be the same for multiple rows, but the value in the \"Permit Type\" column will reflect the type of permit that was issued for a particular project."
+    },
+    {
+      "name": "PROJECT NAME",
+      "type": "string",
+      "description": "Publisher field `PROJECT NAME` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "WORK TYPE",
+      "type": "double",
+      "description": "Whether the application or permit describes NEW or EXISTING construction."
+    },
+    {
+      "name": "ADDRESS",
+      "type": "string",
+      "description": "The project or site address (e.g. 1901 S Alamo St)"
+    },
+    {
+      "name": "LOCATION",
+      "type": "double",
+      "description": "Any additional location information provided by applicant."
+    },
+    {
+      "name": "X_COORD",
+      "type": "double",
+      "description": "State Plane Coordinate System (SPCS83 Code TX-4204) northing"
+    },
+    {
+      "name": "Y_COORD",
+      "type": "double",
+      "description": "State Plane Coordinate System (SPCS83 Code TX-4204) easting"
+    },
+    {
+      "name": "DATE SUBMITTED",
+      "type": "string",
+      "description": "The date that the application was submitted"
+    },
+    {
+      "name": "DATE ISSUED",
+      "type": "string",
+      "description": "The date that the permit was issued"
+    },
+    {
+      "name": "DECLARED VALUATION",
+      "type": "double",
+      "description": "The project’s declared valuation"
+    },
+    {
+      "name": "AREA (SF)",
+      "type": "double",
+      "description": "The project’s building area, in square feet"
+    },
+    {
+      "name": "PRIMARY CONTACT",
+      "type": "string",
+      "description": "The primary contact on the application or permit record"
+    },
+    {
+      "name": "CD",
+      "type": "string",
+      "description": "The council district where the project will take place (as applicable)"
+    },
+    {
+      "name": "NCD",
+      "type": "string",
+      "description": "The Neighborhood Conservation District where the project will take place (as applicable)"
+    },
+    {
+      "name": "HD",
+      "type": "string",
+      "description": "The Historic District where the project will take place (as applicable)"
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 65299,
+  "assets": {
+    "data": {
+      "href": "./building-permit-applications.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Building Permit Applications Submitted (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Building Permit Applications Submitted.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2957580,
+      "file:checksum": "12203573d97ae5c17921e3beec765c12711c2a220004e936ac6d1adc1da37fb2ef51"
+    },
+    "visual": {
+      "href": "./building-permit-applications.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Building Permit Applications Submitted Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Building Permit Applications Submitted.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 8822839,
+      "file:checksum": "1220417f77edf08c40e1105360b5e28ecea1ee96193c0c327efb904f4be2b24f9907"
+    },
+    "thumbnail": {
+      "href": "./building-permit-applications.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Building Permit Applications Submitted Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Building Permit Applications Submitted.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 79644,
+      "file:checksum": "1220e96f869a7022211ffaaffdcf880aed2a146fbe702a2f154e9ec908e354292072"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Permit Type",
+      "description": "Data-driven MapLibre `match` style colored by `PERMIT TYPE`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1641,
+      "file:checksum": "1220c8c83f60f579aab552634b89fd71bd297d84610d14df992423180421834a9299"
+    },
+    "style-by-x-coord": {
+      "href": "./styles/by-x-coord.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By X Coord",
+      "description": "Graduated MapLibre `step` style on `X_COORD` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1086,
+      "file:checksum": "12206b96f4b108fab4141e9ba4fc0aef34d61c7b0f28aa2e31828eab522cf828e73d"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Building Permit Applications Submitted README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Building Permit Applications Submitted agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/building-permits",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./building-permit-applications.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Building Permit Applications Submitted PMTiles",
+      "pmtiles:layers": [
+        "building-permit-applications"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/building-permit-applications/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/05012dcb-ba1b-4ade-b5f3-7403bc7f52eb/resource/764f3297-2f73-41a3-8de5-5e3976baaf03/download/datadictionary-permits.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (datadictionary-permits.xlsx)"
+    }
+  ],
+  "geoparquet:feature_count": 65299,
+  "proj:code": "EPSG:4326"
+}

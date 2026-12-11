@@ -1,0 +1,496 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "aampo-tip-projects",
+  "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects",
+  "description": "Planned short-range Transportation Improvement Program (TIP 2027–2030) and long-range Mobility 2050 Metropolitan Transportation Plan (MTP) roadway, transit, operational, and active-transportation projects across the Alamo Area MPO region. Each corridor segment includes TxDOT CSJ numbers, sponsoring agency (`SUBAGENCY`), work type, let date, funding category, and estimated total project cost. Mirrored from [Alamo Area Metropolitan Planning Organization (AAMPO)](https://openmap-nexus-aampo.hub.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/aampo-tip-projects/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "tip",
+    "mtp",
+    "transportation projects",
+    "aampo",
+    "txdot",
+    "highways",
+    "transit",
+    "bexar county",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "Alamo Area Metropolitan Planning Organization (AAMPO)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.alamoareampo.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.854499,
+          29.21627,
+          -97.625148,
+          29.940642
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:04Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 221,
+  "table:row_count": 221,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "MPO_NUM",
+      "type": "string",
+      "description": "Upstream field `MPO_NUM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TOTAL_PROJECT",
+      "type": "integer",
+      "description": "Total Project Cost (upstream field `TOTAL_PROJECT`)."
+    },
+    {
+      "name": "FisYear",
+      "type": "double",
+      "description": "Fiscal Year (upstream field `FisYear`)."
+    },
+    {
+      "name": "YEAR",
+      "type": "string",
+      "description": "Fiscal Year (upstream field `YEAR`)."
+    },
+    {
+      "name": "TYPE_OF_WORK",
+      "type": "string",
+      "description": "Type of Work (upstream field `TYPE_OF_WORK`)."
+    },
+    {
+      "name": "MPO_Number",
+      "type": "double",
+      "description": "MPO Number (upstream field `MPO_Number`)."
+    },
+    {
+      "name": "MPO_NUM_Txt",
+      "type": "string",
+      "description": "MPO Number txt (upstream field `MPO_NUM_Txt`)."
+    },
+    {
+      "name": "TYPE_OF_WORK_NEW",
+      "type": "string",
+      "description": "Type of Project (upstream field `TYPE_OF_WORK_NEW`)."
+    },
+    {
+      "name": "Plan_Type",
+      "type": "string",
+      "description": "Coded values (6): `TIP`=TIP, `MTP`=MTP, `LET`=LET, `CANCELLED`=Cancelled, `TRANSFERRED`=Transferred (+1 more)."
+    },
+    {
+      "name": "CSJ",
+      "type": "string",
+      "description": "Upstream field `CSJ` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LET_DATE",
+      "type": "string",
+      "description": "Let Date (upstream field `LET_DATE`)."
+    },
+    {
+      "name": "TIP_FY",
+      "type": "string",
+      "description": "Coded values (3): `FY_2023_2026`=TIP FY 2023-2026, `FY_2025_2028`=TIP FY 2025-2028, `FY_2027_2030`=TIP FY 2027-2030."
+    },
+    {
+      "name": "SUBAGENCY",
+      "type": "string",
+      "description": "Responsible Agency (upstream field `SUBAGENCY`)."
+    },
+    {
+      "name": "LIMIT_TO",
+      "type": "string",
+      "description": "Limit to (upstream field `LIMIT_TO`)."
+    },
+    {
+      "name": "LIMIT_FROM",
+      "type": "string",
+      "description": "Limit from (upstream field `LIMIT_FROM`)."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Project Name (upstream field `NAME`)."
+    },
+    {
+      "name": "PROJECT_HI",
+      "type": "string",
+      "description": "Project History (upstream field `PROJECT_HI`)."
+    },
+    {
+      "name": "DESCRIPTION",
+      "type": "string",
+      "description": "Project Description (upstream field `DESCRIPTION`)."
+    },
+    {
+      "name": "COUNTY",
+      "type": "string",
+      "description": "Upstream field `COUNTY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIP",
+      "type": "string",
+      "description": "Coded values (1): `TIP`=TIP."
+    },
+    {
+      "name": "MTP",
+      "type": "string",
+      "description": "Coded values (1): `MTP`=MTP."
+    },
+    {
+      "name": "NETWORK_YEARS",
+      "type": "string",
+      "description": "Network Years (upstream field `NETWORK_YEARS`)."
+    },
+    {
+      "name": "Network_Yr",
+      "type": "string",
+      "description": "Network Year (upstream field `Network_Yr`)."
+    },
+    {
+      "name": "PHASE",
+      "type": "string",
+      "description": "Upstream field `PHASE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "UTP",
+      "type": "string",
+      "description": "Coded values (1): `UTP`=UTP."
+    },
+    {
+      "name": "UTP_27",
+      "type": "string",
+      "description": "Upstream field `UTP_27` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "UTP_Priority",
+      "type": "double",
+      "description": "UTP Priority (upstream field `UTP_Priority`)."
+    },
+    {
+      "name": "AWARD_DATE",
+      "type": "string",
+      "description": "Award Date (upstream field `AWARD_DATE`)."
+    },
+    {
+      "name": "Mappable",
+      "type": "string",
+      "description": "Coded values (4): `Yes`=Yes, `No`=No, `Various`=Various, `Transit`=Transit."
+    },
+    {
+      "name": "LET",
+      "type": "string",
+      "description": "Coded values (1): `LET`=LET."
+    },
+    {
+      "name": "CANCELLED",
+      "type": "string",
+      "description": "Coded values (1): `Cancelled`=Cancelled."
+    },
+    {
+      "name": "TRANSFERRED",
+      "type": "string",
+      "description": "Coded values (1): `TRANSFERRED`=TRANSFERRED."
+    },
+    {
+      "name": "UNASSIGNED",
+      "type": "integer",
+      "description": "Coded values (1): `UNASSIGNED`=Unassigned."
+    },
+    {
+      "name": "TXDOTHWY",
+      "type": "string",
+      "description": "Upstream field `TXDOTHWY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Remarks_1",
+      "type": "string",
+      "description": "Remarks (upstream field `Remarks_1`)."
+    },
+    {
+      "name": "OTHER_FUNDING",
+      "type": "string",
+      "description": "Other (upstream field `OTHER_FUNDING`)."
+    },
+    {
+      "name": "Past_2050",
+      "type": "integer",
+      "description": "Past 2050 (upstream field `Past_2050`)."
+    },
+    {
+      "name": "RSR",
+      "type": "string",
+      "description": "Upstream field `RSR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Exempt",
+      "type": "string",
+      "description": "Upstream field `Exempt` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TransitionPlan_LinkL",
+      "type": "string",
+      "description": "Link to agency's Transition Plan (upstream field `TransitionPlan_LinkL`)."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "OPEN_DATE",
+      "type": "integer",
+      "description": "Open Date (upstream field `OPEN_DATE`)."
+    },
+    {
+      "name": "TIP_FY2025_2028",
+      "type": "string",
+      "description": "Coded values (1): `TIP2025_2028`=TIP 2025-2028."
+    },
+    {
+      "name": "TIP_FY2027_2030",
+      "type": "string",
+      "description": "Coded values (1): `TIP2027_2030`=TIP 2027-2030."
+    },
+    {
+      "name": "TIP_FY2023_2026",
+      "type": "integer",
+      "description": "TIP FY2023-2026 (upstream field `TIP_FY2023_2026`)."
+    },
+    {
+      "name": "PREVIOUS_TIP_YEAR",
+      "type": "string",
+      "description": "Coded values (3): `FY_2023_2026`=TIP FY 2023-2026, `FY_2025_2028`=TIP FY 2025-2028, `FY_2027_2030`=TIP FY 2027-2030."
+    },
+    {
+      "name": "AAMPO_Funds",
+      "type": "string",
+      "description": "Upstream field `AAMPO_Funds` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIP_History",
+      "type": "string",
+      "description": "TIP History (upstream field `TIP_History`)."
+    },
+    {
+      "name": "FUNDTYPE",
+      "type": "string",
+      "description": "Funding Type (upstream field `FUNDTYPE`)."
+    },
+    {
+      "name": "CMAQ",
+      "type": "string",
+      "description": "Upstream field `CMAQ` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CRP",
+      "type": "string",
+      "description": "Upstream field `CRP` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "STBG",
+      "type": "string",
+      "description": "Upstream field `STBG` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TA",
+      "type": "string",
+      "description": "Upstream field `TA` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OTHER",
+      "type": "string",
+      "description": "Upstream field `OTHER` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LINESTRING) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./aampo-tip-projects.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 158911,
+      "file:checksum": "12204ed4ea9ea32d38f21ef668af5d0b482ea57cbf1bc93f980f30c31ecd643d1f14"
+    },
+    "visual": {
+      "href": "./aampo-tip-projects.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1163956,
+      "file:checksum": "122057f029f3b0eff7085f5ae4ed00954eb2e18d54d70d24cfdd3d1193164e81a69e"
+    },
+    "thumbnail": {
+      "href": "./aampo-tip-projects.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 50125,
+      "file:checksum": "1220deac2f379055f16d145a38ddcb2a947ede90e2f85c4121553e1e557b6b5f4af1"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Plan Type (TIP / MTP / Let)",
+      "description": "Data-verified MapLibre GL v8 style (By Plan Type (TIP / MTP / Let)) for AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1088,
+      "file:checksum": "122060d5ce05f26423fef9a4f3e95f3e035e2abb321019461d5defb533ae29504617"
+    },
+    "style-work-type": {
+      "href": "./styles/work-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Project Work Type",
+      "description": "Data-verified MapLibre GL v8 style (By Project Work Type) for AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1495,
+      "file:checksum": "12200708557bcc9fbae5b95d77c71540373b1e2d83d907056da18d56edc6f23ca3ea"
+    },
+    "style-cost": {
+      "href": "./styles/cost.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Total Project Cost ($)",
+      "description": "Data-verified MapLibre GL v8 style (By Total Project Cost ($)) for AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1027,
+      "file:checksum": "12206ae7069255906b49ca93e6740ea80502b052e97857fd914446fd09d8be6e819d"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://openmap-nexus-aampo.hub.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Alamo Area Metropolitan Planning Organization (AAMPO) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.alamoareampo.org/",
+      "type": "text/html",
+      "title": "Alamo Area Metropolitan Planning Organization (AAMPO) Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./aampo-tip-projects.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects PMTiles",
+      "pmtiles:layers": [
+        "aampo-tip-projects"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/aampo-tip-projects/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

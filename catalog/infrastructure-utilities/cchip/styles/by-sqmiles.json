@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "CCHIP Capital Improvement Projects — By Sqmiles",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cchip.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cchip-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "cchip",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SqMiles"
+            ],
+            3e-08
+          ],
+          "#DCFCE7",
+          0.0002,
+          "#86EFAC",
+          0.0005,
+          "#22C55E",
+          0.0018,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "cchip-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cchip",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

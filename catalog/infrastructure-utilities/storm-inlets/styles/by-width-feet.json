@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Stormwater Inlets — By Width Feet",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../storm-inlets.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "storm-inlets-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "storm-inlets",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Width_Feet"
+            ],
+            0.0
+          ],
+          "#DCFCE7",
+          121.5,
+          "#86EFAC"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

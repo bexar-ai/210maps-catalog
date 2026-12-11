@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "EPA EJScreen v2.32 & National Walkability Index (Bexar County) — By PM2.5 Air Pollution Percentile",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../epa-bexar-ejscreen-walkability.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "epa-bexar-ejscreen-walkability-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "epa-bexar-ejscreen-walkability",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "P_PM25"
+            ],
+            0
+          ],
+          "#E0F2FE",
+          25,
+          "#7DD3FC",
+          50,
+          "#F59E0B",
+          75,
+          "#DC2626",
+          90,
+          "#7F1D1D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "epa-bexar-ejscreen-walkability-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "epa-bexar-ejscreen-walkability",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

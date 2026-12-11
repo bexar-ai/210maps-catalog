@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones \u2014 By JBSA Installation",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../jbsa-military-compatibility.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "jbsa-military-compatibility-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "jbsa-military-compatibility",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "installation"
+            ]
+          ],
+          "JBSA-Randolph",
+          "#B84A27",
+          "JBSA-Camp Bullis",
+          "#1B5E63",
+          "JBSA (Multi-Installation)",
+          "#D97706",
+          "JBSA-Lackland / Medina Annex",
+          "#3D7A5A",
+          "Martindale Army Airfield",
+          "#5B4B8A",
+          "JBSA-Lackland Annex",
+          "#C43E5C",
+          "JBSA-Fort Sam Houston",
+          "#2B6CB0",
+          "Regional Airfields / JBSA",
+          "#8C5A2B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "jbsa-military-compatibility-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "jbsa-military-compatibility",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

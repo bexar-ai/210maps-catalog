@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "IMP Sidewalk Projects (Lines) — By Projectcategory",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-sidewalks.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-sidewalks-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "imp-sidewalks",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectCategory"
+            ]
+          ],
+          "SW Repair",
+          "#2C5282",
+          "IMP Sidewalk",
+          "#D97706",
+          "NAMP",
+          "#2F6F4E",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

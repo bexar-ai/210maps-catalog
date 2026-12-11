@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County) \u2014 By Cost-Burdened Households >30% (%)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../hud-chas-housing-burden.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "hud-chas-housing-burden-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "hud-chas-housing-burden",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "T8_CB_PCT"
+            ],
+            7.55
+          ],
+          "#FDE68A",
+          22.38,
+          "#F59E0B",
+          29.1,
+          "#D97706",
+          36.425,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "hud-chas-housing-burden-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "hud-chas-housing-burden",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

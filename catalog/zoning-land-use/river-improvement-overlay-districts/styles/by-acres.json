@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "River Improvement Overlay Districts (RIO) — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../river-improvement-overlay-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "river-improvement-overlay-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "river-improvement-overlay-districts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Acres"
+            ],
+            22.3015584
+          ],
+          "#DCFCE7",
+          71.8679,
+          "#86EFAC",
+          319.4407,
+          "#22C55E",
+          703.4474,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "river-improvement-overlay-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "river-improvement-overlay-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

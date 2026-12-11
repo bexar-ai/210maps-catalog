@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "SAFD Areas of Responsibility — By Planningzones",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../safd-areas-of-responsibility.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "safd-areas-of-responsibility-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "safd-areas-of-responsibility",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "PlanningZones"
+            ]
+          ],
+          "1",
+          "#2C5282",
+          "2",
+          "#D97706",
+          "6",
+          "#2F6F4E",
+          "7",
+          "#B84A27",
+          "8",
+          "#7C3AED",
+          "3",
+          "#0D9488",
+          "4",
+          "#DC2626",
+          "5",
+          "#CA8A04",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "safd-areas-of-responsibility-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "safd-areas-of-responsibility",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

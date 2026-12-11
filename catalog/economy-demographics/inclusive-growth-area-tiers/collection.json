@@ -1,0 +1,220 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "inclusive-growth-area-tiers",
+  "title": "Inclusive Growth Area Tiers",
+  "description": "Tier I: Zip code tabulation areas within the IGA that exhibit 20% or greater percentage of population in poverty, all census tracts established as Opportunity Zones by the Investment in Opportunity Act, Brooks City-Base, Port San Antonio and each of the City’s designated Regional Centers. Tiers II and III: Zip code tabulation areas within the IGA that exhibit 30% or greater percentage of population in poverty This Data layer is clipped to the CoSA. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/72cdacebb7ea47c3aa45cd7fdcba4a20_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/inclusive-growth-area-tiers/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "ACS 2016 Poverty",
+    "Bexar County",
+    "IGA",
+    "Inclusive Growth Area",
+    "San Antonio",
+    "Tier I",
+    "Tier II",
+    "Tier III",
+    "Zip Code Tabulation Area",
+    "economy-demographics"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/72cdacebb7ea47c3aa45cd7fdcba4a20_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.663418,
+          29.21548,
+          -98.317145,
+          29.664202
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:47Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Tier",
+      "type": "string",
+      "description": "Publisher field `Tier` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SqMi",
+      "type": "double",
+      "description": "Publisher field `SqMi` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 3,
+  "assets": {
+    "data": {
+      "href": "./inclusive-growth-area-tiers.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Inclusive Growth Area Tiers (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Inclusive Growth Area Tiers.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 152856,
+      "file:checksum": "12207cbc0ff34effaf5b694f03d31c93406086d0190a1b7aa6a3274d168a20f2ea38"
+    },
+    "visual": {
+      "href": "./inclusive-growth-area-tiers.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Inclusive Growth Area Tiers Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Inclusive Growth Area Tiers.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 141547,
+      "file:checksum": "122013a10eb5a1d6331fc07dcff655a3d3b908ffa9c746485516ecfc1f25cab32460"
+    },
+    "thumbnail": {
+      "href": "./inclusive-growth-area-tiers.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Inclusive Growth Area Tiers Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Inclusive Growth Area Tiers.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 41829,
+      "file:checksum": "122086bf2b5e34713cdcd4aefde288b808e3d75b148284ee00d4d1be7463ab617870"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Tier",
+      "description": "Data-driven MapLibre `match` style colored by `Tier`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1029,
+      "file:checksum": "12207b76690b5fe36bb1365650cc19118b7b23bf516b390c131753cb71178ae28184"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Inclusive Growth Area Tiers README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Inclusive Growth Area Tiers agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/72cdacebb7ea47c3aa45cd7fdcba4a20_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./inclusive-growth-area-tiers.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Inclusive Growth Area Tiers PMTiles",
+      "pmtiles:layers": [
+        "inclusive-growth-area-tiers"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/inclusive-growth-area-tiers/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 3,
+  "proj:code": "EPSG:2278"
+}

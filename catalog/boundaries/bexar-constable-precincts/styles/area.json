@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County Constable Precincts & Office Locations \u2014 By Precinct Area (Sq. Miles)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-constable-precincts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-constable-precincts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-constable-precincts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "area_sq_miles"
+            ],
+            133.84
+          ],
+          "#CCFBF1",
+          292.24,
+          "#5EEAD4",
+          353.395,
+          "#14B8A6",
+          375.0925,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-constable-precincts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-constable-precincts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

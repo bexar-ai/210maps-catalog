@@ -1,0 +1,212 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "military-airport-overlay-zone",
+  "title": "Military Airport Overlay Zone (MAOZ)",
+  "description": "This is a graphical polygon dataset depicting MAOZ 1 and 2, Unified Development Code, page 157, section 335-334For additional informationon this program, please contact CoSA Development Services Department at 207-1111. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/36291d24c5064132ad8d9a0dbe99d3cc_5) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/military-airport-overlay-zone/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "MAOZ",
+    "Military",
+    "Military Airport Overlay Zone",
+    "San Antonio",
+    "Zoning",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/36291d24c5064132ad8d9a0dbe99d3cc_5"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.60562,
+          29.328592,
+          -98.556627,
+          29.439882
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:17Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "UDCOverlay",
+      "type": "string",
+      "description": "Publisher field `UDCOverlay` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 6,
+  "assets": {
+    "data": {
+      "href": "./military-airport-overlay-zone.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Military Airport Overlay Zone (MAOZ) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Military Airport Overlay Zone (MAOZ).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5814,
+      "file:checksum": "1220b14159b1f939de8210df0eb5d35ea17be431348912a4280e37d9243518ff43c7"
+    },
+    "visual": {
+      "href": "./military-airport-overlay-zone.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Military Airport Overlay Zone (MAOZ) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Military Airport Overlay Zone (MAOZ).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 7167,
+      "file:checksum": "1220ece66e08f6eeed579be5f0c372fdac21a85b2f50494e1b3a31a4aa99e4237f07"
+    },
+    "thumbnail": {
+      "href": "./military-airport-overlay-zone.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Military Airport Overlay Zone (MAOZ) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Military Airport Overlay Zone (MAOZ).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 35165,
+      "file:checksum": "12201b98502edf84c5285fc1e5cee9a48292af759ecfea64be49b6041f4ccdd2e7b9"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Udcoverlay",
+      "description": "Data-driven MapLibre `match` style colored by `UDCOverlay`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1057,
+      "file:checksum": "1220c0c3d4d7cf9042cbe1a6921f9e23c7fc1b7c716d9260e9352f81a00dea75adac"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Military Airport Overlay Zone (MAOZ) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Military Airport Overlay Zone (MAOZ) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/36291d24c5064132ad8d9a0dbe99d3cc_5",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./military-airport-overlay-zone.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Military Airport Overlay Zone (MAOZ) PMTiles",
+      "pmtiles:layers": [
+        "military-airport-overlay-zone"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/military-airport-overlay-zone/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 6,
+  "proj:code": "EPSG:2278"
+}

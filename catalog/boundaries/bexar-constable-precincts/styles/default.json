@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Bexar County Constable Precincts & Office Locations \u2014 By Constable Precinct",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-constable-precincts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-constable-precincts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-constable-precincts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Precinct"
+            ]
+          ],
+          "Precinct 4",
+          "#5B4B8A",
+          "Precinct 1",
+          "#B84A27",
+          "Precinct 3",
+          "#D97706",
+          "Precinct 2",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-constable-precincts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-constable-precincts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

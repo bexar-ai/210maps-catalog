@@ -1,0 +1,161 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "public-health",
+  "title": "Public Health",
+  "description": "San Antonio Metropolitan Health District and Bexar County COVID-19 surveillance, lab testing, vaccinations, mortality archives, and public health timelines. Browse collections in the [210maps data browser](https://210maps.com/#/public-health/catalog.json) or read [AGENTS.md](AGENTS.md) for DuckDB query conventions.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Public Health README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Public Health agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/catalog.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./cdc-places-bexar/collection.json",
+      "type": "application/json",
+      "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025)"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-age-groups-tracker/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Cases and Deaths by Age Group"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-cases-by-zip-code/collection.json",
+      "type": "application/json",
+      "title": "Bexar County COVID-19 Cases by ZIP Code"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-daily-surveillance/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Daily Surveillance Data"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-deaths-by-zip-code/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Deaths by ZIP Code"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-deaths-by-zip-code-under-5/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5)"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-event-dates/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Event Timeline"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-event-dates-public/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Public Event Timeline"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-race-ethnicity-tracker/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Cases and Deaths by Race and Ethnicity"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-vaccinations-by-zip-code/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Vaccinations by ZIP Code"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-vaccinations-county-stats/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 County Vaccination Statistics"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-vaccinations-county-stats-share/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 County Vaccination Time Series"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-vaccinations-county-summary/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 County Vaccination Summary"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-vaccinations-weekly-totals/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Weekly Vaccination Totals"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-weekly-data/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Weekly Summary Data"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-weekly-lab-testing/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Weekly Lab Testing Data"
+    },
+    {
+      "rel": "child",
+      "href": "./covid-19-weekly-surveillance/collection.json",
+      "type": "application/json",
+      "title": "COVID-19 Weekly Surveillance Data"
+    }
+  ],
+  "updated": "2026-12-06T23:52:39Z"
+}

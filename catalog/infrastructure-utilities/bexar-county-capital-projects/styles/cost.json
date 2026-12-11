@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) \u2014 By Construction Cost ($)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-county-capital-projects.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-county-capital-projects-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-county-capital-projects",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Construction_Cost"
+            ],
+            111678.38
+          ],
+          "#FDE68A",
+          1305840.735,
+          "#F59E0B",
+          5600000.0,
+          "#D97706",
+          9808661.0,
+          "#B84A27"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

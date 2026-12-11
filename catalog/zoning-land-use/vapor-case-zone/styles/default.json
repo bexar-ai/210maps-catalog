@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "Vapor Intrusion Case Zones — By Zone",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../vapor-case-zone.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "vapor-case-zone-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "vapor-case-zone",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Zone"
+            ]
+          ],
+          "Zone 1",
+          "#1B5E63",
+          "Zone 2",
+          "#C8643B",
+          "Zone 3",
+          "#2F6F4E",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "vapor-case-zone-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "vapor-case-zone",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

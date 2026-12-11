@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Neighborhood Improvement Bond Areas — By Bondarea",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-improvement-bond-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-improvement-bond-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-improvement-bond-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "BondArea"
+            ],
+            20.265
+          ],
+          "#CCFBF1",
+          41.0613,
+          "#5EEAD4",
+          175.849,
+          "#14B8A6",
+          350.842,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-improvement-bond-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-improvement-bond-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

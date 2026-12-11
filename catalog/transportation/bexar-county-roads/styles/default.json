@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Bexar County Unincorporated Roads \u2014 By Public Works Service Center",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-county-roads.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-county-roads-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-county-roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SRVC_CNTR_"
+            ]
+          ],
+          "Cagnon Service Center",
+          "#2F6F4E",
+          "Judson Service Center",
+          "#B84A27",
+          "Southton Service Center",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

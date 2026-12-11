@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County 2024 Presidential Election Results by Precinct \u2014 By Voter Turnout (%)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-elections-2024.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-elections-2024-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-elections-2024",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Turnout_Pct"
+            ],
+            0.0
+          ],
+          "#CCFBF1",
+          54.765,
+          "#5EEAD4",
+          65.6,
+          "#14B8A6",
+          73.975,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-elections-2024-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-elections-2024",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

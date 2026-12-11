@@ -1,0 +1,291 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "manholes",
+  "title": "Stormwater Manholes",
+  "description": "Manholes. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas 14 rainfall zones, detention, and Low Impact Development (LID) areas. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/74b1198f01734d9a946300774db87740_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/manholes/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Manholes",
+    "San Antonio",
+    "Storm Water",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/74b1198f01734d9a946300774db87740_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.811714,
+          29.21078,
+          -98.221578,
+          29.735087
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:19Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "MH_CartID",
+      "type": "string",
+      "description": "Publisher field `MH_CartID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CoverSize",
+      "type": "string",
+      "description": "Coded values (29): `0`=0, `16.5`=16.5, `18`=18, `18.125`=18.125, `18.5`=18.5, `19`=19 (+23 more in AGENTS.md)."
+    },
+    {
+      "name": "LocationType",
+      "type": "string",
+      "description": "Coded values (3): `Main Access`=Main Access, `Inlet Access`=Inlet Access, `Node`=Node."
+    },
+    {
+      "name": "InvertElevation",
+      "type": "double",
+      "description": "Publisher field `InvertElevation` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "RimToInvert",
+      "type": "double",
+      "description": "Publisher field `RimToInvert` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "RiserHeight",
+      "type": "double",
+      "description": "Publisher field `RiserHeight` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "RiserMaterial",
+      "type": "string",
+      "description": "Coded values (4): `Brick`=Brick, `Poured`=Poured, `Precast`=Precast, `Unknown`=Unknown."
+    },
+    {
+      "name": "JunctionBoxSize",
+      "type": "string",
+      "description": "Publisher field `JunctionBoxSize` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CoverType",
+      "type": "string",
+      "description": "Coded values (4): `Bolted`=Bolted, `Gasketed`=Gasketed, `Solid`=Solid, `Vented`=Vented."
+    },
+    {
+      "name": "SurfaceType",
+      "type": "string",
+      "description": "Coded values (6): `Asphalt`=Asphalt, `Concrete Collar`=Concrete Collar, `Gravel`=Gravel, `Concrete_Pavement`=Concrete_Pavement, `Dirt_Grass`=Dirt_Grass, `Brick`=Brick."
+    },
+    {
+      "name": "MSAG_Name",
+      "type": "string",
+      "description": "Publisher field `MSAG_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "YearConstructed",
+      "type": "string",
+      "description": "Publisher field `YearConstructed` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectName",
+      "type": "string",
+      "description": "Publisher field `ProjectName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Jurisdiction\nJurisdiction (ArcGIS field `Jurisdiction`). Coded values (54): `Alamo Heights`=Alamo Heights, `Atascosa County`=Atascosa County, `Balcones Heights`=Balcones Heights, `Bandera County`=Bandera County, `Bexar County`=Bexar County, `Boerne`=Boerne (+48 more in AGENTS.md)."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Valid numeric range: 0 to 10."
+    },
+    {
+      "name": "MaintenanceResponsibility",
+      "type": "string",
+      "description": "Publisher field `MaintenanceResponsibility` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 33102,
+  "assets": {
+    "data": {
+      "href": "./manholes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Stormwater Manholes (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Stormwater Manholes.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1683384,
+      "file:checksum": "1220dfd956e5b8fe1b6454104db8eca0abe367cbe0fa5becbadb371fae1f86fc6540"
+    },
+    "visual": {
+      "href": "./manholes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Manholes Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Stormwater Manholes.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2494283,
+      "file:checksum": "1220ff5796472619919af26c97790c797ed546a939c3f379a38bb6e38660baf20fa3"
+    },
+    "thumbnail": {
+      "href": "./manholes.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Stormwater Manholes Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Stormwater Manholes.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 81134,
+      "file:checksum": "1220e2ecfce022cda46ee0077520ad95d9fb5f8973029e47d29c9faf0580e6946d49"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Locationtype",
+      "description": "Data-driven MapLibre `match` style colored by `LocationType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1003,
+      "file:checksum": "12203d85d56f74bdc8efb01cd7d0e90ea316d8763f5f6f41727fb51b1d6b108df26b"
+    },
+    "style-by-invertelevation": {
+      "href": "./styles/by-invertelevation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Invertelevation",
+      "description": "Graduated MapLibre `step` style on `InvertElevation` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 930,
+      "file:checksum": "1220dee81c88b7a916fffad2926dc3a9ba2ea8d66915cc20f8ccc72d208bbd9dfcc5"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Stormwater Manholes README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Stormwater Manholes agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/74b1198f01734d9a946300774db87740_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./manholes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Manholes PMTiles",
+      "pmtiles:layers": [
+        "manholes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/manholes/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 33102,
+  "proj:code": "EPSG:2278"
+}

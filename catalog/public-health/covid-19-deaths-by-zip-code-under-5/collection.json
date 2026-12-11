@@ -1,0 +1,226 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "covid-19-deaths-by-zip-code-under-5",
+  "title": "COVID-19 Deaths by ZIP Code (Counts Under 5)",
+  "description": "BexarCountyZipCodes_EnrichClip. Historical pandemic archive published by the San Antonio Metropolitan Health District (SAMHD) and Bexar County via the CoSA COVID-19 Data Hub. Mirrored from [City of San Antonio Open Data](https://cosacovid-cosagis.hub.arcgis.com/datasets/3df23beb833b49ea84dbc25ab7b3496f_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/covid-19-deaths-by-zip-code-under-5/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "COVID-19",
+    "CoSA",
+    "EOC",
+    "PSGIS",
+    "SAMHD",
+    "San Antonio",
+    "bexar county",
+    "public-health",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "COVID-19",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cosacovid-cosagis.hub.arcgis.com/datasets/3df23beb833b49ea84dbc25ab7b3496f_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805678,
+          29.218624,
+          -98.11695,
+          29.738962
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:17Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ZIP_CODE",
+      "type": "string",
+      "description": "5-digit zip code as text."
+    },
+    {
+      "name": "SQMI",
+      "type": "double",
+      "description": "Publisher field `SQMI` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "TotPop2021",
+      "type": "integer",
+      "description": "2021 Total Population (ArcGIS field `TotPop2021`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 12,
+  "assets": {
+    "data": {
+      "href": "./covid-19-deaths-by-zip-code-under-5.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for COVID-19 Deaths by ZIP Code (Counts Under 5).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 35849,
+      "file:checksum": "12206e35865a1ce388602a546c8b748cdbfd6d3f94940df102ab5e2f2a2e1aaf6aa9"
+    },
+    "visual": {
+      "href": "./covid-19-deaths-by-zip-code-under-5.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of COVID-19 Deaths by ZIP Code (Counts Under 5).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 75410,
+      "file:checksum": "1220fc81d3a81e91f107467b809b8aeb8d39c01d22981bbc0ab2e1b5ac83d42463e5"
+    },
+    "thumbnail": {
+      "href": "./covid-19-deaths-by-zip-code-under-5.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for COVID-19 Deaths by ZIP Code (Counts Under 5).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 32050,
+      "file:checksum": "1220b1a948f1ff07cf1558dacf08aa5384dc735db7c815047f9fed0b02a270bc5cf1"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Zip Code",
+      "description": "Data-driven MapLibre `match` style colored by `ZIP_CODE`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1448,
+      "file:checksum": "1220d594941c94fc3600cefcd3c62618063725af8bda465c276706d187c1eb0f40ba"
+    },
+    "style-by-sqmi": {
+      "href": "./styles/by-sqmi.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sqmi",
+      "description": "Graduated MapLibre `step` style on `SQMI` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1094,
+      "file:checksum": "1220abcefbf0dc246f147e2985f723d265970d600f9851b0301e0aa0dd1e7caf8cef"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cosacovid-cosagis.hub.arcgis.com/datasets/3df23beb833b49ea84dbc25ab7b3496f_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./covid-19-deaths-by-zip-code-under-5.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5) PMTiles",
+      "pmtiles:layers": [
+        "covid-19-deaths-by-zip-code-under-5"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/covid-19-deaths-by-zip-code-under-5/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 12,
+  "proj:code": "EPSG:2278"
+}

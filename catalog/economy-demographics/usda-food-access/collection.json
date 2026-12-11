@@ -1,0 +1,453 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "usda-food-access",
+  "title": "USDA Food Access Research Atlas (Bexar County Census Tracts)",
+  "description": "USDA Economic Research Service (ERS) Food Access Research Atlas — 2025 SNAP-Authorized Retailer Access Map (SRAM) spatially joined to all 375 Bexar County 2020 U.S. Census Tracts (100% tract match). Provides both driving-distance (`DD_SRAM_*`) and straight-line (`SD_SRAM_*`) low-income/low-access food desert indicators, vehicle access (`TractHUNV`), SNAP households (`TractSNAP`), poverty rates, and median family income. Mirrored in cloud-native GeoParquet 1.1 and PMTiles. Explore on the [210maps data browser](https://210maps.com/#/economy-demographics/usda-food-access/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "ERS",
+    "SNAP",
+    "San Antonio",
+    "USDA",
+    "census tracts",
+    "demographics",
+    "economy-demographics",
+    "equity",
+    "food access",
+    "food desert",
+    "poverty"
+  ],
+  "providers": [
+    {
+      "name": "USDA Economic Research Service (ERS)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.ers.usda.gov/data-products/food-access-research-atlas/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.80656,
+          29.11444,
+          -98.11691,
+          29.760718
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-01T00:00:00Z",
+          "2025-12-31T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:09Z",
+  "table:columns": [
+    {
+      "name": "GEOID",
+      "type": "string",
+      "description": "11-digit 2020 U.S. Census Tract FIPS GEOID (Bexar County prefix `48029`)."
+    },
+    {
+      "name": "tract_name",
+      "type": "string",
+      "description": "Census Tract name from Bexar County Census Tracts boundary layer."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon/MultiPolygon) in WGS 84 (`EPSG:4326`)."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "State: State name"
+    },
+    {
+      "name": "County24",
+      "type": "string",
+      "description": "County 2024: County name in 2024"
+    },
+    {
+      "name": "Urban",
+      "type": "integer",
+      "description": "Urban tract: Flag for urban tract"
+    },
+    {
+      "name": "POP2020",
+      "type": "integer",
+      "description": "Population, tract total: Population count from 2020 census"
+    },
+    {
+      "name": "OHU2020",
+      "type": "integer",
+      "description": "Housing units, total: Occupied housing unit count from 2020 census"
+    },
+    {
+      "name": "GroupQuartersFlag",
+      "type": "double",
+      "description": "Group quarters, tract with high share: Flag for tract where >=67%"
+    },
+    {
+      "name": "PCTGQTRS",
+      "type": "double",
+      "description": "Group quarters, tract population residing in, share: Percent of tract population residing in group quarters"
+    },
+    {
+      "name": "LowIncomeTracts",
+      "type": "integer",
+      "description": "Low income tract: Flag for low income tract"
+    },
+    {
+      "name": "PovertyRate",
+      "type": "double",
+      "description": "Tract poverty rate: Share of the tract population living with income at or below the Federal poverty thresholds for family size"
+    },
+    {
+      "name": "MedianFamilyIncome",
+      "type": "double",
+      "description": "Tract median family income: Tract median family income"
+    },
+    {
+      "name": "TractLOWI",
+      "type": "double",
+      "description": "Tract low-income population, number: Total count of low-income population in tract"
+    },
+    {
+      "name": "TractKids",
+      "type": "integer",
+      "description": "Tract children age 0-17, number: Total count of children age 0-17 in tract"
+    },
+    {
+      "name": "TractSeniors",
+      "type": "integer",
+      "description": "Tract seniors age 65+, number: Total count of seniors age 65+ in tract"
+    },
+    {
+      "name": "TractHUNV",
+      "type": "double",
+      "description": "Tract housing units without a vehicle, number: Total count of housing units without a vehicle in tract"
+    },
+    {
+      "name": "TractSNAP",
+      "type": "double",
+      "description": "Tract housing units receiving SNAP benefits, number: Total count of housing units receiving SNAP benefits in tract"
+    },
+    {
+      "name": "TractVeteran",
+      "type": "double",
+      "description": "Tract Veteran population, number: Total count of Veteran population in tract"
+    },
+    {
+      "name": "DD_SRAM_LILATracts_1And10",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low income and low access tract measured at 1 mile for urban areas and 10 miles for rural areas: Flag for low-income and low access when considering low accessibilty at 1 and 10 miles, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LILATracts_halfAnd10",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low income and low access tract measured at 1/2 mile for urban areas and 10 miles for rural areas: Flag for low-income and low access when considering low accessibilty at 1/2 and 10 miles, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LILATracts_1And20",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low income and low access tract measured at 1 mile for urban areas and 20 miles for rural areas: Flag for low-income and low access when considering low accessibilty at 1 and 20 miles, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LILATracts_Vehicle",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low income and low access tract using vehicle access or low income and low access tract measured at 20 miles: Flag for low-income and low access when considering vehicle access or at 20 miles, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_HUNVFlag",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Vehicle access, tract with low vehicle access: Flag for tract where >= 100 of households do not have a vehicle, and beyond 1/2 mile from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LA1and10",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access tract at 1 mile for urban areas and 10 miles for rural areas: Flag for low access tract at 1 mile for urban areas or 10 miles for rural areas, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LAhalfand10",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access tract at 1/2 mile for urban areas and 10 miles for rural areas: Flag for low access tract at 1/2 mile for urban areas or 10 miles for rural areas, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LA1and20",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access tract at 1 mile for urban areas and 20 miles for rural areas: Flag for low access tract at 1 mile for urban areas or 20 miles for rural areas, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LAPOP1_10",
+      "type": "integer",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, population at 1 mile for urban areas and 10 miles for rural areas, number: Population count beyond 1 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LAPOP05_10",
+      "type": "integer",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, population at 1/2 mile for urban areas and 10 miles for rural areas, number: Population count beyond 1/2 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LAPOP1_20",
+      "type": "integer",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, population at 1 mile for urban areas and 20 miles for rural areas, number: Population count beyond 1 mile for urban areas or 20 miles for rural areas from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LALOWI1_10",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, low-income population at 1 mile for urban areas and 10 miles for rural areas, number: Low income population count beyond 1 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_LALOWI05_10",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, low-income population at 1/2 mile for urban areas and 10 miles for rural areas, number: Low income population count beyond 1/2 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_lahunv1",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Vehicle access, housing units without and low access at 1 mile, number: Housing units without vehicle count beyond 1 mile from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_lahunvhalf",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Vehicle access, housing units without and low access at 1/2 mile, number: Housing units without vehicle count beyond 1/2 mile from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_lasnap1",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, housing units receiving SNAP benefits at 1 mile, number: Housing units receiving SNAP benefits count beyond 1 mile from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_lasnaphalf",
+      "type": "double",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, housing units receiving SNAP benefits at 1/2 mile, number: Housing units receiving SNAP benefits count beyond 1/2 mile from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_lakids1",
+      "type": "integer",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, children age 0-17 at 1 mile, number: Kids population count beyond 1 mile from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "DD_SRAM_laseniors1",
+      "type": "integer",
+      "description": "Driving Distance, SNAP-authorized Retailer Access Map, Low access, seniors age 65+ at 1 mile, number: Seniors population count beyond 1 mile from SNAP-authorized foodstore, calculated using driving (network-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LILATracts_1And10",
+      "type": "double",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low income and low access tract measured at 1 mile for urban areas and 10 miles for rural areas: Flag for low-income and low access when considering low accessibilty at 1 and 10 miles, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LILATracts_halfAnd10",
+      "type": "double",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low income and low access tract measured at 1/2 mile for urban areas and 10 miles for rural areas: Flag for low-income and low access when considering low accessibilty at 1/2 and 10 miles, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LILATracts_Vehicle",
+      "type": "double",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low income and low access tract using vehicle access or low income and low access tract measured at 20 miles: Flag for low-income and low access when considering vehicle access or at 20 miles, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LA1and10",
+      "type": "double",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low access tract at 1 mile for urban areas and 10 miles for rural areas: Flag for low access tract at 1 mile for urban areas or 10 miles for rural areas, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LAhalfand10",
+      "type": "double",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low access tract at 1/2 mile for urban areas and 10 miles for rural areas: Flag for low access tract at 1/2 mile for urban areas or 10 miles for rural areas, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LAPOP1_10",
+      "type": "integer",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low access, population at 1 mile for urban areas and 10 miles for rural areas, number: Population count beyond 1 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LAPOP05_10",
+      "type": "integer",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low access, population at 1/2 mile for urban areas and 10 miles for rural areas, number: Population count beyond 1/2 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LALOWI1_10",
+      "type": "double",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low access, low-income population at 1 mile for urban areas and 10 miles for rural areas, number: Low income population count beyond 1 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "SD_SRAM_LALOWI05_10",
+      "type": "double",
+      "description": "Straight-line Distance, SNAP-authorized Retailer Access Map, Low access, low-income population at 1/2 mile for urban areas and 10 miles for rural areas, number: Low income population count beyond 1/2 mile for urban areas or 10 miles for rural areas from SNAP-authorized foodstore, calculated using straight-line (Euclidean-based) distance"
+    },
+    {
+      "name": "food_access_category",
+      "type": "string",
+      "description": "Derived tract classification combining USDA 2025 low-income status and driving-distance food access thresholds."
+    },
+    {
+      "name": "dd_lapop1_10_pct",
+      "type": "double",
+      "description": "Derived percentage of tract 2020 population living beyond 1 mile (urban) or 10 miles (rural) driving distance from a SNAP-authorized food retailer."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 375,
+  "assets": {
+    "data": {
+      "href": "./usda-food-access.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "USDA Food Access Research Atlas (Bexar County Census Tracts) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column (ZSTD, ROW_GROUP_SIZE=8192) in EPSG:4326 for USDA Food Access Research Atlas (Bexar County Census Tracts).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 663955,
+      "file:checksum": "12206cb18851d80cfd14b21d6c43eb1f0c14c52b90dd9e4f170ae99b21425f426ed5"
+    },
+    "visual": {
+      "href": "./usda-food-access.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USDA Food Access Research Atlas (Bexar County Census Tracts) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of USDA Food Access Research Atlas (Bexar County Census Tracts).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1968744,
+      "file:checksum": "12203eccc8393633e93e1c7a44d312cd4bc310d65a419be17b2c51a115bb0191f1fc"
+    },
+    "thumbnail": {
+      "href": "./usda-food-access.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USDA Food Access Research Atlas (Bexar County Census Tracts) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for USDA Food Access Research Atlas (Bexar County Census Tracts).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 67234,
+      "file:checksum": "122049750b96122974bac347349ea988a6e0c7b5b282ad52e551b32f45d30875c988"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Food Access Category (Driving Distance)",
+      "description": "Categorical MapLibre `match` style showing USDA 2025 low-income & low-access (food desert) classification (`food_access_category`).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1244,
+      "file:checksum": "1220a931ed20bc2144835c88f7282eda9de244dff6e4705364e78aca75db4cf9a946"
+    },
+    "style-poverty-rate": {
+      "href": "./styles/poverty-rate.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Tract Poverty Rate (%)",
+      "description": "Graduated MapLibre `step` style colored by Census tract poverty rate (`PovertyRate`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1026,
+      "file:checksum": "12204b0f623eee62f078fab61c816f7e437b9183010ea3750af9fc2facd24bfdfbc0"
+    },
+    "style-median-family-income": {
+      "href": "./styles/median-family-income.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Median Family Income ($)",
+      "description": "Graduated MapLibre `step` style colored by tract median family income (`MedianFamilyIncome`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1052,
+      "file:checksum": "12208dd5174bd13f143492aba73ea0acb7e4e39c11fd354bb263e9005ac4992f7672"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USDA Food Access Research Atlas (Bexar County Census Tracts) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USDA Food Access Research Atlas (Bexar County Census Tracts) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ers.usda.gov/data-products/food-access-research-atlas/download-the-data",
+      "type": "text/html",
+      "title": "USDA ERS Food Access Research Atlas Data Download"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./usda-food-access.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USDA Food Access Research Atlas (Bexar County Census Tracts) PMTiles",
+      "pmtiles:layers": [
+        "usda-food-access"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/usda-food-access/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 375,
+  "proj:code": "EPSG:4326"
+}

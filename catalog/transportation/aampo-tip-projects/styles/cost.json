@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "AAMPO Transportation Improvement Program (TIP 2027\u20132030) & MTP Projects \u2014 By Total Project Cost ($)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-tip-projects.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-tip-projects-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "aampo-tip-projects",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "TOTAL_PROJECT"
+            ],
+            0.0
+          ],
+          "#FDE68A",
+          2909600.0,
+          "#F59E0B",
+          12855000.0,
+          "#D97706",
+          56870000.0,
+          "#B84A27"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "jbsa-military-compatibility",
+  "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones",
+  "description": "Unified, source-tagged polygon catalog of Joint Base San Antonio (JBSA) installation boundaries and military compatibility regulatory zones across Bexar and Kendall counties. Integrates 13 live public GIS layers covering JBSA-Lackland, JBSA-Randolph, JBSA-Fort Sam Houston, JBSA-Camp Bullis, and Martindale Army Airfield: military base footprints, CoSA Military Lighting Overlay Districts (MLOD), Military Airport Overlay Zones (MAOZ), 5-mile Military Protection Areas (MPA), Airport Hazard Overlay District (AHOD), Bexar County Military Lighting Regions (MLR 1–3 / COMPA), Kendall County's 5-mile Camp Bullis Dark-Sky Buffer, and JBSA-Randolph AICUZ Accident Potential Zones (APZs) and Clear Zones. Mirrored from [Bexar County GIS / City of San Antonio / City of Universal City / Kendall County GIS](https://gis-bexar.opendata.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/jbsa-military-compatibility/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "jbsa",
+    "military",
+    "dark sky",
+    "aicuz",
+    "mlod",
+    "maoz",
+    "camp bullis",
+    "lackland",
+    "randolph",
+    "fort sam houston",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County GIS / City of San Antonio / City of Universal City / Kendall County GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/1713/Public-Works"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.773183,
+          29.23207,
+          -98.122903,
+          29.828169
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:16Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 53,
+  "table:row_count": 53,
+  "table:columns": [
+    {
+      "name": "zone_name",
+      "type": "string",
+      "description": "Descriptive name of the military installation footprint or compatibility overlay zone."
+    },
+    {
+      "name": "zone_code",
+      "type": "string",
+      "description": "Regulatory overlay or buffer code (e.g., `MAOZ-1`, `ETJMPA-1`, `MLR 1`, `APZ-1`, `CZ-1`, `DARKSKY-5MI`)."
+    },
+    {
+      "name": "zone_category",
+      "type": "string",
+      "description": "Standardized compatibility zone classification across all 13 authoritative public sources."
+    },
+    {
+      "name": "installation",
+      "type": "string",
+      "description": "Associated Joint Base San Antonio (JBSA) installation or regional airfield."
+    },
+    {
+      "name": "buffer_miles",
+      "type": "string",
+      "description": "Published buffer distance band in miles where specified (e.g., `0-3`, `3-5`, `0-5 mi`)."
+    },
+    {
+      "name": "ordinance_status",
+      "type": "string",
+      "description": "Adoption status or municipal ordinance reference when published upstream."
+    },
+    {
+      "name": "source_agency",
+      "type": "string",
+      "description": "Publishing public agency (Bexar County GIS, Bexar County Public Works, City of San Antonio, City of Universal City, or Kendall County GIS)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Upstream ArcGIS service and layer name."
+    },
+    {
+      "name": "source_url",
+      "type": "string",
+      "description": "Live ArcGIS REST endpoint URL for the upstream source layer."
+    },
+    {
+      "name": "area_sq_miles",
+      "type": "double",
+      "description": "Polygon area in square miles computed in `EPSG:2278` (Texas South Central feet)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./jbsa-military-compatibility.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 324521,
+      "file:checksum": "12207ce54c0da13bf8883f71307c2ba7d1e94f02507960d83f710810a9f4e8109f01"
+    },
+    "visual": {
+      "href": "./jbsa-military-compatibility.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 530033,
+      "file:checksum": "122075d7f3817e8ba65b78bd82e9c057a50b2f6414bb2da59d00550e9ca2a45edef3"
+    },
+    "thumbnail": {
+      "href": "./jbsa-military-compatibility.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 41469,
+      "file:checksum": "122057b64a84b8fecbcac48cb11c184e68a870dabd219362868d5e161eb78adb7cca"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Compatibility Zone Category",
+      "description": "Data-verified MapLibre GL v8 style (By Compatibility Zone Category) for Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1558,
+      "file:checksum": "12208a26e532d6e01366ba0cfe0e386d86243a23fd823f3373c483c8521a6070f526"
+    },
+    "style-installation": {
+      "href": "./styles/installation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By JBSA Installation",
+      "description": "Data-verified MapLibre GL v8 style (By JBSA Installation) for Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1427,
+      "file:checksum": "1220100facc1de86ea3a22f97ced96f5e0150ef614e1270ac9979602a5fbaaf8bbfb"
+    },
+    "style-source-agency": {
+      "href": "./styles/source-agency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Publishing Agency",
+      "description": "Data-verified MapLibre GL v8 style (By Publishing Agency) for Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1252,
+      "file:checksum": "122011872209742ef9572166e2ef13c06a7e7bf8057c25a48aa4a64029dd19860dd7"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Bexar County GIS / City of San Antonio / City of Universal City / Kendall County GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County, City of San Antonio, Universal City & Kendall County Public GIS Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./jbsa-military-compatibility.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones PMTiles",
+      "pmtiles:layers": [
+        "jbsa-military-compatibility"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/jbsa-military-compatibility/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

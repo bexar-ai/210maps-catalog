@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "USDA Food Access Research Atlas (Bexar County Census Tracts) — By Food Access Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usda-food-access.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usda-food-access-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usda-food-access",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "food_access_category"
+            ]
+          ],
+          "Low-Access Only (1 & 10 mi)",
+          "#2B6CB0",
+          "Not Low-Income / Not Low-Access",
+          "#2F6F4E",
+          "Low-Income & Low-Access (0.5 & 10 mi)",
+          "#D97706",
+          "Low-Income (Higher Access)",
+          "#EAB308",
+          "Low-Income & Low-Access (1 & 10 mi)",
+          "#9B2C2C",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "usda-food-access-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usda-food-access",
+      "paint": {
+        "line-color": "#334155",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

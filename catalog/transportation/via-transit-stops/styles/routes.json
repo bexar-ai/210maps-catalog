@@ -1,0 +1,71 @@
+{
+  "version": 8,
+  "name": "VIA Metropolitan Transit Stops \u2014 By Routes Served Count",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../via-transit-stops.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "via-transit-stops-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "via-transit-stops",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "route_count"
+            ]
+          ],
+          "1",
+          "#B84A27",
+          "2",
+          "#1B5E63",
+          "3",
+          "#D97706",
+          "4",
+          "#3D7A5A",
+          "0",
+          "#5B4B8A",
+          "5",
+          "#C43E5C",
+          "6",
+          "#2B6CB0",
+          "8",
+          "#8C5A2B",
+          "11",
+          "#0F766E",
+          "9",
+          "#7C3AED",
+          "7",
+          "#A16207",
+          "10",
+          "#475569",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

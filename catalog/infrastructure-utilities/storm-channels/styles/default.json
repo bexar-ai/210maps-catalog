@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Stormwater Channels — By Channeltype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../storm-channels.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "storm-channels-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "storm-channels",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ChannelType"
+            ]
+          ],
+          "Concrete",
+          "#2F6F4E",
+          "Earthen",
+          "#B84A27",
+          "Natural",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

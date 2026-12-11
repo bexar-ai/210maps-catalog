@@ -1,0 +1,235 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "tceq-remediation-lpst",
+  "title": "TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County)",
+  "description": "Unified Bexar County environmental remediation register combining 1,843 TCEQ Leaking Petroleum Storage Tank (LPST) cases (32 open without closure date) from `hedz-nn4q` and 2,373 TCEQ Remediation Division records (Voluntary Cleanup Program VCP, Industrial & Hazardous Waste Corrective Action IHWCA, Innocent Owner/Operator IOP, Municipal Setting Designations MSD, and LPST filings) from `bssc-pq4k` (4,216 total rows). Mirrored as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/tceq-remediation-lpst/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "TCEQ",
+    "LPST",
+    "remediation",
+    "VCP",
+    "IHWCA",
+    "MSD",
+    "brownfields",
+    "storage tanks",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "Texas Commission on Environmental Quality (TCEQ)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.tceq.texas.gov/remediation"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:54:44Z",
+  "table:columns": [
+    {
+      "name": "source_dataset",
+      "type": "string",
+      "description": "Originating TCEQ Open Data table (`lpst` from `hedz-nn4q`, or `remediation` from `bssc-pq4k`)."
+    },
+    {
+      "name": "program_area",
+      "type": "string",
+      "description": "TCEQ regulatory program code (`LPST`, `VCP`, `IHWCA`, `IOP`, `MSD`, `SUPERFUND`, etc.)."
+    },
+    {
+      "name": "site_id",
+      "type": "string",
+      "description": "LPST tracking ID (`lpst_id`) or TCEQ legal/site identifier (`lgl_ident_txt`)."
+    },
+    {
+      "name": "rn_number",
+      "type": "string",
+      "description": "TCEQ Central Registry Regulated Entity Number (`RN...`, populated for LPST records)."
+    },
+    {
+      "name": "pst_registration",
+      "type": "string",
+      "description": "Petroleum Storage Tank facility registration number (LPST records)."
+    },
+    {
+      "name": "site_name",
+      "type": "string",
+      "description": "Facility or regulated entity name."
+    },
+    {
+      "name": "site_address",
+      "type": "string",
+      "description": "Street delivery address reported to TCEQ."
+    },
+    {
+      "name": "site_location_desc",
+      "type": "string",
+      "description": "Additional physical location description where provided."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City name within Bexar County."
+    },
+    {
+      "name": "zip",
+      "type": "string",
+      "description": "5-digit ZIP code (populated for LPST records)."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "County name (`BEXAR`)."
+    },
+    {
+      "name": "event_date",
+      "type": "string",
+      "description": "Reported leak date (LPST) or communication received/sent date (Remediation), `YYYY-MM-DD`."
+    },
+    {
+      "name": "closure_or_doc_date",
+      "type": "string",
+      "description": "LPST regulatory closure date or remediation document date, `YYYY-MM-DD`."
+    },
+    {
+      "name": "case_status",
+      "type": "string",
+      "description": "Normalized status (`Open` or `Closed` for LPST; `Remediation Filing` for Remediation Division records)."
+    },
+    {
+      "name": "comm_direction",
+      "type": "string",
+      "description": "Correspondence direction (`INCOMING` / `OUTGOING`) for Remediation Division filings."
+    },
+    {
+      "name": "comm_type",
+      "type": "string",
+      "description": "Remediation filing/document category (e.g., `REQUEST FOR EXTENSION`, `AFFECTED PROPERTY ASSESSMENT REPORT`)."
+    },
+    {
+      "name": "tceq_region",
+      "type": "string",
+      "description": "TCEQ administrative region (`REGION 13 - SAN ANTONIO`)."
+    }
+  ],
+  "table:row_count": 4216,
+  "assets": {
+    "data": {
+      "href": "./tceq-remediation-lpst.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County) (Parquet)",
+      "description": "Sorted ZSTD-compressed Parquet table with 8,192-row groups for TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 128021,
+      "file:checksum": "122063f84b95c4d191464d544bc5d6a1d651a93be6780ca8c92b18791867a9a1f6b3"
+    },
+    "thumbnail": {
+      "href": "./tceq-remediation-lpst.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County) Preview",
+      "description": "3:2 Bexar County area-of-interest preview for TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 27601,
+      "file:checksum": "122077db33e087a4672a99342d93505a282de39f1ca2c3f8ce99aefab9ec16dbdb64"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.texas.gov/dataset/Leaking-Petroleum-Storage-Tank-LPST-Database/hedz-nn4q",
+      "type": "text/html",
+      "title": "Texas Open Data Portal — TCEQ LPST (hedz-nn4q) & Remediation Division (bssc-pq4k)"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.texas.gov/",
+      "type": "text/html",
+      "title": "Texas Open Data Portal / Texas Public Information Act"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/tceq-remediation-lpst/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

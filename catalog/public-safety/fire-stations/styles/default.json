@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "San Antonio Fire Stations — By Battalion",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fire-stations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fire-stations-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "fire-stations",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "BATTALION"
+            ]
+          ],
+          "1",
+          "#2F6F4E",
+          "2",
+          "#B84A27",
+          "5",
+          "#2B6CB0",
+          "6",
+          "#C05621",
+          "7",
+          "#6B46C1",
+          "8",
+          "#0F766E",
+          "3",
+          "#B91C1C",
+          "4",
+          "#A16207",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

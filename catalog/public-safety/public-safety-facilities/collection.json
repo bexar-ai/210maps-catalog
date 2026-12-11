@@ -1,0 +1,269 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "public-safety-facilities",
+  "title": "Public Safety Facilities",
+  "description": "This Dataset depicts the location of the San Antonio Fire Department stations and the San Antonio Police Department substations Public Safety Facilities. Published by the City of San Antonio Integrated Community Safety Office (ICSO) and public safety agencies covering community engagement events and public safety facilities. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/4812a92e242043ec8ce877d454f74f6f_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/public-safety-facilities/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Facilities",
+    "Public Safety",
+    "Records",
+    "SAFD",
+    "SAPD",
+    "San Antonio",
+    "San Antonio Fire Department",
+    "San Antonio Police Department",
+    "Stations",
+    "Training",
+    "Warehouse",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/4812a92e242043ec8ce877d454f74f6f_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.690018,
+          29.273894,
+          -98.361357,
+          29.649097
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:50Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ID",
+      "type": "integer",
+      "description": "Publisher field `ID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Publisher field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "Publisher field `City` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "Publisher field `State` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zip",
+      "type": "string",
+      "description": "Publisher field `Zip` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LAT",
+      "type": "double",
+      "description": "Publisher field `LAT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LON",
+      "type": "double",
+      "description": "Publisher field `LON` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "AgencyID",
+      "type": "integer",
+      "description": "Publisher field `AgencyID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "AgencyType",
+      "type": "string",
+      "description": "Publisher field `AgencyType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FacilityType",
+      "type": "string",
+      "description": "Publisher field `FacilityType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 108,
+  "assets": {
+    "data": {
+      "href": "./public-safety-facilities.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Public Safety Facilities (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Public Safety Facilities.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11307,
+      "file:checksum": "1220666f00bb7b681a6de70a2547ffd3420d083e09607add1225e153fdac89fc471c"
+    },
+    "visual": {
+      "href": "./public-safety-facilities.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Public Safety Facilities Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Public Safety Facilities.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 55263,
+      "file:checksum": "1220e6f8da2ce5178c19d4a255f92fc1217c7e453ffb496c0adc704ab88447fc5076"
+    },
+    "thumbnail": {
+      "href": "./public-safety-facilities.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Public Safety Facilities Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Public Safety Facilities.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 33228,
+      "file:checksum": "1220971a68b6ffcce3ac28b86e8a4975aed5b454d6e8b8f97e0aa0126bcd86ddb674"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By City",
+      "description": "Data-driven MapLibre `match` style colored by `City`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1056,
+      "file:checksum": "12202b643bb9cfc1b80ac07d96d9376fcf8e107cd272c31ccef9d44b167c6e331b0e"
+    },
+    "style-by-lat": {
+      "href": "./styles/by-lat.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Lat",
+      "description": "Graduated MapLibre `step` style on `LAT` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1048,
+      "file:checksum": "1220e694eec189df2f3b321d3108c9960e741a63b52295bae639ef3359ea17d9b730"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Public Safety Facilities README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Public Safety Facilities agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/4812a92e242043ec8ce877d454f74f6f_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./public-safety-facilities.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Public Safety Facilities PMTiles",
+      "pmtiles:layers": [
+        "public-safety-facilities"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/public-safety-facilities/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 108,
+  "proj:code": "EPSG:4326"
+}

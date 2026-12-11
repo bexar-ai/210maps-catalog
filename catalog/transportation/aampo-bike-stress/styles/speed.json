@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) \u2014 By Posted Speed Limit (MPH)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-bike-stress.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-bike-stress-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "aampo-bike-stress",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "POSTED_SPE"
+            ],
+            0.0
+          ],
+          "#DCFCE7",
+          30.0,
+          "#86EFAC",
+          35.0,
+          "#F59E0B",
+          45.0,
+          "#EA580C"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "park-boundaries",
+  "title": "City Park Boundaries",
+  "description": "Park Boundaries including City of San Antonio, Bexar County, State of Texas, San Antonio River Authority, and National Parks. All properties maintained by the City of San Antonio Parks and Recreation Department, Downtown Operations, and Golf Operations. Facilities maintained by Parks and Recreation including golf courses, traffic islands, and greenways. Published by the City of San Antonio Parks and Recreation Department covering municipal parks, greenway trails, trailheads, and shared-use school park (SPark) sites. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/29fd105cac45483f99058b1a5e2a07ac_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/park-boundaries/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Park Boundaries",
+    "Park Recreation  Historic Preservation",
+    "Parks",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/29fd105cac45483f99058b1a5e2a07ac_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813179,
+          29.243582,
+          -98.230709,
+          29.712989
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:57Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ParkID",
+      "type": "integer",
+      "description": "Park ID (ArcGIS field `ParkID`)."
+    },
+    {
+      "name": "ParkName",
+      "type": "string",
+      "description": "Park Name (ArcGIS field `ParkName`)."
+    },
+    {
+      "name": "AltParkName",
+      "type": "string",
+      "description": "Alt. Park Name (ArcGIS field `AltParkName`)."
+    },
+    {
+      "name": "StreetNumber",
+      "type": "double",
+      "description": "Street Number (ArcGIS field `StreetNumber`)."
+    },
+    {
+      "name": "StreetName",
+      "type": "string",
+      "description": "Street Name (ArcGIS field `StreetName`)."
+    },
+    {
+      "name": "ParkType",
+      "type": "string",
+      "description": "Park Type (ArcGIS field `ParkType`)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 337,
+  "assets": {
+    "data": {
+      "href": "./park-boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "City Park Boundaries (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for City Park Boundaries.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1264442,
+      "file:checksum": "122046442e5d75131c9d4350f244c87c6bef12c393707366a89f31fede5165897b77"
+    },
+    "visual": {
+      "href": "./park-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City Park Boundaries Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of City Park Boundaries.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 511673,
+      "file:checksum": "12202b41ffc9ff13a06e340b94fc51ad2ac14b2f791aaa811b58a3deb7afc4c1a212"
+    },
+    "thumbnail": {
+      "href": "./park-boundaries.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "City Park Boundaries Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for City Park Boundaries.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 49717,
+      "file:checksum": "1220af05768f920d81d3d3f93ef6e0e7d2f14a4fe547b1de8698b4021636ec571ef5"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Parktype",
+      "description": "Data-driven MapLibre `match` style colored by `ParkType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1342,
+      "file:checksum": "12203400166fbe86a31a0f2ef969b2bc5a775469e6509d859c44f9ea14fc979f0436"
+    },
+    "style-by-parkid": {
+      "href": "./styles/by-parkid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Parkid",
+      "description": "Graduated MapLibre `step` style on `ParkID` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 969,
+      "file:checksum": "12200ef9499434514a16ef806278b3cd69d1f09f9b5d81ff396acc18865e80e7097a"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "City Park Boundaries README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "City Park Boundaries agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/29fd105cac45483f99058b1a5e2a07ac_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./park-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City Park Boundaries PMTiles",
+      "pmtiles:layers": [
+        "park-boundaries"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/park-boundaries/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 337,
+  "proj:code": "EPSG:2278"
+}

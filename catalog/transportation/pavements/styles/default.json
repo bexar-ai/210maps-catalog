@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Pavement Condition Inventory — By Pavement Condition (PCI)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../pavements.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "pavements-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "pavements",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "PCI"
+            ],
+            0.0
+          ],
+          "#CCFBF1",
+          73.0,
+          "#5EEAD4",
+          87.0,
+          "#14B8A6"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

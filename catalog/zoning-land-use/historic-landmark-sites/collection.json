@@ -1,0 +1,323 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "historic-landmark-sites",
+  "title": "Historic Landmark Sites",
+  "description": "Landmarks are resources that have been officially recognized by the City of San Antonio for their outstanding historical, cultural, architectural, or archaeological significance. There are currently over 1,500 designated landmarks in the city. In the past, landmark designation identified Historic Exceptional (HE) and Historic Significant (HS) landmarks. 2010 amendments to the City's Unified Development Code (UDC) include the consolidation of the two landmark designations into one Historic Landmark (HL) designation. Those resources previously designated as historic landmarks prior to the UDC Amendments of June 24, 2010, will continue to bear the words \"historic, exceptional\" (HE) or \"historic, significant\" (HS) in their zoning designation. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/f34008c57d7a447aa5741849fbc454c9_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/historic-landmark-sites/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Historic Landmark",
+    "Park Recreation",
+    "Park Recreation  Historic Preservation",
+    "Parks",
+    "San Antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/f34008c57d7a447aa5741849fbc454c9_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.78941,
+          29.230569,
+          -98.18599,
+          29.666379
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:25Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "LandMarkId",
+      "type": "string",
+      "description": "Publisher field `LandMarkId` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CommonName",
+      "type": "string",
+      "description": "Publisher field `CommonName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "StreetNumber",
+      "type": "string",
+      "description": "Publisher field `StreetNumber` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "StreetName",
+      "type": "string",
+      "description": "Publisher field `StreetName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Designation",
+      "type": "string",
+      "description": "Publisher field `Designation` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TaxAccountNumber",
+      "type": "string",
+      "description": "Publisher field `TaxAccountNumber` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OwnerName",
+      "type": "string",
+      "description": "Publisher field `OwnerName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OwnerAddress",
+      "type": "string",
+      "description": "Publisher field `OwnerAddress` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OwnerCity",
+      "type": "string",
+      "description": "Publisher field `OwnerCity` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OwnerState",
+      "type": "string",
+      "description": "Publisher field `OwnerState` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OwnerCountry",
+      "type": "string",
+      "description": "Publisher field `OwnerCountry` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zip",
+      "type": "string",
+      "description": "Publisher field `Zip` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Legal",
+      "type": "string",
+      "description": "Publisher field `Legal` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "YearBuilt",
+      "type": "string",
+      "description": "Publisher field `YearBuilt` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TxHistoricLandmark",
+      "type": "string",
+      "description": "Publisher field `TxHistoricLandmark` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NationalRegistry",
+      "type": "string",
+      "description": "Publisher field `NationalRegistry` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "HistoricDistrictName",
+      "type": "string",
+      "description": "Publisher field `HistoricDistrictName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance",
+      "type": "string",
+      "description": "Publisher field `Ordinance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AreaAcres",
+      "type": "double",
+      "description": "Publisher field `AreaAcres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "description": "Publisher field `Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OverlayCode",
+      "type": "string",
+      "description": "Coded values (42): `AHOD-1`=AHOD-1, `ERZD`=ERZD, `H`=H, `HL`=HL, `MAOZ-1`=MAOZ-1, `MAOZ-0`=MAOZ-0 (+36 more in AGENTS.md)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 1459,
+  "assets": {
+    "data": {
+      "href": "./historic-landmark-sites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Historic Landmark Sites (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Historic Landmark Sites.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 362840,
+      "file:checksum": "12200bec2f462bc982d18549931156b820e50fda51a5306b48d031c88cd5fa94a602"
+    },
+    "visual": {
+      "href": "./historic-landmark-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Historic Landmark Sites Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Historic Landmark Sites.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1168032,
+      "file:checksum": "1220cc1bb2069d1aaa0295c8bf7daa01b417c5cfaec635ecdc608f6974b9433de054"
+    },
+    "thumbnail": {
+      "href": "./historic-landmark-sites.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Historic Landmark Sites Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Historic Landmark Sites.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 29683,
+      "file:checksum": "1220b670e92eddc6a85b380d1383f8e24c1c44405539e68d7e541853283553ed439d"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Designation",
+      "description": "Data-driven MapLibre `match` style colored by `Designation`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1004,
+      "file:checksum": "1220c74fc2e41d89d332fc84998897dda798d1b8efb9d1b8e887e0a78944588db2a6"
+    },
+    "style-by-areaacres": {
+      "href": "./styles/by-areaacres.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Areaacres",
+      "description": "Graduated MapLibre `step` style on `AreaAcres` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1029,
+      "file:checksum": "12202cd80e31d7788fe1f6ff35cdaf76e2e7802d3654ae45b512c59bc9acd9df61e2"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Historic Landmark Sites README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Historic Landmark Sites agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/f34008c57d7a447aa5741849fbc454c9_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./historic-landmark-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Historic Landmark Sites PMTiles",
+      "pmtiles:layers": [
+        "historic-landmark-sites"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/historic-landmark-sites/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 1459,
+  "proj:code": "EPSG:2278"
+}

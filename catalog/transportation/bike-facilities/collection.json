@@ -1,0 +1,271 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bike-facilities",
+  "title": "Bicycle Facilities Network",
+  "description": "This is a geographical polyline dataset depicting the locations of projects where Bicycle Paths, Lanes, Routes, or Trails will be installed. This file contains data for the City of San Antonio's Infrastructure Maintenance Program (IMP), which was developed by City Council/staff and adopted by the City Council. All data concerning future projects should be treated as tentative until said years are part of a biannual budget. In order to view the attribute information related to the data points, this data must be joined, based on the PrimaryKey field to a project listing database (dbo.TransportationProjectPortalDataEntry) along with an appropriate definition query (to extract the desired data). The project listing database is maintained by the City of San Antonio Public Works Department's Infrastructure Inventory Management section. Published by the City of San Antonio Transportation Department and Public Works Department (PWD) supporting the Major Thoroughfare Plan (MTP), Vision Zero San Antonio, pavement management, and bicycle/pedestrian infrastructure. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/55234cc46b954f69a659711b240bdf59_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/bike-facilities/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Bicycle",
+    "Bike Facilities",
+    "Lane",
+    "Path",
+    "Route",
+    "San Antonio",
+    "Trail",
+    "Transportation",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/55234cc46b954f69a659711b240bdf59_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.793498,
+          29.244463,
+          -98.245757,
+          29.677199
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:58Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "CartID",
+      "type": "integer",
+      "description": "Publisher field `CartID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "BikeFacilityType",
+      "type": "string",
+      "description": "Coded values (11): `Bike Lane`=Bike Lane, `Buffered Lane`=Buffered Lane, `Cycletrack`=Cycletrack, `Multi Use Path`=Multi Use Path, `Separated Lane`=Separated Lane, `Route`=Route (+5 more in AGENTS.md)."
+    },
+    {
+      "name": "MSAG_Name",
+      "type": "string",
+      "description": "Publisher field `MSAG_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectName",
+      "type": "string",
+      "description": "Publisher field `ProjectName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Coded values (47): `Alamo Heights`=Alamo Heights, `Balcones Heights`=Balcones Heights, `Bexar County`=Bexar County, `Boerne`=Boerne, `Bulverde`=Bulverde, `Camp Bullis`=Camp Bullis (+41 more in AGENTS.md)."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Valid numeric range: 0 to 10."
+    },
+    {
+      "name": "Length",
+      "type": "integer",
+      "description": "Publisher field `Length` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "MaintenanceResponsibility",
+      "type": "string",
+      "description": "Publisher field `MaintenanceResponsibility` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FacilityName",
+      "type": "string",
+      "description": "Publisher field `FacilityName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Comments",
+      "type": "string",
+      "description": "Publisher field `Comments` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 3446,
+  "assets": {
+    "data": {
+      "href": "./bike-facilities.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bicycle Facilities Network (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Bicycle Facilities Network.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1161513,
+      "file:checksum": "122099356008884231677a46e6c23f5197ebcc9b56c67e8af24905749d2f3c29ae18"
+    },
+    "visual": {
+      "href": "./bike-facilities.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bicycle Facilities Network Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bicycle Facilities Network.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1108369,
+      "file:checksum": "122072930de6b3be41a40090e896fed4817ff9c015355984eccb27e67dea293a10a6"
+    },
+    "thumbnail": {
+      "href": "./bike-facilities.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bicycle Facilities Network Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bicycle Facilities Network.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 64863,
+      "file:checksum": "122036af673a149ad1fa58257634eb0b19985a6c1499f036ed7a32331f8ed189915a"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Bike Facility Type",
+      "description": "Categorical MapLibre `match` style colored by `BikeFacilityType` (verified against published values).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1131,
+      "file:checksum": "1220b28e7f9ab6801a43ebb5bebcdd56d1e37b72f36b5bf25bbc4af6de12698574b7"
+    },
+    "style-by-district": {
+      "href": "./styles/by-district.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District",
+      "description": "Graduated MapLibre `step` style on `District` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 926,
+      "file:checksum": "122038de90bc84c83d090fcb7f06d3c5dc58690cb5979724d521ad3132750bf0231c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bicycle Facilities Network README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bicycle Facilities Network agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/55234cc46b954f69a659711b240bdf59_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bike-facilities.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bicycle Facilities Network PMTiles",
+      "pmtiles:layers": [
+        "bike-facilities"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/bike-facilities/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 3446,
+  "proj:code": "EPSG:2278"
+}

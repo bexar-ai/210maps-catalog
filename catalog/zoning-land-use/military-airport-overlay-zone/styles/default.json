@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "Military Airport Overlay Zone (MAOZ) — By Udcoverlay",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../military-airport-overlay-zone.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "military-airport-overlay-zone-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "military-airport-overlay-zone",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "UDCOverlay"
+            ]
+          ],
+          "MAOZ-0",
+          "#1B5E63",
+          "MAOZ-1",
+          "#C8643B",
+          "MAOZ-2",
+          "#2F6F4E",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "military-airport-overlay-zone-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "military-airport-overlay-zone",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

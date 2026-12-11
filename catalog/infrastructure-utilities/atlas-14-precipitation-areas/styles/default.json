@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "NOAA Atlas 14 Precipitation Areas — By Area Id",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../atlas-14-precipitation-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "atlas-14-precipitation-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "atlas-14-precipitation-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Area_ID"
+            ]
+          ],
+          "PA-1",
+          "#2C5282",
+          "PA-2",
+          "#D97706",
+          "PA-3",
+          "#2F6F4E",
+          "PA-4",
+          "#B84A27",
+          "PA-5",
+          "#7C3AED",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "atlas-14-precipitation-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "atlas-14-precipitation-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

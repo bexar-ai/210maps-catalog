@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Bond Projects (Current Lines) — Official CoSA Style (Proposition)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bond-project-line.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bond-project-line-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bond-project-line",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Proposition"
+            ]
+          ],
+          "Streets",
+          "#0070FF",
+          "Drainage",
+          "#00C5FF",
+          "Parks",
+          "#A3FF73",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

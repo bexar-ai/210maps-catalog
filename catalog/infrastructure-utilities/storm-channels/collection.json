@@ -1,0 +1,290 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "storm-channels",
+  "title": "Stormwater Channels",
+  "description": "Stormwater Channels published by GIS Data. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas 14 rainfall zones, detention, and Low Impact Development (LID) areas. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/8799ae8b65564a0595417304d4927c8d_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/storm-channels/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Storm Channels Stormwater",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/8799ae8b65564a0595417304d4927c8d_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.822763,
+          29.144455,
+          -98.116949,
+          29.760754
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:10Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "CC_CartID",
+      "type": "string",
+      "description": "Publisher field `CC_CartID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ChannelType",
+      "type": "string",
+      "description": "Coded values (4): `Concrete`=Concrete, `Earthen`=Earthen, `Natural`=Natural, `Unknown`=Unknown."
+    },
+    {
+      "name": "ChannelSubType",
+      "type": "string",
+      "description": "Coded values (7): `Bar Ditch`=Bar Ditch, `Irregular`=Irregular, `Pilot`=Pilot, `Trapezoidal`=Trapezoidal, `U-Shape`=U-Shape, `V-Swell`=V-Swell (+1 more in AGENTS.md)."
+    },
+    {
+      "name": "ChannelName",
+      "type": "string",
+      "description": "Publisher field `ChannelName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectName",
+      "type": "string",
+      "description": "Publisher field `ProjectName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "YearConstructed",
+      "type": "string",
+      "description": "Publisher field `YearConstructed` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Length_Feet",
+      "type": "double",
+      "description": "Publisher field `Length_Feet` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "WatershedName",
+      "type": "string",
+      "description": "Coded values (7): `Atascosa River`=Atascosa River, `Cibolo Creek`=Cibolo Creek, `Leon Creek`=Leon Creek, `Lower San Antonio`=Lower San Antonio, `Medina River`=Medina River, `Salado Creek`=Salado Creek (+1 more in AGENTS.md)."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Coded values (54): `Alamo Heights`=Alamo Heights, `Atascosa County`=Atascosa County, `Balcones Heights`=Balcones Heights, `Bandera County`=Bandera County, `Bexar County`=Bexar County, `Boerne`=Boerne (+48 more in AGENTS.md)."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Valid numeric range: 0 to 10."
+    },
+    {
+      "name": "MaintenanceResponsibility",
+      "type": "string",
+      "description": "Publisher field `MaintenanceResponsibility` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "UpstreamLimit",
+      "type": "string",
+      "description": "Publisher field `UpstreamLimit` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "DownstreamLimit",
+      "type": "string",
+      "description": "Downstream Limit (ArcGIS field `DownstreamLimit`)."
+    },
+    {
+      "name": "CreekDebrisRemovalCycles",
+      "type": "integer",
+      "description": "Publisher field `CreekDebrisRemovalCycles` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Notes",
+      "type": "string",
+      "description": "Publisher field `Notes` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 12381,
+  "assets": {
+    "data": {
+      "href": "./storm-channels.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Stormwater Channels (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Stormwater Channels.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5701132,
+      "file:checksum": "1220519b4ce762f49622a956220d43c991740ccb8cc06a73e84e2163f979f9225f8f"
+    },
+    "visual": {
+      "href": "./storm-channels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Channels Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Stormwater Channels.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 6324643,
+      "file:checksum": "122081166718b49ca8d60e8f153f6418f721669749a4b2adfc5867ccfc64d5c7c4a4"
+    },
+    "thumbnail": {
+      "href": "./storm-channels.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Stormwater Channels Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Stormwater Channels.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 118059,
+      "file:checksum": "1220abd46e84951f81d40fe69564a9919a164165246112a78ac06bb2908b3777240c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Channeltype",
+      "description": "Data-driven MapLibre `match` style colored by `ChannelType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 925,
+      "file:checksum": "1220e6d52ebcd9ffff57b74c08b563e948dada76faac123a5a109fd7405fcbfdcaca"
+    },
+    "style-by-length-feet": {
+      "href": "./styles/by-length-feet.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Length Feet",
+      "description": "Graduated MapLibre `step` style on `Length_Feet` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 928,
+      "file:checksum": "12202f4912c4c8cf93a892bebd16f65c28e1adfb9d0f5a6e308ef2864efd1d12ff1e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Stormwater Channels README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Stormwater Channels agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/8799ae8b65564a0595417304d4927c8d_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./storm-channels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Channels PMTiles",
+      "pmtiles:layers": [
+        "storm-channels"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/storm-channels/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 12381,
+  "proj:code": "EPSG:2278"
+}

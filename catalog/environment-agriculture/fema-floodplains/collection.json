@@ -1,0 +1,326 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "fema-floodplains",
+  "title": "FEMA National Flood Hazard Layer (Bexar County)",
+  "description": "Regulatory FEMA National Flood Hazard Layer (NFHL) flood hazard zone polygons for Bexar County (`DFIRM_ID='48029C'`), including 100-year Special Flood Hazard Areas (Zones AE, A, AO, AH), regulatory floodways, 500-year moderate-risk zones (0.2% annual chance), future-conditions floodplains, and Zone X minimal-hazard areas. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/fema-floodplains/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "FEMA",
+    "NFHL",
+    "floodplain",
+    "flood hazard",
+    "100-year flood",
+    "SFHA",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "Federal Emergency Management Agency (FEMA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://msc.fema.gov/portal/home"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806508,
+          29.114295,
+          -98.117589,
+          29.760754
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:34:03Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "FEMA NFHL ArcGIS sequential object identifier."
+    },
+    {
+      "name": "DFIRM_ID",
+      "type": "string",
+      "description": "FEMA Digital Flood Insurance Rate Map county identifier (`48029C` = Bexar County, TX)."
+    },
+    {
+      "name": "VERSION_ID",
+      "type": "string",
+      "description": "FEMA NFHL database schema version tag for the underlying study or LOMR."
+    },
+    {
+      "name": "FLD_AR_ID",
+      "type": "string",
+      "description": "Unique FEMA flood hazard polygon identifier within the Bexar County DFIRM."
+    },
+    {
+      "name": "STUDY_TYP",
+      "type": "string",
+      "description": "FEMA study classification describing whether Base Flood Elevations (BFEs) and floodways were modeled."
+    },
+    {
+      "name": "FLD_ZONE",
+      "type": "string",
+      "description": "FEMA flood zone code: `AE` (1% annual chance with BFE), `A` (1% approximate), `AO` (1% sheet flow), `AH` (1% shallow ponding), `X` (outside 1% SFHA; see `ZONE_SUBTY`)."
+    },
+    {
+      "name": "ZONE_SUBTY",
+      "type": "string",
+      "description": "Detailed flood zone subtype (`FLOODWAY`, `1 PCT FUTURE CONDITIONS`, `0.2 PCT ANNUAL CHANCE FLOOD HAZARD`, `AREA OF MINIMAL FLOOD HAZARD`, `1 PCT DEPTH LESS THAN 1 FOOT`)."
+    },
+    {
+      "name": "SFHA_TF",
+      "type": "string",
+      "description": "Special Flood Hazard Area indicator (`T` = inside 100-year regulatory floodplain requiring flood insurance for federally backed mortgages; `F` = outside)."
+    },
+    {
+      "name": "STATIC_BFE",
+      "type": "double",
+      "description": "Static Base Flood Elevation in feet (populated only for ponding/static-BFE zones; NULL elsewhere)."
+    },
+    {
+      "name": "V_DATUM",
+      "type": "string",
+      "description": "Vertical datum for `STATIC_BFE` (`NAVD88` where populated)."
+    },
+    {
+      "name": "DEPTH",
+      "type": "double",
+      "description": "Sheet-flow flood depth in feet for Zone AO polygons."
+    },
+    {
+      "name": "LEN_UNIT",
+      "type": "string",
+      "description": "Length unit for `STATIC_BFE` and `DEPTH` (`Feet` where populated)."
+    },
+    {
+      "name": "VELOCITY",
+      "type": "double",
+      "description": "Sheet-flow velocity attribute (largely unpopulated in Bexar County)."
+    },
+    {
+      "name": "VEL_UNIT",
+      "type": "string",
+      "description": "Velocity measurement unit (unpopulated in Bexar County)."
+    },
+    {
+      "name": "AR_REVERT",
+      "type": "string",
+      "description": "Zone AR reversion flood zone code (unpopulated in Bexar County)."
+    },
+    {
+      "name": "AR_SUBTRV",
+      "type": "string",
+      "description": "Zone AR reversion subtype (unpopulated in Bexar County)."
+    },
+    {
+      "name": "BFE_REVERT",
+      "type": "double",
+      "description": "Zone AR reversion Base Flood Elevation (unpopulated in Bexar County)."
+    },
+    {
+      "name": "DEP_REVERT",
+      "type": "double",
+      "description": "Zone AR reversion depth (unpopulated in Bexar County)."
+    },
+    {
+      "name": "DUAL_ZONE",
+      "type": "string",
+      "description": "Dual flood zone flag (`F` where populated)."
+    },
+    {
+      "name": "SOURCE_CIT",
+      "type": "string",
+      "description": "FEMA source citation linking the polygon to a FIRM study or Letter of Map Revision (LOMC/LOMR)."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique identifier (UUID)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "AreaAcres",
+      "type": "double",
+      "description": "Polygon area in acres computed in `EPSG:2278` (NAD83 / Texas South Central)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 8390,
+  "assets": {
+    "data": {
+      "href": "./fema-floodplains.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FEMA National Flood Hazard Layer (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for FEMA National Flood Hazard Layer (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 37636753,
+      "file:checksum": "12204b17b774f28bc26a7ff5378f115c63d6b3465235506a06c99c1bddccb4d825a6"
+    },
+    "visual": {
+      "href": "./fema-floodplains.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FEMA National Flood Hazard Layer (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of FEMA National Flood Hazard Layer (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10029207,
+      "file:checksum": "12202dd114bb8f378c6dd93dfef70de1ae612f2e625914c2f665874d9095b14f5ece"
+    },
+    "thumbnail": {
+      "href": "./fema-floodplains.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "FEMA National Flood Hazard Layer (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for FEMA National Flood Hazard Layer (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 116966,
+      "file:checksum": "12203e42557cfbac51ad53d9c7f1c6d154c94f367ecc15697fce751b4c7f177c0b3b"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By FEMA Flood Zone",
+      "description": "Data-driven MapLibre `match` style colored by FEMA `FLD_ZONE` (AE, A, AO, AH, X).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1261,
+      "file:checksum": "1220c759d729a3f9d66b7bfbc2eb4cfe25fe10daab1b2570039df6b919e7cd73e07b"
+    },
+    "style-by-zone-subtype": {
+      "href": "./styles/by-zone-subtype.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Flood Zone Subtype",
+      "description": "Data-driven MapLibre `match` style highlighting regulatory Floodways, 500-year zones, and 1% future conditions (`ZONE_SUBTY`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1408,
+      "file:checksum": "1220b4452fceb098a708ace02f639d56018948f11c147e20d8cb42e741810524ce0c"
+    },
+    "style-by-sfha": {
+      "href": "./styles/by-sfha.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By 100-Year SFHA Status",
+      "description": "Binary MapLibre `match` style isolating 100-year Special Flood Hazard Areas (`SFHA_TF = 'T'`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1153,
+      "file:checksum": "1220fbce273587769453d8207fd260e2a5e7fc6b7668c0633c0bf16ce30dd8b6aa08"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "FEMA National Flood Hazard Layer (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "FEMA National Flood Hazard Layer (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
+      "type": "text/html",
+      "title": "FEMA NFHL MapServer Layer 28 (Flood Hazard Zones)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.fema.gov/about/openfema/terms-conditions",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 USC 105) / FEMA Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./fema-floodplains.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FEMA National Flood Hazard Layer (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "fema-floodplains"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/fema-floodplains/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 8390,
+  "proj:code": "EPSG:4326"
+}

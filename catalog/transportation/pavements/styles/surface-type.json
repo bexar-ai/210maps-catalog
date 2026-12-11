@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "Pavement Condition Inventory — By Surface Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../pavements.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "pavements-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "pavements",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Surface_Type"
+            ]
+          ],
+          "AC Asphalt Concrete",
+          "#2C5282",
+          "TBD",
+          "#D97706",
+          "Earth",
+          "#2F6F4E",
+          "PCC Jointed Concrete",
+          "#B84A27",
+          "Gravel",
+          "#7C3AED",
+          "Brick and Block",
+          "#0D9488",
+          "AAC Overlay",
+          "#DC2626",
+          "AST Asphalt Surface Treatment",
+          "#CA8A04",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Right-of-Way Inspector Boundaries — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../row-inspector-boundaries.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "row-inspector-boundaries-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "row-inspector-boundaries",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Acres"
+            ],
+            9467.0
+          ],
+          "#FDE68A",
+          50878.0,
+          "#F59E0B",
+          66317.0,
+          "#D97706",
+          90664.0,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "row-inspector-boundaries-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "row-inspector-boundaries",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

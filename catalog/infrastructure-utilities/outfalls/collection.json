@@ -1,0 +1,227 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "outfalls",
+  "title": "Stormwater Outfalls",
+  "description": "Outfalls. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas 14 rainfall zones, detention, and Low Impact Development (LID) areas. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/08237b447aec4271b725d52bbb9d2233_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/outfalls/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Outfalls",
+    "San Antonio",
+    "Storm Water",
+    "Storm Water Infrastructure",
+    "Storm Water Utility",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/08237b447aec4271b725d52bbb9d2233_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.811728,
+          29.204057,
+          -98.221383,
+          29.733517
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:06Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "CartID",
+      "type": "integer",
+      "description": "Publisher field `CartID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "OutfallType",
+      "type": "string",
+      "description": "Type (ArcGIS field `OutfallType`). Coded values (7): `Chute`=Chute, `Flume`=Flume, `Multi Box Culvert`=Multi Box Culvert, `Pipe`=Pipe, `Single Box Culvert`=Single Box Culvert, `Other`=Other (+1 more in AGENTS.md)."
+    },
+    {
+      "name": "Material",
+      "type": "string",
+      "description": "Coded values (13): `Brick`=Brick, `Cast Iron`=Cast Iron, `Clay`=Clay, `Corrugated Metal Pipe`=Corrugated Metal Pipe, `Concrete`=Concrete, `Corrugated Polyethylene Pipe`=Corrugated Polyethylene Pipe (+7 more in AGENTS.md)."
+    },
+    {
+      "name": "Width",
+      "type": "integer",
+      "description": "Publisher field `Width` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Height",
+      "type": "integer",
+      "description": "Publisher field `Height` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Diameter",
+      "type": "integer",
+      "description": "Publisher field `Diameter` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 17069,
+  "assets": {
+    "data": {
+      "href": "./outfalls.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Stormwater Outfalls (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Stormwater Outfalls.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 654220,
+      "file:checksum": "1220a4380d546b09a326042078687034586fdf1cb63445a203c97c542a5a33b0d4d7"
+    },
+    "visual": {
+      "href": "./outfalls.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Outfalls Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Stormwater Outfalls.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 504525,
+      "file:checksum": "12207396efdfb4fa3dd34b3a8a316d897702ac2fdc149de82d699973036bd4afd142"
+    },
+    "thumbnail": {
+      "href": "./outfalls.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Stormwater Outfalls Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Stormwater Outfalls.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 87529,
+      "file:checksum": "1220de2af29271bae53fe9a91bf4d755cec8b4cc321605a9cf071dd73d379c38300d"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Outfalltype",
+      "description": "Data-driven MapLibre `match` style colored by `OutfallType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1225,
+      "file:checksum": "12207ca3dc04d1bb1945ba334b315eb79929ec49cf425a492e5db3b0d17c8e8e7519"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Stormwater Outfalls README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Stormwater Outfalls agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/08237b447aec4271b725d52bbb9d2233_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./outfalls.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Outfalls PMTiles",
+      "pmtiles:layers": [
+        "outfalls"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/outfalls/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 17069,
+  "proj:code": "EPSG:2278"
+}

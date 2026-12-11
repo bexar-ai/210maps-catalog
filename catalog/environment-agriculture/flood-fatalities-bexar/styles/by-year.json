@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Flood-Related Fatalities in Bexar County (1993–Present) — By Incident Year",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../flood-fatalities-bexar.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "flood-fatalities-bexar-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "flood-fatalities-bexar",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Year"
+            ],
+            1993.0
+          ],
+          "#FDE68A",
+          1999.0,
+          "#F59E0B",
+          2008.0,
+          "#EA580C",
+          2020.0,
+          "#991B1B"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          5.0,
+          14,
+          8.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 1.0,
+        "circle-opacity": 0.92
+      }
+    }
+  ]
+}

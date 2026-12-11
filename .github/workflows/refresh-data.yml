@@ -1,0 +1,183 @@
+name: Scheduled Data Refresh (210maps)
+
+on:
+  schedule:
+    # Daily San Antonio refresh (16:30 UTC / 10:30 AM CST, after CoSA 05:00-15:54 UTC runs)
+    - cron: "30 16 * * *"
+    # Weekly San Antonio refresh (Mondays 09:00 UTC / 3:00 AM CST, after CoSA Monday 05:00 UTC batch)
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      cadence:
+        description: "Dataset cadence to refresh"
+        type: choice
+        default: daily
+        options:
+          - daily
+          - weekly
+          - all
+      collections:
+        description: "Optional comma-separated collection IDs to target"
+        required: false
+        default: ""
+      dry_run:
+        description: "Probe only without ingesting or publishing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: refresh-data-210maps
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Determine cadence and credential availability
+        id: cfg
+        env:
+          HAS_KEY: ${{ secrets.SOURCE_COOP_AWS_ACCESS_KEY_ID != '' }}
+          HAS_SECRET: ${{ secrets.SOURCE_COOP_AWS_SECRET_ACCESS_KEY != '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            CADENCE="${{ inputs.cadence }}"
+            DRY_RUN="${{ inputs.dry_run }}"
+          elif [ "${{ github.event.schedule }}" = "0 9 * * 1" ]; then
+            CADENCE="weekly"
+            DRY_RUN="false"
+          else
+            CADENCE="daily"
+            DRY_RUN="false"
+          fi
+          if [ "$HAS_KEY" = "true" ] && [ "$HAS_SECRET" = "true" ]; then
+            CAN_PUBLISH="true"
+          else
+            CAN_PUBLISH="false"
+            DRY_RUN="true"
+          fi
+          echo "cadence=$CADENCE" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
+          echo "can_publish=$CAN_PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "cadence=$CADENCE dry_run=$DRY_RUN can_publish=$CAN_PUBLISH"
+
+      - name: Cache tippecanoe binary
+        if: steps.cfg.outputs.dry_run != 'true'
+        id: tippecanoe-cache
+        uses: actions/cache@v4
+        with:
+          path: /usr/local/bin/tippecanoe
+          key: tippecanoe-ubuntu-${{ runner.os }}-v2.79.0
+
+      - name: Build tippecanoe if not cached
+        if: steps.cfg.outputs.dry_run != 'true' && steps.tippecanoe-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential libsqlite3-dev zlib1g-dev
+          git clone --depth 1 https://github.com/felt/tippecanoe.git /tmp/tippecanoe
+          make -C /tmp/tippecanoe -j"$(nproc)"
+          sudo make -C /tmp/tippecanoe install
+          tippecanoe --version
+
+      - name: Install Python dependencies
+        run: |
+          if [ "${{ steps.cfg.outputs.dry_run }}" = "true" ]; then
+            python -m pip install 'httpx>=0.27.0'
+          else
+            python -m pip install \
+              'httpx>=0.27.0' duckdb geopandas geoparquet-io pyarrow pmtiles shapely pyproj \
+              matplotlib openpyxl boto3 pyyaml 'rashid>=0.5.0,<0.6.0' stac-check
+          fi
+
+      - name: Run incremental refresh
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SOURCE_COOP_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SOURCE_COOP_AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-west-2
+        run: |
+          ARGS=(
+            --cadence "${{ steps.cfg.outputs.cadence }}"
+            --json-out /tmp/refresh_summary.json
+            --write-report /tmp/refresh_report.md
+          )
+          if [ -n "${{ inputs.collections }}" ]; then
+            ARGS+=(--collections "${{ inputs.collections }}")
+          fi
+          if [ "${{ steps.cfg.outputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          elif [ "${{ steps.cfg.outputs.can_publish }}" = "true" ]; then
+            ARGS+=(--publish)
+          fi
+          python3 tools/refresh_scheduled.py "${ARGS[@]}"
+          cat /tmp/refresh_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate updated catalog metadata
+        if: steps.cfg.outputs.dry_run != 'true'
+        env:
+          CI_LIGHT: "1"
+        run: |
+          REFRESHED=$(python3 -c "import json; print(len(json.load(open('/tmp/refresh_summary.json'))['refreshed']))")
+          if [ "$REFRESHED" -gt 0 ]; then
+            rashid check catalog/ --no-data --summary
+            python3 tests/run_all.py
+          fi
+
+      - name: Commit updated STAC metadata and baselines
+        if: steps.cfg.outputs.dry_run != 'true' && steps.cfg.outputs.can_publish == 'true'
+        run: |
+          REFRESHED=$(python3 -c "import json; print(len(json.load(open('/tmp/refresh_summary.json'))['refreshed']))")
+          if [ "$REFRESHED" -eq 0 ]; then
+            echo "No collections refreshed; skipping commit."
+            exit 0
+          fi
+          git config user.name "Isaac Corley"
+          git config user.email "isaac.a.corley@gmail.com"
+          git add catalog/ tools/sources.json
+          if git diff --cached --quiet; then
+            echo "No tracked metadata diff."
+            exit 0
+          fi
+          git commit -m "chore(data): refresh ${{ steps.cfg.outputs.cadence }} datasets ($REFRESHED updated)"
+          git push origin HEAD:main
+
+      - name: Notify via deduped GitHub Issue on failures or missing S3 secrets
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f /tmp/refresh_summary.json ]; then
+            exit 0
+          fi
+          FAILED=$(python3 -c "import json; print(len(json.load(open('/tmp/refresh_summary.json'))['failed']))")
+          CHANGED=$(python3 -c "import json; print(json.load(open('/tmp/refresh_summary.json'))['changed_count'])")
+          CAN_PUB="${{ steps.cfg.outputs.can_publish }}"
+
+          if [ "$FAILED" -eq 0 ] && { [ "$CAN_PUB" = "true" ] || [ "$CHANGED" -eq 0 ]; }; then
+            exit 0
+          fi
+
+          gh label create "scheduled-refresh" \
+            --description "Automated daily/weekly dataset refresh status" \
+            --color "005EA2" 2>/dev/null || true
+
+          if [ "$CAN_PUB" != "true" ]; then
+            printf '\n> **Action required to enable automatic S3 uploads:** Add repo secrets `SOURCE_COOP_AWS_ACCESS_KEY_ID` and `SOURCE_COOP_AWS_SECRET_ACCESS_KEY` in Settings -> Secrets and variables -> Actions.\n' >> /tmp/refresh_report.md
+          fi
+
+          EXISTING=$(gh issue list --label "scheduled-refresh" --state open --limit 1 --json number -q '.[0].number // empty')
+          TITLE="Scheduled ${{ steps.cfg.outputs.cadence }} refresh: $CHANGED changed, $FAILED failed"
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --title "$TITLE" --body-file /tmp/refresh_report.md
+          else
+            gh issue create --label "scheduled-refresh" --title "$TITLE" --body-file /tmp/refresh_report.md
+          fi

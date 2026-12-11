@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "City Park Boundaries — By Parkid",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../park-boundaries.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "park-boundaries-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "park-boundaries",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "ParkID"
+            ],
+            1.0
+          ],
+          "#CCFBF1",
+          89.0,
+          "#5EEAD4",
+          177.0,
+          "#14B8A6",
+          268.0,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "park-boundaries-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "park-boundaries",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

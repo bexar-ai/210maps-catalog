@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "Traffic Sign Supports — By Mastarmtype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../traffic-supports.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "traffic-supports-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "traffic-supports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "MastArmType"
+            ]
+          ],
+          "NA",
+          "#B84A27",
+          "Single",
+          "#1B5E63",
+          "Double",
+          "#D97706",
+          "Unknown",
+          "#3D7A5A",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Future Land Use — By Future Land Use",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../future-land-use.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "future-land-use-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "future-land-use",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "LandUse"
+            ]
+          ],
+          "Low Density Residential",
+          "#2F6F4E",
+          "Urban Low Density Residential",
+          "#B84A27",
+          "Medium Density Residential",
+          "#2B6CB0",
+          "Urban Mixed-Use",
+          "#C05621",
+          "Regional Mixed-Use",
+          "#6B46C1",
+          "Neighborhood Mixed-Use",
+          "#0F766E",
+          "Community Commercial",
+          "#B91C1C",
+          "Employment/Flex Mixed-Use",
+          "#A16207",
+          "Light Industrial",
+          "#1D4ED8",
+          "Business/Innovation Mixed-Use",
+          "#9D174D",
+          "Regional Commercial",
+          "#4D7C0F",
+          "Neighborhood Commercial",
+          "#52525B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "future-land-use-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "future-land-use",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

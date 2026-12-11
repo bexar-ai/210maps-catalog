@@ -1,0 +1,417 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "cdc-places-bexar",
+  "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025)",
+  "description": "CDC PLACES 2025 Release small-area model-based health estimates joined to all 375 Bexar County Census tracts (US Census TIGERweb). Pivots all 33 crude-prevalence adult indicators wide per tract across Health Outcomes (diabetes, obesity, high blood pressure, asthma, depression, COPD, heart disease, stroke, cancer), Prevention (uninsured adults, annual checkups, dental visits, cancer screenings), Health Risk Behaviors (smoking, physical inactivity, binge drinking, short sleep), Health Status, and Disability. Mirrored from [Centers for Disease Control and Prevention (CDC)](https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-Census-Tract-D/cwsq-ngmh) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/cdc-places-bexar/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "public health",
+    "cdc places",
+    "chronic disease",
+    "diabetes",
+    "obesity",
+    "asthma",
+    "uninsured",
+    "census tracts",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "Centers for Disease Control and Prevention (CDC)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.cdc.gov/places/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806552,
+          29.114435,
+          -98.116902,
+          29.760713
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:52:39Z",
+  "table:row_count": 375,
+  "table:columns": [
+    {
+      "name": "GEOID",
+      "type": "string",
+      "description": "11-digit Census tract FIPS code (`48029...`)."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Census tract display name."
+    },
+    {
+      "name": "TRACT",
+      "type": "string",
+      "description": "Six-digit Census tract code."
+    },
+    {
+      "name": "AREALAND",
+      "type": "integer",
+      "description": "Tract land area in square meters (US Census TIGERweb)."
+    },
+    {
+      "name": "AREAWATER",
+      "type": "integer",
+      "description": "Tract water area in square meters (US Census TIGERweb)."
+    },
+    {
+      "name": "total_population",
+      "type": "double",
+      "description": "2020 Census total resident population reported by CDC PLACES."
+    },
+    {
+      "name": "total_pop_18plus",
+      "type": "double",
+      "description": "Adult resident population aged >=18 years reported by CDC PLACES."
+    },
+    {
+      "name": "access2_pct",
+      "type": "double",
+      "description": "Current lack of health insurance among adults aged 18-64 years — crude prevalence (%) [Prevention, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "arthritis_pct",
+      "type": "double",
+      "description": "Arthritis among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "binge_pct",
+      "type": "double",
+      "description": "Binge drinking among adults — crude prevalence (%) [Health Risk Behaviors, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "bphigh_pct",
+      "type": "double",
+      "description": "High blood pressure among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "bpmed_pct",
+      "type": "double",
+      "description": "Taking medicine to control high blood pressure among adults with high blood pressure — crude prevalence (%) [Prevention, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "cancer_pct",
+      "type": "double",
+      "description": "Cancer (non-skin) or melanoma among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "casthma_pct",
+      "type": "double",
+      "description": "Current asthma among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "chd_pct",
+      "type": "double",
+      "description": "Coronary heart disease among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "checkup_pct",
+      "type": "double",
+      "description": "Visits to doctor for routine checkup within the past year among adults — crude prevalence (%) [Prevention, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "cholscreen_pct",
+      "type": "double",
+      "description": "Cholesterol screening among adults — crude prevalence (%) [Prevention, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "cognition_pct",
+      "type": "double",
+      "description": "Cognitive disability among adults — crude prevalence (%) [Disability, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "colon_screen_pct",
+      "type": "double",
+      "description": "Colorectal cancer screening among adults aged 45–75 years — crude prevalence (%) [Prevention, BRFSS 2022, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "copd_pct",
+      "type": "double",
+      "description": "Chronic obstructive pulmonary disease among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "csmoking_pct",
+      "type": "double",
+      "description": "Current cigarette smoking among adults — crude prevalence (%) [Health Risk Behaviors, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "dental_pct",
+      "type": "double",
+      "description": "Visited dentist or dental clinic in the past year among adults — crude prevalence (%) [Prevention, BRFSS 2022, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "depression_pct",
+      "type": "double",
+      "description": "Depression among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "diabetes_pct",
+      "type": "double",
+      "description": "Diagnosed diabetes among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "disability_pct",
+      "type": "double",
+      "description": "Any disability among adults — crude prevalence (%) [Disability, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "ghlth_pct",
+      "type": "double",
+      "description": "Fair or poor self-rated health status among adults — crude prevalence (%) [Health Status, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "hearing_pct",
+      "type": "double",
+      "description": "Hearing disability among adults — crude prevalence (%) [Disability, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "highchol_pct",
+      "type": "double",
+      "description": "High cholesterol among adults who have ever been screened — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "indeplive_pct",
+      "type": "double",
+      "description": "Independent living disability among adults — crude prevalence (%) [Disability, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "lpa_pct",
+      "type": "double",
+      "description": "No leisure-time physical activity among adults — crude prevalence (%) [Health Risk Behaviors, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "mammouse_pct",
+      "type": "double",
+      "description": "Mammography use among women aged 50-74 years — crude prevalence (%) [Prevention, BRFSS 2022, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "mhlth_pct",
+      "type": "double",
+      "description": "Frequent mental distress among adults — crude prevalence (%) [Health Status, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "mobility_pct",
+      "type": "double",
+      "description": "Mobility disability among adults — crude prevalence (%) [Disability, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "obesity_pct",
+      "type": "double",
+      "description": "Obesity among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "phlth_pct",
+      "type": "double",
+      "description": "Frequent physical distress among adults — crude prevalence (%) [Health Status, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "selfcare_pct",
+      "type": "double",
+      "description": "Self-care disability among adults — crude prevalence (%) [Disability, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "sleep_pct",
+      "type": "double",
+      "description": "Short sleep duration among adults — crude prevalence (%) [Health Risk Behaviors, BRFSS 2022, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "stroke_pct",
+      "type": "double",
+      "description": "Stroke among adults — crude prevalence (%) [Health Outcomes, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "teethlost_pct",
+      "type": "double",
+      "description": "All teeth lost among adults aged >=65 years — crude prevalence (%) [Health Outcomes, BRFSS 2022, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "vision_pct",
+      "type": "double",
+      "description": "Vision disability among adults — crude prevalence (%) [Disability, BRFSS 2023, CDC PLACES 2025 release]."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./cdc-places-bexar.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 654303,
+      "file:checksum": "122091047fe1c811f16017259be74b7fab88125f42dc2c7984e1e3ba6ba2c092be9d"
+    },
+    "visual": {
+      "href": "./cdc-places-bexar.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1867938,
+      "file:checksum": "122001cdd36cc8917274ba80460cc94db3ae2dd208f24a477b6f0a416da149a0aba7"
+    },
+    "thumbnail": {
+      "href": "./cdc-places-bexar.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 77127,
+      "file:checksum": "1220d921edfdef59bf327baf1299e02afee15e1779449ca57b1836408000b52a9685"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Adult Diabetes Prevalence (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Adult Diabetes Prevalence (%)) for CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1061,
+      "file:checksum": "1220e7663e467e448d8649b16039f71be9cf6007c6aa683eb0b12634f1ff32c993be"
+    },
+    "style-uninsured": {
+      "href": "./styles/uninsured.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Uninsured Adults 18–64 (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Uninsured Adults 18–64 (%)) for CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1063,
+      "file:checksum": "1220769b5d5aeeb6f4b0e354d3624833bd357b5f884c0e5f05f397685a4dc63dfa0a"
+    },
+    "style-obesity": {
+      "href": "./styles/obesity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Adult Obesity Prevalence (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Adult Obesity Prevalence (%)) for CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1060,
+      "file:checksum": "12206236a11a4b5c129a0ca431b4f04b2ab613c72692995a60f75fc0181148ca60d3"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-Census-Tract-D/cwsq-ngmh",
+      "type": "text/html",
+      "title": "Upstream Centers for Disease Control and Prevention (CDC) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Government Public Domain"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./cdc-places-bexar.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) PMTiles",
+      "pmtiles:layers": [
+        "cdc-places-bexar"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/cdc-places-bexar/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 375
+}

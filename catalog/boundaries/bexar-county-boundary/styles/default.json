@@ -1,0 +1,33 @@
+{
+  "version": 8,
+  "name": "Bexar County Boundary — Bexar County Boundary — Civic Palette",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-county-boundary.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-county-boundary-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-county-boundary",
+      "paint": {
+        "fill-color": "#B84A27",
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-county-boundary-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-county-boundary",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

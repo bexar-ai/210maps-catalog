@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Stormwater Channels — By Length Feet",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../storm-channels.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "storm-channels-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "storm-channels",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Length_Feet"
+            ],
+            0.0
+          ],
+          "#FDE68A",
+          120.6,
+          "#F59E0B",
+          224.2,
+          "#D97706",
+          788.2,
+          "#B84A27"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

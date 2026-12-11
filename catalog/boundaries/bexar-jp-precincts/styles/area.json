@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County Justice of the Peace (JP) Precincts & Court Locations \u2014 By Precinct Area (Sq. Miles)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-jp-precincts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-jp-precincts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-jp-precincts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "area_sq_miles"
+            ],
+            133.84
+          ],
+          "#E0E7FF",
+          292.24,
+          "#A5B4FC",
+          353.395,
+          "#6366F1",
+          375.0925,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-jp-precincts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-jp-precincts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

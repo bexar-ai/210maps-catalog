@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "2012 Bond Project Lines — By Projectstatus",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bond-project-lines-2012.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bond-project-lines-2012-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bond-project-lines-2012",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectStatus"
+            ]
+          ],
+          "COMPLETE",
+          "#2C5282",
+          "UNDER CONSTRUCTION",
+          "#D97706",
+          "UNDER DESIGN",
+          "#2F6F4E",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

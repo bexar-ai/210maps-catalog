@@ -1,0 +1,215 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "redistricted-council-districts-2022",
+  "title": "Redistricted City Council Districts (2022)",
+  "description": "City Council adopted new district boundaries that are effective for the May 2023 municipal election for City Council. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/b25026ba7f55479b88b6d93552a4237c_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/redistricted-council-districts-2022/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "COSA City Council Districts",
+    "City Council District",
+    "Council District",
+    "Council Districts",
+    "May 2023",
+    "Political Boundary",
+    "Redistricted Council Districts 2022",
+    "San Antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/b25026ba7f55479b88b6d93552a4237c_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813467,
+          29.186244,
+          -98.222988,
+          29.730902
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:14Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "District",
+      "type": "string",
+      "description": "Publisher field `District` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 10,
+  "assets": {
+    "data": {
+      "href": "./redistricted-council-districts-2022.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Redistricted City Council Districts (2022) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Redistricted City Council Districts (2022).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 579230,
+      "file:checksum": "1220fa6ac97a5b75efaca2a5a3d6026ab7134b63a44a695e44e04f4c63a3a6bba2c7"
+    },
+    "visual": {
+      "href": "./redistricted-council-districts-2022.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Redistricted City Council Districts (2022) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Redistricted City Council Districts (2022).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 238472,
+      "file:checksum": "1220aa76e45dfa17137ae62b271f31e358b93ea4a10e9e11605ab0b3ac40ef13a627"
+    },
+    "thumbnail": {
+      "href": "./redistricted-council-districts-2022.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Redistricted City Council Districts (2022) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Redistricted City Council Districts (2022).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 49673,
+      "file:checksum": "122026085a12c5de1733ee0aacf88d90cd9d45c92e70c727541ff18e61be1b666311"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District",
+      "description": "Data-driven MapLibre `match` style colored by `District`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1327,
+      "file:checksum": "12207ce9fea891c27e0af41dc1509f27a41bbdd8d630facfe47e846030f1dd84c17a"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Redistricted City Council Districts (2022) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Redistricted City Council Districts (2022) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/b25026ba7f55479b88b6d93552a4237c_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./redistricted-council-districts-2022.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Redistricted City Council Districts (2022) PMTiles",
+      "pmtiles:layers": [
+        "redistricted-council-districts-2022"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/redistricted-council-districts-2022/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 10,
+  "proj:code": "EPSG:4326"
+}

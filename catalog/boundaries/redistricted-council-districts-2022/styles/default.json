@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Redistricted City Council Districts (2022) — By District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../redistricted-council-districts-2022.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "redistricted-council-districts-2022-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "redistricted-council-districts-2022",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "District"
+            ]
+          ],
+          "1",
+          "#1B5E63",
+          "10",
+          "#C8643B",
+          "2",
+          "#2F6F4E",
+          "3",
+          "#9B2C2C",
+          "4",
+          "#B7791F",
+          "5",
+          "#4C51BF",
+          "6",
+          "#0E7490",
+          "7",
+          "#9D174D",
+          "8",
+          "#65A30D",
+          "9",
+          "#EA580C",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "redistricted-council-districts-2022-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "redistricted-council-districts-2022",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

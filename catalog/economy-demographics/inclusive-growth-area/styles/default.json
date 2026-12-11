@@ -1,0 +1,33 @@
+{
+  "version": 8,
+  "name": "Inclusive Growth Area — Inclusive Growth Area — Civic Palette",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../inclusive-growth-area.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "inclusive-growth-area-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "inclusive-growth-area",
+      "paint": {
+        "fill-color": "#2F6F4E",
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "inclusive-growth-area-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "inclusive-growth-area",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

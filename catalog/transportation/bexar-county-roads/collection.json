@@ -1,0 +1,247 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-county-roads",
+  "title": "Bexar County Unincorporated Roads",
+  "description": "County-maintained road centerlines and segments across unincorporated Bexar County published by Bexar County Public Works (`PW/CountyRoads/MapServer/0`). Fills suburban and rural roadway coverage beyond City of San Antonio municipal street layers. Mirrored from [Bexar County Public Works](https://gis-bexar.opendata.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/bexar-county-roads/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "roads",
+    "streets",
+    "public works",
+    "unincorporated",
+    "bexar county",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County Public Works",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/1713/Public-Works"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805569,
+          29.114219,
+          -98.130247,
+          29.748861
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:03Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 7548,
+  "table:row_count": 7548,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SECT_ID",
+      "type": "string",
+      "description": "Upstream field `SECT_ID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ST_NM",
+      "type": "string",
+      "description": "Upstream field `ST_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FROM_ST_NM",
+      "type": "string",
+      "description": "Upstream field `FROM_ST_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TO_ST_NM",
+      "type": "string",
+      "description": "Upstream field `TO_ST_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SRVC_CNTR_",
+      "type": "string",
+      "description": "Upstream field `SRVC_CNTR_` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ST_STAT",
+      "type": "string",
+      "description": "Upstream field `ST_STAT` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SECT_LNGTH_FT",
+      "type": "double",
+      "description": "Upstream field `SECT_LNGTH_FT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LINESTRING) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-county-roads.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Unincorporated Roads (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1462788,
+      "file:checksum": "1220aa356f6b8453112b9ac579b8355ee59df555c90fb0c6a4c84d0fc9d182140118"
+    },
+    "visual": {
+      "href": "./bexar-county-roads.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Unincorporated Roads Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Unincorporated Roads.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3459051,
+      "file:checksum": "122086fc20d09d6da96151dddd5ad825626262bea312bf188c2affa13a0bf7f7234e"
+    },
+    "thumbnail": {
+      "href": "./bexar-county-roads.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Unincorporated Roads Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Unincorporated Roads.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 59864,
+      "file:checksum": "12205e6f26fa99f4283d904212cef23144047b4e9aa670c8f7458f19f8022b9a9782"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Public Works Service Center",
+      "description": "Data-verified MapLibre GL v8 style (By Public Works Service Center) for Bexar County Unincorporated Roads.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1012,
+      "file:checksum": "1220ed05348ca41c2f119449ab9572c32efc4483ccccb201897d8a3e232bcc3cab9d"
+    },
+    "style-length": {
+      "href": "./styles/length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Segment Length (Feet)",
+      "description": "Data-verified MapLibre GL v8 style (By Segment Length (Feet)) for Bexar County Unincorporated Roads.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 975,
+      "file:checksum": "12201110dcb1a477eb1850b881b7cb93848939b2dc5cb4ff6e0c0780d147dcf0d2f3"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Unincorporated Roads README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Unincorporated Roads agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Bexar County Public Works source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-county-roads.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Unincorporated Roads PMTiles",
+      "pmtiles:layers": [
+        "bexar-county-roads"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/bexar-county-roads/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

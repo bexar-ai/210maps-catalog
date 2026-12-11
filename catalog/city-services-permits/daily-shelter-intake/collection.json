@@ -1,0 +1,171 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "daily-shelter-intake",
+  "title": "Animal Care Services Daily Shelter Intake",
+  "description": "Performance Measures show the most recent data on critical metrics relevant to services and operations at the City of San Antonio. It shows the City's response to community challenges. This data helps residents stay informed how their tax dollars are being spent. It also lets residents monitor the effectiveness of various City programs. Published by City of San Antonio Animal Care Services (ACS) recording daily shelter animal intake and outcome counts. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/daily-shelter-intake) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/daily-shelter-intake/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Animal",
+    "Bexar County",
+    "San Antonio",
+    "city-services-permits"
+  ],
+  "providers": [
+    {
+      "name": "City Services",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/daily-shelter-intake"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-11-30T00:00:00Z",
+          "2026-12-04T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:18Z",
+  "table:columns": [
+    {
+      "name": "Metric_Title",
+      "type": "string",
+      "description": "Publisher field `Metric_Title` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Metric_Description",
+      "type": "string",
+      "description": "Publisher field `Metric_Description` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Metric_Date",
+      "type": "datetime",
+      "description": "Publisher field `Metric_Date` (`DATE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Actual_Value",
+      "type": "double",
+      "description": "Publisher field `Actual_Value` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Performance_Target",
+      "type": "double",
+      "description": "Publisher field `Performance_Target` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_Records",
+      "type": "integer",
+      "description": "Publisher field `Total_Records` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Performance_as_a_Percentage_of_Target",
+      "type": "double",
+      "description": "Publisher field `Performance_as_a_Percentage_of_Target` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Frequency",
+      "type": "string",
+      "description": "Publisher field `Frequency` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Group",
+      "type": "string",
+      "description": "Publisher field `Group` (`VARCHAR`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 1469,
+  "assets": {
+    "data": {
+      "href": "./daily-shelter-intake.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Animal Care Services Daily Shelter Intake (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for Animal Care Services Daily Shelter Intake.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9040,
+      "file:checksum": "12206bd6eb1e3b0ddb8ab50337b3f67ad3b0e93992140fc42298304808775853246e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Animal Care Services Daily Shelter Intake README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Animal Care Services Daily Shelter Intake agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/daily-shelter-intake",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/daily-shelter-intake/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "AAMPO Fatal & Serious Injury (KA) Crashes (2019\u20132024) \u2014 By Crash Year",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-severe-crashes.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-severe-crashes-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "aampo-severe-crashes",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Year"
+            ],
+            2019.0
+          ],
+          "#FDE68A",
+          2020.0,
+          "#F59E0B",
+          2022.0,
+          "#D97706",
+          2023.0,
+          "#B84A27"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

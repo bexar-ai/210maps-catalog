@@ -1,0 +1,249 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "smart-streetlights-sound-level",
+  "title": "SmartSA Street Light Sensors — Ambient Sound Level",
+  "description": "The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of the three Innovation Zones: Downtown, Brooks and the Medical Center for a total of up to 120 streetlights. The goal of the program is to evaluate smart streetlights for their cost effectiveness, feasibility, and benefit to the public. Published by the City of San Antonio Office of Innovation under the SmartSA pilot program, recording streetlight-mounted ambient noise and decibel levels across pilot corridors. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/street-light-sensor-data) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/smart-streetlights-sound-level/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "SmartSA",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/street-light-sensor-data"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.58361,
+          29.34159,
+          -98.434216,
+          29.51012
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:29:44Z",
+  "table:columns": [
+    {
+      "name": "_id",
+      "type": "integer",
+      "description": "Publisher field `_id` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "DateTime",
+      "type": "string",
+      "description": "Date and Time when the value was read by the sensor in local time"
+    },
+    {
+      "name": "Sensor_id",
+      "type": "string",
+      "description": "Sensor unique identifier"
+    },
+    {
+      "name": "Vendor",
+      "type": "string",
+      "description": "This field is meant to convey the vendor that owns the sensor."
+    },
+    {
+      "name": "SensorModel",
+      "type": "string",
+      "description": "This is meant to convey the actual manufacturer model number of the sensor."
+    },
+    {
+      "name": "Zone",
+      "type": "string",
+      "description": "Recognized pre-defined zone where sensor is installed."
+    },
+    {
+      "name": "NoiseLevel_db",
+      "type": "integer",
+      "description": "Publisher field `NoiseLevel_db` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "AlertTriggered",
+      "type": "double",
+      "description": "Y, N value if sensor supports alert levels and alert was triggered."
+    },
+    {
+      "name": "SensorStatus",
+      "type": "string",
+      "description": "Indicates the status of the sensor when the reading was taken."
+    },
+    {
+      "name": "_source_resource",
+      "type": "string",
+      "description": "Name of the upstream CKAN resource file from which this row was ingested."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 2474979,
+  "assets": {
+    "data": {
+      "href": "./smart-streetlights-sound-level.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for SmartSA Street Light Sensors — Ambient Sound Level.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6026664,
+      "file:checksum": "1220513c4277b47ba1a8af472e640dbbb0423c046b1b3e85bb48302d5b6b082d850a"
+    },
+    "visual": {
+      "href": "./smart-streetlights-sound-level.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SmartSA Street Light Sensors — Ambient Sound Level.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 705720,
+      "file:checksum": "12206fd180de63ff869d3a0028ccb8954b45d8b277f5e2f86dbbcb5a4ea98e6c3376"
+    },
+    "thumbnail": {
+      "href": "./smart-streetlights-sound-level.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SmartSA Street Light Sensors — Ambient Sound Level.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 38571,
+      "file:checksum": "12203d1cc498d20bd7c4f222767a133f2f9a4a8e5df05306c062d986af57ff70a7d2"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Vendor",
+      "description": "Data-driven MapLibre `match` style colored by `Vendor`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1036,
+      "file:checksum": "12209ca4e3e47b640b1880256b65f61bb4e44c6465cedf51f78555c7c4e8fc4c3913"
+    },
+    "style-by--id": {
+      "href": "./styles/by--id.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By  Id",
+      "description": "Graduated MapLibre `step` style on `_id` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1091,
+      "file:checksum": "1220a9128bc6aa51e5127258f23e2f605cf49106493215dc71bcade7cdf8e8d2b8cb"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/street-light-sensor-data",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./smart-streetlights-sound-level.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level PMTiles",
+      "pmtiles:layers": [
+        "smart-streetlights-sound-level"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/smart-streetlights-sound-level/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/c88a2d36-a0f7-479f-8b75-9edf4aead358/resource/d590d325-53f9-4f11-9d03-fcc57797e088/download/datadictionary-soundlevel.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (datadictionary-soundlevel.xlsx)"
+    }
+  ],
+  "geoparquet:feature_count": 2474979,
+  "proj:code": "EPSG:4326"
+}

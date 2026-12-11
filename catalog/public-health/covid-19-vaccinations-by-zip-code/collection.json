@@ -1,0 +1,301 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "covid-19-vaccinations-by-zip-code",
+  "title": "COVID-19 Vaccinations by ZIP Code",
+  "description": "BexarCountyZipCodes_EnrichClip. Historical pandemic archive published by the San Antonio Metropolitan Health District (SAMHD) and Bexar County via the CoSA COVID-19 Data Hub. Mirrored from [City of San Antonio Open Data](https://cosacovid-cosagis.hub.arcgis.com/datasets/3e9237b58b9b49ddb34b13d39826c509_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/covid-19-vaccinations-by-zip-code/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "COVID-19",
+    "CoSA",
+    "EOC",
+    "PSGIS",
+    "SAMHD",
+    "San Antonio",
+    "bexar county",
+    "public-health",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "COVID-19",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cosacovid-cosagis.hub.arcgis.com/datasets/3e9237b58b9b49ddb34b13d39826c509_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805858,
+          29.113928,
+          -98.11695,
+          29.760618
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:32Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ZIP_CODE",
+      "type": "string",
+      "description": "5-digit zip code as text."
+    },
+    {
+      "name": "Positive",
+      "type": "integer",
+      "description": "Reported COVID-19 positive case count by home address zip code. Jail and Nursing Home facilities are home addresses for inmates and patients/residents respectively. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "CasesP100000",
+      "type": "double",
+      "description": "Reported COVID-19 positive case rate by zip code; Cases/100,000 population. The case rate is Case divided by the 2019 Population estimate, multiplied by 100,000. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "ZipInt",
+      "type": "integer",
+      "description": "5-digit zip code as an integer."
+    },
+    {
+      "name": "ActiveCases",
+      "type": "integer",
+      "description": "Active cases is an estimated figure derived from a calculation based on the Event date and Ever Hospitalized status of a case. For cases that are never Hospitalized they are considered active for 15 days after the Event Date. If a case has been hospitalized at any time it is considered active for 35 days after the Event Date. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "ActiveCaseRate",
+      "type": "double",
+      "description": "Active Case Rate is an estimated figure derived from a calculation based on the Event date and Ever Hospitalized status of a case per 100,000 population. The rate is calculated by Active Cases divided by 2019 Total Population multiplied by 100,000. This data is reported by San Antonio Metropolitan Health District weekly."
+    },
+    {
+      "name": "TotPop2020",
+      "type": "integer",
+      "description": "2020 Total Population (ArcGIS field `TotPop2020`)."
+    },
+    {
+      "name": "NC_CaseScore",
+      "type": "integer",
+      "description": "Non Congregate Case Score (ArcGIS field `NC_CaseScore`)."
+    },
+    {
+      "name": "NC_DeathScore",
+      "type": "integer",
+      "description": "Non Congregate Death Score (ArcGIS field `NC_DeathScore`)."
+    },
+    {
+      "name": "OverallCoVIDScore",
+      "type": "integer",
+      "description": "Overall CoVID Score (ArcGIS field `OverallCoVIDScore`)."
+    },
+    {
+      "name": "AtLeast1Dose",
+      "type": "integer",
+      "description": "At Least One Dose (ArcGIS field `AtLeast1Dose`)."
+    },
+    {
+      "name": "AtLeast1DoseRate",
+      "type": "double",
+      "description": "At Least One Dose Rate (ArcGIS field `AtLeast1DoseRate`)."
+    },
+    {
+      "name": "FullyVaccinated",
+      "type": "integer",
+      "description": "Fully Vaccinated (ArcGIS field `FullyVaccinated`)."
+    },
+    {
+      "name": "FullyVaccinatedRate",
+      "type": "double",
+      "description": "Fully Vaccinated Rate (ArcGIS field `FullyVaccinatedRate`)."
+    },
+    {
+      "name": "Pop5Plus",
+      "type": "integer",
+      "description": "Population (5+) (ArcGIS field `Pop5Plus`)."
+    },
+    {
+      "name": "TotPop2021",
+      "type": "integer",
+      "description": "2021 Total Population (ArcGIS field `TotPop2021`)."
+    },
+    {
+      "name": "Boosted",
+      "type": "integer",
+      "description": "Publisher field `Boosted` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "BoostedRate",
+      "type": "double",
+      "description": "Boosted Rate (ArcGIS field `BoostedRate`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 74,
+  "assets": {
+    "data": {
+      "href": "./covid-19-vaccinations-by-zip-code.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "COVID-19 Vaccinations by ZIP Code (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for COVID-19 Vaccinations by ZIP Code.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 120328,
+      "file:checksum": "12206e160bf3a66d646f5b124ced2b9711c173bb80177b35274285892cdb9d916b09"
+    },
+    "visual": {
+      "href": "./covid-19-vaccinations-by-zip-code.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Vaccinations by ZIP Code Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of COVID-19 Vaccinations by ZIP Code.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 832324,
+      "file:checksum": "122028767cbad60e0f3284f152a3804e61c1068855f1c1756ce349844dd6f2abfbf1"
+    },
+    "thumbnail": {
+      "href": "./covid-19-vaccinations-by-zip-code.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "COVID-19 Vaccinations by ZIP Code Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for COVID-19 Vaccinations by ZIP Code.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 53954,
+      "file:checksum": "1220dfa04c47cf711b498307212cc72d1f33fdf2c96c4d9daa18e815042859646427"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Nc Casescore",
+      "description": "Data-driven MapLibre `match` style colored by `NC_CaseScore`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1135,
+      "file:checksum": "1220caf26e5376876db75bdcbb0caa04c7e140bc00155232d31f27f1201f9dfcc8ce"
+    },
+    "style-by-positive": {
+      "href": "./styles/by-positive.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Positive",
+      "description": "Graduated MapLibre `step` style on `Positive` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1081,
+      "file:checksum": "12201c5209aac834eb33146d901743abe9b4fd80741c634de8c8c7477cc4113ad5ff"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Vaccinations by ZIP Code README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Vaccinations by ZIP Code agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cosacovid-cosagis.hub.arcgis.com/datasets/3e9237b58b9b49ddb34b13d39826c509_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./covid-19-vaccinations-by-zip-code.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Vaccinations by ZIP Code PMTiles",
+      "pmtiles:layers": [
+        "covid-19-vaccinations-by-zip-code"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/covid-19-vaccinations-by-zip-code/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 74,
+  "proj:code": "EPSG:2278"
+}

@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Mandatory Low Impact Development (LID) Areas — By Mlida",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../mandatory-lid-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "mandatory-lid-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "mandatory-lid-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "MLIDA"
+            ]
+          ],
+          "RIO - 1 MLIDA",
+          "#B84A27",
+          "RIO - 2 MLIDA",
+          "#1B5E63",
+          "RIO - 4 MLIDA",
+          "#D97706",
+          "RIO - 5 MLIDA",
+          "#3D7A5A",
+          "RIO - 6 MLIDA",
+          "#5B4B8A",
+          "RIO - 7A MLIDA",
+          "#C43E5C",
+          "RIO - 7B MLIDA",
+          "#2B6CB0",
+          "RIO - 7C MLIDA",
+          "#8C5A2B",
+          "RIO - 7D MLIDA",
+          "#0F766E",
+          "RIO - 7E MLIDA",
+          "#7C3AED",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "mandatory-lid-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "mandatory-lid-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

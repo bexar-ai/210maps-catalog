@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Bond Project Lines — By Projectstatus",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bond-project-lines.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bond-project-lines-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bond-project-lines",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectStatus"
+            ]
+          ],
+          "Design",
+          "#B84A27",
+          "UNDER DESIGN",
+          "#1B5E63",
+          "PRE-DESIGN",
+          "#D97706",
+          "Construction",
+          "#3D7A5A",
+          "UNDER CONSTRUCTION",
+          "#5B4B8A",
+          "Pre-Design",
+          "#C43E5C",
+          "PRE-CONSTRUCTION",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

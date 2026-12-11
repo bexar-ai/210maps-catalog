@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "HUD Qualified Opportunity Zones (Bexar County) \u2014 By Tract Poverty Rate (%)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../hud-opportunity-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "hud-opportunity-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "hud-opportunity-zones",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "poverty_rate_pct"
+            ],
+            12.06
+          ],
+          "#FDE68A",
+          16.59,
+          "#F59E0B",
+          22.9,
+          "#D97706",
+          35.325,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "hud-opportunity-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "hud-opportunity-zones",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

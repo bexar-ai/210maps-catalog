@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "SAFD Battalion Areas of Responsibility — By Battalion",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../safd-battalion-aor.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "safd-battalion-aor-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "safd-battalion-aor",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "BATTALION"
+            ]
+          ],
+          "1",
+          "#2C5282",
+          "2",
+          "#D97706",
+          "3",
+          "#2F6F4E",
+          "4",
+          "#B84A27",
+          "5",
+          "#7C3AED",
+          "6",
+          "#0D9488",
+          "7",
+          "#DC2626",
+          "8",
+          "#CA8A04",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "safd-battalion-aor-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "safd-battalion-aor",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

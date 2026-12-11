@@ -1,0 +1,119 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "210maps",
+  "title": "210maps — San Antonio Open Data",
+  "description": "Cloud-native geospatial and civic open data mirror for the City of San Antonio and Bexar County, Texas. Converts open datasets from [data.sanantonio.gov](https://data.sanantonio.gov/) and the [CoSA GIS Open Data Hub](https://opendata-cosagis.opendata.arcgis.com/) into spatially sorted GeoParquet, PMTiles vector tiles, and ZSTD Parquet tables hosted on [Source Cooperative](https://source.coop/isaaccorley/210maps). Browse and download collections in the [210maps data browser](https://210maps.com/), or read [AGENTS.md](AGENTS.md) for DuckDB queries, coordinate system notes, and cross-collection join keys.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/isaaccorley/210maps/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.png",
+      "type": "image/png",
+      "title": "210maps — San Antonio Open Data logo"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./boundaries/catalog.json",
+      "type": "application/json",
+      "title": "Boundaries & Governance"
+    },
+    {
+      "rel": "child",
+      "href": "./zoning-land-use/catalog.json",
+      "type": "application/json",
+      "title": "Zoning & Land Use"
+    },
+    {
+      "rel": "child",
+      "href": "./transportation/catalog.json",
+      "type": "application/json",
+      "title": "Transportation & Mobility"
+    },
+    {
+      "rel": "child",
+      "href": "./infrastructure-utilities/catalog.json",
+      "type": "application/json",
+      "title": "Infrastructure, Parks & Sensors"
+    },
+    {
+      "rel": "child",
+      "href": "./environment-agriculture/catalog.json",
+      "type": "application/json",
+      "title": "Environment, Water & Agriculture"
+    },
+    {
+      "rel": "child",
+      "href": "./public-safety/catalog.json",
+      "type": "application/json",
+      "title": "Public Safety"
+    },
+    {
+      "rel": "child",
+      "href": "./city-services-permits/catalog.json",
+      "type": "application/json",
+      "title": "City Services & Permits"
+    },
+    {
+      "rel": "child",
+      "href": "./economy-demographics/catalog.json",
+      "type": "application/json",
+      "title": "Economy & Demographics"
+    },
+    {
+      "rel": "child",
+      "href": "./public-health/catalog.json",
+      "type": "application/json",
+      "title": "Public Health"
+    }
+  ],
+  "updated": "2026-12-07T02:53:19Z"
+}

@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County) \u2014 By Source Dataset",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usda-snap-farmers-markets.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usda-snap-farmers-markets-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "usda-snap-farmers-markets",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "source_dataset"
+            ]
+          ],
+          "USDA SNAP Retailer",
+          "#1B5E63",
+          "USDA Farmers Market",
+          "#15803D",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

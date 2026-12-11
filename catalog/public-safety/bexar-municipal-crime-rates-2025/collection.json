@@ -1,0 +1,368 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-municipal-crime-rates-2025",
+  "title": "Bexar County Municipal & Unincorporated Crime Rates (2025)",
+  "description": "Interactive spatial choropleth joining 2025 Texas DPS 'Crime in Texas' agency-level Index Crime counts, crime rates per 100,000 residents, clearances, clearance percentages, arrests, violent/property offense splits, and Family Violence / Sexual Assault / Hate Crime totals onto all 29 Bexar-area municipal and unincorporated policing polygons: San Antonio (SAPD), all 27 Bexar and Bexar-straddling suburban municipalities (Alamo Heights, Balcones Heights, Castle Hills, China Grove, Cibolo, Converse, Elmendorf, Fair Oaks Ranch, Grey Forest, Helotes, Hill Country Village, Hollywood Park, Kirby, Leon Valley, Live Oak, Lytle, Olmos Park, Sandy Oaks, Schertz, Selma, Shavano Park, Somerset, St. Hedwig, Terrell Hills, Universal City, Von Ormy, Windcrest), and Unincorporated Bexar County (Bexar County Sheriff's Office). Also includes 2025 TCOLE traffic stop totals for every jurisdiction. Mirrored from [Texas Department of Public Safety / Bexar County GIS / City of San Antonio](https://www.dps.texas.gov/section/crime-records/crime-texas) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/bexar-municipal-crime-rates-2025/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "crime rates",
+    "choropleth",
+    "municipalities",
+    "suburbs",
+    "dps",
+    "ucr",
+    "bcso",
+    "sapd",
+    "bexar county",
+    "san antonio",
+    "public safety"
+  ],
+  "providers": [
+    {
+      "name": "Texas Department of Public Safety / Bexar County GIS / City of San Antonio",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.dps.texas.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.823394,
+          29.11444,
+          -98.097329,
+          29.785208
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:53:03Z",
+  "table:row_count": 29,
+  "table:columns": [
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Municipality name (San Antonio, 27 Bexar-area suburban cities/towns, or `Unincorporated Bexar County`)."
+    },
+    {
+      "name": "jurisdiction_type",
+      "type": "string",
+      "description": "Jurisdiction tier (`Principal City`, `Suburban Municipality`, or `Unincorporated County`)."
+    },
+    {
+      "name": "ori",
+      "type": "string",
+      "description": "9-character FBI/DPS Originating Agency Identifier (null for Grey Forest and St. Hedwig which did not report 2025 DPS UCR)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Primary municipal police department, marshal office, or Bexar County Sheriff's Office serving the polygon."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "Primary Texas DPS reporting county (`Bexar`, `Guadalupe` for Schertz/Cibolo, `Atascosa` for Lytle)."
+    },
+    {
+      "name": "year",
+      "type": "integer",
+      "description": "Reporting calendar year (`2025`)."
+    },
+    {
+      "name": "population",
+      "type": "integer",
+      "description": "2025 Texas DPS agency service population estimate."
+    },
+    {
+      "name": "offenses",
+      "type": "integer",
+      "description": "Total 2025 Index Crime offenses reported to Texas DPS."
+    },
+    {
+      "name": "rate_per_100k",
+      "type": "double",
+      "description": "2025 Index Crime rate per 100,000 residents (primary choropleth metric)."
+    },
+    {
+      "name": "clearances",
+      "type": "integer",
+      "description": "Total 2025 Index Crime offenses cleared by arrest or exceptional means."
+    },
+    {
+      "name": "clearance_pct",
+      "type": "double",
+      "description": "2025 Index Crime clearance percentage (`clearances / offenses * 100`)."
+    },
+    {
+      "name": "arrests",
+      "type": "integer",
+      "description": "Total 2025 Index Crime arrests reported to Texas DPS."
+    },
+    {
+      "name": "months_reported",
+      "type": "integer",
+      "description": "Number of months reported in 2025 (12 for full-year agencies; partial for newly onboarded NIBRS agencies like Sandy Oaks/Von Ormy)."
+    },
+    {
+      "name": "violent_offenses",
+      "type": "integer",
+      "description": "2025 violent Index offenses (`murder + rape + robbery + aggravated_assault`)."
+    },
+    {
+      "name": "property_offenses",
+      "type": "integer",
+      "description": "2025 property Index offenses (`burglary + larceny + auto_theft`)."
+    },
+    {
+      "name": "murder",
+      "type": "integer",
+      "description": "2025 reported murder and non-negligent manslaughter offenses."
+    },
+    {
+      "name": "rape",
+      "type": "integer",
+      "description": "2025 reported rape offenses."
+    },
+    {
+      "name": "robbery",
+      "type": "integer",
+      "description": "2025 reported robbery offenses."
+    },
+    {
+      "name": "aggravated_assault",
+      "type": "integer",
+      "description": "2025 reported aggravated assault offenses."
+    },
+    {
+      "name": "burglary",
+      "type": "integer",
+      "description": "2025 reported burglary offenses."
+    },
+    {
+      "name": "larceny",
+      "type": "integer",
+      "description": "2025 reported larceny-theft offenses."
+    },
+    {
+      "name": "auto_theft",
+      "type": "integer",
+      "description": "2025 reported motor vehicle theft offenses."
+    },
+    {
+      "name": "arson",
+      "type": "integer",
+      "description": "2025 reported arson offenses."
+    },
+    {
+      "name": "human_trafficking",
+      "type": "integer",
+      "description": "2025 reported human trafficking offenses."
+    },
+    {
+      "name": "family_violence",
+      "type": "integer",
+      "description": "2025 family violence incidents from the Texas DPS Family Violence tab."
+    },
+    {
+      "name": "sexual_assault",
+      "type": "integer",
+      "description": "2025 sexual assault incidents from the Texas DPS Sexual Assault tab."
+    },
+    {
+      "name": "hate_crime",
+      "type": "integer",
+      "description": "2025 hate crime incidents from the Texas DPS Hate Crime tab."
+    },
+    {
+      "name": "tcole_2025_stops",
+      "type": "integer",
+      "description": "2025 total motor vehicle traffic stops reported to TCOLE (provides active policing context even for Grey Forest and St. Hedwig)."
+    },
+    {
+      "name": "area_sq_miles",
+      "type": "double",
+      "description": "Polygon area in square miles computed in Texas South Central State Plane (`EPSG:2278`)."
+    },
+    {
+      "name": "reporting_status",
+      "type": "string",
+      "description": "Summary of 2025 DPS UCR reporting completeness (`Full 12-Month DPS UCR`, `Partial DPS UCR`, or `TCOLE Only`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-municipal-crime-rates-2025.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Municipal & Unincorporated Crime Rates (2025) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 664586,
+      "file:checksum": "122051a25d4092bd489a9c6478a2436e1f949493ced298092598b8cbc054ef233375"
+    },
+    "visual": {
+      "href": "./bexar-municipal-crime-rates-2025.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Municipal & Unincorporated Crime Rates (2025) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Municipal & Unincorporated Crime Rates (2025).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 931636,
+      "file:checksum": "1220d9f7fd4ccefd9ef4d5915afc1eb8de6ece0f74c4308be54eb47dc3c96e428fbd"
+    },
+    "thumbnail": {
+      "href": "./bexar-municipal-crime-rates-2025.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Municipal & Unincorporated Crime Rates (2025) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Municipal & Unincorporated Crime Rates (2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 56595,
+      "file:checksum": "122051cbb99b481c7ed0214a0dd27285c105b728d0c0e677838265c78076c0150e30"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Crime Rate per 100k (2025)",
+      "description": "Data-verified MapLibre GL v8 style (By Crime Rate per 100k (2025)) for Bexar County Municipal & Unincorporated Crime Rates (2025).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1129,
+      "file:checksum": "1220cf2428f58d32930078621ba744235861d4647bf4a9080e0391b5d38057a2ca3d"
+    },
+    "style-clearance-pct": {
+      "href": "./styles/clearance-pct.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Clearance Rate (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Clearance Rate (%)) for Bexar County Municipal & Unincorporated Crime Rates (2025).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1112,
+      "file:checksum": "12204f2b356bd4d1d573203a30bb937b64c4af47356b38beefe217456d7867362f94"
+    },
+    "style-offenses": {
+      "href": "./styles/offenses.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Total Index Offenses",
+      "description": "Data-verified MapLibre GL v8 style (By Total Index Offenses) for Bexar County Municipal & Unincorporated Crime Rates (2025).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1111,
+      "file:checksum": "122044e19d361f46f2c3a51544e41420cb22241a810b66d97620184de47a2d24bf72"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Municipal & Unincorporated Crime Rates (2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Municipal & Unincorporated Crime Rates (2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dps.texas.gov/section/crime-records/crime-texas",
+      "type": "text/html",
+      "title": "Upstream Texas Department of Public Safety / Bexar County GIS / City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.dps.texas.gov/section/crime-records/crime-texas",
+      "type": "text/html",
+      "title": "Texas Public Government Statistical & Municipal GIS Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-municipal-crime-rates-2025.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Municipal & Unincorporated Crime Rates (2025) PMTiles",
+      "pmtiles:layers": [
+        "bexar-municipal-crime-rates-2025"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/bexar-municipal-crime-rates-2025/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 29
+}

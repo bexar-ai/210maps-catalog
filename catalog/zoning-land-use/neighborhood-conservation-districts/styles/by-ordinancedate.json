@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Neighborhood Conservation Districts — By Ordinancedate",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-conservation-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-conservation-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-conservation-districts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "OrdinanceDate"
+            ],
+            1037232000000.0
+          ],
+          "#FDE68A",
+          1098316800000.0,
+          "#F59E0B",
+          1167566400000.0,
+          "#D97706",
+          1277488800000.0,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-conservation-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-conservation-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Historic Landmark Sites — By Areaacres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../historic-landmark-sites.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "historic-landmark-sites-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "historic-landmark-sites",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "AreaAcres"
+            ],
+            0.01139303
+          ],
+          "#DCFCE7",
+          0.1462,
+          "#86EFAC",
+          0.2125,
+          "#22C55E",
+          0.4751,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "historic-landmark-sites-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "historic-landmark-sites",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

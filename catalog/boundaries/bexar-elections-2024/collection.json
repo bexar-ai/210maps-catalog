@@ -1,0 +1,390 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-elections-2024",
+  "title": "Bexar County 2024 Presidential Election Results by Precinct",
+  "description": "Official precinct-level November 2024 U.S. Presidential General Election returns across Bexar County published by the Bexar County Elections Department and Bexar County GIS. Each precinct polygon includes Republican, Democratic, Libertarian, and Green vote totals broken down by Early Voting, Election Day, and Absentee ballots, alongside registered voter counts and derived turnout and partisan margin metrics. Mirrored from [Bexar County Elections Department / Bexar County GIS](https://gis-bexar.opendata.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-elections-2024/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "elections",
+    "2024 presidential",
+    "precinct results",
+    "turnout",
+    "voting",
+    "bexar county",
+    "san antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County Elections Department / Bexar County GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/1568/Elections-Department"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806552,
+          29.114435,
+          -98.116902,
+          29.760713
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:01Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 776,
+  "table:row_count": 776,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "NAME",
+      "type": "integer",
+      "description": "Upstream field `NAME` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "STATESENAT",
+      "type": "integer",
+      "description": "Texas State Senate District number."
+    },
+    {
+      "name": "CONG",
+      "type": "integer",
+      "description": "U.S. Congressional District number."
+    },
+    {
+      "name": "STATEREP",
+      "type": "integer",
+      "description": "Texas House of Representatives District number."
+    },
+    {
+      "name": "Precinct",
+      "type": "integer",
+      "description": "Official Bexar County voter precinct number."
+    },
+    {
+      "name": "Rep_Total",
+      "type": "integer",
+      "description": "Total Republican presidential votes cast in precinct (Early + Election Day + Absentee)."
+    },
+    {
+      "name": "Rep_Percent",
+      "type": "double",
+      "description": "Republican share of presidential votes cast in precinct (%)."
+    },
+    {
+      "name": "Rep_ElectionDay",
+      "type": "integer",
+      "description": "Upstream field `Rep_ElectionDay` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Rep_Absentee",
+      "type": "integer",
+      "description": "Upstream field `Rep_Absentee` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Rep_EarlyVoting",
+      "type": "integer",
+      "description": "Upstream field `Rep_EarlyVoting` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Dem_Total",
+      "type": "integer",
+      "description": "Total Democratic presidential votes cast in precinct (Early + Election Day + Absentee)."
+    },
+    {
+      "name": "Dem_Percent",
+      "type": "double",
+      "description": "Democratic share of presidential votes cast in precinct (%)."
+    },
+    {
+      "name": "Dem_ElectionDay",
+      "type": "integer",
+      "description": "Upstream field `Dem_ElectionDay` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Dem_Absentee",
+      "type": "integer",
+      "description": "Upstream field `Dem_Absentee` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Dem_EarlyVoting",
+      "type": "integer",
+      "description": "Upstream field `Dem_EarlyVoting` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lib_Total",
+      "type": "integer",
+      "description": "Upstream field `Lib_Total` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lib_Percent",
+      "type": "double",
+      "description": "Upstream field `Lib_Percent` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lib_ElectionDay",
+      "type": "integer",
+      "description": "Upstream field `Lib_ElectionDay` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lib_Absentee",
+      "type": "integer",
+      "description": "Upstream field `Lib_Absentee` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lib_EarlyVoting",
+      "type": "integer",
+      "description": "Upstream field `Lib_EarlyVoting` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Green_Total",
+      "type": "integer",
+      "description": "Upstream field `Green_Total` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Green_Percent",
+      "type": "double",
+      "description": "Upstream field `Green_Percent` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Green_ElectionDay",
+      "type": "integer",
+      "description": "Upstream field `Green_ElectionDay` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Green_Absentee",
+      "type": "integer",
+      "description": "Upstream field `Green_Absentee` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Green_EarlyVoting",
+      "type": "integer",
+      "description": "Upstream field `Green_EarlyVoting` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_Registered_Voters",
+      "type": "integer",
+      "description": "Total registered voters in the precinct for the November 2024 General Election."
+    },
+    {
+      "name": "Voter_Density",
+      "type": "integer",
+      "description": "Upstream field `Voter_Density` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Area_Acres",
+      "type": "integer",
+      "description": "Upstream field `Area_Acres` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "Total_Votes",
+      "type": "integer",
+      "description": "Derived sum of presidential ballots cast across Republican, Democratic, Libertarian, and Green candidates."
+    },
+    {
+      "name": "Leading_Party",
+      "type": "string",
+      "description": "Derived leading party in the 2024 presidential race (`Democratic`, `Republican`, `Tie`, or `No Votes`)."
+    },
+    {
+      "name": "Dem_Margin_Pct",
+      "type": "double",
+      "description": "Derived Democratic minus Republican vote-share percentage point margin (positive = Democratic lead, negative = Republican lead)."
+    },
+    {
+      "name": "Turnout_Pct",
+      "type": "double",
+      "description": "Derived presidential ballot turnout percentage (`100 * Total_Votes / Total_Registered_Voters`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-elections-2024.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County 2024 Presidential Election Results by Precinct (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 983993,
+      "file:checksum": "12202da17c0bcd14457716c4bf95f3b32b755a74bd865008871af8db0b8cfef03b5f"
+    },
+    "visual": {
+      "href": "./bexar-elections-2024.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County 2024 Presidential Election Results by Precinct Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County 2024 Presidential Election Results by Precinct.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2447540,
+      "file:checksum": "1220433487ebfa166132133c15159e1df20c0a7a32a53e275355b14616165f8b79f9"
+    },
+    "thumbnail": {
+      "href": "./bexar-elections-2024.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County 2024 Presidential Election Results by Precinct Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County 2024 Presidential Election Results by Precinct.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 80874,
+      "file:checksum": "12204a84103076154112235bd18faa491508c59664cffe09ed5c7acb8a389cc3f588"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Presidential Winner",
+      "description": "Data-verified MapLibre GL v8 style (By Presidential Winner) for Bexar County 2024 Presidential Election Results by Precinct.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1098,
+      "file:checksum": "122027c726166d2792aad4d996331cb5425f60ce88089a4571021635e243544497ad"
+    },
+    "style-dem-share": {
+      "href": "./styles/dem-share.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Democratic Vote Share (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Democratic Vote Share (%)) for Bexar County 2024 Presidential Election Results by Precinct.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1095,
+      "file:checksum": "122048e48f5c6e6560948632715ce9cadd6f40df5cbc8fc790720aec99d538235942"
+    },
+    "style-turnout": {
+      "href": "./styles/turnout.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Voter Turnout (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Voter Turnout (%)) for Bexar County 2024 Presidential Election Results by Precinct.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1054,
+      "file:checksum": "122076352fd7af2d5473e16cbc5175940af7b18f2b0e07fe7bd4925a8bf6e2fcfd6b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County 2024 Presidential Election Results by Precinct README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County 2024 Presidential Election Results by Precinct agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Bexar County Elections Department / Bexar County GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-elections-2024.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County 2024 Presidential Election Results by Precinct PMTiles",
+      "pmtiles:layers": [
+        "bexar-elections-2024"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-elections-2024/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

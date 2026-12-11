@@ -1,0 +1,255 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sara-lomr-flood-revisions",
+  "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County)",
+  "description": "470 FEMA Letters of Map Revision (LOMR) and Letters of Map Change (LOMC) polygons in Bexar County tracked by the San Antonio River Authority (SARA), spanning effective years 2010–2027 with FEMA case numbers, flooding sources, communities, and official LOMR PDF document identifiers. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/sara-lomr-flood-revisions/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "SARA",
+    "LOMR",
+    "LOMC",
+    "FEMA",
+    "floodplain",
+    "flood map revision",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "San Antonio River Authority (SARA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sariverauthority.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.804878,
+          29.16019,
+          -98.221827,
+          29.748558
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:42Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "Upstream ArcGIS sequential feature identifier."
+    },
+    {
+      "name": "Case_No",
+      "type": "string",
+      "description": "Official FEMA LOMR/LOMC case number (e.g., `19-06-2038R`, `19-06-3386P`)."
+    },
+    {
+      "name": "Effec_Date",
+      "type": "string",
+      "description": "FEMA revision effective date string (`MM-DD-YYYY`) as recorded by SARA."
+    },
+    {
+      "name": "effective_year",
+      "type": "integer",
+      "description": "Four-digit effective year parsed from `Effec_Date` for time-series filtering and styling."
+    },
+    {
+      "name": "Identifier",
+      "type": "string",
+      "description": "Development, subdivision, bridge, or engineering project name associated with the revision."
+    },
+    {
+      "name": "Fld_Source",
+      "type": "string",
+      "description": "Creek, river, or tributary flooding source revised by the LOMR."
+    },
+    {
+      "name": "PDF",
+      "type": "string",
+      "description": "FEMA LOMR determination PDF filename stem (e.g., `19-06-2038R-480045`) lookup key on FEMA Map Service Center."
+    },
+    {
+      "name": "Community",
+      "type": "string",
+      "description": "NFIP participating municipality or county jurisdiction (e.g., `San Antonio`, `Bexar County`, `Alamo Heights`)."
+    },
+    {
+      "name": "fema_msc_search_url",
+      "type": "string",
+      "description": "Link to the FEMA Flood Map Service Center advanced search portal to retrieve the official LOMR PDF by `Case_No`."
+    },
+    {
+      "name": "area_acres",
+      "type": "double",
+      "description": "Polygon footprint area in acres computed in `EPSG:2278` (NAD83 / Texas South Central)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 470,
+  "assets": {
+    "data": {
+      "href": "./sara-lomr-flood-revisions.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for SARA LOMR & LOMC Floodplain Map Revisions (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 125453,
+      "file:checksum": "122065609dafc420cc2d28690e60613e944890724720603f6c00034b3d90cba8dd40"
+    },
+    "visual": {
+      "href": "./sara-lomr-flood-revisions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of SARA LOMR & LOMC Floodplain Map Revisions (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 571100,
+      "file:checksum": "1220d9f3181a2a010c21683efd4de23d51a60925dcd7284e74a3674cb9291cb36923"
+    },
+    "thumbnail": {
+      "href": "./sara-lomr-flood-revisions.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SARA LOMR & LOMC Floodplain Map Revisions (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 50147,
+      "file:checksum": "1220860da8b2c0ee1fbae796cd35f17b330a9885a760afdc370f9cc782f3e852982f"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Effective Year",
+      "description": "Graduated MapLibre `step` style coloring LOMR polygons by `effective_year` from older revisions (ochre) to recent revisions (terracotta).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1103,
+      "file:checksum": "1220be4946992be225383e4bc2b1b5cf8d60b0285d0a39756588e3aee0eecb930329"
+    },
+    "style-by-community": {
+      "href": "./styles/by-community.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Community",
+      "description": "Data-driven MapLibre `match` style coloring LOMR polygons by NFIP `Community`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1394,
+      "file:checksum": "1220cfe73877c775b460963d8ebdf56bd4110b7002041b63b85c781a173bbdea64b2"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services2.arcgis.com/Eb8y2VjBgkqbQJwk/ArcGIS/rest/services/wse_d2mr_carto_lomr_ro_view/FeatureServer/0",
+      "type": "text/html",
+      "title": "SARA wse_d2mr_carto_lomr_ro_view FeatureServer Layer 0"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sariverauthority.org/data-hub/",
+      "type": "text/html",
+      "title": "San Antonio River Authority Public Engineering GIS Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sara-lomr-flood-revisions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "sara-lomr-flood-revisions"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/sara-lomr-flood-revisions/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 470,
+  "proj:code": "EPSG:4326"
+}

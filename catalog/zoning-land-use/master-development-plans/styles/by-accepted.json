@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Master Development Plans (MDP) — By Accepted",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../master-development-plans.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "master-development-plans-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "master-development-plans",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Accepted"
+            ],
+            1079654400000.0
+          ],
+          "#DCFCE7",
+          1354752000000.0,
+          "#86EFAC",
+          1438214400000.0,
+          "#22C55E",
+          1519776000000.0,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "master-development-plans-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "master-development-plans",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

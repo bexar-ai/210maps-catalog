@@ -1,0 +1,236 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "severe-bicyclist-injury-areas",
+  "title": "Vision Zero Severe Bicyclist Injury Areas",
+  "description": "Severe Bicyclist injury crashes occurred on San Antonio roadways. One may think that these crashes would appear to be random, however, upon initial analysis, this is not the case. The City of San Antonio Public Works (PW) Department, as part of Vision Zero, initiated this study to identify locations with high concentrations of severe pedestrian injuries.Established the goal of eliminating all traffic deaths and serious injuries.This data supports Vision Zero by identifying areas of concern for future study or safety improvement. Published by the City of San Antonio Transportation Department and Public Works Department (PWD) supporting the Major Thoroughfare Plan (MTP), Vision Zero San Antonio, pavement management, and bicycle/pedestrian infrastructure. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/86815662c6204dee8d96f41e40d3cb8a_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/severe-bicyclist-injury-areas/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Severe Bicyclist Injury Vision Zero",
+    "Traffic Accidents",
+    "Transportation",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/86815662c6204dee8d96f41e40d3cb8a_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.727396,
+          29.34566,
+          -98.40831,
+          29.52749
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:22Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "StreetName",
+      "type": "string",
+      "description": "Publisher field `StreetName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FromStreet",
+      "type": "string",
+      "description": "Publisher field `FromStreet` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ToStreet",
+      "type": "string",
+      "description": "Publisher field `ToStreet` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Incapacitated_Injuries",
+      "type": "integer",
+      "description": "Publisher field `Incapacitated_Injuries` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Fatal_Injuries",
+      "type": "integer",
+      "description": "Publisher field `Fatal_Injuries` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_Injuries",
+      "type": "integer",
+      "description": "Publisher field `Total_Injuries` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "SBIA_Year",
+      "type": "integer",
+      "description": "Publisher field `SBIA_Year` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 14,
+  "assets": {
+    "data": {
+      "href": "./severe-bicyclist-injury-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Vision Zero Severe Bicyclist Injury Areas (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Vision Zero Severe Bicyclist Injury Areas.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8196,
+      "file:checksum": "12202f3addd66463b9769669af99147ac48018aa20f4d3cbbd111afca6bc558eff45"
+    },
+    "visual": {
+      "href": "./severe-bicyclist-injury-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Vision Zero Severe Bicyclist Injury Areas Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Vision Zero Severe Bicyclist Injury Areas.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 18982,
+      "file:checksum": "1220495a2c89e033bdfeb44497c52cf02b9cd7203c74f4ec270d58fcd8ba7cfd0840"
+    },
+    "thumbnail": {
+      "href": "./severe-bicyclist-injury-areas.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Vision Zero Severe Bicyclist Injury Areas Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Vision Zero Severe Bicyclist Injury Areas.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 41079,
+      "file:checksum": "122086fbb4b44b84f349f4140868db2b41a9500ae8e4c817fa50efb151d575cda034"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Incapacitated Injuries",
+      "description": "Data-driven MapLibre `match` style colored by `Incapacitated_Injuries`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1031,
+      "file:checksum": "1220cb5364681e90a1186f17f9dd6de87ab227980fb106c5c418a1b5f953ce4613cc"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Vision Zero Severe Bicyclist Injury Areas README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Vision Zero Severe Bicyclist Injury Areas agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/86815662c6204dee8d96f41e40d3cb8a_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./severe-bicyclist-injury-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Vision Zero Severe Bicyclist Injury Areas PMTiles",
+      "pmtiles:layers": [
+        "severe-bicyclist-injury-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/severe-bicyclist-injury-areas/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 14,
+  "proj:code": "EPSG:2278"
+}

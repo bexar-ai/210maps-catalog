@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "IMP Drainage Projects (Lines) — By Projectid",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-drainage.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-drainage-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "imp-drainage",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "ProjectID"
+            ],
+            734.0
+          ],
+          "#DCFCE7",
+          4265.75,
+          "#86EFAC",
+          4422.5,
+          "#22C55E",
+          4579.25,
+          "#15803D"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

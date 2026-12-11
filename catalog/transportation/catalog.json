@@ -1,0 +1,203 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "transportation",
+  "title": "Transportation & Mobility",
+  "description": "Streets, sidewalks, VIA transit routes and stops, pavement condition, bicycle facilities, traffic counts, bridges, and downtown parking. Browse collections in the [210maps data browser](https://210maps.com/#/transportation/catalog.json) or read [AGENTS.md](AGENTS.md) for DuckDB query conventions.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Transportation & Mobility README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Transportation & Mobility agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/catalog.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./aampo-bike-stress/collection.json",
+      "type": "application/json",
+      "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS)"
+    },
+    {
+      "rel": "child",
+      "href": "./aampo-congestion-corridors/collection.json",
+      "type": "application/json",
+      "title": "AAMPO Congestion Management Process (CMP) Corridors 2025"
+    },
+    {
+      "rel": "child",
+      "href": "./aampo-tip-projects/collection.json",
+      "type": "application/json",
+      "title": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-county-roads/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Unincorporated Roads"
+    },
+    {
+      "rel": "child",
+      "href": "./bike-facilities/collection.json",
+      "type": "application/json",
+      "title": "Bicycle Facilities Network"
+    },
+    {
+      "rel": "child",
+      "href": "./cosa-sidewalks/collection.json",
+      "type": "application/json",
+      "title": "CoSA Sidewalks"
+    },
+    {
+      "rel": "child",
+      "href": "./crosswalks/collection.json",
+      "type": "application/json",
+      "title": "Crosswalks"
+    },
+    {
+      "rel": "child",
+      "href": "./downtown-parking/collection.json",
+      "type": "application/json",
+      "title": "Downtown Public Parking Facilities"
+    },
+    {
+      "rel": "child",
+      "href": "./low-water-crossings/collection.json",
+      "type": "application/json",
+      "title": "Low Water Crossings"
+    },
+    {
+      "rel": "child",
+      "href": "./major-thoroughfare-plan/collection.json",
+      "type": "application/json",
+      "title": "Major Thoroughfare Plan (MTP)"
+    },
+    {
+      "rel": "child",
+      "href": "./pavements/collection.json",
+      "type": "application/json",
+      "title": "Pavement Condition Inventory"
+    },
+    {
+      "rel": "child",
+      "href": "./row-inspector-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Right-of-Way Inspector Boundaries"
+    },
+    {
+      "rel": "child",
+      "href": "./school-zones/collection.json",
+      "type": "application/json",
+      "title": "School Zones"
+    },
+    {
+      "rel": "child",
+      "href": "./severe-bicyclist-injury-areas/collection.json",
+      "type": "application/json",
+      "title": "Vision Zero Severe Bicyclist Injury Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./severe-pedestrian-injury-areas/collection.json",
+      "type": "application/json",
+      "title": "Vision Zero Severe Pedestrian Injury Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./streets/collection.json",
+      "type": "application/json",
+      "title": "Street Centerlines"
+    },
+    {
+      "rel": "child",
+      "href": "./traffic-signs/collection.json",
+      "type": "application/json",
+      "title": "Traffic Signs"
+    },
+    {
+      "rel": "child",
+      "href": "./traffic-speed-humps/collection.json",
+      "type": "application/json",
+      "title": "Traffic Speed Humps"
+    },
+    {
+      "rel": "child",
+      "href": "./traffic-supports/collection.json",
+      "type": "application/json",
+      "title": "Traffic Sign Supports"
+    },
+    {
+      "rel": "child",
+      "href": "./txdot-bridges/collection.json",
+      "type": "application/json",
+      "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County"
+    },
+    {
+      "rel": "child",
+      "href": "./txdot-traffic-counts/collection.json",
+      "type": "application/json",
+      "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./via-transit-routes/collection.json",
+      "type": "application/json",
+      "title": "VIA Metropolitan Transit Bus & Rapid Routes"
+    },
+    {
+      "rel": "child",
+      "href": "./via-transit-stops/collection.json",
+      "type": "application/json",
+      "title": "VIA Metropolitan Transit Stops"
+    },
+    {
+      "rel": "child",
+      "href": "./vision-zero-projects/collection.json",
+      "type": "application/json",
+      "title": "Vision Zero Safety Projects"
+    }
+  ],
+  "updated": "2026-12-06T23:51:11Z"
+}

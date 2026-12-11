@@ -1,0 +1,300 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "storm-inlets",
+  "title": "Stormwater Inlets",
+  "description": "This is a geographical point dataset depicting the Inlet location and infrastructure within San Antonio, Texas. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas 14 rainfall zones, detention, and Low Impact Development (LID) areas. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/4911a181021b4209afa59195ef2f8022_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/storm-inlets/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Storm Inlets",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/4911a181021b4209afa59195ef2f8022_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.811714,
+          29.177742,
+          -98.221578,
+          29.733549
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:15Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "IN_CartID",
+      "type": "string",
+      "description": "Publisher field `IN_CartID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "InletType",
+      "type": "string",
+      "description": "Coded values (6): `Curb`=Curb, `Drop`=Drop, `Grate`=Grate, `Combination`=Combination, `Slot`=Slot, `Other`=Other."
+    },
+    {
+      "name": "Width_Feet",
+      "type": "double",
+      "description": "Publisher field `Width_Feet` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Height_Feet",
+      "type": "double",
+      "description": "Publisher field `Height_Feet` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Length_Feet",
+      "type": "double",
+      "description": "Publisher field `Length_Feet` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "RimToInvert_Feet",
+      "type": "double",
+      "description": "Publisher field `RimToInvert_Feet` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Material",
+      "type": "string",
+      "description": "Coded values (10): `Cast Iron`=Cast Iron, `Concrete`=Concrete, `Ductile Iron`=Ductile Iron, `Galvanized Steel`=Galvanized Steel, `Gray Cast Iron`=Gray Cast Iron, `Metal`=Metal (+4 more in AGENTS.md)."
+    },
+    {
+      "name": "InletExtentions",
+      "type": "string",
+      "description": "Publisher field `InletExtentions` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "DebrisProtectionUnits",
+      "type": "integer",
+      "description": "Publisher field `DebrisProtectionUnits` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "PipeProtectionScreens",
+      "type": "integer",
+      "description": "Publisher field `PipeProtectionScreens` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Condition",
+      "type": "string",
+      "description": "Coded values (6): `Excellent`=Excellent, `Good`=Good, `Fair`=Fair, `Poor`=Poor, `Failed`=Failed, `TBD`=TBD."
+    },
+    {
+      "name": "MSAG_Name",
+      "type": "string",
+      "description": "Publisher field `MSAG_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "YearConstructed",
+      "type": "string",
+      "description": "Publisher field `YearConstructed` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectName",
+      "type": "string",
+      "description": "Publisher field `ProjectName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Coded values (54): `Alamo Heights`=Alamo Heights, `Atascosa County`=Atascosa County, `Balcones Heights`=Balcones Heights, `Bandera County`=Bandera County, `Bexar County`=Bexar County, `Boerne`=Boerne (+48 more in AGENTS.md)."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Valid numeric range: 0 to 10."
+    },
+    {
+      "name": "Comments",
+      "type": "string",
+      "description": "Publisher field `Comments` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MaintenanceResponsibility",
+      "type": "string",
+      "description": "Publisher field `MaintenanceResponsibility` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 30212,
+  "assets": {
+    "data": {
+      "href": "./storm-inlets.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Stormwater Inlets (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Stormwater Inlets.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1360352,
+      "file:checksum": "122066526054def03f9b5a405ea3038154f08e6f2137bdcc516ab18c0b6a35fba08e"
+    },
+    "visual": {
+      "href": "./storm-inlets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Inlets Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Stormwater Inlets.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2454955,
+      "file:checksum": "12203ef6b51fc48c5c86c3fa668dcff243919ebaeea5962389a750786ffc462cacc2"
+    },
+    "thumbnail": {
+      "href": "./storm-inlets.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Stormwater Inlets Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Stormwater Inlets.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 80817,
+      "file:checksum": "1220172bdee8aa87632b4f4d4ccd81753603fb2845e2eee416d3f9e94152a7efb8e8"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Inlettype",
+      "description": "Data-driven MapLibre `match` style colored by `InletType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1118,
+      "file:checksum": "1220894c673ac478db9c5545bf2e97d18172bfe328bb33ad2b74d4be5139a96cf86f"
+    },
+    "style-by-width-feet": {
+      "href": "./styles/by-width-feet.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Width Feet",
+      "description": "Graduated MapLibre `step` style on `Width_Feet` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 931,
+      "file:checksum": "1220800eca461d187c2b69a0b8422182bf41160229703bf0e7983e875e85362f46e6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Stormwater Inlets README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Stormwater Inlets agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/4911a181021b4209afa59195ef2f8022_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./storm-inlets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Stormwater Inlets PMTiles",
+      "pmtiles:layers": [
+        "storm-inlets"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/storm-inlets/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 30212,
+  "proj:code": "EPSG:2278"
+}

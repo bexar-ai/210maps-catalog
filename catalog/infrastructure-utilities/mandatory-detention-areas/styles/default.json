@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Mandatory Detention Areas — By Datedesignated",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../mandatory-detention-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "mandatory-detention-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "mandatory-detention-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "DateDesignated"
+            ]
+          ],
+          "6/1/2010",
+          "#2F6F4E",
+          "3/23/2006",
+          "#B84A27",
+          "10/08/2015",
+          "#2B6CB0",
+          "3/9/2006",
+          "#C05621",
+          "4/13/2006",
+          "#6B46C1",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "mandatory-detention-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "mandatory-detention-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

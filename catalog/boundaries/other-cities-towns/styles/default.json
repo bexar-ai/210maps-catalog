@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Other Cities and Towns in Bexar County — By Sqmiles",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../other-cities-towns.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "other-cities-towns-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "other-cities-towns",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SqMiles"
+            ]
+          ],
+          "2",
+          "#2F6F4E",
+          "1",
+          "#B84A27",
+          "3",
+          "#2B6CB0",
+          "6",
+          "#C05621",
+          "10",
+          "#6B46C1",
+          "4",
+          "#0F766E",
+          "5",
+          "#B91C1C",
+          "7",
+          "#A16207",
+          "12",
+          "#1D4ED8",
+          "16",
+          "#9D174D",
+          "31",
+          "#4D7C0F",
+          "32",
+          "#52525B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "other-cities-towns-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "other-cities-towns",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

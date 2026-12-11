@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Bexar County Unincorporated Roads \u2014 By Segment Length (Feet)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-county-roads.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-county-roads-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-county-roads",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SECT_LNGTH_FT"
+            ],
+            25.0
+          ],
+          "#FDE68A",
+          414.95,
+          "#F59E0B",
+          738.25,
+          "#D97706",
+          1297.545,
+          "#B84A27"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

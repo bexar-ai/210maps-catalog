@@ -1,0 +1,239 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "council-districts",
+  "title": "City Council Districts",
+  "description": "This is a graphical polygon dataset depicting the polygon boundaries of the ten City of San Antonio City Council Districts. 2012 Redistricting Plan precleared by D.O.J. under Section 5 of the Voting Rights Act 11/27/2012. Updated per Limited Purpose Annexation Ordinance 2014-11-06-0861, of 36.266 Acres. Ordinance 2014-01-09-0001 of Areas 1 - 4.Updated per Ordinance 2015-01-15-0020, Boundary Adjustment of approx. 1,906.12 Acres (Government Cayon) Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/513cfef832df4b7489a2df499972401f_2) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/council-districts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Administrative and political boundaries",
+    "Bexar County",
+    "Political Boundary",
+    "San Antonio",
+    "South Texas",
+    "Texas",
+    "United States",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/513cfef832df4b7489a2df499972401f_2"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813451,
+          29.183854,
+          -98.223004,
+          29.730888
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:19:08Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Publisher field `District` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SqMiles",
+      "type": "integer",
+      "description": "Publisher field `SqMiles` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 10,
+  "assets": {
+    "data": {
+      "href": "./council-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "City Council Districts (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for City Council Districts.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 398774,
+      "file:checksum": "1220be6a508271455415db9c1e6d8b756b4ac2177bca460dc48cec532c838530a644"
+    },
+    "visual": {
+      "href": "./council-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City Council Districts Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of City Council Districts.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 286099,
+      "file:checksum": "12208657ead597cdbf78619928cee55bf5613aac5eba2fbfc1bb51163c67e4c3fb26"
+    },
+    "thumbnail": {
+      "href": "./council-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "City Council Districts Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for City Council Districts.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 48053,
+      "file:checksum": "122040b721c579421b4e81a51c6a335e8a4380269b493d8727dc955e3deb68040b15"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Council District",
+      "description": "Categorical MapLibre `match` style colored by `District` (verified against published values).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1225,
+      "file:checksum": "12203059daf15bd6ca2f11f16fe670de753a65dde0f406b68b1ac9450e41547c323d"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District Area (Sq. Miles)",
+      "description": "Graduated MapLibre `step` style by `SqMiles` using measured DuckDB quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1002,
+      "file:checksum": "1220a833f91fef19c94eb3bd80a6b2e06c97586326ddd9379f7736f2bda1d8492a74"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "City Council Districts README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "City Council Districts agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/513cfef832df4b7489a2df499972401f_2",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./council-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City Council Districts PMTiles",
+      "pmtiles:layers": [
+        "council-districts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/council-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 10,
+  "proj:code": "EPSG:4326"
+}

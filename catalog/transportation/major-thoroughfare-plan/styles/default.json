@@ -1,0 +1,69 @@
+{
+  "version": 8,
+  "name": "Major Thoroughfare Plan (MTP) — By Color",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../major-thoroughfare-plan.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "major-thoroughfare-plan-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "major-thoroughfare-plan",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Color"
+            ]
+          ],
+          "GREY",
+          "#1B5E63",
+          "GREEN",
+          "#C8643B",
+          "RED",
+          "#2F6F4E",
+          "BLUE",
+          "#9B2C2C",
+          "PURPLE",
+          "#B7791F",
+          "YELLOW",
+          "#4C51BF",
+          "ORANGE",
+          "#0E7490",
+          "PINK",
+          "#9D174D",
+          "BLACK",
+          "#65A30D",
+          "BROWN",
+          "#EA580C",
+          "GREY''",
+          "#6D28D9",
+          "GREY ",
+          "#64748B",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "SAPD Calls for Service \u2014 Rolling 7-Day Geocoded Points \u2014 By SAPD Substation",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sapd-calls-recent-7d.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sapd-calls-recent-7d-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "sapd-calls-recent-7d",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Substation"
+            ]
+          ],
+          "WEST",
+          "#2F6F4E",
+          "PRUE",
+          "#B84A27",
+          "NORTH",
+          "#2B6CB0",
+          "SOUTH",
+          "#C05621",
+          "EAST",
+          "#6B46C1",
+          "DOWNTOWN",
+          "#0F766E",
+          "CENTRAL",
+          "#B91C1C",
+          "SAPD OUTSIDE AREA",
+          "#A16207",
+          "AIRPORT",
+          "#1D4ED8",
+          "TAC3",
+          "#9D174D",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

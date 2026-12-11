@@ -1,0 +1,284 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-county-boundary",
+  "title": "Bexar County Boundary",
+  "description": "Bexar. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Boundary/FeatureServer/0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-county-boundary/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "boundaries",
+    "county boundary"
+  ],
+  "providers": [
+    {
+      "name": "City of San Antonio GIS / Bexar County",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Boundary/FeatureServer/0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806323,
+          29.11444,
+          -98.116888,
+          29.760527
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:27Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "AREA_ID",
+      "type": "integer",
+      "description": "Publisher field `AREA_ID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "NM_AREA_ID",
+      "type": "integer",
+      "description": "Publisher field `NM_AREA_ID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "POLYGON_NM",
+      "type": "string",
+      "description": "Publisher field `POLYGON_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NM_LANGCD",
+      "type": "string",
+      "description": "Publisher field `NM_LANGCD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "POLY_NM_TR",
+      "type": "string",
+      "description": "Publisher field `POLY_NM_TR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TRANS_TYPE",
+      "type": "string",
+      "description": "Publisher field `TRANS_TYPE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FEAT_TYPE",
+      "type": "string",
+      "description": "Publisher field `FEAT_TYPE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "DETAIL_CTY",
+      "type": "string",
+      "description": "Publisher field `DETAIL_CTY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FEAT_COD",
+      "type": "integer",
+      "description": "Publisher field `FEAT_COD` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "COVERIND",
+      "type": "string",
+      "description": "Publisher field `COVERIND` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CLAIMED_BY",
+      "type": "string",
+      "description": "Publisher field `CLAIMED_BY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CONTROL_BY",
+      "type": "string",
+      "description": "Publisher field `CONTROL_BY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "STATE_NM",
+      "type": "string",
+      "description": "Publisher field `STATE_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AresSqMi",
+      "type": "double",
+      "description": "Publisher field `AresSqMi` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "POP2016",
+      "type": "integer",
+      "description": "Publisher field `POP2016` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "POPDensity2016",
+      "type": "double",
+      "description": "Publisher field `POPDensity2016` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 1,
+  "assets": {
+    "data": {
+      "href": "./bexar-county-boundary.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Boundary (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Bexar County Boundary.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 33510,
+      "file:checksum": "122012b88eaa7ae24827ed99dff84958873018b689bcf74e267fd5771b95a53a5d35"
+    },
+    "visual": {
+      "href": "./bexar-county-boundary.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Boundary Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Boundary.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 147142,
+      "file:checksum": "1220a7a051ae72d04c419a0de206bcd347eb38883f62925594affaaaeb4be63415aa"
+    },
+    "thumbnail": {
+      "href": "./bexar-county-boundary.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Boundary Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Boundary.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25992,
+      "file:checksum": "1220981ff3b7974c5cf8b8852ccfe24ecedac794fd70d2d7551cc416a523fe3edd81"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Bexar County Boundary — Civic Palette",
+      "description": "Clean San Antonio civic style for Bexar County Boundary.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 738,
+      "file:checksum": "122069d8b7ef25ed1dbae082dc2a02fe6f19fed3fcd6735f2dccb1d5d79af28812ba"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Boundary README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Boundary agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Boundary/FeatureServer/0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-county-boundary.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Boundary PMTiles",
+      "pmtiles:layers": [
+        "bexar-county-boundary"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-county-boundary/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 1,
+  "proj:code": "EPSG:2278"
+}

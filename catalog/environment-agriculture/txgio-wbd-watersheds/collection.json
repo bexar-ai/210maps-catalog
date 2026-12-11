@@ -1,0 +1,304 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "txgio-wbd-watersheds",
+  "title": "Bexar County Watershed Boundaries (USGS WBD HUC12)",
+  "description": "USGS National Watershed Boundary Dataset (WBD) HUC12 subwatersheds distributed by TxGIO (2024 release) and clipped cleanly to Bexar County (46 subwatersheds spanning 5 HUC8 river subbasins: Upper San Antonio, Lower San Antonio, Medina, Cibolo, and Atascosa). Each HUC12 polygon is enriched with parent HUC10 and HUC8 codes and names plus Bexar-clipped acreage. Mirrored in cloud-native GeoParquet 1.1 and PMTiles. Explore on the [210maps data browser](https://210maps.com/#/environment-agriculture/txgio-wbd-watersheds/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB watershed recipes.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "Cibolo Creek",
+    "HUC12",
+    "HUC8",
+    "Medina River",
+    "San Antonio",
+    "San Antonio River",
+    "TxGIO",
+    "USGS",
+    "WBD",
+    "environment-agriculture",
+    "hydrology",
+    "watersheds"
+  ],
+  "providers": [
+    {
+      "name": "Texas Geographic Information Office (TxGIO) / USGS National Hydrography",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.geographic.texas.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806323,
+          29.11444,
+          -98.116888,
+          29.760527
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-12-01T00:00:00Z",
+          "2024-12-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:07Z",
+  "table:columns": [
+    {
+      "name": "huc12",
+      "type": "string",
+      "description": "12-digit USGS Hydrologic Unit Code identifying the subwatershed."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Official USGS Geographic Names Information System (GNIS) name of the HUC12 subwatershed."
+    },
+    {
+      "name": "huc10",
+      "type": "string",
+      "description": "10-digit parent USGS Hydrologic Unit Code (watershed), joined from WBD HUC10 layer."
+    },
+    {
+      "name": "huc10_name",
+      "type": "string",
+      "description": "Official name of the parent HUC10 watershed."
+    },
+    {
+      "name": "huc8",
+      "type": "string",
+      "description": "8-digit parent USGS Hydrologic Unit Code (subbasin), joined from WBD HUC8 layer."
+    },
+    {
+      "name": "huc8_name",
+      "type": "string",
+      "description": "Official name of the parent HUC8 subbasin (`Upper San Antonio`, `Lower San Antonio`, `Medina`, `Cibolo`, `Atascosa`)."
+    },
+    {
+      "name": "hutype",
+      "type": "string",
+      "description": "USGS hydrologic unit type code (`S` = Standard, `M` = Frontal/Multiple outlet, `C` = Closed basin, `F` = Frontal)."
+    },
+    {
+      "name": "humod",
+      "type": "string",
+      "description": "Hydrologic unit modification code describing human alterations (e.g., `NM` = No Modifications, `AD` = Artificial Drainage)."
+    },
+    {
+      "name": "tohuc",
+      "type": "string",
+      "description": "Downstream 12-digit HUC receiving surface drainage from this subwatershed."
+    },
+    {
+      "name": "states",
+      "type": "string",
+      "description": "Two-letter state abbreviation(s) intersecting the full unclipped HUC12 unit."
+    },
+    {
+      "name": "areaacres",
+      "type": "double",
+      "description": "Total area of the full unclipped USGS HUC12 subwatershed in acres."
+    },
+    {
+      "name": "areasqkm",
+      "type": "double",
+      "description": "Total area of the full unclipped USGS HUC12 subwatershed in square kilometers."
+    },
+    {
+      "name": "bexar_acres",
+      "type": "double",
+      "description": "Area of the clipped subwatershed polygon inside Bexar County in acres (computed in `EPSG:2278`)."
+    },
+    {
+      "name": "bexar_sqkm",
+      "type": "double",
+      "description": "Area of the clipped subwatershed polygon inside Bexar County in square kilometers."
+    },
+    {
+      "name": "noncontributingareaacres",
+      "type": "double",
+      "description": "Non-contributing drainage area of the full HUC12 unit in acres."
+    },
+    {
+      "name": "noncontributingareasqkm",
+      "type": "double",
+      "description": "Non-contributing drainage area of the full HUC12 unit in square kilometers."
+    },
+    {
+      "name": "sourceoriginator",
+      "type": "string",
+      "description": "Authoritative agency originating the watershed delineation (e.g., USDA NRCS / USGS)."
+    },
+    {
+      "name": "loaddate",
+      "type": "string",
+      "description": "Date the feature was loaded into the USGS National Hydrography / WBD database (`YYYY-MM-DD`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon/MultiPolygon) in WGS 84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 46,
+  "assets": {
+    "data": {
+      "href": "./txgio-wbd-watersheds.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Watershed Boundaries (USGS WBD HUC12) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column (ZSTD, ROW_GROUP_SIZE=8192) in EPSG:4326 for Bexar County Watershed Boundaries (USGS WBD HUC12).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 200545,
+      "file:checksum": "1220a91ab5c4352be79d4b3fc5d0c4c009b4ebe390000fba0e5c91f2249983059686"
+    },
+    "visual": {
+      "href": "./txgio-wbd-watersheds.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Watershed Boundaries (USGS WBD HUC12) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Watershed Boundaries (USGS WBD HUC12).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 841922,
+      "file:checksum": "12208c887d3e50250ae94182ed740842b0524734fcae70b5fcce91c371557c8c25b5"
+    },
+    "thumbnail": {
+      "href": "./txgio-wbd-watersheds.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Watershed Boundaries (USGS WBD HUC12) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Watershed Boundaries (USGS WBD HUC12).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 54719,
+      "file:checksum": "1220478136872285ae04c97d3a9e4cd6fb612eac9bfbb6c68bd06aad99d4b0318bd2"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By HUC8 River Subbasin",
+      "description": "Categorical MapLibre `match` style colored by parent HUC8 subbasin (`huc8_name`).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1134,
+      "file:checksum": "122058172ffc2dabc7a0b998d650dd9a024ddb927c55e5b13dcb41f7e1e12459b244"
+    },
+    "style-huc10-watershed": {
+      "href": "./styles/huc10-watershed.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By HUC10 Watershed",
+      "description": "Categorical MapLibre `match` style colored by parent HUC10 watershed (`huc10_name`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1599,
+      "file:checksum": "1220a7a178f0007bdb938448f3330086c4b7c1261addf7683c7d2cfac42afd998ed8"
+    },
+    "style-bexar-acres": {
+      "href": "./styles/bexar-acres.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Clipped Area (Acres)",
+      "description": "Graduated MapLibre `step` style colored by subwatershed area within Bexar County (`bexar_acres`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1057,
+      "file:checksum": "1220d26dd107641616f0f1efc3ba48dad3c5807b732ec6a9fbc47714e59ba2bd0c46"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Watershed Boundaries (USGS WBD HUC12) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Watershed Boundaries (USGS WBD HUC12) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.geographic.texas.gov/collection/?c=a3246604-801d-438e-a200-f97976a83659",
+      "type": "text/html",
+      "title": "TxGIO Watershed Boundary Dataset Collection"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./txgio-wbd-watersheds.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Watershed Boundaries (USGS WBD HUC12) PMTiles",
+      "pmtiles:layers": [
+        "txgio-wbd-watersheds"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/txgio-wbd-watersheds/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 46,
+  "proj:code": "EPSG:4326"
+}

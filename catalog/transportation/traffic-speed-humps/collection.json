@@ -1,0 +1,271 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "traffic-speed-humps",
+  "title": "Traffic Speed Humps",
+  "description": "This feature class identifies all the Speed Humps (or speed breakers) are the common name for a family of traffic calming devices that use vertical deflection to slow motor-vehicle traffic in order to improve safety conditions. Variations include the speed bump, speed cushion, and speed table that are within the city of San Antonio, and Extraterritorial jurisdiction (ETJ) of the city of San Antonio, TX. Published by the City of San Antonio Transportation Department and Public Works Department (PWD) supporting the Major Thoroughfare Plan (MTP), Vision Zero San Antonio, pavement management, and bicycle/pedestrian infrastructure. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/827a1513da6b491eb780d95d301ad542_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/traffic-speed-humps/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Speed Breakers",
+    "Speed Cushion and Speed Table.",
+    "Speed Hump",
+    "Speed bumps",
+    "Traffic Calming Devices",
+    "Transportation",
+    "Vertical Deflection",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/827a1513da6b491eb780d95d301ad542_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.709178,
+          29.314807,
+          -98.318698,
+          29.645283
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:58Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SH_CartID",
+      "type": "string",
+      "description": "Publisher field `SH_CartID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MaterialType",
+      "type": "string",
+      "description": "Coded values (4): `Asphalt`=Asphalt, `Plastic`=Plastic, `Recycled Rubber`=Recycled Rubber, `Rubber`=Rubber."
+    },
+    {
+      "name": "Quantity",
+      "type": "integer",
+      "description": "Publisher field `Quantity` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Condition",
+      "type": "string",
+      "description": "Coded values (7): `Excellent`=Excellent, `Good`=Good, `Fair`=Fair, `Poor`=Poor, `Failed`=Failed, `TBD`=TBD (+1 more in AGENTS.md)."
+    },
+    {
+      "name": "MSAG_Name",
+      "type": "string",
+      "description": "Publisher field `MSAG_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectName",
+      "type": "string",
+      "description": "Publisher field `ProjectName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Coded values (47): `Alamo Heights`=Alamo Heights, `Balcones Heights`=Balcones Heights, `Bexar County`=Bexar County, `Boerne`=Boerne, `Bulverde`=Bulverde, `Camp Bullis`=Camp Bullis (+41 more in AGENTS.md)."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Valid numeric range: 0 to 10."
+    },
+    {
+      "name": "MaintenanceResponsibility",
+      "type": "string",
+      "description": "Publisher field `MaintenanceResponsibility` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Comments",
+      "type": "string",
+      "description": "Publisher field `Comments` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 2439,
+  "assets": {
+    "data": {
+      "href": "./traffic-speed-humps.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Traffic Speed Humps (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Traffic Speed Humps.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 163138,
+      "file:checksum": "122009e1e65bff72dbddd08f0ed211ebbdb185c6f0ccd4d280432bbd3532c65e5c1c"
+    },
+    "visual": {
+      "href": "./traffic-speed-humps.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Traffic Speed Humps Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Traffic Speed Humps.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 351554,
+      "file:checksum": "12206671f18aa3742c319ad7748738b8c9802f6df71722df9d148e833188a35c55e1"
+    },
+    "thumbnail": {
+      "href": "./traffic-speed-humps.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Traffic Speed Humps Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Traffic Speed Humps.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 66572,
+      "file:checksum": "122090ac464745b4fd72d055b9ec1d5ba5e752a594feec4738bf1bd38f973973499c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Materialtype",
+      "description": "Data-driven MapLibre `match` style colored by `MaterialType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1037,
+      "file:checksum": "1220828b24e48b8eb688e19c75308c6fbb9b5e4a3bc4828fedd81d4546abc06e0ee1"
+    },
+    "style-by-quantity": {
+      "href": "./styles/by-quantity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Quantity",
+      "description": "Graduated MapLibre `step` style on `Quantity` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 948,
+      "file:checksum": "12207470048596bb9361722c27834983d7f6a087b728d4c17fada4f121412c72b91c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Traffic Speed Humps README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Traffic Speed Humps agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/827a1513da6b491eb780d95d301ad542_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./traffic-speed-humps.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Traffic Speed Humps PMTiles",
+      "pmtiles:layers": [
+        "traffic-speed-humps"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/traffic-speed-humps/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 2439,
+  "proj:code": "EPSG:2278"
+}

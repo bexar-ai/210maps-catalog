@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Bexar County ESD & Suburban Municipal Fire Stations \u2014 By Fire Agency Type (ESD vs Municipal)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-esd-fire-stations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-esd-fire-stations-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bexar-esd-fire-stations",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "agency_type"
+            ]
+          ],
+          "Emergency Services District (ESD)",
+          "#B84A27",
+          "Suburban Municipal Fire Department",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

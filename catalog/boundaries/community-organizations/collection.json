@@ -1,0 +1,334 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "community-organizations",
+  "title": "Community Organizations",
+  "description": "This dataset shows the boundaries for community associations registered with the City of San Antonio. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/115356742f23469fb0212126eda17ad3_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/community-organizations/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Administrative and political boundaries",
+    "Association",
+    "Bexar County",
+    "Development",
+    "Registered",
+    "San Antonio",
+    "South Texas",
+    "TX",
+    "Texas",
+    "United States",
+    "Voluntary",
+    "boundaries",
+    "location"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/115356742f23469fb0212126eda17ad3_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.91288,
+          29.183859,
+          -98.223012,
+          29.730893
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:51Z",
+  "table:columns": [
+    {
+      "name": "CommunityOrganization",
+      "type": "string",
+      "description": "Community Organization (ArcGIS field `CommunityOrganization`)."
+    },
+    {
+      "name": "PrimaryContact",
+      "type": "string",
+      "description": "Primary Contact (ArcGIS field `PrimaryContact`)."
+    },
+    {
+      "name": "PrimaryPhoneNumber",
+      "type": "string",
+      "description": "Primary Phone Number (ArcGIS field `PrimaryPhoneNumber`)."
+    },
+    {
+      "name": "PrimaryEmailAddress",
+      "type": "string",
+      "description": "Primary Email Address (ArcGIS field `PrimaryEmailAddress`)."
+    },
+    {
+      "name": "PrimaryAddress",
+      "type": "string",
+      "description": "Primary Address (ArcGIS field `PrimaryAddress`)."
+    },
+    {
+      "name": "AlternateContact",
+      "type": "string",
+      "description": "Alternate Contact (ArcGIS field `AlternateContact`)."
+    },
+    {
+      "name": "AlternatePhoneNumber",
+      "type": "string",
+      "description": "Alternate Phone Number (ArcGIS field `AlternatePhoneNumber`)."
+    },
+    {
+      "name": "AlternateEmailAddress",
+      "type": "string",
+      "description": "Alternate Email Address (ArcGIS field `AlternateEmailAddress`)."
+    },
+    {
+      "name": "AlternateAddress",
+      "type": "string",
+      "description": "Alternate Address (ArcGIS field `AlternateAddress`)."
+    },
+    {
+      "name": "District",
+      "type": "string",
+      "description": "Publisher field `District` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MeetingDayAndTime",
+      "type": "string",
+      "description": "Meeting Day And Time (ArcGIS field `MeetingDayAndTime`)."
+    },
+    {
+      "name": "MeetingLocation",
+      "type": "string",
+      "description": "Meeting Location (ArcGIS field `MeetingLocation`)."
+    },
+    {
+      "name": "Website",
+      "type": "string",
+      "description": "Publisher field `Website` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LastUpdated",
+      "type": "integer",
+      "description": "Last Updated (ArcGIS field `LastUpdated`)."
+    },
+    {
+      "name": "DateFounded",
+      "type": "double",
+      "description": "Date Founded (ArcGIS field `DateFounded`)."
+    },
+    {
+      "name": "NumberOfMembers",
+      "type": "double",
+      "description": "Number Of Members (ArcGIS field `NumberOfMembers`)."
+    },
+    {
+      "name": "HousingUnitsInArea",
+      "type": "double",
+      "description": "Housing Units In Area (ArcGIS field `HousingUnitsInArea`)."
+    },
+    {
+      "name": "DSDNotices",
+      "type": "string",
+      "description": "DSD Notices (ArcGIS field `DSDNotices`). Coded values (2): `Yes`=Yes, `No`=No."
+    },
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "CommunityID",
+      "type": "integer",
+      "description": "Publisher field `CommunityID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Coded values (2): `Registered`=Registered, `Not Registered`=Not Registered."
+    },
+    {
+      "name": "AllCoSA",
+      "type": "string",
+      "description": "Coded values (2): `Yes`=Yes, `No`=No."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 137,
+  "assets": {
+    "data": {
+      "href": "./community-organizations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Community Organizations (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Community Organizations.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 470190,
+      "file:checksum": "12203dcf1233e01ed05487d590deb1a67e0387c4d2eba773786132526063ebb62c7b"
+    },
+    "visual": {
+      "href": "./community-organizations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Community Organizations Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Community Organizations.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1739456,
+      "file:checksum": "12204342cd6b2e134cb58f69e2af15cefbfca7475e6f31e2df286d0f64db4b2447bc"
+    },
+    "thumbnail": {
+      "href": "./community-organizations.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Community Organizations Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Community Organizations.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 43604,
+      "file:checksum": "122078de54a0130f0f8fb7f0c5847e06a54c16a53ba2a18117770d956543d0e0453a"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District",
+      "description": "Data-driven MapLibre `match` style colored by `District`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1329,
+      "file:checksum": "122093e65f2aadf3a95059c85bd1b3f7b53f2694ae939401c62edfc54eea5653ae14"
+    },
+    "style-by-lastupdated": {
+      "href": "./styles/by-lastupdated.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Lastupdated",
+      "description": "Graduated MapLibre `step` style on `LastUpdated` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1065,
+      "file:checksum": "1220dddcd6a2df69d23f9d0ba564c7d6c6f8148f3effd9cfa99fb253d94f4ab48f72"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Community Organizations README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Community Organizations agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/115356742f23469fb0212126eda17ad3_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./community-organizations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Community Organizations PMTiles",
+      "pmtiles:layers": [
+        "community-organizations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/community-organizations/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 137,
+  "proj:code": "EPSG:2278"
+}

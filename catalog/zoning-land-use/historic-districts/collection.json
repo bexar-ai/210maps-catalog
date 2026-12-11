@@ -1,0 +1,233 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "historic-districts",
+  "title": "Historic Districts",
+  "description": "This is a geographic database of historical districts within the City of San Antonio. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/c7c321afbee944c2873739fbe22c0e8d_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/historic-districts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Historic",
+    "Historic Districts",
+    "Park Recreation  Historic Preservation",
+    "Parks",
+    "San Antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/c7c321afbee944c2873739fbe22c0e8d_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.629655,
+          29.315784,
+          -98.43975,
+          29.666379
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:58Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Publisher field `NAME` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ACRES",
+      "type": "double",
+      "description": "Publisher field `ACRES` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "OverlayCod",
+      "type": "integer",
+      "description": "Publisher field `OverlayCod` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 32,
+  "assets": {
+    "data": {
+      "href": "./historic-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Historic Districts (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Historic Districts.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 45340,
+      "file:checksum": "1220a964b34276a234d8d42ccf265769eb5c0e2619f68c11040aea7e7c48d639e279"
+    },
+    "visual": {
+      "href": "./historic-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Historic Districts Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Historic Districts.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 35982,
+      "file:checksum": "1220271833d1f4331669c3def6e306f545a80972b75aef2886bb2375c277902afabd"
+    },
+    "thumbnail": {
+      "href": "./historic-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Historic Districts Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Historic Districts.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 30381,
+      "file:checksum": "1220416c4ec01302232686d0b4a46c4d15891f07b14a8bc881dc51610be74dbd27c4"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Historic District",
+      "description": "Categorical MapLibre `match` style colored by `NAME` (verified against published values).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1455,
+      "file:checksum": "12202dd90697d76b5c413d946740cec1392b6e4b2aa170c34d6e8d5e7fe9cc0d3e29"
+    },
+    "style-by-acres": {
+      "href": "./styles/by-acres.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Acres",
+      "description": "Graduated MapLibre `step` style on `ACRES` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 994,
+      "file:checksum": "12202c214d53662403675e9e324c14299a7926e7efae7f5dd1f032104055e5b5da01"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Historic Districts README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Historic Districts agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/c7c321afbee944c2873739fbe22c0e8d_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./historic-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Historic Districts PMTiles",
+      "pmtiles:layers": [
+        "historic-districts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/historic-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 32,
+  "proj:code": "EPSG:2278"
+}

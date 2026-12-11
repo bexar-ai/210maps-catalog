@@ -1,0 +1,249 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "park-trails",
+  "title": "Park Trails",
+  "description": "City of San Antonio Parks and Recreation Department/MPO Offroad trail data for bikes and pedestrians. Published by the City of San Antonio Parks and Recreation Department covering municipal parks, greenway trails, trailheads, and shared-use school park (SPark) sites. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/8fd478b2a1f047dc93b9d50e13a8d412_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/park-trails/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Park Recreation  Historic Preservation",
+    "Park Trails",
+    "San Antonio",
+    "bikes",
+    "infrastructure-utilities",
+    "off-road",
+    "parks",
+    "paved",
+    "pedestrians",
+    "routes",
+    "trails",
+    "unpaved"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/8fd478b2a1f047dc93b9d50e13a8d412_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.773457,
+          29.243643,
+          -98.231371,
+          29.710108
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:01Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Trail_ID",
+      "type": "string",
+      "description": "Publisher field `Trail_ID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TrailType",
+      "type": "string",
+      "description": "Coded values (5): `Bridge`=Bridge, `Connector`=Connector, `Park Road`=Park Road, `Sidewalk`=Sidewalk, `Trail`=Trail."
+    },
+    {
+      "name": "TrailSubtype",
+      "type": "string",
+      "description": "Coded values (9): `Aggregate`=Aggregate, `Asphalt`=Asphalt, `Concrete`=Concrete, `Mulch`=Mulch, `Natural`=Natural, `Pavers`=Pavers (+3 more in AGENTS.md)."
+    },
+    {
+      "name": "TrailName",
+      "type": "string",
+      "description": "Publisher field `TrailName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TrailMiles",
+      "type": "double",
+      "description": "Publisher field `TrailMiles` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "TrailSource",
+      "type": "string",
+      "description": "Coded values (5): `Imagery`=Imagery, `Parks Staff`=Parks Staff, `AsBuilt Planset`=As-Built or Planset, `MPO`=Alamo Area Metropolitan Planning Organization, `COSA ITSD GIS Public Safety`=COSA ITSG GIS Public Safety."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 4976,
+  "assets": {
+    "data": {
+      "href": "./park-trails.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Park Trails (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Park Trails.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1943817,
+      "file:checksum": "1220abe76425f67d2a6c94d97b5f71310fdb410e511a1a6aa6824390514b586ab879"
+    },
+    "visual": {
+      "href": "./park-trails.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Park Trails Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Park Trails.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1970757,
+      "file:checksum": "12202b838c8b8f106e759156bbca6af179e75f14238b01e6e0ede4396de6d50e259a"
+    },
+    "thumbnail": {
+      "href": "./park-trails.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Park Trails Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Park Trails.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 42521,
+      "file:checksum": "1220d0accfbb77a84cd073d4e6722cf135c9cee2333f6ac1adbbb1c0ed1635d746f0"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Trail Type / Surface",
+      "description": "Categorical MapLibre `match` style colored by `TrailType` (verified against published values).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1000,
+      "file:checksum": "1220da24d4d346e94d13f25648da71381fc941c6510ef8631f71a2d004757d14ef5c"
+    },
+    "style-by-trailmiles": {
+      "href": "./styles/by-trailmiles.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Trailmiles",
+      "description": "Graduated MapLibre `step` style on `TrailMiles` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 916,
+      "file:checksum": "1220a4a5b265886c3afe12df5384525deeb59298a2a8d37653722e32f5fcdc844e94"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Park Trails README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Park Trails agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/8fd478b2a1f047dc93b9d50e13a8d412_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./park-trails.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Park Trails PMTiles",
+      "pmtiles:layers": [
+        "park-trails"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/park-trails/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 4976,
+  "proj:code": "EPSG:2278"
+}

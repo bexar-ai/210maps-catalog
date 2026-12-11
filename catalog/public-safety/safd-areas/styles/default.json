@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "SAFD Response Areas — By Name",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../safd-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "safd-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "safd-areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "NAME"
+            ]
+          ],
+          "D5-0",
+          "#2F6F4E",
+          "D6-0",
+          "#B84A27",
+          "AST-0",
+          "#2B6CB0",
+          "D1-0",
+          "#C05621",
+          "D2-0",
+          "#6B46C1",
+          "D3-0",
+          "#0F766E",
+          "D4-0",
+          "#B91C1C",
+          "D7-0",
+          "#A16207",
+          "D8-0",
+          "#1D4ED8",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "safd-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "safd-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

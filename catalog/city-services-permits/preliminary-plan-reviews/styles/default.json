@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Preliminary Plan Review Meetings — By Application Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../preliminary-plan-reviews.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "preliminary-plan-reviews-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "preliminary-plan-reviews",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Application Type"
+            ]
+          ],
+          "Preliminary Plan Review - Building",
+          "#B84A27",
+          "Preliminary Plan Review - Land Development",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

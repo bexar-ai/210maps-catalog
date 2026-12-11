@@ -1,0 +1,42 @@
+# Environment, Water & Agriculture
+
+**[Open in data browser](https://210maps.com/#/environment-agriculture/catalog.json) · [Hosting repository](https://source.coop/isaaccorley/210maps)**
+
+> **For agents:** Read [AGENTS.md](AGENTS.md) for CRS rules and DuckDB access patterns.
+
+FEMA floodplains, Edwards Aquifer zones, creeks and watersheds, USDA soils and cropland, ecoregions, TxGIO bare-earth LiDAR elevation, and 60 cm NAIP aerial imagery for Bexar County, Texas.
+
+## Collections
+
+| Collection | ID | Format | Rows | Documentation |
+| --- | --- | --- | ---: | --- |
+| [Bexar County HALT Flood Warning Sensors](https://210maps.com/#/environment-agriculture/bexar-halt-flood-sensors/collection.json) | `bexar-halt-flood-sensors` | GeoParquet + PMTiles | 93 | [README](bexar-halt-flood-sensors/README.md) · [AGENTS](bexar-halt-flood-sensors/AGENTS.md) |
+| [Edwards Aquifer Monitoring Wells, Springs & Gauges](https://210maps.com/#/environment-agriculture/edwards-aquifer-wells-springs/collection.json) | `edwards-aquifer-wells-springs` | GeoParquet + PMTiles | 198 | [README](edwards-aquifer-wells-springs/README.md) · [AGENTS](edwards-aquifer-wells-springs/AGENTS.md) |
+| [Edwards Aquifer Recharge, Contributing & Artesian Zones](https://210maps.com/#/environment-agriculture/edwards-aquifer-zones/collection.json) | `edwards-aquifer-zones` | GeoParquet + PMTiles | 12 | [README](edwards-aquifer-zones/README.md) · [AGENTS](edwards-aquifer-zones/AGENTS.md) |
+| [EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups)](https://210maps.com/#/environment-agriculture/epa-bexar-ejscreen-walkability/collection.json) | `epa-bexar-ejscreen-walkability` | GeoParquet + PMTiles | 1,139 | [README](epa-bexar-ejscreen-walkability/README.md) · [AGENTS](epa-bexar-ejscreen-walkability/AGENTS.md) |
+| [FEMA National Flood Hazard Layer (Bexar County)](https://210maps.com/#/environment-agriculture/fema-floodplains/collection.json) | `fema-floodplains` | GeoParquet + PMTiles | 8,390 | [README](fema-floodplains/README.md) · [AGENTS](fema-floodplains/AGENTS.md) |
+| [Flood-Related Fatalities in Bexar County (1993–Present)](https://210maps.com/#/environment-agriculture/flood-fatalities-bexar/collection.json) | `flood-fatalities-bexar` | GeoParquet + PMTiles | 53 | [README](flood-fatalities-bexar/README.md) · [AGENTS](flood-fatalities-bexar/AGENTS.md) |
+| [Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County)](https://210maps.com/#/environment-agriculture/rrc-bexar-oil-gas-wells/collection.json) | `rrc-bexar-oil-gas-wells` | GeoParquet + PMTiles | 12,248 | [README](rrc-bexar-oil-gas-wells/README.md) · [AGENTS](rrc-bexar-oil-gas-wells/AGENTS.md) |
+| [Texas RRC Regulated Oil & Gas Pipelines (Bexar County)](https://210maps.com/#/environment-agriculture/rrc-bexar-pipelines/collection.json) | `rrc-bexar-pipelines` | GeoParquet + PMTiles | 354 | [README](rrc-bexar-pipelines/README.md) · [AGENTS](rrc-bexar-pipelines/AGENTS.md) |
+| [SARA Creeks & Rivers (San Antonio River Basin)](https://210maps.com/#/environment-agriculture/sara-creeks-rivers/collection.json) | `sara-creeks-rivers` | GeoParquet + PMTiles | 236 | [README](sara-creeks-rivers/README.md) · [AGENTS](sara-creeks-rivers/AGENTS.md) |
+| [SARA Watershed Master Plan Flood Damage Centers (Bexar County)](https://210maps.com/#/environment-agriculture/sara-flood-damage-centers/collection.json) | `sara-flood-damage-centers` | GeoParquet + PMTiles | 89 | [README](sara-flood-damage-centers/README.md) · [AGENTS](sara-flood-damage-centers/AGENTS.md) |
+| [SARA LOMR & LOMC Floodplain Map Revisions (Bexar County)](https://210maps.com/#/environment-agriculture/sara-lomr-flood-revisions/collection.json) | `sara-lomr-flood-revisions` | GeoParquet + PMTiles | 470 | [README](sara-lomr-flood-revisions/README.md) · [AGENTS](sara-lomr-flood-revisions/AGENTS.md) |
+| [SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County)](https://210maps.com/#/environment-agriculture/sara-river-parks-paddling/collection.json) | `sara-river-parks-paddling` | GeoParquet + PMTiles | 120 | [README](sara-river-parks-paddling/README.md) · [AGENTS](sara-river-parks-paddling/AGENTS.md) |
+| [SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County)](https://210maps.com/#/environment-agriculture/sara-water-quality-stations/collection.json) | `sara-water-quality-stations` | GeoParquet + PMTiles | 161 | [README](sara-water-quality-stations/README.md) · [AGENTS](sara-water-quality-stations/AGENTS.md) |
+| [SARA Major Watersheds (San Antonio River Basin)](https://210maps.com/#/environment-agriculture/sara-watersheds/collection.json) | `sara-watersheds` | GeoParquet + PMTiles | 6 | [README](sara-watersheds/README.md) · [AGENTS](sara-watersheds/AGENTS.md) |
+| [Structures in the Floodplain (Bexar County)](https://210maps.com/#/environment-agriculture/structures-in-floodplain/collection.json) | `structures-in-floodplain` | GeoParquet + PMTiles | 9,508 | [README](structures-in-floodplain/README.md) · [AGENTS](structures-in-floodplain/AGENTS.md) |
+| [TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County)](https://210maps.com/#/environment-agriculture/tceq-remediation-lpst/collection.json) | `tceq-remediation-lpst` | Parquet (Tabular) | 4,216 | [README](tceq-remediation-lpst/README.md) · [AGENTS](tceq-remediation-lpst/AGENTS.md) |
+| [TPWD Ecological Regions of Texas (Gould) — Bexar County](https://210maps.com/#/environment-agriculture/tpwd-ecoregions/collection.json) | `tpwd-ecoregions` | GeoParquet + PMTiles | 4 | [README](tpwd-ecoregions/README.md) · [AGENTS](tpwd-ecoregions/AGENTS.md) |
+| [TxGIO 2021 Bexar County LiDAR Bare-Earth DEM (5m)](https://210maps.com/#/environment-agriculture/txgio-bexar-lidar-dem/collection.json) | `txgio-bexar-lidar-dem` | Cloud-Optimized GeoTIFF (COG) | — | [README](txgio-bexar-lidar-dem/README.md) · [AGENTS](txgio-bexar-lidar-dem/AGENTS.md) |
+| [TxGIO / USDA NAIP 2024 Aerial Imagery Mosaic (Bexar County)](https://210maps.com/#/environment-agriculture/txgio-bexar-naip-2024/collection.json) | `txgio-bexar-naip-2024` | Cloud-Optimized GeoTIFF (COG) | — | [README](txgio-bexar-naip-2024/README.md) · [AGENTS](txgio-bexar-naip-2024/AGENTS.md) |
+| [Bexar County Watershed Boundaries (USGS WBD HUC12)](https://210maps.com/#/environment-agriculture/txgio-wbd-watersheds/collection.json) | `txgio-wbd-watersheds` | GeoParquet + PMTiles | 46 | [README](txgio-wbd-watersheds/README.md) · [AGENTS](txgio-wbd-watersheds/AGENTS.md) |
+| [USACE National Inventory of Dams (Bexar County)](https://210maps.com/#/environment-agriculture/usace-bexar-dams/collection.json) | `usace-bexar-dams` | GeoParquet + PMTiles | 68 | [README](usace-bexar-dams/README.md) · [AGENTS](usace-bexar-dams/AGENTS.md) |
+| [USDA NASS Cropland Data Layer 2024 (Bexar County)](https://210maps.com/#/environment-agriculture/usda-cropland-2024/collection.json) | `usda-cropland-2024` | Cloud-Optimized GeoTIFF (COG) | — | [README](usda-cropland-2024/README.md) · [AGENTS](usda-cropland-2024/AGENTS.md) |
+| [USDA NRCS SSURGO Soil Survey (Bexar County TX029)](https://210maps.com/#/environment-agriculture/usda-ssurgo-soils/collection.json) | `usda-ssurgo-soils` | GeoParquet + PMTiles | 6,090 | [README](usda-ssurgo-soils/README.md) · [AGENTS](usda-ssurgo-soils/AGENTS.md) |
+| [USFWS Endangered Species Final Critical Habitat (Bexar County)](https://210maps.com/#/environment-agriculture/usfws-bexar-critical-habitat/collection.json) | `usfws-bexar-critical-habitat` | GeoParquet + PMTiles | 9 | [README](usfws-bexar-critical-habitat/README.md) · [AGENTS](usfws-bexar-critical-habitat/AGENTS.md) |
+| [USFWS National Wetlands Inventory (Bexar County)](https://210maps.com/#/environment-agriculture/usfws-bexar-wetlands/collection.json) | `usfws-bexar-wetlands` | GeoParquet + PMTiles | 10,447 | [README](usfws-bexar-wetlands/README.md) · [AGENTS](usfws-bexar-wetlands/AGENTS.md) |
+| [USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County)](https://210maps.com/#/environment-agriculture/usgs-bexar-geology-karst/collection.json) | `usgs-bexar-geology-karst` | GeoParquet + PMTiles | 724 | [README](usgs-bexar-geology-karst/README.md) · [AGENTS](usgs-bexar-geology-karst/AGENTS.md) |
+
+## License & Provenance
+
+Mirrored from City of San Antonio open data portals (`data.sanantonio.gov` and CoSA GIS ArcGIS Online). See each collection's `collection.json` and `README.md` for its exact license and `rel: via` source link.

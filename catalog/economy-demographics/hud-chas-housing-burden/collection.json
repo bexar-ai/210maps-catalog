@@ -1,0 +1,465 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "hud-chas-housing-burden",
+  "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County)",
+  "description": "HUD Comprehensive Housing Affordability Strategy (CHAS) 5-year ACS custom tabulations across all 375 Bexar County Census tracts. Measures housing cost burden (>30% of household income) and severe cost burden (>50% of income) broken down by HUD Area Median Family Income (HAMFI) brackets (<=30%, <=50%, <=80%, <=100%), tenure (renter vs. owner), HUD housing problems, and affordable-and-available housing stock. Mirrored from [U.S. Department of Housing and Urban Development (HUD)](https://www.huduser.gov/portal/datasets/cp.html) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/hud-chas-housing-burden/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "chas",
+    "housing cost burden",
+    "affordability",
+    "hud",
+    "acs",
+    "census tracts",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Department of Housing and Urban Development (HUD)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.huduser.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806552,
+          29.114435,
+          -98.116902,
+          29.760713
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:52:22Z",
+  "table:row_count": 375,
+  "table:columns": [
+    {
+      "name": "GEOID",
+      "type": "string",
+      "description": "11-digit Census tract FIPS code (`48029...`)."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Census tract label (e.g., `Census Tract 1918.14`)."
+    },
+    {
+      "name": "STATE",
+      "type": "string",
+      "description": "Two-digit state FIPS code (`48`)."
+    },
+    {
+      "name": "COUNTY",
+      "type": "string",
+      "description": "Three-digit county FIPS code (`029`)."
+    },
+    {
+      "name": "CNTY_FIPS",
+      "type": "string",
+      "description": "Five-digit state+county FIPS code (`48029`)."
+    },
+    {
+      "name": "total_households",
+      "type": "integer",
+      "description": "Total occupied households in tract (HUD CHAS `T2_EST1`)."
+    },
+    {
+      "name": "owner_households",
+      "type": "integer",
+      "description": "Owner-occupied households in tract (HUD CHAS `T8_EST2`)."
+    },
+    {
+      "name": "renter_households",
+      "type": "integer",
+      "description": "Renter-occupied households in tract (HUD CHAS `T8_EST68`)."
+    },
+    {
+      "name": "T8_CB",
+      "type": "integer",
+      "description": "Households paying >30% of income toward housing costs (cost-burdened)."
+    },
+    {
+      "name": "T8_CB_PCT",
+      "type": "double",
+      "description": "Percentage of all households paying >30% of income toward housing costs."
+    },
+    {
+      "name": "T8_CB50",
+      "type": "integer",
+      "description": "Households paying >50% of income toward housing costs (severely cost-burdened)."
+    },
+    {
+      "name": "T8_CB50_PCT",
+      "type": "double",
+      "description": "Percentage of all households paying >50% of income toward housing costs."
+    },
+    {
+      "name": "T8_LE30",
+      "type": "integer",
+      "description": "Extremely low-income households (<=30% HUD Area Median Family Income, HAMFI)."
+    },
+    {
+      "name": "T8_LE30_PCT",
+      "type": "double",
+      "description": "Share (%) of households at <=30% HAMFI."
+    },
+    {
+      "name": "T8_LE30_CB",
+      "type": "integer",
+      "description": "Extremely low-income (<=30% HAMFI) households paying >30% of income on housing."
+    },
+    {
+      "name": "T8_LE30_CB_PCT",
+      "type": "double",
+      "description": "Share (%) of <=30% HAMFI households that are cost-burdened (>30%)."
+    },
+    {
+      "name": "T8_LE30_CB50",
+      "type": "integer",
+      "description": "Extremely low-income (<=30% HAMFI) households paying >50% of income on housing."
+    },
+    {
+      "name": "T8_LE30_CB50_PCT",
+      "type": "double",
+      "description": "Share (%) of <=30% HAMFI households that are severely cost-burdened (>50%)."
+    },
+    {
+      "name": "T8_LE30_CB_O",
+      "type": "integer",
+      "description": "Owner-occupied <=30% HAMFI households with >30% housing cost burden."
+    },
+    {
+      "name": "T8_LE30_CB_R",
+      "type": "integer",
+      "description": "Renter-occupied <=30% HAMFI households with >30% housing cost burden."
+    },
+    {
+      "name": "T8_LE50",
+      "type": "integer",
+      "description": "Very low-income households (<=50% HAMFI)."
+    },
+    {
+      "name": "T8_LE50_PCT",
+      "type": "double",
+      "description": "Share (%) of households at <=50% HAMFI."
+    },
+    {
+      "name": "T8_LE50_CB",
+      "type": "integer",
+      "description": "Households at <=50% HAMFI paying >30% of income on housing."
+    },
+    {
+      "name": "T8_LE50_CB_PCT",
+      "type": "double",
+      "description": "Share (%) of <=50% HAMFI households that are cost-burdened (>30%)."
+    },
+    {
+      "name": "T8_LE50_CB50",
+      "type": "integer",
+      "description": "Households at <=50% HAMFI paying >50% of income on housing."
+    },
+    {
+      "name": "T8_LE50_CB50_PCT",
+      "type": "double",
+      "description": "Share (%) of <=50% HAMFI households that are severely cost-burdened (>50%)."
+    },
+    {
+      "name": "T8_LE80",
+      "type": "integer",
+      "description": "Low-income households (<=80% HAMFI)."
+    },
+    {
+      "name": "T8_LE80_PCT",
+      "type": "double",
+      "description": "Share (%) of households at <=80% HAMFI."
+    },
+    {
+      "name": "T8_LE80_CB",
+      "type": "integer",
+      "description": "Households at <=80% HAMFI paying >30% of income on housing."
+    },
+    {
+      "name": "T8_LE80_CB_PCT",
+      "type": "double",
+      "description": "Share (%) of <=80% HAMFI households that are cost-burdened (>30%)."
+    },
+    {
+      "name": "T8_LE80_CB50",
+      "type": "integer",
+      "description": "Households at <=80% HAMFI paying >50% of income on housing."
+    },
+    {
+      "name": "T8_LE80_CB50_PCT",
+      "type": "double",
+      "description": "Share (%) of <=80% HAMFI households that are severely cost-burdened (>50%)."
+    },
+    {
+      "name": "T8_LE100",
+      "type": "integer",
+      "description": "Households at or below 100% HAMFI."
+    },
+    {
+      "name": "T8_LE100_PCT",
+      "type": "double",
+      "description": "Share (%) of households at <=100% HAMFI."
+    },
+    {
+      "name": "T1_HP",
+      "type": "integer",
+      "description": "Households experiencing at least 1 of 4 HUD housing problems (incomplete kitchen/plumbing, overcrowding, or >30% cost burden)."
+    },
+    {
+      "name": "T1_HP_PCT",
+      "type": "double",
+      "description": "Percentage of all households experiencing at least 1 of 4 HUD housing problems."
+    },
+    {
+      "name": "T2_HP2",
+      "type": "integer",
+      "description": "Households experiencing at least 1 of 4 severe HUD housing problems (severe overcrowding or >50% cost burden)."
+    },
+    {
+      "name": "T2_HP2_PCT",
+      "type": "double",
+      "description": "Percentage of all households experiencing severe housing problems."
+    },
+    {
+      "name": "RENT_DENOM",
+      "type": "integer",
+      "description": "Total occupied rental units denominator for HUD affordability calculations."
+    },
+    {
+      "name": "OWN_DENOM",
+      "type": "integer",
+      "description": "Total owner-occupied units denominator for HUD affordability calculations."
+    },
+    {
+      "name": "AFF_AVAIL_30_R",
+      "type": "integer",
+      "description": "Rental units both affordable and available to <=30% HAMFI renters."
+    },
+    {
+      "name": "AFF_AVAIL_30_R_PCT",
+      "type": "double",
+      "description": "Share (%) of rental stock affordable and available to <=30% HAMFI renters."
+    },
+    {
+      "name": "AFF_AVAIL_50_R",
+      "type": "integer",
+      "description": "Rental units affordable and available to <=50% HAMFI renters."
+    },
+    {
+      "name": "AFF_AVAIL_50_R_PCT",
+      "type": "double",
+      "description": "Share (%) of rental stock affordable and available to <=50% HAMFI renters."
+    },
+    {
+      "name": "AFF_AVAIL_80_R",
+      "type": "integer",
+      "description": "Rental units affordable and available to <=80% HAMFI renters."
+    },
+    {
+      "name": "AFF_AVAIL_80_R_PCT",
+      "type": "double",
+      "description": "Share (%) of rental stock affordable and available to <=80% HAMFI renters."
+    },
+    {
+      "name": "AFF_AVAIL_50_O",
+      "type": "integer",
+      "description": "Owner units affordable and available to <=50% HAMFI households."
+    },
+    {
+      "name": "AFF_AVAIL_50_O_PCT",
+      "type": "double",
+      "description": "Share (%) of owner stock affordable and available to <=50% HAMFI households."
+    },
+    {
+      "name": "AFF_AVAIL_80_O",
+      "type": "integer",
+      "description": "Owner units affordable and available to <=80% HAMFI households."
+    },
+    {
+      "name": "AFF_AVAIL_80_O_PCT",
+      "type": "double",
+      "description": "Share (%) of owner stock affordable and available to <=80% HAMFI households."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./hud-chas-housing-burden.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 665943,
+      "file:checksum": "122028bb367807c284ef5ea57b6cec9bbe059858d213308a1d737fbea5c2b88b9751"
+    },
+    "visual": {
+      "href": "./hud-chas-housing-burden.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of HUD CHAS Housing Cost Burden by Census Tract (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2110227,
+      "file:checksum": "1220502c22603615ef1834b5c9b3196a0de4ade070b44e1bc0f10bb027b39158cc62"
+    },
+    "thumbnail": {
+      "href": "./hud-chas-housing-burden.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for HUD CHAS Housing Cost Burden by Census Tract (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 77312,
+      "file:checksum": "1220861a904f43b9c274c02668f1e80ccef8b8e086151b703348b95f9ffd6bad69d4"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Cost-Burdened Households >30% (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Cost-Burdened Households >30% (%)) for HUD CHAS Housing Cost Burden by Census Tract (Bexar County).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1083,
+      "file:checksum": "1220d32cd32087d5ff05fcfced687fa3440786a44e1790ee6d637ec0b12124e56509"
+    },
+    "style-severe-burden": {
+      "href": "./styles/severe-burden.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Severely Cost-Burdened >50% (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Severely Cost-Burdened >50% (%)) for HUD CHAS Housing Cost Burden by Census Tract (Bexar County).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1082,
+      "file:checksum": "12200c2ffb3df7cee2474344f4e3d6458bf5e30ef2b231a20343a63437cca8096d12"
+    },
+    "style-housing-problems": {
+      "href": "./styles/housing-problems.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Any Housing Problem (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Any Housing Problem (%)) for HUD CHAS Housing Cost Burden by Census Tract (Bexar County).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1074,
+      "file:checksum": "1220862e77b624a1afded2343df0a1c510ba7c43891f0d6fef6615b3377e676807e7"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.huduser.gov/portal/datasets/cp.html",
+      "type": "text/html",
+      "title": "Upstream U.S. Department of Housing and Urban Development (HUD) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Government Public Domain"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./hud-chas-housing-burden.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "hud-chas-housing-burden"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/hud-chas-housing-burden/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 375
+}

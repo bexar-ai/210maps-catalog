@@ -1,0 +1,414 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "hud-lihtc-housing",
+  "title": "HUD LIHTC Affordable Housing Properties (Bexar County)",
+  "description": "Geocoded Low-Income Housing Tax Credit (LIHTC) affordable housing developments in Bexar County, Texas from HUD's national LIHTC database. Includes total units, income-restricted low-income units, bedroom mix (0BR–4BR), credit type (4% bond vs. 9% competitive), year placed in service, QCT/DDA status, and funding indicators. Mirrored from [U.S. Department of Housing and Urban Development (HUD)](https://www.huduser.gov/portal/datasets/lihtc.html) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/hud-lihtc-housing/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "housing",
+    "affordable housing",
+    "lihtc",
+    "hud",
+    "tax credit",
+    "multifamily",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Department of Housing and Urban Development (HUD)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.huduser.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.774465,
+          29.231144,
+          -98.309487,
+          29.679825
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:52:15Z",
+  "table:row_count": 160,
+  "table:columns": [
+    {
+      "name": "HUD_ID",
+      "type": "string",
+      "description": "Unique HUD Low-Income Housing Tax Credit (LIHTC) project identifier."
+    },
+    {
+      "name": "PROJECT",
+      "type": "string",
+      "description": "Name of the LIHTC-assisted affordable housing development."
+    },
+    {
+      "name": "PROJ_ADD",
+      "type": "string",
+      "description": "Street address of the LIHTC property."
+    },
+    {
+      "name": "PROJ_CTY",
+      "type": "string",
+      "description": "City in which the LIHTC property is located."
+    },
+    {
+      "name": "PROJ_ST",
+      "type": "string",
+      "description": "Two-letter state abbreviation (`TX`)."
+    },
+    {
+      "name": "PROJ_ZIP",
+      "type": "string",
+      "description": "Five-digit ZIP code of the property."
+    },
+    {
+      "name": "STATE_ID",
+      "type": "string",
+      "description": "Texas Department of Housing and Community Affairs (TDHCA) state project ID."
+    },
+    {
+      "name": "COMPANY",
+      "type": "integer",
+      "description": "Sponsor or owner organization name recorded in HUD LIHTC (personal contact fields removed)."
+    },
+    {
+      "name": "ALLOCAMT",
+      "type": "double",
+      "description": "Annual federal low-income housing tax credit allocation amount in USD."
+    },
+    {
+      "name": "N_UNITS",
+      "type": "double",
+      "description": "Total residential housing units in the property."
+    },
+    {
+      "name": "LI_UNITS",
+      "type": "double",
+      "description": "Number of rent- and income-restricted low-income tax credit units."
+    },
+    {
+      "name": "N_0BR",
+      "type": "double",
+      "description": "Count of efficiency / studio units."
+    },
+    {
+      "name": "N_1BR",
+      "type": "double",
+      "description": "Count of 1-bedroom units."
+    },
+    {
+      "name": "N_2BR",
+      "type": "double",
+      "description": "Count of 2-bedroom units."
+    },
+    {
+      "name": "N_3BR",
+      "type": "double",
+      "description": "Count of 3-bedroom units."
+    },
+    {
+      "name": "N_4BR",
+      "type": "double",
+      "description": "Count of 4-or-more-bedroom units."
+    },
+    {
+      "name": "INC_CEIL",
+      "type": "string",
+      "description": "Elected income ceiling code (1=50% AMI, 2=60% AMI, 3=Average Income Test)."
+    },
+    {
+      "name": "LOW_CEIL",
+      "type": "string",
+      "description": "Indicates units set aside below 50% Area Median Income."
+    },
+    {
+      "name": "YR_PIS",
+      "type": "double",
+      "description": "Year the property was placed in service (HUD 8888/9999 sentinels normalized to null)."
+    },
+    {
+      "name": "YR_ALLOC",
+      "type": "double",
+      "description": "Year the tax credit allocation was awarded (sentinels normalized to null)."
+    },
+    {
+      "name": "NON_PROF",
+      "type": "string",
+      "description": "Non-profit sponsor participation flag (1=Yes, 2=No)."
+    },
+    {
+      "name": "BASIS",
+      "type": "string",
+      "description": "Indicates Difficult Development Area / Qualified Census Tract 30% basis boost."
+    },
+    {
+      "name": "BOND",
+      "type": "string",
+      "description": "Tax-exempt private activity bond financing indicator (1=Yes, 2=No)."
+    },
+    {
+      "name": "HOME",
+      "type": "string",
+      "description": "HUD HOME Investment Partnerships funding indicator."
+    },
+    {
+      "name": "CDBG",
+      "type": "string",
+      "description": "Community Development Block Grant funding indicator."
+    },
+    {
+      "name": "FHA",
+      "type": "string",
+      "description": "FHA-insured multifamily mortgage indicator."
+    },
+    {
+      "name": "RENTASSIST",
+      "type": "string",
+      "description": "Federal or state project-based rental assistance indicator."
+    },
+    {
+      "name": "TRGT_POP",
+      "type": "string",
+      "description": "Indicates whether the development targets a specific resident population."
+    },
+    {
+      "name": "TRGT_FAM",
+      "type": "string",
+      "description": "Targets families indicator."
+    },
+    {
+      "name": "TRGT_ELD",
+      "type": "string",
+      "description": "Targets elderly / senior residents indicator."
+    },
+    {
+      "name": "TRGT_DIS",
+      "type": "string",
+      "description": "Targets residents with disabilities indicator."
+    },
+    {
+      "name": "TRGT_HML",
+      "type": "string",
+      "description": "Targets formerly homeless residents indicator."
+    },
+    {
+      "name": "TYPE",
+      "type": "string",
+      "description": "HUD LIHTC construction type code (1=New Construction, 2=Acquisition & Rehab, 3=Both, 4=Existing)."
+    },
+    {
+      "name": "CREDIT",
+      "type": "string",
+      "description": "HUD LIHTC credit percentage code (1=30% PV / 4% Bond, 2=70% PV / 9% Competitive, 3=Both)."
+    },
+    {
+      "name": "DDA",
+      "type": "string",
+      "description": "Located in a HUD Difficult Development Area indicator."
+    },
+    {
+      "name": "QCT",
+      "type": "string",
+      "description": "Located in a HUD Qualified Census Tract indicator."
+    },
+    {
+      "name": "TRACT2KX",
+      "type": "string",
+      "description": "2010/2020 Census tract code."
+    },
+    {
+      "name": "PLACE_NM2KX",
+      "type": "string",
+      "description": "Census place / municipality name."
+    },
+    {
+      "name": "LAT",
+      "type": "double",
+      "description": "Property latitude (WGS84 decimal degrees)."
+    },
+    {
+      "name": "LON",
+      "type": "double",
+      "description": "Property longitude (WGS84 decimal degrees)."
+    },
+    {
+      "name": "credit_type_label",
+      "type": "string",
+      "description": "Human-readable LIHTC credit type decoded from HUD `CREDIT` code."
+    },
+    {
+      "name": "project_type_label",
+      "type": "string",
+      "description": "Human-readable construction type decoded from HUD `TYPE` code."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./hud-lihtc-housing.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "HUD LIHTC Affordable Housing Properties (Bexar County) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 25375,
+      "file:checksum": "1220b06b4dfeb375ff164a17fe738e0fd995726d151af87817fba0b553d9c9e8f773"
+    },
+    "visual": {
+      "href": "./hud-lihtc-housing.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "HUD LIHTC Affordable Housing Properties (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of HUD LIHTC Affordable Housing Properties (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 138223,
+      "file:checksum": "1220fac72fc27d254d79352ff8d98362a838023a45cf16427b471949c4e0be2a4881"
+    },
+    "thumbnail": {
+      "href": "./hud-lihtc-housing.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "HUD LIHTC Affordable Housing Properties (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for HUD LIHTC Affordable Housing Properties (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 30552,
+      "file:checksum": "12202671be5c8790cb92d61e84894fea3eb8b39e73886cc143ec0b6fc1d874485511"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Tax Credit Type",
+      "description": "Data-verified MapLibre GL v8 style (By Tax Credit Type) for HUD LIHTC Affordable Housing Properties (Bexar County).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1221,
+      "file:checksum": "1220ab34733caa6a9766d362d3521997698f4d9053af0682b7f8d3f9844ed6b49b6d"
+    },
+    "style-units": {
+      "href": "./styles/units.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Low-Income Units",
+      "description": "Data-verified MapLibre GL v8 style (By Low-Income Units) for HUD LIHTC Affordable Housing Properties (Bexar County).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1066,
+      "file:checksum": "12206a838c1c5de85f4f58fce67e914d08f43bc2f00fb612922fab1d95cdd4e0d263"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "HUD LIHTC Affordable Housing Properties (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "HUD LIHTC Affordable Housing Properties (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.huduser.gov/portal/datasets/lihtc.html",
+      "type": "text/html",
+      "title": "Upstream U.S. Department of Housing and Urban Development (HUD) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Government Public Domain"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./hud-lihtc-housing.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "HUD LIHTC Affordable Housing Properties (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "hud-lihtc-housing"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/hud-lihtc-housing/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 160
+}

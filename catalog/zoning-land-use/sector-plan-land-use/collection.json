@@ -1,0 +1,226 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sector-plan-land-use",
+  "title": "Sector Plan Land Use",
+  "description": "Future Land Use. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/ace3db38018b4a87b415b660c7023f54_10) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/sector-plan-land-use/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Sector Plan",
+    "SectorPlanLU",
+    "Zoning",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/ace3db38018b4a87b415b660c7023f54_10"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.903603,
+          29.16552,
+          -98.251303,
+          29.803493
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:06Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "PlanName",
+      "type": "string",
+      "description": "Publisher field `PlanName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LandUse",
+      "type": "integer",
+      "description": "Coded values (40): `Business Park`=Business Park, `Commercial`=Commercial, `Community Commercial`=Community Commercial, `Government Educational`=Government Educational, `Heavy Industrial`=Heavy Industrial, `High Density Mixed Use`=High Density Mixed Use (+34 more in AGENTS.md)."
+    },
+    {
+      "name": "CenterTiers",
+      "type": "string",
+      "description": "Coded values (14): `Mixed Use Center`=Mixed Use Center, `Regional Center`=Regional Center, `Specialized Center`=Specialized Center, `Civic Center`=Civic Center, `Military Center`=Military Center, `Natural Tier`=Natural Tier (+8 more in AGENTS.md)."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 8503,
+  "assets": {
+    "data": {
+      "href": "./sector-plan-land-use.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Sector Plan Land Use (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Sector Plan Land Use.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 17994909,
+      "file:checksum": "12208dd3105856bbc2efd0d5543ce30c9ab4bca720235ef9a375733cf04f0897fe98"
+    },
+    "visual": {
+      "href": "./sector-plan-land-use.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Sector Plan Land Use Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Sector Plan Land Use.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 6180663,
+      "file:checksum": "12203a2eba807ccefcb500c4c8c8236bc5cdb81ddce14696d314347b9ad296668dff"
+    },
+    "thumbnail": {
+      "href": "./sector-plan-land-use.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Sector Plan Land Use Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Sector Plan Land Use.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 66903,
+      "file:checksum": "12201376b32c5faeaae7a049be2b58741c4922cdcbfbf101cb90602af9c53749cad9"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Centertiers",
+      "description": "Data-driven MapLibre `match` style colored by `CenterTiers`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1483,
+      "file:checksum": "1220a780b8d46db994783c17a482daac13088013d39e4a801565236f3f7328e51a56"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Sector Plan Land Use README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Sector Plan Land Use agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/ace3db38018b4a87b415b660c7023f54_10",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sector-plan-land-use.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Sector Plan Land Use PMTiles",
+      "pmtiles:layers": [
+        "sector-plan-land-use"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/sector-plan-land-use/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 8503,
+  "proj:code": "EPSG:2278"
+}

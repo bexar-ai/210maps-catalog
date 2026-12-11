@@ -1,0 +1,223 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "vapor-case-zone",
+  "title": "Vapor Intrusion Case Zones",
+  "description": "In June 2014, City Council adopted the Vacant Building Registration Pilot Program. This program was created through OHP’s collaboration with Development Services Department (DSD), Center City Development and Operations Department (CCDO), and Department of Planning and Community Development (DPCD). Focused on spurring revitalization and improving and creating a safe environment, this program establishes a higher level of accountability for property owners to maintain vacant buildings. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/8ebe1833276348c6afa77bf8ed83bc05_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/vapor-case-zone/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Development",
+    "San Antonio",
+    "Vacant Building Program",
+    "Vacant buildings",
+    "Vapor Case Zone",
+    "VaporCaseZone",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/8ebe1833276348c6afa77bf8ed83bc05_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813459,
+          29.183859,
+          -98.223012,
+          29.730893
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:24Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Zone",
+      "type": "string",
+      "description": "Publisher field `Zone` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CaseMgr",
+      "type": "string",
+      "description": "Publisher field `CaseMgr` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 3,
+  "assets": {
+    "data": {
+      "href": "./vapor-case-zone.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Vapor Intrusion Case Zones (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Vapor Intrusion Case Zones.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 366801,
+      "file:checksum": "1220c0ed078cd007d37faacebc6e12300cf1b29ed1a054b679e21c266647e82b7511"
+    },
+    "visual": {
+      "href": "./vapor-case-zone.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Vapor Intrusion Case Zones Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Vapor Intrusion Case Zones.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 200302,
+      "file:checksum": "1220772a77db6ede97717f0def603eaf2e9fcf2f30e843d17acccabf675948628bdd"
+    },
+    "thumbnail": {
+      "href": "./vapor-case-zone.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Vapor Intrusion Case Zones Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Vapor Intrusion Case Zones.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 42071,
+      "file:checksum": "12208904206473a01f4af9f7b55414e6df9a037cae9c8c40e21dbdd612932c09b3fa"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Zone",
+      "description": "Data-driven MapLibre `match` style colored by `Zone`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 965,
+      "file:checksum": "1220e9560aac328f0ba3df8ba93fca39643fc6a99f4e51781e27353664ed74a8952d"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Vapor Intrusion Case Zones README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Vapor Intrusion Case Zones agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/8ebe1833276348c6afa77bf8ed83bc05_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./vapor-case-zone.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Vapor Intrusion Case Zones PMTiles",
+      "pmtiles:layers": [
+        "vapor-case-zone"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/vapor-case-zone/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 3,
+  "proj:code": "EPSG:2278"
+}

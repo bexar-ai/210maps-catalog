@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "USFWS National Wetlands Inventory (Bexar County) — By Wetland Area (Acres)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usfws-bexar-wetlands.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usfws-bexar-wetlands-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usfws-bexar-wetlands",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "ACRES"
+            ],
+            0
+          ],
+          "#CCFBF1",
+          0.5,
+          "#5EEAD4",
+          2.0,
+          "#14B8A6",
+          10.0,
+          "#1B5E63",
+          50.0,
+          "#0E3C40"
+        ],
+        "fill-opacity": 0.66
+      }
+    },
+    {
+      "id": "usfws-bexar-wetlands-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usfws-bexar-wetlands",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

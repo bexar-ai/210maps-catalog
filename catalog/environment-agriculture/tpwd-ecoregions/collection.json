@@ -1,0 +1,253 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "tpwd-ecoregions",
+  "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County",
+  "description": "Texas Parks and Wildlife Department (TPWD) Gould Ecoregions of Texas clipped to Bexar County. San Antonio sits at the ecological convergence of four major Texas vegetational areas along the Balcones Escarpment: South Texas Plains, Blackland Prairie, Edwards Plateau (Hill Country), and Post Oak Savannah. Mirrored in cloud-native GeoParquet 1.1 and PMTiles. Explore on the [210maps data browser](https://210maps.com/#/environment-agriculture/tpwd-ecoregions/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Blackland Prairie",
+    "Edwards Plateau",
+    "Gould",
+    "Post Oak Savannah",
+    "San Antonio",
+    "South Texas Plains",
+    "TPWD",
+    "biogeography",
+    "ecology",
+    "ecoregions",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "Texas Parks & Wildlife Department (TPWD)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://tpwd.texas.gov/gis/data/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806323,
+          29.11444,
+          -98.116888,
+          29.760527
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:07Z",
+  "table:columns": [
+    {
+      "name": "region_num",
+      "type": "string",
+      "description": "TPWD Gould Ecoregion numeric code (3 = Post Oak Savannah, 4 = Blackland Prairie, 6 = South Texas Plains, 7 = Edwards Plateau)."
+    },
+    {
+      "name": "ecoregion",
+      "type": "string",
+      "description": "Canonical ecoregion name (correcting the upstream spelling `Post Oak Savanah` to `Post Oak Savannah`)."
+    },
+    {
+      "name": "raw_name",
+      "type": "string",
+      "description": "Original upstream TPWD `Name` attribute verbatim from `GouldRegions.shp`."
+    },
+    {
+      "name": "name_caps",
+      "type": "string",
+      "description": "Original upstream uppercase TPWD `NameCAPS` attribute."
+    },
+    {
+      "name": "bexar_sq_mi",
+      "type": "double",
+      "description": "Clipped area of this ecoregion inside Bexar County in square miles (computed in `EPSG:2278`)."
+    },
+    {
+      "name": "bexar_acres",
+      "type": "double",
+      "description": "Clipped area of this ecoregion inside Bexar County in acres (computed in `EPSG:2278`)."
+    },
+    {
+      "name": "bexar_pct",
+      "type": "double",
+      "description": "Percentage of Bexar County's total area covered by this ecoregion."
+    },
+    {
+      "name": "texas_sq_mi",
+      "type": "double",
+      "description": "Total statewide Texas area of the full unclipped ecoregion in square miles (`SqMiCalc` from TPWD)."
+    },
+    {
+      "name": "texas_acres",
+      "type": "double",
+      "description": "Total statewide Texas area of the full unclipped ecoregion in acres (`AcresCalc` from TPWD)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon/MultiPolygon) in WGS 84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 4,
+  "assets": {
+    "data": {
+      "href": "./tpwd-ecoregions.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column (ZSTD, ROW_GROUP_SIZE=8192) in EPSG:4326 for TPWD Ecological Regions of Texas (Gould) — Bexar County.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 36390,
+      "file:checksum": "1220d22b7ce699910ac680aeb8f234e65fcee41fd294fc2a81d9283eb22b60a4a60b"
+    },
+    "visual": {
+      "href": "./tpwd-ecoregions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of TPWD Ecological Regions of Texas (Gould) — Bexar County.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 180329,
+      "file:checksum": "1220fbdec4530ebc5812f579b0d180ea4a368272caa74e46fdfb69ff4ceaa5dc0dfd"
+    },
+    "thumbnail": {
+      "href": "./tpwd-ecoregions.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for TPWD Ecological Regions of Texas (Gould) — Bexar County.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 34027,
+      "file:checksum": "1220a49c198ae8c7d3eea42cd6bd270b13d6e1cd9a5a98c8dfde65d491b166baef91"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Texas Ecoregion",
+      "description": "Categorical MapLibre `match` style colored by canonical TPWD Gould Ecoregion (`ecoregion`).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1096,
+      "file:checksum": "1220a9a034e5c4e8292c15680689f649460940a52a394b9fe0ca15e1f27cd7236d77"
+    },
+    "style-bexar-share": {
+      "href": "./styles/bexar-share.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Bexar County Share (%)",
+      "description": "Graduated MapLibre `step` style colored by percentage of Bexar County land area (`bexar_pct`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1031,
+      "file:checksum": "12200d882f390add1c6677822bee6d94b86f49c38198616a1fdba271758315bedcae"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://tpwd.texas.gov/gis/data/baselayers/gouldecoregions-zip/view",
+      "type": "text/html",
+      "title": "TPWD Gould Ecoregions GIS Base Layer"
+    },
+    {
+      "rel": "license",
+      "href": "https://tpwd.texas.gov/gis/data/",
+      "type": "text/html",
+      "title": "Texas Parks & Wildlife Department GIS Data Disclaimer"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./tpwd-ecoregions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County PMTiles",
+      "pmtiles:layers": [
+        "tpwd-ecoregions"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/tpwd-ecoregions/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 4,
+  "proj:code": "EPSG:4326"
+}

@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "name": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) \u2014 By Municipality",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-child-safety-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-child-safety-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-child-safety-zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "municipality"
+            ]
+          ],
+          "Schertz",
+          "#B84A27",
+          "Universal City",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-child-safety-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-child-safety-zones",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

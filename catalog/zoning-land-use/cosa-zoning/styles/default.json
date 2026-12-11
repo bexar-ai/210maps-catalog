@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "CoSA Zoning Districts — By Base Zoning District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cosa-zoning.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cosa-zoning-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "cosa-zoning",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Base"
+            ]
+          ],
+          "OCL",
+          "#2C5282",
+          "R-6",
+          "#D97706",
+          "R-4",
+          "#2F6F4E",
+          "R-5",
+          "#B84A27",
+          "C-2",
+          "#7C3AED",
+          "RM-4",
+          "#0D9488",
+          "C-3",
+          "#DC2626",
+          "UZROW",
+          "#CA8A04",
+          "MF-33",
+          "#4F46E5",
+          "I-1",
+          "#BE185D",
+          "C-3NA",
+          "#15803D",
+          "C-3R",
+          "#4B5563",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "cosa-zoning-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cosa-zoning",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

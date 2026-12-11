@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) — By Appraised Market Value ($)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../txgio-bexar-parcels.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "txgio-bexar-parcels-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "txgio-bexar-parcels",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "MKT_VALUE"
+            ],
+            0
+          ],
+          "#FDE68A",
+          150000,
+          "#F59E0B",
+          250000,
+          "#D97706",
+          350000,
+          "#B84A27",
+          550000,
+          "#7A2F17"
+        ],
+        "fill-opacity": 0.68
+      }
+    },
+    {
+      "id": "txgio-bexar-parcels-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "txgio-bexar-parcels",
+      "minzoom": 13,
+      "paint": {
+        "line-color": "#3B1D0E",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.35,
+          16,
+          1.1
+        ],
+        "line-opacity": 0.65
+      }
+    }
+  ]
+}

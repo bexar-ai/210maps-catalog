@@ -1,0 +1,247 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-suburban-zoning",
+  "title": "Bexar County Suburban Municipal Zoning (6 Live Cities)",
+  "description": "Unified, source-tagged suburban municipal zoning polygon dataset harmonizing all six Bexar County suburban municipalities that publish live public ArcGIS zoning FeatureServices: Universal City (Oct 2026), Live Oak (2023), Selma, Windcrest, Fair Oaks Ranch, and Von Ormy. Standardizes disparate city zoning ordinances into a common schema (`municipality`, `zone_code`, `zone_label`, `zone_category`) to fill suburban zoning enclaves and corridor gaps outside City of San Antonio zoning limits. Mirrored from [Cities of Universal City, Live Oak, Selma, Windcrest, Fair Oaks Ranch & Von Ormy](https://gis-bexar.opendata.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/bexar-suburban-zoning/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "zoning",
+    "suburban",
+    "land use",
+    "universal city",
+    "live oak",
+    "selma",
+    "windcrest",
+    "fair oaks ranch",
+    "von ormy",
+    "bexar county",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "Cities of Universal City, Live Oak, Selma, Windcrest, Fair Oaks Ranch & Von Ormy",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://universal-city.maps.arcgis.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.673148,
+          29.265834,
+          -98.274024,
+          29.785134
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:52:36Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 16991,
+  "table:row_count": 16991,
+  "table:columns": [
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Suburban Bexar County municipality (`Universal City`, `Live Oak`, `Selma`, `Windcrest`, `Fair Oaks Ranch`, or `Von Ormy`)."
+    },
+    {
+      "name": "zone_code",
+      "type": "string",
+      "description": "Municipal zoning district or land-use code published by the city."
+    },
+    {
+      "name": "zone_label",
+      "type": "string",
+      "description": "Full municipal zoning district description published by the city."
+    },
+    {
+      "name": "zone_category",
+      "type": "string",
+      "description": "Standardized cross-municipality zoning category harmonizing all 6 cities' zoning codes."
+    },
+    {
+      "name": "overlay",
+      "type": "string",
+      "description": "Additional municipal or military overlay designation where published (e.g., JBSA-Randolph AICUZ status in Universal City or Live Oak overlay)."
+    },
+    {
+      "name": "area_acres",
+      "type": "double",
+      "description": "Polygon area in acres computed in `EPSG:2278` (Texas South Central feet)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Upstream municipal ArcGIS FeatureServer layer identifier."
+    },
+    {
+      "name": "source_url",
+      "type": "string",
+      "description": "Live municipal ArcGIS REST endpoint URL."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-suburban-zoning.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Suburban Municipal Zoning (6 Live Cities) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2491594,
+      "file:checksum": "1220ae33e6b18032c92835927c48e60bd09ebac395d7631c9fa725ea1b1bde08ca58"
+    },
+    "visual": {
+      "href": "./bexar-suburban-zoning.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Suburban Municipal Zoning (6 Live Cities) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Suburban Municipal Zoning (6 Live Cities).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1862279,
+      "file:checksum": "1220ee9dd0e185b9e44bd76cece000b047d46b3f91a18ccfe2186567a171833c8466"
+    },
+    "thumbnail": {
+      "href": "./bexar-suburban-zoning.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Suburban Municipal Zoning (6 Live Cities) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Suburban Municipal Zoning (6 Live Cities).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 33744,
+      "file:checksum": "1220a042413334ac8064a423408bfca9982ab7e4742b5c3ce513d6e10b396bad26ab"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Normalized Zone Category",
+      "description": "Data-verified MapLibre GL v8 style (By Normalized Zone Category) for Bexar County Suburban Municipal Zoning (6 Live Cities).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1479,
+      "file:checksum": "1220f88ce3e04bcff73b12bed3329870e2cd4b3c236972893c1486045e8455471fac"
+    },
+    "style-municipality": {
+      "href": "./styles/municipality.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Suburban Municipality",
+      "description": "Data-verified MapLibre GL v8 style (By Suburban Municipality) for Bexar County Suburban Municipal Zoning (6 Live Cities).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1197,
+      "file:checksum": "12200494c74a3767d38d2538716da9c8462f13d0dc10db06be72ac28abcec9c38a14"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Suburban Municipal Zoning (6 Live Cities) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Suburban Municipal Zoning (6 Live Cities) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Cities of Universal City, Live Oak, Selma, Windcrest, Fair Oaks Ranch & Von Ormy source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Municipal ArcGIS Open Data (Universal City, Live Oak, Selma, Windcrest, Fair Oaks Ranch, Von Ormy)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-suburban-zoning.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Suburban Municipal Zoning (6 Live Cities) PMTiles",
+      "pmtiles:layers": [
+        "bexar-suburban-zoning"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/bexar-suburban-zoning/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

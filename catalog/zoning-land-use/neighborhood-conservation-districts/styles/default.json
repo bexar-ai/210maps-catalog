@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Neighborhood Conservation Districts — By Name",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-conservation-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-conservation-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-conservation-districts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Name"
+            ]
+          ],
+          "Alta Vista",
+          "#1B5E63",
+          "Beacon Hill Area",
+          "#C8643B",
+          "Ingram Hills",
+          "#2F6F4E",
+          "Jefferson",
+          "#9B2C2C",
+          "Mahncke Park",
+          "#B7791F",
+          "Monte Vista Terrace",
+          "#4C51BF",
+          "S Presa St and S St Marys St",
+          "#0E7490",
+          "Westfort Neighborhood",
+          "#9D174D",
+          "Whispering Oaks",
+          "#65A30D",
+          "Woodlawn Lake",
+          "#EA580C",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-conservation-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-conservation-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "City Park Boundaries — By Parktype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../park-boundaries.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "park-boundaries-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "park-boundaries",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ParkType"
+            ]
+          ],
+          "Neighborhood Park",
+          "#2C5282",
+          "Community Park",
+          "#D97706",
+          "Special Use Facility",
+          "#2F6F4E",
+          "Large Urban Park",
+          "#B84A27",
+          "Natural Area",
+          "#7C3AED",
+          "Greenway",
+          "#0D9488",
+          "Historic Resource",
+          "#DC2626",
+          "Historical Facility",
+          "#CA8A04",
+          "Urban Space",
+          "#4F46E5",
+          "Sports Complex",
+          "#BE185D",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "park-boundaries-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "park-boundaries",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

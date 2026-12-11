@@ -1,0 +1,310 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "neighborhood-associations",
+  "title": "Neighborhood Associations",
+  "description": "This dataset shows all the boundaries for neighborhood and homeowner associations registered with the City of San Antonio. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/f2b4965f14ab4821a6ebb8bd441b5cea_9) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/neighborhood-associations/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Administrative and political boundaries",
+    "Alamo City",
+    "America",
+    "Association",
+    "Bexar County",
+    "Development",
+    "Mandatory",
+    "Neighborhood",
+    "Registered",
+    "River City",
+    "San Antonio",
+    "South Texas",
+    "TX",
+    "Texas",
+    "U.S.",
+    "United States",
+    "Voluntary",
+    "boundaries",
+    "location"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/f2b4965f14ab4821a6ebb8bd441b5cea_9"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.745837,
+          29.213196,
+          -98.339278,
+          29.691002
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:44Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AssociationType",
+      "type": "string",
+      "description": "Association Type (ArcGIS field `AssociationType`)."
+    },
+    {
+      "name": "PrimaryContact",
+      "type": "string",
+      "description": "Contact (ArcGIS field `PrimaryContact`)."
+    },
+    {
+      "name": "PrimaryPhoneNumber",
+      "type": "string",
+      "description": "Phone Number (ArcGIS field `PrimaryPhoneNumber`)."
+    },
+    {
+      "name": "PrimaryEmailAddress",
+      "type": "string",
+      "description": "Email Address (ArcGIS field `PrimaryEmailAddress`)."
+    },
+    {
+      "name": "PrimaryAddress",
+      "type": "string",
+      "description": "Address (ArcGIS field `PrimaryAddress`)."
+    },
+    {
+      "name": "AlternateContact",
+      "type": "string",
+      "description": "Alternate Contact (ArcGIS field `AlternateContact`)."
+    },
+    {
+      "name": "AlternatePhoneNumber",
+      "type": "string",
+      "description": "Alternate Phone Number (ArcGIS field `AlternatePhoneNumber`)."
+    },
+    {
+      "name": "AlternateEmailAddress",
+      "type": "string",
+      "description": "Alternate Email Address (ArcGIS field `AlternateEmailAddress`)."
+    },
+    {
+      "name": "AlternateAddress",
+      "type": "string",
+      "description": "Alternate Address (ArcGIS field `AlternateAddress`)."
+    },
+    {
+      "name": "District",
+      "type": "string",
+      "description": "Publisher field `District` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MeetingDayAndTime",
+      "type": "string",
+      "description": "Meeting Day And Time (ArcGIS field `MeetingDayAndTime`)."
+    },
+    {
+      "name": "MeetingLocation",
+      "type": "string",
+      "description": "Meeting Location (ArcGIS field `MeetingLocation`)."
+    },
+    {
+      "name": "Website",
+      "type": "string",
+      "description": "Publisher field `Website` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LastUpdated",
+      "type": "integer",
+      "description": "Last Updated (ArcGIS field `LastUpdated`)."
+    },
+    {
+      "name": "DateFounded",
+      "type": "double",
+      "description": "Date Founded (ArcGIS field `DateFounded`)."
+    },
+    {
+      "name": "NumberOfMembers",
+      "type": "double",
+      "description": "Number Of Members (ArcGIS field `NumberOfMembers`)."
+    },
+    {
+      "name": "HousingUnitsInArea",
+      "type": "double",
+      "description": "Housing Units In Area (ArcGIS field `HousingUnitsInArea`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 326,
+  "assets": {
+    "data": {
+      "href": "./neighborhood-associations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Neighborhood Associations (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Neighborhood Associations.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1204194,
+      "file:checksum": "1220b234cafc44bc914980b09ab661f052a08540da685d3c1df1d64cd45ca5a1eb2e"
+    },
+    "visual": {
+      "href": "./neighborhood-associations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Neighborhood Associations Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Neighborhood Associations.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1024310,
+      "file:checksum": "1220ddd311e31c168850a66a7bfc9bcafb0e5cc4e9422f80c2a87a3d9dd23fb8ad7a"
+    },
+    "thumbnail": {
+      "href": "./neighborhood-associations.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Neighborhood Associations Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Neighborhood Associations.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 56855,
+      "file:checksum": "1220cbdb1f48ed3eccafba6007aeaf0bb636bf32e01e12567e80ace254ac26d4b5aa"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Associationtype",
+      "description": "Data-driven MapLibre `match` style colored by `AssociationType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1028,
+      "file:checksum": "12200ee425ea1d13371041d9f4ec1f6e2d4b2556214c60f459d05802f551835304d9"
+    },
+    "style-by-lastupdated": {
+      "href": "./styles/by-lastupdated.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Lastupdated",
+      "description": "Graduated MapLibre `step` style on `LastUpdated` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1077,
+      "file:checksum": "12205b8655321d8d1a87409622f864dde5ab631b063a75f4ba8fde744a3c9d18e2a4"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Neighborhood Associations README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Neighborhood Associations agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/f2b4965f14ab4821a6ebb8bd441b5cea_9",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./neighborhood-associations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Neighborhood Associations PMTiles",
+      "pmtiles:layers": [
+        "neighborhood-associations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/neighborhood-associations/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 326,
+  "proj:code": "EPSG:2278"
+}

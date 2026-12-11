@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "Vision Zero Severe Pedestrian Injury Areas — By Fatal Injuries",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../severe-pedestrian-injury-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "severe-pedestrian-injury-areas-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "severe-pedestrian-injury-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Fatal_Injuries"
+            ]
+          ],
+          "1",
+          "#B84A27",
+          "0",
+          "#1B5E63",
+          "2",
+          "#D97706",
+          "3",
+          "#3D7A5A",
+          "4",
+          "#5B4B8A",
+          "5",
+          "#C43E5C",
+          "6",
+          "#2B6CB0",
+          "8",
+          "#8C5A2B",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

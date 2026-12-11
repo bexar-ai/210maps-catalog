@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "SA Tomorrow Sub-Area Plans — By Phase",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sa-tomorrow-subarea-plans.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sa-tomorrow-subarea-plans-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sa-tomorrow-subarea-plans",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Phase"
+            ]
+          ],
+          "1",
+          "#2F6F4E",
+          "2",
+          "#B84A27",
+          "3",
+          "#2B6CB0",
+          "4",
+          "#C05621",
+          "5",
+          "#6B46C1",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "sa-tomorrow-subarea-plans-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sa-tomorrow-subarea-plans",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

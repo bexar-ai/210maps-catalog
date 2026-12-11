@@ -1,0 +1,339 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "good-neighbor-engagement-events",
+  "title": "Good Neighbor Engagement Events",
+  "description": "This data set contains community input about top public safety of concerns in their neighborhood. The public has the opportunity to voice their concerns to the City of San Antonio via scheduled events that are focused on to this topic. Learn more about the program fueling the discussions by visiting the Good Neighbor Program website. [https://www.sa.gov/Directory/Departments/ICSO/Good-Neighbor-Program.](https://www.sa.gov/Directory/Departments/ICSO/Good-Neighbor-Program.) Published by the City of San Antonio Integrated Community Safety Office (ICSO) and public safety agencies covering community engagement events and public safety facilities. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/good-neighbor-engagement-events) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/good-neighbor-engagement-events/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "community",
+    "engagement",
+    "gn",
+    "good neighbor",
+    "integrated community safety",
+    "open",
+    "open data",
+    "public safety",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "Public  Safety",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/good-neighbor-engagement-events"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-10-02T00:00:00Z",
+          "2027-01-13T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:48Z",
+  "table:columns": [
+    {
+      "name": "Organization",
+      "type": "string",
+      "description": "Name of the organization."
+    },
+    {
+      "name": "Event",
+      "type": "string",
+      "description": "Name of the event."
+    },
+    {
+      "name": "Date",
+      "type": "datetime",
+      "description": "Date of the event."
+    },
+    {
+      "name": "Attendee_Count",
+      "type": "integer",
+      "description": "Number of attendees at the event."
+    },
+    {
+      "name": "Time",
+      "type": "string",
+      "description": "Time of the event."
+    },
+    {
+      "name": "Council_District",
+      "type": "string",
+      "description": "City Council District where the event was held. Citywide events are included where applicable."
+    },
+    {
+      "name": "Location_Event",
+      "type": "string",
+      "description": "Location of the event."
+    },
+    {
+      "name": "Address_Event",
+      "type": "string",
+      "description": "Address of the event."
+    },
+    {
+      "name": "Event_ZIP",
+      "type": "integer",
+      "description": "ZIP Code of the event location."
+    },
+    {
+      "name": "Dot_Matrix_Image",
+      "type": "string",
+      "description": "Weblink to an image of the dot matrix activity results."
+    },
+    {
+      "name": "Sidewalks_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for sidewalks."
+    },
+    {
+      "name": "Sidewalks_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for sidewalks."
+    },
+    {
+      "name": "Dead_Animals_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for dead animals."
+    },
+    {
+      "name": "Dead_Animals_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for dead animals."
+    },
+    {
+      "name": "Loud_Noise_Music_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for loud noise or music."
+    },
+    {
+      "name": "Loud_Noise_Music_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for loud noise or music."
+    },
+    {
+      "name": "Graffiti_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for graffiti."
+    },
+    {
+      "name": "Graffiti_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for graffiti."
+    },
+    {
+      "name": "Lighting_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for lighting."
+    },
+    {
+      "name": "Lighting_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for lighting."
+    },
+    {
+      "name": "Stray_Aggressive_Animals_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for stray or aggressive animals."
+    },
+    {
+      "name": "Stray_Aggressive_Animals_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for stray or aggressive animals."
+    },
+    {
+      "name": "Illegal_Dumping_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for illegal dumping."
+    },
+    {
+      "name": "Illegal_Dumping_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for illegal dumping."
+    },
+    {
+      "name": "Speeding_Unsafe_Roads_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for speeding or unsafe roads."
+    },
+    {
+      "name": "Speeding_Unsafe_Roads_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for speeding or unsafe roads."
+    },
+    {
+      "name": "Overgrown_Trash_Yard_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for overgrown or trash yards."
+    },
+    {
+      "name": "Overgrown_Trash_Yard_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for overgrown or trash yards."
+    },
+    {
+      "name": "Vacant_Property_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for vacant property."
+    },
+    {
+      "name": "Vacant_Property_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for vacant property."
+    },
+    {
+      "name": "Homeless_Encampments_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for homeless encampments."
+    },
+    {
+      "name": "Homeless_Encampments_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for homeless encampments."
+    },
+    {
+      "name": "Suspicious_Persons_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for suspicious persons."
+    },
+    {
+      "name": "Suspicious_Persons_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for suspicious persons."
+    },
+    {
+      "name": "Gun_Fire_Safety_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for gunfire and safety."
+    },
+    {
+      "name": "Gun_Fire_Safety_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for gunfire and safety."
+    },
+    {
+      "name": "Narcotics_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for narcotics."
+    },
+    {
+      "name": "Narcotics_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for narcotics."
+    },
+    {
+      "name": "Illegal_Parking_FIRST",
+      "type": "integer",
+      "description": "Number of first-priority votes received for illegal parking."
+    },
+    {
+      "name": "Illegal_Parking_SECOND",
+      "type": "integer",
+      "description": "Number of second-priority votes received for illegal parking."
+    }
+  ],
+  "table:row_count": 50,
+  "assets": {
+    "data": {
+      "href": "./good-neighbor-engagement-events.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Good Neighbor Engagement Events (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for Good Neighbor Engagement Events.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 13554,
+      "file:checksum": "12208f8de6781e6b8a3a51afb1aafda36530dbe4d1ca08b3f113d33438bb370be7a8"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Good Neighbor Engagement Events README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Good Neighbor Engagement Events agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/good-neighbor-engagement-events",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/good-neighbor-engagement-events/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/be7ce8f9-b77e-4d2a-b24b-1db74de4da59/resource/ea3ed2c9-c1b0-4bf9-ae3a-38aed1ee01dc/download/good-neighbor-engagement-events-data-dictionary.csv",
+      "type": "text/csv",
+      "title": "Upstream Data Dictionary / Guide (good-neighbor-engagement-events-data-dictionary.csv)"
+    }
+  ]
+}

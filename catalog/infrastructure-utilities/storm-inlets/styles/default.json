@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Stormwater Inlets — By Inlettype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../storm-inlets.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "storm-inlets-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "storm-inlets",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "InletType"
+            ]
+          ],
+          "Curb",
+          "#2C5282",
+          "Grate",
+          "#D97706",
+          "Drop",
+          "#2F6F4E",
+          "Combination",
+          "#B84A27",
+          "Other",
+          "#7C3AED",
+          "Slot",
+          "#0D9488",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

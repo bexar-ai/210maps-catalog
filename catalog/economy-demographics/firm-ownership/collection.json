@@ -1,0 +1,147 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "firm-ownership",
+  "title": "Firm Ownership Demographics",
+  "description": "Business ownership demographics for San Antonio and peer cities. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/firm-ownership) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/firm-ownership/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "economic development",
+    "economy-demographics",
+    "edd"
+  ],
+  "providers": [
+    {
+      "name": "City Government",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/firm-ownership"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:34Z",
+  "table:columns": [
+    {
+      "name": "MSA",
+      "type": "string",
+      "description": "Publisher field `MSA` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Metric",
+      "type": "string",
+      "description": "Publisher field `Metric` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Category",
+      "type": "string",
+      "description": "Publisher field `Category` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Overall",
+      "type": "double",
+      "description": "Publisher field `Overall` (`DOUBLE`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 144,
+  "assets": {
+    "data": {
+      "href": "./firm-ownership.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Firm Ownership Demographics (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for Firm Ownership Demographics.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1731,
+      "file:checksum": "12205540cad14a6111acca85a12954f6d49f943b589d6aade6dd7570b17259c14d45"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Firm Ownership Demographics README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Firm Ownership Demographics agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/firm-ownership",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/firm-ownership/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

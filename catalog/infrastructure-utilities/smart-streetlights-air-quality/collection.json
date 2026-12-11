@@ -1,0 +1,279 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "smart-streetlights-air-quality",
+  "title": "SmartSA Street Light Sensors — Air Quality",
+  "description": "The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of the three Innovation Zones: Downtown, Brooks and the Medical Center for a total of up to 120 streetlights. The goal of the program is to evaluate smart streetlights for their cost effectiveness, feasibility, and benefit to the public. Published by the City of San Antonio Office of Innovation under the SmartSA pilot program, recording streetlight-mounted air quality and particulate matter (PM2.5/PM10) across pilot corridors. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/street-light-sensor-data) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/smart-streetlights-air-quality/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "SmartSA",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/street-light-sensor-data"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.5835,
+          29.34412,
+          -98.434216,
+          29.51012
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:27:51Z",
+  "table:columns": [
+    {
+      "name": "_id",
+      "type": "integer",
+      "description": "Publisher field `_id` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "DateTime",
+      "type": "string",
+      "description": "Date and Time when the value was read by the sensor in local time"
+    },
+    {
+      "name": "Sensor_id",
+      "type": "string",
+      "description": "Sensor unique identifier"
+    },
+    {
+      "name": "Vendor",
+      "type": "string",
+      "description": "This field is meant to convey the vendor that owns the sensor."
+    },
+    {
+      "name": "SensorModel",
+      "type": "string",
+      "description": "This is meant to convey the actual manufacturer model number of the sensor."
+    },
+    {
+      "name": "Zone",
+      "type": "string",
+      "description": "Recognized pre-defined zone where sensor is installed."
+    },
+    {
+      "name": "Pm1_0",
+      "type": "integer",
+      "description": "Microgram per meter cube of inhalable particles with diameter smaller than 1 Micron"
+    },
+    {
+      "name": "Pm2_5",
+      "type": "integer",
+      "description": "Microgram per meter cube of inhalable particles with diameter smaller 2.5 Micron"
+    },
+    {
+      "name": "Pm10",
+      "type": "integer",
+      "description": "Microgram per meter cube of inhalable particles with diameter smaller 10 Micron"
+    },
+    {
+      "name": "SO2",
+      "type": "integer",
+      "description": "Sulfuric Dioxide concentration in PPM (parts per million)"
+    },
+    {
+      "name": "O3",
+      "type": "double",
+      "description": "Ozone concentration in PPM (parts per million)"
+    },
+    {
+      "name": "CO",
+      "type": "integer",
+      "description": "Carbone Monoxide concentration in PPM (parts per million)"
+    },
+    {
+      "name": "NO2",
+      "type": "integer",
+      "description": "Nitrogen Dioxide concentration in PPM (parts per million)"
+    },
+    {
+      "name": "AlertTriggered",
+      "type": "string",
+      "description": "A list of measurements that triggered an alert."
+    },
+    {
+      "name": "SensorStatus",
+      "type": "string",
+      "description": "Indicates the status of the sensor when the reading was taken."
+    },
+    {
+      "name": "_source_resource",
+      "type": "string",
+      "description": "Name of the upstream CKAN resource file from which this row was ingested."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 2457587,
+  "assets": {
+    "data": {
+      "href": "./smart-streetlights-air-quality.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SmartSA Street Light Sensors — Air Quality (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for SmartSA Street Light Sensors — Air Quality.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6130959,
+      "file:checksum": "1220cb02a646335b86e2aac9eb5eb48586e55d2ebc1a2fc089aa2a78de2fc037a085"
+    },
+    "visual": {
+      "href": "./smart-streetlights-air-quality.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SmartSA Street Light Sensors — Air Quality Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SmartSA Street Light Sensors — Air Quality.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 849743,
+      "file:checksum": "12202454fe8eb6134adb2c95a060b59cd8ad462fecd8762b3b4316bbb79efdb38826"
+    },
+    "thumbnail": {
+      "href": "./smart-streetlights-air-quality.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SmartSA Street Light Sensors — Air Quality Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SmartSA Street Light Sensors — Air Quality.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 38507,
+      "file:checksum": "1220ff9b2aa06c1020fd21eb63d1521d5c16e11a02d1d7bc4c46e1561f06aa1dbaef"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Vendor",
+      "description": "Data-driven MapLibre `match` style colored by `Vendor`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1028,
+      "file:checksum": "1220890a4ee181cbda8a0a5d33969c5dcb680c4d0cdf38e45f8225a2d17d16cdd7dc"
+    },
+    "style-by--id": {
+      "href": "./styles/by--id.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By  Id",
+      "description": "Graduated MapLibre `step` style on `_id` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1083,
+      "file:checksum": "12202de39473fcdebeded3a13a9551fb2b427605ae7be93f211543240a10ac22cf72"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SmartSA Street Light Sensors — Air Quality README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SmartSA Street Light Sensors — Air Quality agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/street-light-sensor-data",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./smart-streetlights-air-quality.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SmartSA Street Light Sensors — Air Quality PMTiles",
+      "pmtiles:layers": [
+        "smart-streetlights-air-quality"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/smart-streetlights-air-quality/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/c88a2d36-a0f7-479f-8b75-9edf4aead358/resource/50d49edc-0e78-4f08-847f-125bbfc8a3ce/download/datadictionary-airquality.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (datadictionary-airquality.xlsx)"
+    }
+  ],
+  "geoparquet:feature_count": 2457587,
+  "proj:code": "EPSG:4326"
+}

@@ -1,0 +1,305 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "service-calls-311",
+  "title": "311 Service Calls",
+  "description": "311 Customer Service connects citizens with specially-trained customer service representatives ready to assist and facilitate City services including animals, potholes, solid waste collection, property maintenance, downed trees, etc. See more Online Service Requests at www.sanantonio.gov/311. NOTE: Data represents the past 365 days of the last upload date. Published by San Antonio 311 Customer Service (311SA) logging non-emergency municipal service requests across Solid Waste, Animal Care, Public Works, Code Enforcement, and Parks. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/service-calls) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/service-calls-311/collection.json) or read [AGENTS.md](https://data.source.coop/isaaccorley/210maps/city-services-permits/service-calls-311/AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "311",
+    "Bexar County",
+    "San Antonio",
+    "animals",
+    "city services",
+    "city-services-permits",
+    "graffiti",
+    "street maintenance"
+  ],
+  "providers": [
+    {
+      "name": "311- City Services",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/service-calls"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805806,
+          29.141645,
+          -98.1268,
+          29.766204
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T19:36:31Z",
+  "table:columns": [
+    {
+      "name": "CASEID",
+      "type": "integer",
+      "description": "The unique case reference number is assigned by the 311 Lagan customer relationship management system."
+    },
+    {
+      "name": "OPENEDDATETIME",
+      "type": "datetime",
+      "description": "The date and time that a case was submitted."
+    },
+    {
+      "name": "SLA_Date",
+      "type": "datetime",
+      "description": "Every service request type has a due date assigned to the request, based on the request type name. The SLA Date is the due date and time for the request type based on the service level agreement (SLA). Each service request type has a timeframe in which it is scheduled to be addressed."
+    },
+    {
+      "name": "CLOSEDDATETIME",
+      "type": "datetime",
+      "description": "The date and time that the case/request was was closed. If blank, the request has not been closed as of the Report Ending Date."
+    },
+    {
+      "name": "Late (Yes/No)",
+      "type": "string",
+      "description": "This indicates whether the case has surpassed its Service Level Agreement due date for the specific service request."
+    },
+    {
+      "name": "Dept",
+      "type": "string",
+      "description": "The City department to whom the case is assigned."
+    },
+    {
+      "name": "REASONNAME",
+      "type": "string",
+      "description": "The department division within the City deaprtment to whom the case is assigned."
+    },
+    {
+      "name": "TYPENAME",
+      "type": "string",
+      "description": "The service request type name for the issue being reported. Examples include stray animals, potholes, overgrown yards, junk vehicles, traffic signal malfunctions, etc."
+    },
+    {
+      "name": "CASESTATUS",
+      "type": "string",
+      "description": "The status of a case which is either open or closed."
+    },
+    {
+      "name": "SOURCEID",
+      "type": "string",
+      "description": "The source id is the method of input from which the case was received."
+    },
+    {
+      "name": "OBJECTDESC",
+      "type": "string",
+      "description": "The location address or intersection for the reported case/service requested."
+    },
+    {
+      "name": "COUNCIL_DIST",
+      "type": "integer",
+      "description": "Publisher field `COUNCIL_DIST` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "XCOORD",
+      "type": "double",
+      "description": "The X coordinate of the case reported."
+    },
+    {
+      "name": "YCOORD",
+      "type": "double",
+      "description": "The Y coordinate of the case reported."
+    },
+    {
+      "name": "Report Starting Date",
+      "type": "datetime",
+      "description": "The start date range for the case open date for this extract file."
+    },
+    {
+      "name": "Report Ending Date",
+      "type": "datetime",
+      "description": "The end date range for the case open date for this extract file."
+    },
+    {
+      "name": "CategoryKey",
+      "type": "string",
+      "description": "Publisher field `CategoryKey` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Category",
+      "type": "string",
+      "description": "This general category was developed to place 311 services in a high level category, different than their respective department."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 518196,
+  "assets": {
+    "data": {
+      "href": "./service-calls-311.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "311 Service Calls (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for 311 Service Calls.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 20421616,
+      "file:checksum": "12203aa6e0da5a3b0272bacec193093a6b175f7b863da91475f7f5583e0bbb28ba50"
+    },
+    "visual": {
+      "href": "./service-calls-311.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "311 Service Calls Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of 311 Service Calls.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 50406698,
+      "file:checksum": "1220f37ae4135e6745ec63e0a10b5514460bfe0ab7ae2071980dd6773d705e297590"
+    },
+    "thumbnail": {
+      "href": "./service-calls-311.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "311 Service Calls Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for 311 Service Calls.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 88071,
+      "file:checksum": "1220e728b73c1a310486e139c796d68c11cae4bd5c3b21e169c6340df027013a3326"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Service Department",
+      "description": "Categorical MapLibre `match` style colored by `Dept` (verified against published values).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1363,
+      "file:checksum": "1220ccaea5421daf2a661f0f6e95a3b12ec70a2b494a4f9649d84116e5fffecd11f6"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Case Status",
+      "description": "Categorical MapLibre `match` style colored by `CASESTATUS` (verified against published values).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 973,
+      "file:checksum": "1220822cfc5497952d4eea35d1413c3e99f1b8d292a6236944e0e8f5f376e05835ee"
+    },
+    "style-by-late-yes-no": {
+      "href": "./styles/by-late-yes-no.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Late (Yes/No)",
+      "description": "Data-driven MapLibre `match` style colored by `Late (Yes/No)`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 973,
+      "file:checksum": "1220cc029c8ff7bd256c2f862aa95f8ede1190a5b6c44399f52f13e89670cf00d03d"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "311 Service Calls README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "311 Service Calls agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/service-calls",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./service-calls-311.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "311 Service Calls PMTiles",
+      "pmtiles:layers": [
+        "service-calls-311"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/service-calls-311/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/93b0e7ee-3a55-4aa9-b27b-d1817e91aec3/resource/0eab0cfc-a114-4064-9f25-d088d8ac46a3/download/datadictionary-311.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (datadictionary-311.xlsx)"
+    }
+  ],
+  "geoparquet:feature_count": 518196,
+  "proj:code": "EPSG:2278"
+}

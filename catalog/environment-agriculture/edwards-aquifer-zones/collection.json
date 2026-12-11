@@ -1,0 +1,236 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "edwards-aquifer-zones",
+  "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones",
+  "description": "Authoritative Edwards Aquifer Authority (EAA) regulatory hydrogeologic zone polygons covering the Contributing Zone, Recharge Zone, Contributing Zone within the Transition Zone, and Artesian Zone across Bexar County and the greater San Antonio–Austin Edwards Aquifer region. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/edwards-aquifer-zones/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Edwards Aquifer",
+    "Recharge Zone",
+    "Contributing Zone",
+    "Artesian Zone",
+    "karst",
+    "groundwater",
+    "water",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "Edwards Aquifer Authority (EAA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.edwardsaquifer.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -100.564244,
+          28.999142,
+          -97.841017,
+          30.267342
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:34:04Z",
+  "table:columns": [
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Detailed EAA hydrogeologic zone name (`Recharge Zone`, `Contributing Zone`, `Contributing Zone within the Transition Zone`, `Artesian Zone`)."
+    },
+    {
+      "name": "Symbolize",
+      "type": "string",
+      "description": "3-class cartographic grouping (`Recharge Zone`, `Contributing Zone`, `Artesian Zone`)."
+    },
+    {
+      "name": "LabelName",
+      "type": "string",
+      "description": "Map label text populated on the 3 primary regional zone polygons (NULL on 9 smaller transition/outlier polygons)."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Upstream EAA polygon area in acres."
+    },
+    {
+      "name": "Sq_Ft",
+      "type": "double",
+      "description": "Upstream EAA polygon area in square feet."
+    },
+    {
+      "name": "Sq_Miles",
+      "type": "double",
+      "description": "Upstream EAA polygon area in square miles."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (MultiPolygon, Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 12,
+  "assets": {
+    "data": {
+      "href": "./edwards-aquifer-zones.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for Edwards Aquifer Recharge, Contributing & Artesian Zones.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 562071,
+      "file:checksum": "1220f567800e5df9e7de58279848be9550c63e9d4121daf579695a2a45c28b8c267f"
+    },
+    "visual": {
+      "href": "./edwards-aquifer-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z7–z14) for interactive browser rendering of Edwards Aquifer Recharge, Contributing & Artesian Zones.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 937033,
+      "file:checksum": "1220e7ffec4688fbd0b10373cab10c490a4d09ad373dec92686701155c251bbb7843"
+    },
+    "thumbnail": {
+      "href": "./edwards-aquifer-zones.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Edwards Aquifer Recharge, Contributing & Artesian Zones.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 39623,
+      "file:checksum": "1220c088f6868c5b8851728d420a439c05a1147e0f3dee2f28a62c31754445516d44"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Aquifer Zone",
+      "description": "Data-driven MapLibre `match` style colored by EAA hydrogeologic zone `Name`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1135,
+      "file:checksum": "122080783822c6520ce33e6a5269919d002b5eb4337dfb8c5b4e8967759c439c229a"
+    },
+    "style-by-zone-group": {
+      "href": "./styles/by-zone-group.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Simplified Zone Group",
+      "description": "3-class MapLibre `match` style colored by `Symbolize` (Recharge, Contributing, Artesian).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1070,
+      "file:checksum": "122090f0a5d5047f0ac3b9c206fd943ccef87c01ce55687f0dbeb0708b10bc44856e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.edwardsaquifer.org/wp-content/uploads/2025/12/AquiferZones-1.zip",
+      "type": "text/html",
+      "title": "EAA Official AquiferZones Shapefile Download"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.edwardsaquifer.org/aquifer-science/maps-gis/",
+      "type": "text/html",
+      "title": "Edwards Aquifer Authority Open GIS Data Disclaimer"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./edwards-aquifer-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones PMTiles",
+      "pmtiles:layers": [
+        "edwards-aquifer-zones"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/edwards-aquifer-zones/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 12,
+  "proj:code": "EPSG:4326"
+}

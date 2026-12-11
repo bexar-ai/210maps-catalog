@@ -1,0 +1,33 @@
+[project]
+name = "210maps-catalog"
+version = "0.1.0"
+description = "Git-backed Portolan v0.3.0 open data catalog for San Antonio and Bexar County (210maps)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "boto3>=1.35.0",
+    "contextily>=1.5.0",
+    "duckdb>=1.5.6,<2.0.1",
+    "geopandas>=1.0.0",
+    "geoparquet-io>=1.7.0",
+    "httpx>=0.27.0",
+    "matplotlib>=3.8.0",
+    "openpyxl>=3.1.0",
+    "pillow>=10.0.0",
+    "pmtiles>=3.0.0",
+    "pyarrow>=18.0.0",
+    "pyogrio>=0.10.0",
+    "pyproj>=3.6.0",
+    "pystac>=1.10.0",
+    "pyyaml>=6.0.0",
+    "rashid>=0.5.2,<0.6.0",
+    "shapely>=2.1.0",
+    "stac-check>=1.4.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

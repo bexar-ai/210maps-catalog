@@ -1,0 +1,233 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "economy-demographics",
+  "title": "Economy & Demographics",
+  "description": "Census tract equity indicators, Tax Increment Reinvestment Zones (TIRZ), Opportunity Zones, economic development incentives, employment, income, food access, and business metrics. Browse collections in the [210maps data browser](https://210maps.com/#/economy-demographics/catalog.json) or read [AGENTS.md](AGENTS.md) for DuckDB query conventions.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Economy & Demographics README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Economy & Demographics agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/catalog.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./access-to-capital/collection.json",
+      "type": "application/json",
+      "title": "Access to Capital by Census Tract"
+    },
+    {
+      "rel": "child",
+      "href": "./business-by-zip-code/collection.json",
+      "type": "application/json",
+      "title": "Businesses by ZIP Code"
+    },
+    {
+      "rel": "child",
+      "href": "./businesses-by-industry/collection.json",
+      "type": "application/json",
+      "title": "Businesses by Industry"
+    },
+    {
+      "rel": "child",
+      "href": "./capital-data/collection.json",
+      "type": "application/json",
+      "title": "Small Business Capital Data by Census Tract"
+    },
+    {
+      "rel": "child",
+      "href": "./census-tracts-equity-variables/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Census Tracts — Equity Variables"
+    },
+    {
+      "rel": "child",
+      "href": "./economic-development-incentive-metrics/collection.json",
+      "type": "application/json",
+      "title": "Economic Development Incentive Metrics"
+    },
+    {
+      "rel": "child",
+      "href": "./economic-development-incentives/collection.json",
+      "type": "application/json",
+      "title": "Economic Development Incentives and Chapter 380 Programs"
+    },
+    {
+      "rel": "child",
+      "href": "./economic-performance-metrics/collection.json",
+      "type": "application/json",
+      "title": "Economic Development Performance Metrics and Outcomes"
+    },
+    {
+      "rel": "child",
+      "href": "./education-levels/collection.json",
+      "type": "application/json",
+      "title": "Educational Attainment Levels"
+    },
+    {
+      "rel": "child",
+      "href": "./employment-data/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Employment Data"
+    },
+    {
+      "rel": "child",
+      "href": "./firm-ownership/collection.json",
+      "type": "application/json",
+      "title": "Firm Ownership Demographics"
+    },
+    {
+      "rel": "child",
+      "href": "./gdp-satx-and-peers/collection.json",
+      "type": "application/json",
+      "title": "Gross Domestic Product — San Antonio and Peer Cities"
+    },
+    {
+      "rel": "child",
+      "href": "./graduates-satx-and-peers/collection.json",
+      "type": "application/json",
+      "title": "College Graduates — San Antonio and Peer Cities"
+    },
+    {
+      "rel": "child",
+      "href": "./hud-chas-housing-burden/collection.json",
+      "type": "application/json",
+      "title": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./hud-fair-market-rents/collection.json",
+      "type": "application/json",
+      "title": "HUD Small Area Fair Market Rents by ZIP (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./hud-opportunity-zones/collection.json",
+      "type": "application/json",
+      "title": "HUD Qualified Opportunity Zones (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./inclusive-growth-area/collection.json",
+      "type": "application/json",
+      "title": "Inclusive Growth Area"
+    },
+    {
+      "rel": "child",
+      "href": "./inclusive-growth-area-tiers/collection.json",
+      "type": "application/json",
+      "title": "Inclusive Growth Area Tiers"
+    },
+    {
+      "rel": "child",
+      "href": "./income-computer-access/collection.json",
+      "type": "application/json",
+      "title": "Household Income and Computer Access"
+    },
+    {
+      "rel": "child",
+      "href": "./median-income/collection.json",
+      "type": "application/json",
+      "title": "Median Household Income"
+    },
+    {
+      "rel": "child",
+      "href": "./occupation-data/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Occupation Data"
+    },
+    {
+      "rel": "child",
+      "href": "./opportunity-zones/collection.json",
+      "type": "application/json",
+      "title": "Federal Opportunity Zones"
+    },
+    {
+      "rel": "child",
+      "href": "./peer-city-industry-data/collection.json",
+      "type": "application/json",
+      "title": "Peer City Industry Comparison"
+    },
+    {
+      "rel": "child",
+      "href": "./satx-industry-clusters/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Industry Clusters"
+    },
+    {
+      "rel": "child",
+      "href": "./sbeda-annual-report/collection.json",
+      "type": "application/json",
+      "title": "SBEDA Annual Report"
+    },
+    {
+      "rel": "child",
+      "href": "./tax-increment-reinvestment-zones/collection.json",
+      "type": "application/json",
+      "title": "Tax Increment Reinvestment Zones (TIRZ)"
+    },
+    {
+      "rel": "child",
+      "href": "./tx-bexar-mixed-beverage-sales/collection.json",
+      "type": "application/json",
+      "title": "Texas Comptroller Mixed Beverage Gross Receipts (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./usda-food-access/collection.json",
+      "type": "application/json",
+      "title": "USDA Food Access Research Atlas (Bexar County Census Tracts)"
+    },
+    {
+      "rel": "child",
+      "href": "./usda-snap-farmers-markets/collection.json",
+      "type": "application/json",
+      "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County)"
+    }
+  ],
+  "updated": "2026-12-06T23:53:11Z"
+}

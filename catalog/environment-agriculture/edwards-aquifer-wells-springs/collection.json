@@ -1,0 +1,278 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "edwards-aquifer-wells-springs",
+  "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges",
+  "description": "Regional network of 198 Edwards Aquifer Authority (EAA) environmental monitoring sites — combining 67 groundwater monitoring wells (including the iconic J-17 San Antonio Pool and J-27 Uvalde Pool index wells), 6 spring sites (including Comal Springs and San Marcos Springs index springs), 85 rain gauges, 26 weather stations, and 14 stream gauges with live EAA Data Portal links. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/edwards-aquifer-wells-springs/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Edwards Aquifer",
+    "J-17",
+    "Comal Springs",
+    "San Marcos Springs",
+    "groundwater",
+    "monitoring wells",
+    "springs",
+    "rain gauges",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "Edwards Aquifer Authority (EAA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.edwardsaquifer.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -100.422222,
+          29.111121,
+          -97.846667,
+          30.116389
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:34:05Z",
+  "table:columns": [
+    {
+      "name": "SiteInfoId",
+      "type": "integer",
+      "description": "EAA database numeric site identifier (NULL for the 2 appended `IndexSprings` records)."
+    },
+    {
+      "name": "Site_Id",
+      "type": "string",
+      "description": "Station code (e.g., `J17WL`, `J27WL`, `COMALSPR`, `SANMARCOSSPR`, `BEX107RG`)."
+    },
+    {
+      "name": "SiteName",
+      "type": "string",
+      "description": "Human-readable monitoring station name."
+    },
+    {
+      "name": "SiteType",
+      "type": "string",
+      "description": "Station type (`Water Well`, `Index Spring`, `Spring`, `Rain Gauge`, `Weather Station`, `Stream`)."
+    },
+    {
+      "name": "SiteStatus",
+      "type": "string",
+      "description": "Operational status (`Active` or `Historic`)."
+    },
+    {
+      "name": "County",
+      "type": "string",
+      "description": "Texas county where the monitoring station is located (12 counties; 51 stations in Bexar County)."
+    },
+    {
+      "name": "Basin",
+      "type": "string",
+      "description": "Major Texas river basin (`San Antonio`, `Nueces`, `Guadalupe`, `Colorado`)."
+    },
+    {
+      "name": "AquiferZone",
+      "type": "string",
+      "description": "Edwards Aquifer hydrogeologic zone (`Recharge Zone`, `Artesian Zone`, `Contributing Zone`; NULL on 13 sites outside zoned bounds)."
+    },
+    {
+      "name": "LandElevationFt",
+      "type": "double",
+      "description": "Ground-surface elevation in feet above sea level (NULL on the 2 appended Index Springs records)."
+    },
+    {
+      "name": "PortalLink",
+      "type": "string",
+      "description": "Direct HTTPS URL to the station's live telemetry page on `data.edwardsaquifer.org`."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "IsIndexSite",
+      "type": "boolean",
+      "description": "Boolean flag (`true` for the 4 official Edwards Aquifer index sites: J-17, J-27, Comal Springs, San Marcos Springs)."
+    },
+    {
+      "name": "SourceLayer",
+      "type": "string",
+      "description": "Upstream EAA GIS source file (`EAAEnvironmentalDataCollectionSites` or `IndexSprings`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 198,
+  "assets": {
+    "data": {
+      "href": "./edwards-aquifer-wells-springs.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for Edwards Aquifer Monitoring Wells, Springs & Gauges.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 16733,
+      "file:checksum": "12205d9e02fe13f87658b5bed4314bdbb845a526caf916694cf4db7a4c2216ef25c6"
+    },
+    "visual": {
+      "href": "./edwards-aquifer-wells-springs.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z7–z14) for interactive browser rendering of Edwards Aquifer Monitoring Wells, Springs & Gauges.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 203028,
+      "file:checksum": "122011f7def2cd3014a734f82a270c289ef2dc5e94bcda533de69687ca3dce75c4d7"
+    },
+    "thumbnail": {
+      "href": "./edwards-aquifer-wells-springs.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Edwards Aquifer Monitoring Wells, Springs & Gauges.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 40712,
+      "file:checksum": "122041865c99a3c64d866084583184d3a62dcadd55704f5366f1978690b0c4d13840"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Monitoring Site Type",
+      "description": "Data-driven MapLibre `match` style colored by `SiteType` (Index Spring, Spring, Water Well, Stream, Rain Gauge, Weather Station).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1239,
+      "file:checksum": "1220a369a0de37c671b3c509a0aebd04ed87512946cfbaf0e6f462958b551e3209c4"
+    },
+    "style-by-aquifer-zone": {
+      "href": "./styles/by-aquifer-zone.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Aquifer Zone",
+      "description": "Data-driven MapLibre `match` style colored by `AquiferZone`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1113,
+      "file:checksum": "1220e268453f1964c1406debe9add1be558b15fa5fee3106861b9bfbac839b91ea1a"
+    },
+    "style-by-status": {
+      "href": "./styles/by-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Operational Status",
+      "description": "Data-driven MapLibre `match` style distinguishing Active vs. Historic stations (`SiteStatus`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1054,
+      "file:checksum": "1220ec63b3b2204302f71f20818281a33133047d2509e32873f4a4c5e65b0fde9dc0"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.edwardsaquifer.org/wp-content/uploads/2026/11/EAAEnvironmentalDataCollectionSites.zip",
+      "type": "text/html",
+      "title": "EAA Environmental Data Collection Sites & Index Springs GIS Downloads"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.edwardsaquifer.org/aquifer-science/maps-gis/",
+      "type": "text/html",
+      "title": "Edwards Aquifer Authority Open GIS Data Disclaimer"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./edwards-aquifer-wells-springs.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges PMTiles",
+      "pmtiles:layers": [
+        "edwards-aquifer-wells-springs"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/edwards-aquifer-wells-springs/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 198,
+  "proj:code": "EPSG:4326"
+}

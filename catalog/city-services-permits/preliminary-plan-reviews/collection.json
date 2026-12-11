@@ -1,0 +1,369 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "preliminary-plan-reviews",
+  "title": "Preliminary Plan Review Meetings",
+  "description": "Preliminary Development Plan Review (PDPR) and Preliminary Plan Review (PPR) meetings offer opportunities for the owner and/or owner’s agent(s) to meet with Development Services staff to discuss future development projects. These meetings will assist the owner and/or design team to identify items that need to be addressed or modified before the development plans are submitted to the City for review. Published by the City of San Antonio Development Services Department (DSD / BuildSA) covering building permits, permit applications, preliminary plan reviews, Board of Adjustment cases, and tree variances. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/preliminary-plan-reviews) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/preliminary-plan-reviews/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "city-services-permits"
+  ],
+  "providers": [
+    {
+      "name": "Land and Building Development",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/preliminary-plan-reviews"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.760164,
+          29.218196,
+          -98.278159,
+          29.716312
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:33:48Z",
+  "table:columns": [
+    {
+      "name": "Record ID",
+      "type": "string",
+      "description": "The identification number used to reference a record in Accela"
+    },
+    {
+      "name": "Application Type",
+      "type": "string",
+      "description": "The type of application which initiated the record in Accela. In this case, either a \"Preliminary Plan Review - Building\" or \"Preliminary Plan Review - Land Development\"."
+    },
+    {
+      "name": "Application Name",
+      "type": "string",
+      "description": "The name given to the application in which to reference it by."
+    },
+    {
+      "name": "Project Name",
+      "type": "string",
+      "description": "The name of the building preliminary plan review project that is the subject of the preliminary plan review."
+    },
+    {
+      "name": "Received Date",
+      "type": "string",
+      "description": "The date on which the application was received into Accela."
+    },
+    {
+      "name": "Type of Review",
+      "type": "string",
+      "description": "Only in instances of applications of the type \"Preliminary Plan Review - Building\", this field indicates the type of building plan review to occur."
+    },
+    {
+      "name": "Project Description",
+      "type": "string",
+      "description": "A short description of the project the preliminary plan review application is being submitted for."
+    },
+    {
+      "name": "Other Description",
+      "type": "string",
+      "description": "Only in instances of applications of the type \"Preliminary Plan Review - Building\", this is an additional field for notes pertaining to the application/project."
+    },
+    {
+      "name": "Street #",
+      "type": "double",
+      "description": "The street number of the project address."
+    },
+    {
+      "name": "Pre Direction",
+      "type": "string",
+      "description": "The pre direction of the project address (i.e. \"N\" for North)."
+    },
+    {
+      "name": "Street Name",
+      "type": "string",
+      "description": "The street name of the project address."
+    },
+    {
+      "name": "Street Type",
+      "type": "string",
+      "description": "The street type of the project address (i.e. \"ST\" for Street, or \"BLVD\" for Boulevard."
+    },
+    {
+      "name": "Post Direction",
+      "type": "string",
+      "description": "The post direction of the project address (i.e. \"N\" for North)."
+    },
+    {
+      "name": "Unit/Suite",
+      "type": "double",
+      "description": "The unit or suite of the project address (i.e. \"1408\")."
+    },
+    {
+      "name": "Level",
+      "type": "double",
+      "description": "The level of the project address (i.e. \"2\")."
+    },
+    {
+      "name": "Building",
+      "type": "string",
+      "description": "The building number of the project address (i.e. \"Building 2\")."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "The city of the project address (i.e. \"San Antonio\")."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "The state of the project address (i.e. \"Texas\")."
+    },
+    {
+      "name": "Zip Code",
+      "type": "double",
+      "description": "The zip code of the project address (i.e. \"78201\")."
+    },
+    {
+      "name": "X-Coordinate",
+      "type": "double",
+      "description": "The X-coordinate of the project (i.e. \"2123231.5\")."
+    },
+    {
+      "name": "Y-Coordinate",
+      "type": "double",
+      "description": "The Y-coordinate of the project (\"13670197.3\")."
+    },
+    {
+      "name": "Parcel(s)",
+      "type": "string",
+      "description": "Publisher field `Parcel(s)` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Council District(s)",
+      "type": "string",
+      "description": "The council district where the project address resides."
+    },
+    {
+      "name": "Neighborhood Association(s)",
+      "type": "string",
+      "description": "The neighborhood association in which the project address will reside."
+    },
+    {
+      "name": "School District(s)",
+      "type": "string",
+      "description": "The school districts in which the project address will reside."
+    },
+    {
+      "name": "Master Development Plan(s)",
+      "type": "string",
+      "description": "Only in instances of applications of the type \"Preliminary Plan Review - Building\", the name of Master Development Plan the project would be apart of."
+    },
+    {
+      "name": "San Antonio City Limits",
+      "type": "string",
+      "description": "If the address falls within the city limits then \"San Antonio City Limits\" is entered in the field. If not, the field will contain \"NULL\"."
+    },
+    {
+      "name": "Owner Name",
+      "type": "string",
+      "description": "The Name of the owner of project if given at time of application submittal, otherwise \"NULL\"."
+    },
+    {
+      "name": "Number of Stories",
+      "type": "double",
+      "description": "Only in instances of applications of the type \"Preliminary Plan Review - Building\", the number of stories of the proposed building or structure."
+    },
+    {
+      "name": "Land Sq Ft",
+      "type": "string",
+      "description": "The square footage of the land of the property the project would be built on."
+    },
+    {
+      "name": "Project Square Footage",
+      "type": "double",
+      "description": "Only in instances of applications of the type \"Preliminary Plan Review - Building\", the square footage of the proposed project building or structure."
+    },
+    {
+      "name": "Scheduled Meeting Date",
+      "type": "string",
+      "description": "The proposed scheduled meeting date (which may not be the actual meeting date as it can change to meet customer and department needs)"
+    },
+    {
+      "name": "Estimated Start Date",
+      "type": "string",
+      "description": "The estimated start date of the proposed project."
+    },
+    {
+      "name": "Estimated Construction Cost",
+      "type": "double",
+      "description": "Publisher field `Estimated Construction Cost` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 204,
+  "assets": {
+    "data": {
+      "href": "./preliminary-plan-reviews.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Preliminary Plan Review Meetings (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Preliminary Plan Review Meetings.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 52808,
+      "file:checksum": "1220d836043886eabe2eace5e7f770987c00291c3537d4e69159eaa70bba59a2ba29"
+    },
+    "visual": {
+      "href": "./preliminary-plan-reviews.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Preliminary Plan Review Meetings Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Preliminary Plan Review Meetings.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 252039,
+      "file:checksum": "1220dcfcb166e89c02fb99500a0fc3d070e6ecdab711b0cf6da8f4f4498e158efe1a"
+    },
+    "thumbnail": {
+      "href": "./preliminary-plan-reviews.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Preliminary Plan Review Meetings Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Preliminary Plan Review Meetings.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 33885,
+      "file:checksum": "12202087d48b28dc6212d684b145eb5a6c395f528f727462c128de6c264ae8d01cbe"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Application Type",
+      "description": "Data-driven MapLibre `match` style colored by `Application Type`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1086,
+      "file:checksum": "12205ee5f9da2aad26890d7023ba9da34f9a38b559d67e9c16a6040d735a8ab1cad3"
+    },
+    "style-by-street-#": {
+      "href": "./styles/by-street-#.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Street #",
+      "description": "Graduated MapLibre `step` style on `Street #` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1057,
+      "file:checksum": "1220767ebf37a42fbce1bd9618e94e45da389aa07a51d811732d828bbbc7a681835c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Preliminary Plan Review Meetings README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Preliminary Plan Review Meetings agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/preliminary-plan-reviews",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./preliminary-plan-reviews.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Preliminary Plan Review Meetings PMTiles",
+      "pmtiles:layers": [
+        "preliminary-plan-reviews"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/preliminary-plan-reviews/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/90db2528-2962-4555-b323-7aaf81c24dcf/resource/f209db2f-5721-4302-b732-9c2f313b1d7f/download/ppr-data-dictionary.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (ppr-data-dictionary.xlsx)"
+    }
+  ],
+  "geoparquet:feature_count": 204,
+  "proj:code": "EPSG:4326"
+}

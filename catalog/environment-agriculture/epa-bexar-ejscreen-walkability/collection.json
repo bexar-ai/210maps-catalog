@@ -1,0 +1,613 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "epa-bexar-ejscreen-walkability",
+  "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups)",
+  "description": "All 1,139 Bexar County 2020 Census block groups (`FIPS 48029`) from U.S. EPA EJScreen v2.32 (2024 federal archive via PEDP mirror), enriched with EPA Smart Location Database National Walkability Index scores (1,139 matched block groups), combining 13 pollution/proximity indicators, U.S. percentiles, EJ exceedance counts, and neighborhood walkability. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/epa-bexar-ejscreen-walkability/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "EPA",
+    "EJScreen",
+    "environmental justice",
+    "walkability",
+    "PM2.5",
+    "ozone",
+    "block groups",
+    "public health",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Environmental Protection Agency (EPA) / Public Environmental Data Partners (PEDP)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://geodata.epa.gov/arcgis/rest/services/OA/WalkabilityIndex/MapServer/0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.80656,
+          29.114442,
+          -98.116905,
+          29.760722
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:55:16Z",
+  "table:columns": [
+    {
+      "name": "ID",
+      "type": "string",
+      "description": "12-digit 2020 Census Block Group GEOID (`48029...`, Bexar County FIPS 48029)."
+    },
+    {
+      "name": "STATE_NAME",
+      "type": "string",
+      "description": "State name (`Texas`)."
+    },
+    {
+      "name": "ST_ABBREV",
+      "type": "string",
+      "description": "State postal abbreviation (`TX`)."
+    },
+    {
+      "name": "CNTY_NAME",
+      "type": "string",
+      "description": "County name (`Bexar County`)."
+    },
+    {
+      "name": "ACSTOTPOP",
+      "type": "integer",
+      "description": "ACS 2018–2022 total block group population."
+    },
+    {
+      "name": "ACSTOTHH",
+      "type": "integer",
+      "description": "ACS total households."
+    },
+    {
+      "name": "ACSTOTHU",
+      "type": "integer",
+      "description": "ACS total housing units."
+    },
+    {
+      "name": "DEMOGIDX_2",
+      "type": "double",
+      "description": "EPA EJScreen 2-factor Demographic Index (average of low-income % and people-of-color %)."
+    },
+    {
+      "name": "DEMOGIDX_5",
+      "type": "double",
+      "description": "EPA EJScreen 5-factor Supplemental Demographic Index."
+    },
+    {
+      "name": "PEOPCOLORPCT",
+      "type": "double",
+      "description": "Share of block group population identifying as people of color (0–1)."
+    },
+    {
+      "name": "LOWINCPCT",
+      "type": "double",
+      "description": "Share of population in households below 200% of the federal poverty level (0–1)."
+    },
+    {
+      "name": "UNEMPPCT",
+      "type": "double",
+      "description": "Unemployment rate share (0–1)."
+    },
+    {
+      "name": "DISABILITYPCT",
+      "type": "double",
+      "description": "Share of population with a disability (0–1)."
+    },
+    {
+      "name": "LINGISOPCT",
+      "type": "double",
+      "description": "Share of linguistically isolated households (0–1)."
+    },
+    {
+      "name": "LESSHSPCT",
+      "type": "double",
+      "description": "Share of adults (25+) with less than high school education (0–1)."
+    },
+    {
+      "name": "UNDER5PCT",
+      "type": "double",
+      "description": "Share of population under age 5 (0–1)."
+    },
+    {
+      "name": "OVER64PCT",
+      "type": "double",
+      "description": "Share of population over age 64 (0–1)."
+    },
+    {
+      "name": "LIFEEXPPCT",
+      "type": "double",
+      "description": "Low life expectancy indicator (1 - life expectancy / max)."
+    },
+    {
+      "name": "PM25",
+      "type": "double",
+      "description": "Annual average fine particulate matter PM2.5 concentration (µg/m³)."
+    },
+    {
+      "name": "OZONE",
+      "type": "double",
+      "description": "Summer seasonal average daily maximum 8-hour ozone concentration (ppb)."
+    },
+    {
+      "name": "DSLPM",
+      "type": "double",
+      "description": "Diesel particulate matter ambient concentration (µg/m³)."
+    },
+    {
+      "name": "RSEI_AIR",
+      "type": "double",
+      "description": "EPA Risk-Screening Environmental Indicators (RSEI) toxic releases to air score."
+    },
+    {
+      "name": "PTRAF",
+      "type": "double",
+      "description": "Traffic proximity and volume (daily vehicle count divided by distance in meters)."
+    },
+    {
+      "name": "PRE1960PCT",
+      "type": "double",
+      "description": "Share of housing units built before 1960 (lead-based paint indicator, 0–1)."
+    },
+    {
+      "name": "PNPL",
+      "type": "double",
+      "description": "Superfund National Priorities List (NPL) proximity score (sites per km)."
+    },
+    {
+      "name": "PRMP",
+      "type": "double",
+      "description": "Risk Management Plan (RMP) chemical facility proximity score (facilities per km)."
+    },
+    {
+      "name": "PTSDF",
+      "type": "double",
+      "description": "Hazardous waste treatment, storage, and disposal facility (TSDF) proximity score."
+    },
+    {
+      "name": "UST",
+      "type": "double",
+      "description": "Underground Storage Tank (UST) and leaking UST density score."
+    },
+    {
+      "name": "PWDIS",
+      "type": "double",
+      "description": "Wastewater discharge toxicity-weighted stream concentration indicator."
+    },
+    {
+      "name": "NO2",
+      "type": "double",
+      "description": "Annual average nitrogen dioxide (NO₂) concentration (ppb)."
+    },
+    {
+      "name": "DWATER",
+      "type": "double",
+      "description": "Drinking water non-compliance indicator."
+    },
+    {
+      "name": "P_DEMOGIDX_2",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for 2-factor Demographic Index."
+    },
+    {
+      "name": "P_DEMOGIDX_5",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for 5-factor Supplemental Demographic Index."
+    },
+    {
+      "name": "P_PEOPCOLORPCT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for people of color share."
+    },
+    {
+      "name": "P_LOWINCPCT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for low-income share."
+    },
+    {
+      "name": "P_UNEMPPCT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for unemployment rate."
+    },
+    {
+      "name": "P_DISABILITYPCT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for disability share."
+    },
+    {
+      "name": "P_LINGISOPCT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for limited English speaking households."
+    },
+    {
+      "name": "P_LESSHSPCT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for less than high school education."
+    },
+    {
+      "name": "P_LIFEEXPPCT",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for low life expectancy."
+    },
+    {
+      "name": "P_PM25",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for PM2.5."
+    },
+    {
+      "name": "P_OZONE",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Ozone."
+    },
+    {
+      "name": "P_DSLPM",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Diesel PM."
+    },
+    {
+      "name": "P_RSEI_AIR",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Toxic Releases to Air (RSEI)."
+    },
+    {
+      "name": "P_PTRAF",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Traffic Proximity."
+    },
+    {
+      "name": "P_LDPNT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Lead Paint (pre-1960 housing)."
+    },
+    {
+      "name": "P_PNPL",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Superfund Proximity."
+    },
+    {
+      "name": "P_PRMP",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for RMP Facility Proximity."
+    },
+    {
+      "name": "P_PTSDF",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Hazardous Waste Proximity."
+    },
+    {
+      "name": "P_UST",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Underground Storage Tanks."
+    },
+    {
+      "name": "P_PWDIS",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Wastewater Discharge."
+    },
+    {
+      "name": "P_NO2",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for NO₂."
+    },
+    {
+      "name": "P_DWATER",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Drinking Water Non-Compliance."
+    },
+    {
+      "name": "P_D2_PM25",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for PM2.5 Environmental Justice Index."
+    },
+    {
+      "name": "P_D2_OZONE",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Ozone EJ Index."
+    },
+    {
+      "name": "P_D2_DSLPM",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Diesel PM EJ Index."
+    },
+    {
+      "name": "P_D2_RSEI_AIR",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Toxic Air Releases EJ Index."
+    },
+    {
+      "name": "P_D2_PTRAF",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Traffic Proximity EJ Index."
+    },
+    {
+      "name": "P_D2_LDPNT",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Lead Paint EJ Index."
+    },
+    {
+      "name": "P_D2_PNPL",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Superfund Proximity EJ Index."
+    },
+    {
+      "name": "P_D2_PRMP",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for RMP Proximity EJ Index."
+    },
+    {
+      "name": "P_D2_PTSDF",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Hazardous Waste Proximity EJ Index."
+    },
+    {
+      "name": "P_D2_UST",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for Underground Storage Tanks EJ Index."
+    },
+    {
+      "name": "P_D2_PWDIS",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Wastewater Discharge EJ Index."
+    },
+    {
+      "name": "P_D2_NO2",
+      "type": "integer",
+      "description": "U.S. national percentile (0–100) for NO₂ EJ Index."
+    },
+    {
+      "name": "P_D2_DWATER",
+      "type": "double",
+      "description": "U.S. national percentile (0–100) for Drinking Water EJ Index."
+    },
+    {
+      "name": "NPL_CNT",
+      "type": "integer",
+      "description": "Count of EPA Superfund NPL sites within 5 km buffer."
+    },
+    {
+      "name": "TSDF_CNT",
+      "type": "integer",
+      "description": "Count of hazardous waste TSDF sites within 5 km buffer."
+    },
+    {
+      "name": "EXCEED_COUNT_80",
+      "type": "integer",
+      "description": "Number of EJ Indexes (out of 13) at or above the 80th U.S. national percentile."
+    },
+    {
+      "name": "EXCEED_COUNT_90",
+      "type": "integer",
+      "description": "Number of EJ Indexes (out of 13) at or above the 90th U.S. national percentile."
+    },
+    {
+      "name": "AREALAND",
+      "type": "integer",
+      "description": "Block group land area in square meters."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "nat_walk_ind",
+      "type": "double",
+      "description": "EPA National Walkability Index score (1–20; higher = more walkable) joined from EPA Smart Location Database v3."
+    },
+    {
+      "name": "walkability_tier",
+      "type": "string",
+      "description": "Official EPA National Walkability Index tier (`Least Walkable`, `Below Average`, `Above Average`, `Most Walkable`)."
+    },
+    {
+      "name": "walk_d2a_ranked",
+      "type": "double",
+      "description": "EPA Walkability component rank (1–20): Employment & Household Mix."
+    },
+    {
+      "name": "walk_d2b_ranked",
+      "type": "double",
+      "description": "EPA Walkability component rank (1–20): Employment Mix."
+    },
+    {
+      "name": "walk_d3b_ranked",
+      "type": "double",
+      "description": "EPA Walkability component rank (1–20): Street Intersection Density."
+    },
+    {
+      "name": "walk_d4a_ranked",
+      "type": "double",
+      "description": "EPA Walkability component rank (1–20): Proximity to Transit Stops."
+    },
+    {
+      "name": "pct_zero_car_hh",
+      "type": "double",
+      "description": "Share of zero-vehicle households from EPA Smart Location Database."
+    },
+    {
+      "name": "vmt_per_worker",
+      "type": "double",
+      "description": "Estimated daily vehicle miles traveled per worker from EPA Smart Location Database."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 1139,
+  "assets": {
+    "data": {
+      "href": "./epa-bexar-ejscreen-walkability.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1270296,
+      "file:checksum": "1220ae46360d01aa175b5bb993602afce824d82ada4b3855941b374c51582a209189"
+    },
+    "visual": {
+      "href": "./epa-bexar-ejscreen-walkability.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 6308603,
+      "file:checksum": "12204273232b029088ae5d97122f30850c1f38564edc9215f32663942f53e3ce06f5"
+    },
+    "thumbnail": {
+      "href": "./epa-bexar-ejscreen-walkability.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 86819,
+      "file:checksum": "12202d45fe9592fcbee1b650a67179e9d2b0bfda622e959b0f61afdc4b9cea3ab118"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By EJ Demographic Index Percentile",
+      "description": "Graduated MapLibre `step` style coloring Bexar block groups by U.S. national `P_DEMOGIDX_2` percentile (0–100).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1142,
+      "file:checksum": "1220e13e019acbe1ed550b4205ec31c1ccc8c0deb8d17e20b54706b1e075662c4d7b"
+    },
+    "style-by-walkability": {
+      "href": "./styles/by-walkability.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By EPA National Walkability Index (1–20)",
+      "description": "Graduated MapLibre `step` style coloring block groups by `nat_walk_ind` using official EPA walkability tiers (1–20).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1160,
+      "file:checksum": "122063afea11351348e8455ed2c51cf84404b52755775a587539ee31904e8fc55008"
+    },
+    "style-by-pm25": {
+      "href": "./styles/by-pm25.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By PM2.5 Air Pollution Percentile",
+      "description": "Graduated MapLibre `step` style coloring block groups by U.S. national `P_PM25` fine particulate percentile.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1135,
+      "file:checksum": "1220e84dcebaf73b13d00b1be391613061597e5d0f0abbeb667790365c392104768e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services2.arcgis.com/w4yiQqB14ZaAGzJq/arcgis/rest/services/EJScreen_US_Percentiles_Block_Group_gdb_V_2.32_(Parent)_view/FeatureServer/0",
+      "type": "text/html",
+      "title": "PEDP EPA EJScreen v2.32 Block Groups FeatureServer + EPA National Walkability Index MapServer"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./epa-bexar-ejscreen-walkability.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups) PMTiles",
+      "pmtiles:layers": [
+        "epa-bexar-ejscreen-walkability"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/epa-bexar-ejscreen-walkability/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 1139,
+  "proj:code": "EPSG:4326"
+}

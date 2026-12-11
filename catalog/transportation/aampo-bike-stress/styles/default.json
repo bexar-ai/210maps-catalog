@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) \u2014 By Bike Stress Category (LTS)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-bike-stress.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-bike-stress-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "aampo-bike-stress",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "LTS_Cat"
+            ]
+          ],
+          "Strong",
+          "#DC2626",
+          "Comfortable",
+          "#2563EB",
+          "Confident",
+          "#D97706",
+          "Green",
+          "#16A34A",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

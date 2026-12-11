@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Bexar County 2024 Presidential Election Results by Precinct \u2014 By Democratic Vote Share (%)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-elections-2024.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-elections-2024-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-elections-2024",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Dem_Percent"
+            ],
+            0.0
+          ],
+          "#B91C1C",
+          30.0,
+          "#F87171",
+          45.0,
+          "#A78BFA",
+          55.0,
+          "#60A5FA",
+          70.0,
+          "#1D4ED8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-elections-2024-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-elections-2024",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

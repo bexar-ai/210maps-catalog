@@ -1,0 +1,287 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "txgio-bexar-parcels",
+  "title": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD)",
+  "description": "Countywide 2026 property parcel boundaries for Bexar County (721,499 parcels) compiled by the Texas Geographic Information Office (TxGIO) StratMap program from Bexar Appraisal District (BCAD) certified roll records. Includes parcel IDs (`PROP_ID`, `GEO_ID`), situs street addresses, Texas Comptroller state land-use classifications (`STAT_LAND_USE` and plain-English `land_use_group`), numeric 2026 appraised market values (`MKT_VALUE`), acreage (`GIS_AREA`), and legal descriptions. Owner names and private mailing addresses are intentionally omitted for privacy and Texas Tax Code § 25.025 compliance. Mirrored as Hilbert-sorted GeoParquet 1.1 (`ROW_GROUP_SIZE=8192`) and PMTiles. Explore on the [210maps data browser](https://210maps.com/#/zoning-land-use/txgio-bexar-parcels/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB parcel lookup recipes.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "parcels",
+    "BCAD",
+    "property",
+    "real estate",
+    "appraisals",
+    "land use",
+    "TxGIO",
+    "StratMap",
+    "Bexar County",
+    "San Antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "Texas Geographic Information Office (TxGIO) / Bexar Appraisal District (BCAD)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.geographic.texas.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.81001,
+          29.11437,
+          -98.117008,
+          29.760637
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-01T00:00:00Z",
+          "2026-07-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:30:28Z",
+  "table:columns": [
+    {
+      "name": "PROP_ID",
+      "type": "string",
+      "description": "Bexar Appraisal District (BCAD) property account identifier."
+    },
+    {
+      "name": "GEO_ID",
+      "type": "string",
+      "description": "BCAD geographic parcel account code (block/lot/parcel key, e.g., `05489-000-0010`)."
+    },
+    {
+      "name": "SITUS_ADDR",
+      "type": "string",
+      "description": "Property street situs address (city/state/ZIP concatenated as published by BCAD)."
+    },
+    {
+      "name": "situs_zip",
+      "type": "string",
+      "description": "5-digit Texas ZIP code extracted from `SITUS_ADDR` (where present)."
+    },
+    {
+      "name": "STAT_LAND_USE",
+      "type": "string",
+      "description": "Texas Comptroller Property Tax Assistance Division state land-use category code (`A1` single-family, `C1` vacant, `F1` commercial, etc.; decoded in AGENTS.md)."
+    },
+    {
+      "name": "land_use_group",
+      "type": "string",
+      "description": "Plain-English property class derived from `STAT_LAND_USE` for mapping and aggregation."
+    },
+    {
+      "name": "MKT_VALUE",
+      "type": "double",
+      "description": "2026 BCAD certified appraised market value in U.S. dollars (parsed to numeric `DOUBLE` from formatted currency string)."
+    },
+    {
+      "name": "GIS_AREA",
+      "type": "double",
+      "description": "GIS-computed parcel area in acres."
+    },
+    {
+      "name": "GIS_AREA_UNIT",
+      "type": "string",
+      "description": "Area measurement unit for `GIS_AREA` (`Acres`)."
+    },
+    {
+      "name": "LEGAL_DESC",
+      "type": "string",
+      "description": "BCAD abbreviated legal description (County Block / NCB, lot, plat, abstract)."
+    },
+    {
+      "name": "TAX_YEAR",
+      "type": "integer",
+      "description": "Appraisal tax roll year (`2026`)."
+    },
+    {
+      "name": "DATE_ACQ",
+      "type": "string",
+      "description": "TxGIO StratMap acquisition date (`2026-07-01`)."
+    },
+    {
+      "name": "SOURCE",
+      "type": "string",
+      "description": "Originating appraisal district (`BEXAR APPRAISAL DISTRICT`)."
+    },
+    {
+      "name": "FIPS",
+      "type": "integer",
+      "description": "5-digit county FIPS code (`48029` = Bexar County, TX)."
+    },
+    {
+      "name": "COUNTY",
+      "type": "string",
+      "description": "County name (`BEXAR`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Parcel boundary geometry (Polygon/MultiPolygon) in WGS 84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling <2 MB DuckDB-WASM single-parcel row-group pruning."
+    }
+  ],
+  "table:row_count": 721499,
+  "assets": {
+    "data": {
+      "href": "./txgio-bexar-parcels.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column (ZSTD level 11, ROW_GROUP_SIZE=8192) in EPSG:4326 for 721,499 Bexar County parcels.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 100819708,
+      "file:checksum": "122060132e0c821fc6d8e12926310a2bb070053686fdbd0d1592da55504859dad635"
+    },
+    "visual": {
+      "href": "./txgio-bexar-parcels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z9-z15) for interactive browser rendering of TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 139670422,
+      "file:checksum": "1220ec2edddd67d6f55ec5cb8d886ebd6f1babcc0a93d3c44adaea027813d898bd45"
+    },
+    "thumbnail": {
+      "href": "./txgio-bexar-parcels.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) Preview",
+      "description": "3:2 urban-core San Antonio map preview thumbnail rendered from the default land-use style.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 268594,
+      "file:checksum": "1220697746c23b4ebc6fc2a9df26b791ab9240d7e7ba9f8e0ae9d9f7efc30880b2b5"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Land Use Category",
+      "description": "Categorical MapLibre `match` style colored by plain-English Texas Comptroller land use group (`land_use_group`).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1705,
+      "file:checksum": "122033106151f08dfabc85858ad2a8b69a1779c6d804f74ce2aedcaffbd71b5be880"
+    },
+    "style-market-value": {
+      "href": "./styles/market-value.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Appraised Market Value ($)",
+      "description": "Graduated MapLibre `step` style colored by 2026 BCAD appraised market value (`MKT_VALUE`) using measured Bexar County price tiers.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1291,
+      "file:checksum": "12208ea05e9defe4b4a991b2da39763aa58cb1ec443bd8abd00bf388dc39eaa392f4"
+    },
+    "style-state-land-use-code": {
+      "href": "./styles/state-land-use-code.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Texas State Class Code",
+      "description": "Categorical MapLibre `match` style colored by raw Texas Comptroller `STAT_LAND_USE` code (`A1`, `C1`, `F1`, `O1`, `E1`, `B1`, etc.).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1566,
+      "file:checksum": "122004e2fadc5d0084ab3d0196f8ad3eb79572c698714aeeb08d48b21f52fedd6177"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.geographic.texas.gov/collection/?c=1d33dafb-6e9c-40ac-887d-f4577909ed9b",
+      "type": "text/html",
+      "title": "TxGIO StratMap 2026 Land Parcels Collection"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./txgio-bexar-parcels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) PMTiles",
+      "pmtiles:layers": [
+        "txgio-bexar-parcels"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/txgio-bexar-parcels/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 721499,
+  "proj:code": "EPSG:4326"
+}

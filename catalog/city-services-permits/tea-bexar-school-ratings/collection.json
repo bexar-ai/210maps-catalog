@@ -1,0 +1,396 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "tea-bexar-school-ratings",
+  "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025)",
+  "description": "Texas Education Agency (TEA) SY 2024–2025 A–F campus accountability ratings and domain scores for all 520 rated public and open-enrollment charter school campuses physically located in Bexar County across its 15 ISDs and 24 charter districts, joined to verified TEA GIS (November 2026) and AskTED campus locations. Includes overall letter grade (`A`–`F`, `Not Rated`), overall scaled score (0–100), Student Achievement, School Progress, Academic Growth, Relative Performance, Closing the Gaps, enrollment, economically disadvantaged share, and academic distinctions. Mirrored from [Texas Education Agency (TEA)](https://data.texas.gov/dataset/Statewide-Accountability-Ratings-2025/nui6-x374) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/tea-bexar-school-ratings/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "schools",
+    "education",
+    "tea",
+    "accountability",
+    "ratings",
+    "isd",
+    "charter",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "Texas Education Agency (TEA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://tea.texas.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.795176,
+          29.202649,
+          -98.231027,
+          29.826126
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:54:30Z",
+  "table:row_count": 520,
+  "table:columns": [
+    {
+      "name": "campus_number",
+      "type": "string",
+      "description": "9-digit Texas Education Agency County-District-Campus Number (CDCN)."
+    },
+    {
+      "name": "campus_name",
+      "type": "string",
+      "description": "Official public or charter school campus name."
+    },
+    {
+      "name": "district_number",
+      "type": "string",
+      "description": "6-digit TEA County-District Number (CDN)."
+    },
+    {
+      "name": "district_name",
+      "type": "string",
+      "description": "Independent School District (ISD) or open-enrollment charter district name."
+    },
+    {
+      "name": "school_type",
+      "type": "string",
+      "description": "Campus level classification (`Elementary`, `Middle School`, `High School`, `Elem/Secondary`)."
+    },
+    {
+      "name": "grades_served",
+      "type": "string",
+      "description": "Grade span served at the campus (e.g., `PK - 05`, `09 - 12`)."
+    },
+    {
+      "name": "charter",
+      "type": "string",
+      "description": "Open-enrollment charter school indicator (`Yes` or `No`)."
+    },
+    {
+      "name": "alternative_education",
+      "type": "string",
+      "description": "Alternative Education Accountability (AEA) evaluation indicator (`Yes` or `No`)."
+    },
+    {
+      "name": "campus_enrollment_type",
+      "type": "string",
+      "description": "Campus enrollment / governance classification reported by TEA."
+    },
+    {
+      "name": "overall_rating",
+      "type": "string",
+      "description": "TEA SY 2024-2025 overall accountability letter grade (`A`, `B`, `C`, `D`, `F`, or `Not Rated`)."
+    },
+    {
+      "name": "overall_score",
+      "type": "double",
+      "description": "TEA SY 2024-2025 overall scaled accountability score (0-100; null for Not Rated)."
+    },
+    {
+      "name": "student_achievement_rating",
+      "type": "string",
+      "description": "Domain 1 (Student Achievement) letter grade."
+    },
+    {
+      "name": "student_achievement_score",
+      "type": "double",
+      "description": "Domain 1 (Student Achievement) scaled score (0-100)."
+    },
+    {
+      "name": "school_progress_rating",
+      "type": "string",
+      "description": "Domain 2 (School Progress) letter grade."
+    },
+    {
+      "name": "school_progress_score",
+      "type": "double",
+      "description": "Domain 2 (School Progress) scaled score (0-100)."
+    },
+    {
+      "name": "academic_growth_rating",
+      "type": "string",
+      "description": "Domain 2A (Academic Growth) letter grade."
+    },
+    {
+      "name": "academic_growth_score",
+      "type": "double",
+      "description": "Domain 2A (Academic Growth) scaled score (0-100)."
+    },
+    {
+      "name": "relative_performance_rating",
+      "type": "string",
+      "description": "Domain 2B (Relative Performance vs economically disadvantaged peers) letter grade."
+    },
+    {
+      "name": "relative_performance_score",
+      "type": "double",
+      "description": "Domain 2B (Relative Performance) scaled score (0-100)."
+    },
+    {
+      "name": "closing_the_gaps_rating",
+      "type": "string",
+      "description": "Domain 3 (Closing the Gaps) letter grade."
+    },
+    {
+      "name": "closing_the_gaps_score",
+      "type": "double",
+      "description": "Domain 3 (Closing the Gaps) scaled score (0-100)."
+    },
+    {
+      "name": "number_of_students",
+      "type": "integer",
+      "description": "Campus student enrollment count reported in TEA SY 2024-2025 accountability."
+    },
+    {
+      "name": "economically_disadvantaged_pct",
+      "type": "double",
+      "description": "Percentage of enrolled students identified as economically disadvantaged."
+    },
+    {
+      "name": "emergent_bilingual_pct",
+      "type": "double",
+      "description": "Percentage of enrolled students identified as Emergent Bilingual / English Learners."
+    },
+    {
+      "name": "support_label",
+      "type": "string",
+      "description": "Federal ESSA school improvement designation (e.g., `CSI`, `TSI`, `ATS`), if any."
+    },
+    {
+      "name": "distinction_ela_reading",
+      "type": "string",
+      "description": "Academic Achievement Distinction in ELA/Reading (`Earned` or `Not Earned`)."
+    },
+    {
+      "name": "distinction_mathematics",
+      "type": "string",
+      "description": "Academic Achievement Distinction in Mathematics."
+    },
+    {
+      "name": "distinction_science",
+      "type": "string",
+      "description": "Academic Achievement Distinction in Science."
+    },
+    {
+      "name": "distinction_soc_studies",
+      "type": "string",
+      "description": "Academic Achievement Distinction in Social Studies."
+    },
+    {
+      "name": "distinction_progress",
+      "type": "string",
+      "description": "Top 25 Percent Comparative Academic Growth Distinction."
+    },
+    {
+      "name": "distinction_closing_the_gaps",
+      "type": "string",
+      "description": "Top 25 Percent Comparative Closing the Gaps Distinction."
+    },
+    {
+      "name": "distinction_postsecondary",
+      "type": "string",
+      "description": "Postsecondary Readiness Distinction."
+    },
+    {
+      "name": "address",
+      "type": "string",
+      "description": "Campus physical street address from TEA GIS / AskTED directory."
+    },
+    {
+      "name": "website",
+      "type": "string",
+      "description": "Campus website URL where published by TEA."
+    },
+    {
+      "name": "geocode_source",
+      "type": "string",
+      "description": "Origin of the verified campus point coordinates (`TEA GIS Nov 2026` or `TEA AskTED Geocoded Directory`)."
+    },
+    {
+      "name": "school_year",
+      "type": "string",
+      "description": "Accountability reporting school year (`2024-2025`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tea-bexar-school-ratings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 53572,
+      "file:checksum": "12201b20e87078326ad344d003f2e88b0d9fc5561116374adb3550a2d26a68dbf721"
+    },
+    "visual": {
+      "href": "./tea-bexar-school-ratings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of TEA Bexar County A–F School Accountability Ratings (SY 2024–2025).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 407510,
+      "file:checksum": "1220467358e1ef03d1355365a03a9fb67b8de9064386d38028d7710a9a21de00c863"
+    },
+    "thumbnail": {
+      "href": "./tea-bexar-school-ratings.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for TEA Bexar County A–F School Accountability Ratings (SY 2024–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 47964,
+      "file:checksum": "122017e1481a0452f2dcfa93e43595a266f6f3f61c8fe746e64dc7e472dc067fa4bf"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By TEA A–F Accountability Grade",
+      "description": "Data-verified MapLibre GL v8 style (By TEA A–F Accountability Grade) for TEA Bexar County A–F School Accountability Ratings (SY 2024–2025).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1225,
+      "file:checksum": "12205973b011f4c0005f308c137a99da5907b7c97d3404aa81313a8e25a35d2e1bf3"
+    },
+    "style-overall-score": {
+      "href": "./styles/overall-score.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Overall Scaled Score (0–100)",
+      "description": "Data-verified MapLibre GL v8 style (By Overall Scaled Score (0–100)) for TEA Bexar County A–F School Accountability Ratings (SY 2024–2025).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1128,
+      "file:checksum": "1220240bd8f46848d440c6bb5f94014b526210f6f43ecd464a2f8392e9b9d42f91ab"
+    },
+    "style-school-type": {
+      "href": "./styles/school-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By School Level",
+      "description": "Data-verified MapLibre GL v8 style (By School Level) for TEA Bexar County A–F School Accountability Ratings (SY 2024–2025).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1165,
+      "file:checksum": "12201e0b45a924349518d436d9b6b030ffa136b899c6b15a5766fcf32e37a36b80b3"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.texas.gov/dataset/Statewide-Accountability-Ratings-2025/nui6-x374",
+      "type": "text/html",
+      "title": "Upstream Texas Education Agency (TEA) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.texas.gov/about",
+      "type": "text/html",
+      "title": "Texas Public Information (TEA Performance Reporting)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./tea-bexar-school-ratings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025) PMTiles",
+      "pmtiles:layers": [
+        "tea-bexar-school-ratings"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/tea-bexar-school-ratings/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 520
+}

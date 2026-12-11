@@ -1,0 +1,471 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "aampo-severe-crashes",
+  "title": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024)",
+  "description": "Geocoded fatal (K) and suspected serious injury (A) motor-vehicle, pedestrian, and bicyclist crashes across the Alamo Area Metropolitan Planning Organization (AAMPO) region from 2019 through 2024, compiled from TxDOT Crash Records Information System (CRIS) finalized releases. Extends road-safety coverage across suburban Bexar municipalities, unincorporated county roads, and neighboring metro counties beyond San Antonio Police Department (SAPD) city limits. Mirrored from [Alamo Area Metropolitan Planning Organization (AAMPO) / TxDOT CRIS](https://openmap-nexus-aampo.hub.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/aampo-severe-crashes/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "crashes",
+    "vision zero",
+    "traffic safety",
+    "txdot cris",
+    "aampo",
+    "fatalities",
+    "bexar county",
+    "san antonio",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "Alamo Area Metropolitan Planning Organization (AAMPO) / TxDOT CRIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.alamoareampo.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -99.380939,
+          29.094399,
+          -97.658944,
+          30.135399
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:50:57Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 7239,
+  "table:row_count": 7239,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Crash_ID",
+      "type": "integer",
+      "description": "Unique TxDOT CRIS crash report identifier."
+    },
+    {
+      "name": "Date",
+      "type": "string",
+      "description": "Calendar date of crash (`YYYY-MM-DD`, converted from ArcGIS epoch milliseconds)."
+    },
+    {
+      "name": "Time",
+      "type": "string",
+      "description": "Upstream field `Time` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Year",
+      "type": "integer",
+      "description": "Upstream field `Year` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Month",
+      "type": "string",
+      "description": "Upstream field `Month` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Day",
+      "type": "string",
+      "description": "Upstream field `Day` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Hour",
+      "type": "string",
+      "description": "Upstream field `Hour` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "County",
+      "type": "string",
+      "description": "Upstream field `County` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "Upstream field `City` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Latitude",
+      "type": "double",
+      "description": "Upstream field `Latitude` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Longitude",
+      "type": "double",
+      "description": "Upstream field `Longitude` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Road",
+      "type": "string",
+      "description": "Upstream field `Road` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Intersecting_Road",
+      "type": "string",
+      "description": "Intersecting Road (upstream field `Intersecting_Road`)."
+    },
+    {
+      "name": "Intersection_Related",
+      "type": "string",
+      "description": "Intersection Related (upstream field `Intersection_Related`)."
+    },
+    {
+      "name": "Crash_Severity",
+      "type": "string",
+      "description": "KABCO maximum injury severity for the crash (`FATAL INJURY` or `SUSPECTED SERIOUS INJURY`)."
+    },
+    {
+      "name": "Manner_of_Collision",
+      "type": "string",
+      "description": "Manner of Collision (upstream field `Manner_of_Collision`)."
+    },
+    {
+      "name": "Object_Struck",
+      "type": "string",
+      "description": "Object Struck (upstream field `Object_Struck`)."
+    },
+    {
+      "name": "First_Harmful_Event",
+      "type": "string",
+      "description": "First Harmful Event (upstream field `First_Harmful_Event`)."
+    },
+    {
+      "name": "Speed_Limit",
+      "type": "string",
+      "description": "Speed Limit (upstream field `Speed_Limit`)."
+    },
+    {
+      "name": "Lanes",
+      "type": "integer",
+      "description": "Upstream field `Lanes` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Functional_System",
+      "type": "string",
+      "description": "Functional System (upstream field `Functional_System`)."
+    },
+    {
+      "name": "Road_Class",
+      "type": "string",
+      "description": "Road Class (upstream field `Road_Class`)."
+    },
+    {
+      "name": "Road_Part",
+      "type": "string",
+      "description": "Road Part (upstream field `Road_Part`)."
+    },
+    {
+      "name": "Road_Type",
+      "type": "string",
+      "description": "Road Type (upstream field `Road_Type`)."
+    },
+    {
+      "name": "Rural_Urban_Group",
+      "type": "string",
+      "description": "Rural Urban Group (upstream field `Rural_Urban_Group`)."
+    },
+    {
+      "name": "Light_Condition",
+      "type": "string",
+      "description": "Light Condition (upstream field `Light_Condition`)."
+    },
+    {
+      "name": "Weather_Condition",
+      "type": "string",
+      "description": "Weather Condition (upstream field `Weather_Condition`)."
+    },
+    {
+      "name": "Surface_Condition",
+      "type": "string",
+      "description": "Surface Condition (upstream field `Surface_Condition`)."
+    },
+    {
+      "name": "At_Intersection_Flag",
+      "type": "string",
+      "description": "At Intersection Flag (upstream field `At_Intersection_Flag`)."
+    },
+    {
+      "name": "Alcohol_Factor_Flag",
+      "type": "string",
+      "description": "Alcohol Factor Flag (upstream field `Alcohol_Factor_Flag`)."
+    },
+    {
+      "name": "Drug_Factor_Flag",
+      "type": "string",
+      "description": "Drug Factor Flag (upstream field `Drug_Factor_Flag`)."
+    },
+    {
+      "name": "CMV_Involved_Flag",
+      "type": "string",
+      "description": "CMV Involved Flag (upstream field `CMV_Involved_Flag`)."
+    },
+    {
+      "name": "Construction_Zone_Flag",
+      "type": "string",
+      "description": "Construction Zone Flag (upstream field `Construction_Zone_Flag`)."
+    },
+    {
+      "name": "Active_School_Zone_Flag",
+      "type": "string",
+      "description": "Active School Zone Flag (upstream field `Active_School_Zone_Flag`)."
+    },
+    {
+      "name": "Speeding_Overlimit_Flag",
+      "type": "string",
+      "description": "Speeding Overlimit Flag (upstream field `Speeding_Overlimit_Flag`)."
+    },
+    {
+      "name": "On_System_Flag",
+      "type": "string",
+      "description": "On System Flag (upstream field `On_System_Flag`)."
+    },
+    {
+      "name": "Person_Injury_Severity",
+      "type": "string",
+      "description": "Contributing Factors List (upstream field `Person_Injury_Severity`)."
+    },
+    {
+      "name": "Total_A",
+      "type": "integer",
+      "description": "Count of suspected serious injuries (A-severity) in the crash."
+    },
+    {
+      "name": "Pedalcyclist_A",
+      "type": "integer",
+      "description": "Upstream field `Pedalcyclist_A` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Pedestrian_A",
+      "type": "integer",
+      "description": "Upstream field `Pedestrian_A` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Unrestrained_A",
+      "type": "integer",
+      "description": "Upstream field `Unrestrained_A` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ejected_A",
+      "type": "integer",
+      "description": "Upstream field `Ejected_A` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_K",
+      "type": "integer",
+      "description": "Count of fatalities (K-severity injuries) in the crash."
+    },
+    {
+      "name": "Pedalcyclist_K",
+      "type": "integer",
+      "description": "Upstream field `Pedalcyclist_K` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Pedestrian_K",
+      "type": "integer",
+      "description": "Upstream field `Pedestrian_K` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Unrestrained_K",
+      "type": "integer",
+      "description": "Upstream field `Unrestrained_K` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ejected_K",
+      "type": "integer",
+      "description": "Upstream field `Ejected_K` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_KA",
+      "type": "integer",
+      "description": "Combined fatal and suspected serious injury count (K + A)."
+    },
+    {
+      "name": "AT_User_Type",
+      "type": "string",
+      "description": "Active transportation user involvement (`Pedestrian`, `Pedalcyclist`, or `N/A`)."
+    },
+    {
+      "name": "DateTime",
+      "type": "string",
+      "description": "Upstream field `DateTime` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./aampo-severe-crashes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 515705,
+      "file:checksum": "1220a5a7c666387059227a457cef975608529e1d29abb4aa46236f18cbd2d9361d74"
+    },
+    "visual": {
+      "href": "./aampo-severe-crashes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 6541922,
+      "file:checksum": "12209a841224c916dbb3135ecadb9911d17a2cf584f1c57894944534c3d514d6a86d"
+    },
+    "thumbnail": {
+      "href": "./aampo-severe-crashes.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 71472,
+      "file:checksum": "1220035eae37c6fa32058abe4b68ae087ec7285287e1650d3dfad0a4ef91235a5cd2"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Crash Severity",
+      "description": "Data-verified MapLibre GL v8 style (By Crash Severity) for AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1059,
+      "file:checksum": "1220244cacf998e41aeba2fe5b560b877fa049bec30afb12135841bee8967a46a651"
+    },
+    "style-active-transport": {
+      "href": "./styles/active-transport.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Active Transportation User",
+      "description": "Data-verified MapLibre GL v8 style (By Active Transportation User) for AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1093,
+      "file:checksum": "1220edb0dc8b1852e28e617199a17487665cff50b05120368b28c5830d9219966f50"
+    },
+    "style-year": {
+      "href": "./styles/year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Crash Year",
+      "description": "Data-verified MapLibre GL v8 style (By Crash Year) for AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1075,
+      "file:checksum": "12202f7c237515f923e8e5bb3631ede58e54f4ddd29bba505cda867563e65f3baeee"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://openmap-nexus-aampo.hub.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Alamo Area Metropolitan Planning Organization (AAMPO) / TxDOT CRIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.alamoareampo.org/",
+      "type": "text/html",
+      "title": "Alamo Area Metropolitan Planning Organization (AAMPO) Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./aampo-severe-crashes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024) PMTiles",
+      "pmtiles:layers": [
+        "aampo-severe-crashes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/aampo-severe-crashes/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

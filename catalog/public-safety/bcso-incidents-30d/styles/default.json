@@ -1,0 +1,71 @@
+{
+  "version": 8,
+  "name": "Bexar County Sheriff's Office (BCSO) Incidents \u2014 Rolling 30 Days \u2014 By Sheriff Patrol Division",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bcso-incidents-30d.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bcso-incidents-30d-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bcso-incidents-30d",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Division"
+            ]
+          ],
+          "DELTA",
+          "#2C5282",
+          "CHARLIE",
+          "#D97706",
+          "ALPHA",
+          "#2F6F4E",
+          "BRAVO",
+          "#B84A27",
+          "Central Operations",
+          "#7C3AED",
+          "Sandy Oaks PD",
+          "#0D9488",
+          "Converse PD",
+          "#DC2626",
+          "Elmendorf PD",
+          "#CA8A04",
+          "Von Ormy CM",
+          "#4F46E5",
+          "China Grove PD",
+          "#BE185D",
+          "Somerset PD",
+          "#15803D",
+          "Saint Hedwig Marshals",
+          "#4B5563",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "SmartSA Street Light Sensors — Flood & Water Level — By  Id",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../smart-streetlights-flood.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "smart-streetlights-flood-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "smart-streetlights-flood",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "_id"
+            ],
+            1.0
+          ],
+          "#DCFCE7",
+          36762.5,
+          "#86EFAC",
+          73568.0,
+          "#22C55E",
+          112433.0,
+          "#15803D"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

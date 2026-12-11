@@ -1,0 +1,186 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "sapd-arrests",
+  "title": "SAPD Arrests",
+  "description": "Police arrest reports data. Published by the San Antonio Police Department (SAPD) and the Integrated Community Safety Office (ICSO) through Open Data SA and CoSA GIS. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/sapd-arrests) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/sapd-arrests/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "arrest reports",
+    "arrests",
+    "icso",
+    "integrated community safety office",
+    "open",
+    "open data",
+    "police",
+    "police activity",
+    "public safety",
+    "public-safety",
+    "sapd"
+  ],
+  "providers": [
+    {
+      "name": "Public  Safety",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/sapd-arrests"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2023-01-01T00:00:00Z",
+          "2026-12-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:02Z",
+  "table:columns": [
+    {
+      "name": "Report_ID",
+      "type": "integer",
+      "description": "Publisher field `Report_ID` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Report_Date",
+      "type": "datetime",
+      "description": "Publisher field `Report_Date` (`DATE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Person",
+      "type": "double",
+      "description": "Publisher field `Person` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Offense",
+      "type": "string",
+      "description": "Publisher field `Offense` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Severity",
+      "type": "string",
+      "description": "Publisher field `Severity` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Service_Area",
+      "type": "string",
+      "description": "Publisher field `Service_Area` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Report_Month",
+      "type": "string",
+      "description": "Publisher field `Report_Month` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zip_Code",
+      "type": "integer",
+      "description": "Publisher field `Zip_Code` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "DateTime",
+      "type": "datetime",
+      "description": "Publisher field `DateTime` (`DATE`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 216813,
+  "assets": {
+    "data": {
+      "href": "./sapd-arrests.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAPD Arrests (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for SAPD Arrests.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1742035,
+      "file:checksum": "1220543ab75682a475b49c496170ec28635d5209f59bd65ac2799cbd5845677cc734"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAPD Arrests README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAPD Arrests agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/sapd-arrests",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/sapd-arrests/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/b9900625-f890-4413-8bab-a7ff09f3836e/resource/4b680a7a-59cf-4e6f-be74-baef4b4cadbb/download/data-preparation-arrests.pdf",
+      "type": "application/pdf",
+      "title": "Upstream Data Dictionary / Guide (data-preparation-arrests.pdf)"
+    }
+  ]
+}

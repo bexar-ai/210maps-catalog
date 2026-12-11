@@ -1,0 +1,270 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "flood-fatalities-bexar",
+  "title": "Flood-Related Fatalities in Bexar County (1993–Present)",
+  "description": "Historical geocoded record of 53 flood-related fatalities across San Antonio and Bexar County from 1993 through 2025/2026 published by City of San Antonio GIS / Public Works Storm Water, detailing incident date, creek/roadway location, circumstance (`Vehicle/Towed Trailer`, `In Water`, `Outside/Open Areas`), jurisdiction, ZIP code, and event narrative. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/flood-fatalities-bexar/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "flood fatalities",
+    "flash flood",
+    "low-water crossing",
+    "public safety",
+    "stormwater",
+    "Turn Around Don't Drown",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "City of San Antonio Public Works / GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sa.gov/Directory/Departments/PWD/Storm-Water"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.719532,
+          29.274028,
+          -98.224089,
+          29.742651
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:34:07Z",
+  "table:columns": [
+    {
+      "name": "OID",
+      "type": "integer",
+      "description": "ArcGIS sequential object identifier."
+    },
+    {
+      "name": "Location",
+      "type": "string",
+      "description": "Roadway intersection, creek, or address where the flood fatality occurred."
+    },
+    {
+      "name": "Location_Type",
+      "type": "string",
+      "description": "Circumstance category (`Vehicle/Towed Trailer`, `In Water`, `Outside/Open Areas`)."
+    },
+    {
+      "name": "Fatalities",
+      "type": "integer",
+      "description": "Fatality count per record (`1` per row)."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Deceased individual name from public NWS/municipal historical record (`N/A` where unrecorded)."
+    },
+    {
+      "name": "Age",
+      "type": "integer",
+      "description": "Recorded age in years."
+    },
+    {
+      "name": "Gender",
+      "type": "string",
+      "description": "Recorded gender (`Male`, `Female`)."
+    },
+    {
+      "name": "Description",
+      "type": "string",
+      "description": "Historical incident summary compiled from NWS Storm Data and municipal records."
+    },
+    {
+      "name": "Counicl_District",
+      "type": "string",
+      "description": "San Antonio City Council District (`01`–`10`) or `Outside COSA` (upstream spelling preserved)."
+    },
+    {
+      "name": "Zipcode",
+      "type": "string",
+      "description": "5-digit ZIP code of the incident location."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Municipality or unincorporated Bexar County (note upstream spelling `Unincorpoarted` on 3 rows)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "EventDate",
+      "type": "string",
+      "description": "ISO-8601 incident date (`YYYY-MM-DD`) converted from upstream epoch milliseconds."
+    },
+    {
+      "name": "Year",
+      "type": "integer",
+      "description": "Four-digit incident calendar year (`1993`–`2026`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 53,
+  "assets": {
+    "data": {
+      "href": "./flood-fatalities-bexar.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Flood-Related Fatalities in Bexar County (1993–Present) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for Flood-Related Fatalities in Bexar County (1993–Present).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11768,
+      "file:checksum": "1220068be5e96c9c1eb59e31376a34563460c91d1dd69b8c23911458a82089259e18"
+    },
+    "visual": {
+      "href": "./flood-fatalities-bexar.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Flood-Related Fatalities in Bexar County (1993–Present) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of Flood-Related Fatalities in Bexar County (1993–Present).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 60010,
+      "file:checksum": "12200f89cf23348fdc7e0b068ee0d5be4c4f850911c59657527265fd9f23235fc872"
+    },
+    "thumbnail": {
+      "href": "./flood-fatalities-bexar.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Flood-Related Fatalities in Bexar County (1993–Present) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Flood-Related Fatalities in Bexar County (1993–Present).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 31863,
+      "file:checksum": "122067f5dc937131db54f3f7113bdd74fd04fa1c334601f7feb5526e5181d1f52337"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Incident Circumstance",
+      "description": "Data-driven MapLibre `match` style colored by `Location_Type` (Vehicle/Towed Trailer, In Water, Outside/Open Areas).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1114,
+      "file:checksum": "12203e6e9bbd195e7691977d5b9188ba889d0903b78f6d48f1388930db60db29d644"
+    },
+    "style-by-year": {
+      "href": "./styles/by-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Incident Year",
+      "description": "Graduated MapLibre `step` style on incident `Year` (1993–present).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1081,
+      "file:checksum": "12205e3ecb77c6221acac0be27e976a9ff35977e067dbd0ea3d889495907a7cc1e7f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Flood-Related Fatalities in Bexar County (1993–Present) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Flood-Related Fatalities in Bexar County (1993–Present) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Flood_Related_Fatalities_Bexar_County/FeatureServer/0",
+      "type": "text/html",
+      "title": "CoSA ArcGIS Online Flood_Related_Fatalities_Bexar_County FeatureServer Layer 0"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./flood-fatalities-bexar.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Flood-Related Fatalities in Bexar County (1993–Present) PMTiles",
+      "pmtiles:layers": [
+        "flood-fatalities-bexar"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/flood-fatalities-bexar/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 53,
+  "proj:code": "EPSG:4326"
+}

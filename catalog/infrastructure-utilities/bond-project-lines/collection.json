@@ -1,0 +1,318 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bond-project-lines",
+  "title": "Bond Project Lines",
+  "description": "City of San Antonio Capital Improvements Program project data (spatial). Published by the City of San Antonio Public Works Department (PWD) and Capital Delivery Department (CDD) tracking voter-approved municipal Bond programs and the Infrastructure Management Program (IMP). Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/af12631caf994961b6cb885b4edbb75f_3) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/bond-project-lines/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Bond Project",
+    "CIP",
+    "Capital Improvements",
+    "Capital Improvements Management Services",
+    "Capital Improvements Program",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/af12631caf994961b6cb885b4edbb75f_3"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.707387,
+          29.275927,
+          -98.35475,
+          29.648088
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:40Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SAPNo",
+      "type": "string",
+      "description": "Publisher field `SAPNo` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectName",
+      "type": "string",
+      "description": "Publisher field `ProjectName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectScope",
+      "type": "string",
+      "description": "Publisher field `ProjectScope` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectStatus",
+      "type": "string",
+      "description": "Publisher field `ProjectStatus` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectManager",
+      "type": "string",
+      "description": "Publisher field `ProjectManager` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CapitalProjectsOfficer",
+      "type": "string",
+      "description": "Publisher field `CapitalProjectsOfficer` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ManagingDivision",
+      "type": "string",
+      "description": "Publisher field `ManagingDivision` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ManagingDept",
+      "type": "string",
+      "description": "Publisher field `ManagingDept` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BenefittingDept",
+      "type": "string",
+      "description": "Publisher field `BenefittingDept` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectAuthorization",
+      "type": "string",
+      "description": "Publisher field `ProjectAuthorization` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectProgram",
+      "type": "string",
+      "description": "Publisher field `ProjectProgram` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectFunction",
+      "type": "string",
+      "description": "Publisher field `ProjectFunction` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Consultant",
+      "type": "string",
+      "description": "Publisher field `Consultant` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Contractor",
+      "type": "string",
+      "description": "Publisher field `Contractor` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EstimatedProjectAdvertisement",
+      "type": "string",
+      "description": "Publisher field `EstimatedProjectAdvertisement` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EstimatedConstructionStart",
+      "type": "string",
+      "description": "Publisher field `EstimatedConstructionStart` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EstimatedProjectCompletion",
+      "type": "string",
+      "description": "Publisher field `EstimatedProjectCompletion` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectBudget",
+      "type": "string",
+      "description": "Publisher field `ProjectBudget` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectAppropriations",
+      "type": "string",
+      "description": "Publisher field `ProjectAppropriations` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectExpenditures",
+      "type": "string",
+      "description": "Publisher field `ProjectExpenditures` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "QuadSheet",
+      "type": "string",
+      "description": "Publisher field `QuadSheet` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "INSIDE_X",
+      "type": "integer",
+      "description": "Publisher field `INSIDE_X` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "INSIDE_Y",
+      "type": "integer",
+      "description": "Publisher field `INSIDE_Y` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 138,
+  "assets": {
+    "data": {
+      "href": "./bond-project-lines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bond Project Lines (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Bond Project Lines.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 103042,
+      "file:checksum": "1220237357d892aa028b9cd2ad69e6fcdb4d176875fbe20487e73958609326e12e93"
+    },
+    "visual": {
+      "href": "./bond-project-lines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bond Project Lines Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bond Project Lines.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 363194,
+      "file:checksum": "1220f004ac0057f8bfd81742b38623b33835f41b90ad9c515fc1388d0ae15890e58a"
+    },
+    "thumbnail": {
+      "href": "./bond-project-lines.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bond Project Lines Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bond Project Lines.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 47923,
+      "file:checksum": "1220415b31cb13f844bcaf91f79435cc3db746917adcce051a085a421a580d21d622"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Projectstatus",
+      "description": "Data-driven MapLibre `match` style colored by `ProjectStatus`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1142,
+      "file:checksum": "1220aac4429820611f5251e1db9199a0424fbef9697a13ae8bcf5f9678bebaac78aa"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bond Project Lines README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bond Project Lines agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/af12631caf994961b6cb885b4edbb75f_3",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bond-project-lines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bond Project Lines PMTiles",
+      "pmtiles:layers": [
+        "bond-project-lines"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/bond-project-lines/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 138,
+  "proj:code": "EPSG:2278"
+}

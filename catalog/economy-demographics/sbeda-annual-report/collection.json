@@ -1,0 +1,142 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "sbeda-annual-report",
+  "title": "SBEDA Annual Report",
+  "description": "“Small Business Economic Development Advocacy (SBEDA) provides access to City contracts by promoting the participation of eligible local small, minority, and woman-owned businesses (S/M/WBEs) to address historically documented disparities. In FY 2023, the City of San Antonio, allocated $330 million to 517 unique local S/M/WBEs, representing the largest annual utilization in the history of the SBEDA program. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/small-business-economic-development-advocacy) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/sbeda-annual-report/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "economy-demographics",
+    "sbeda"
+  ],
+  "providers": [
+    {
+      "name": "City Government",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/small-business-economic-development-advocacy"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:44Z",
+  "table:columns": [
+    {
+      "name": "Term/Acronym",
+      "type": "string",
+      "description": "Publisher field `Term/Acronym` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Definition",
+      "type": "string",
+      "description": "Publisher field `Definition` (`VARCHAR`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 17,
+  "assets": {
+    "data": {
+      "href": "./sbeda-annual-report.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SBEDA Annual Report (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for SBEDA Annual Report.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2665,
+      "file:checksum": "1220477c410a70c64c0043f21de22c94d311ed06d4c062202398214ac4778dbe8aa6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SBEDA Annual Report README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SBEDA Annual Report agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/small-business-economic-development-advocacy",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/sbeda-annual-report/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/e5f7d9ff-8331-42df-91e8-ea350e3eab44/resource/5896cf73-63ff-4e9f-9c13-06adf530861e/download/data-dictionary.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (data-dictionary.xlsx)"
+    }
+  ]
+}

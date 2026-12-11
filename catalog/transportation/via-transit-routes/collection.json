@@ -1,0 +1,249 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "via-transit-routes",
+  "title": "VIA Metropolitan Transit Bus & Rapid Routes",
+  "description": "Public transit bus and VIA Primo rapid-corridor route geometries across San Antonio and Bexar County derived from VIA Metropolitan Transit's daily GTFS feed (`routes.txt`, `trips.txt`, and `shapes.txt`). Each feature represents one transit route dissolved across its active directional shapes with scheduled trip counts and route identifiers. Mirrored from [VIA Metropolitan Transit](https://www.viainfo.net/developer-resources/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/via-transit-routes/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "transit",
+    "bus",
+    "gtfs",
+    "via",
+    "public transportation",
+    "san antonio",
+    "bexar county",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "VIA Metropolitan Transit",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.viainfo.net/developer-resources/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.74454,
+          29.276575,
+          -98.306799,
+          29.65042
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:01Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 88,
+  "table:row_count": 88,
+  "table:columns": [
+    {
+      "name": "route_id",
+      "type": "string",
+      "description": "GTFS unique route identifier assigned by VIA Metropolitan Transit."
+    },
+    {
+      "name": "route_short_name",
+      "type": "string",
+      "description": "Public-facing VIA route number or short code displayed on buses and signage."
+    },
+    {
+      "name": "route_long_name",
+      "type": "string",
+      "description": "Full VIA route name describing corridor or primary destinations."
+    },
+    {
+      "name": "route_type",
+      "type": "integer",
+      "description": "GTFS route_type code (3 = Bus)."
+    },
+    {
+      "name": "route_type_label",
+      "type": "string",
+      "description": "Service tier derived from VIA route naming (VIA Primo Rapid, Express / Park & Ride, or Local Bus)."
+    },
+    {
+      "name": "route_color",
+      "type": "string",
+      "description": "Official VIA route hex color from GTFS routes.txt."
+    },
+    {
+      "name": "trip_count",
+      "type": "integer",
+      "description": "Total scheduled trips across active service calendars in GTFS trips.txt."
+    },
+    {
+      "name": "shape_count",
+      "type": "integer",
+      "description": "Number of distinct directional/variant GTFS shape paths dissolved for this route."
+    },
+    {
+      "name": "length_miles",
+      "type": "double",
+      "description": "Total dissolved path length across active directional route shapes in miles (computed in EPSG:2278)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (MULTILINESTRING) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./via-transit-routes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "VIA Metropolitan Transit Bus & Rapid Routes (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 406683,
+      "file:checksum": "1220fc3c7cbf9bb462afbec0f54bf02f5fad25287517c101f8af3aa9f22071f1853d"
+    },
+    "visual": {
+      "href": "./via-transit-routes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "VIA Metropolitan Transit Bus & Rapid Routes Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of VIA Metropolitan Transit Bus & Rapid Routes.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 448068,
+      "file:checksum": "1220035b45d040f8067a52941870918c18126dbecb2ce3bdbbc59c41778a7c898ba8"
+    },
+    "thumbnail": {
+      "href": "./via-transit-routes.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "VIA Metropolitan Transit Bus & Rapid Routes Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for VIA Metropolitan Transit Bus & Rapid Routes.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 86415,
+      "file:checksum": "122004c44918a41b3ba335f203392a3212bfd3a506c20687e00ba9ac7b4ccec8ddc6"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Service Tier",
+      "description": "Data-verified MapLibre GL v8 style (By Service Tier) for VIA Metropolitan Transit Bus & Rapid Routes.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 993,
+      "file:checksum": "1220f10d2c693118432c1ee060e4f0cde1adb71b0f4365286c2b31bacfebe7f68405"
+    },
+    "style-trips": {
+      "href": "./styles/trips.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Scheduled Trip Count",
+      "description": "Data-verified MapLibre GL v8 style (By Scheduled Trip Count) for VIA Metropolitan Transit Bus & Rapid Routes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 976,
+      "file:checksum": "1220acd147548936a5b948c15922af97f8c7c5511e29cb7fa42d94f26083aeb6c18f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "VIA Metropolitan Transit Bus & Rapid Routes README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "VIA Metropolitan Transit Bus & Rapid Routes agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.viainfo.net/developer-resources/",
+      "type": "text/html",
+      "title": "Upstream VIA Metropolitan Transit source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.viainfo.net/developers-license-agreement/",
+      "type": "text/html",
+      "title": "VIA Metropolitan Transit Developer's License Agreement"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./via-transit-routes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "VIA Metropolitan Transit Bus & Rapid Routes PMTiles",
+      "pmtiles:layers": [
+        "via-transit-routes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/via-transit-routes/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

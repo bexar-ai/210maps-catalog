@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) \u2014 By Unique Providers",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fcc-bexar-broadband.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fcc-bexar-broadband-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "fcc-bexar-broadband",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "UniqueProviders"
+            ],
+            3.0
+          ],
+          "#FDE68A",
+          9.0,
+          "#F59E0B",
+          10.0,
+          "#D97706",
+          11.0,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "fcc-bexar-broadband-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "fcc-bexar-broadband",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

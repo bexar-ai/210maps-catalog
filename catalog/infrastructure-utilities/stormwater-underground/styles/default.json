@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Underground Stormwater Pipes — By Structuretype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../stormwater-underground.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "stormwater-underground-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "stormwater-underground",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "StructureType"
+            ]
+          ],
+          "Pipe",
+          "#B84A27",
+          "Multi Box Culvert",
+          "#1B5E63",
+          "Single Box Culvert",
+          "#D97706",
+          "Unknown",
+          "#3D7A5A",
+          "Cap",
+          "#5B4B8A",
+          "Slot Drain",
+          "#C43E5C",
+          "French Drain",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

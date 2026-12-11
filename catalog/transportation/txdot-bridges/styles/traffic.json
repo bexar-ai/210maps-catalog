@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "TxDOT National Bridge Inventory (SNBI) \u2014 Bexar County \u2014 By Bridge Daily Traffic (AADT)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../txdot-bridges.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "txdot-bridges-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "txdot-bridges",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "H09_AADT"
+            ],
+            0.0
+          ],
+          "#CCFBF1",
+          2765.0,
+          "#5EEAD4",
+          10477.0,
+          "#14B8A6",
+          28585.0,
+          "#1B5E63"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

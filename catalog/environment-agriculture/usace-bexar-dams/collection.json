@@ -1,0 +1,397 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "usace-bexar-dams",
+  "title": "USACE National Inventory of Dams (Bexar County)",
+  "description": "All 68 dams in Bexar County from the U.S. Army Corps of Engineers (USACE) National Inventory of Dams (NID), including 41 High Hazard Potential dams (such as Olmos Dam, Calaveras Dam, and Braunig Lake Dam) and 27 USDA-NRCS watershed flood-control structures across Salado, Martinez, and Calaveras creeks. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/usace-bexar-dams/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "USACE",
+    "NID",
+    "dams",
+    "Olmos Dam",
+    "NRCS",
+    "flood control",
+    "hazard potential",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Army Corps of Engineers (USACE)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://nid.sec.usace.army.mil/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.776498,
+          29.169889,
+          -98.271569,
+          29.714272
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:48Z",
+  "table:columns": [
+    {
+      "name": "NIDID",
+      "type": "string",
+      "description": "Unique USACE National Inventory of Dams identifier (e.g., `TX01501`)."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Official dam structure name (e.g., `Olmos Dam`, `Calaveras Dam`)."
+    },
+    {
+      "name": "OTHER_NAMES",
+      "type": "integer",
+      "description": "Alternate or historical dam name(s)."
+    },
+    {
+      "name": "RIVER_OR_STREAM",
+      "type": "string",
+      "description": "Impounded river, creek, or tributary name."
+    },
+    {
+      "name": "CITY",
+      "type": "string",
+      "description": "Nearest city or town."
+    },
+    {
+      "name": "COUNTYSTATE",
+      "type": "string",
+      "description": "County and state (`Bexar, Texas`)."
+    },
+    {
+      "name": "HAZARD_POTENTIAL",
+      "type": "string",
+      "description": "Downstream failure consequence classification (`High`, `Significant`, `Low`) — reflects potential downstream loss of life/property, NOT structural condition."
+    },
+    {
+      "name": "CONDITION_ASSESSMENT",
+      "type": "string",
+      "description": "Engineering condition rating (`Satisfactory`, `Fair`, `Poor`, `Unsatisfactory`, or `Not Rated`)."
+    },
+    {
+      "name": "PRIMARY_PURPOSE",
+      "type": "string",
+      "description": "Primary operational purpose (`Flood Risk Reduction`, `Recreation`, `Fire Protection, Stock, Or Small Fish Pond`, `Water Supply`, etc.)."
+    },
+    {
+      "name": "PURPOSES",
+      "type": "string",
+      "description": "Full comma-separated list of dam purposes."
+    },
+    {
+      "name": "PRIMARY_DAM_TYPE",
+      "type": "string",
+      "description": "Primary structural type (`Earth`, `Concrete`, `Gravity`, etc.)."
+    },
+    {
+      "name": "PRIMARY_OWNER_TYPE",
+      "type": "string",
+      "description": "Primary ownership category (`Local Government`, `Private`, `Public Utility`, `Federal`, `State`)."
+    },
+    {
+      "name": "OWNER_TYPES",
+      "type": "string",
+      "description": "All applicable ownership categories."
+    },
+    {
+      "name": "NID_HEIGHT",
+      "type": "integer",
+      "description": "Official NID dam height in feet (maximum of structural and hydraulic height)."
+    },
+    {
+      "name": "DAM_HEIGHT",
+      "type": "integer",
+      "description": "Reported dam height in feet."
+    },
+    {
+      "name": "DAM_LENGTH",
+      "type": "double",
+      "description": "Crest length of the dam in feet."
+    },
+    {
+      "name": "NID_STORAGE",
+      "type": "double",
+      "description": "Official maximum impoundment storage capacity in acre-feet."
+    },
+    {
+      "name": "MAX_STORAGE",
+      "type": "double",
+      "description": "Maximum storage capacity at top of dam in acre-feet."
+    },
+    {
+      "name": "NORMAL_STORAGE",
+      "type": "double",
+      "description": "Normal pool storage capacity in acre-feet."
+    },
+    {
+      "name": "SURFACE_AREA",
+      "type": "double",
+      "description": "Normal reservoir surface area in acres."
+    },
+    {
+      "name": "DRAINAGE_AREA",
+      "type": "double",
+      "description": "Upstream contributing drainage area in square miles."
+    },
+    {
+      "name": "MAX_DISCHARGE",
+      "type": "double",
+      "description": "Maximum spillway discharge capacity in cubic feet per second (cfs)."
+    },
+    {
+      "name": "YEAR_COMPLETED",
+      "type": "double",
+      "description": "Year original dam construction completed."
+    },
+    {
+      "name": "YEARS_MODIFIED",
+      "type": "string",
+      "description": "Year(s) of major rehabilitation or structural modification."
+    },
+    {
+      "name": "SPILLWAY_TYPE",
+      "type": "string",
+      "description": "Spillway control type (`Controlled`, `Uncontrolled`, `None`)."
+    },
+    {
+      "name": "OUTLET_GATES",
+      "type": "string",
+      "description": "Outlet gate configuration description."
+    },
+    {
+      "name": "EAP_PREPARED",
+      "type": "integer",
+      "description": "Whether an Emergency Action Plan (EAP) is prepared (`Yes`, `No`, `Not Required`)."
+    },
+    {
+      "name": "LAST_INSPECTION_DATE",
+      "type": "string",
+      "description": "UTC ISO-8601 date of the most recent recorded dam safety inspection."
+    },
+    {
+      "name": "STATE_REGULATED",
+      "type": "string",
+      "description": "Whether the dam is regulated under Texas (TCEQ) dam safety rules (`Yes`/`No`)."
+    },
+    {
+      "name": "STATE_REGULATORY_AGENCY",
+      "type": "string",
+      "description": "State dam safety authority (`Texas Commission on Environmental Quality`)."
+    },
+    {
+      "name": "FEDERALLY_REGULATED_DAM",
+      "type": "string",
+      "description": "Whether the dam is federally regulated (`Yes`/`No`)."
+    },
+    {
+      "name": "NRCS_WATERSHED_DAM_AUTH",
+      "type": "string",
+      "description": "USDA-NRCS Small Watershed Program authorization law (e.g., `PL 83-566`, `PL 78-534`) for NRCS floodwater retarding structures."
+    },
+    {
+      "name": "is_nrcs_watershed_dam",
+      "type": "boolean",
+      "description": "Derived boolean indicating whether the structure is a USDA-NRCS federally assisted watershed flood-control dam."
+    },
+    {
+      "name": "OPERATIONAL_STATUS",
+      "type": "string",
+      "description": "Current operational or regulatory status."
+    },
+    {
+      "name": "DATA_UPDATED",
+      "type": "string",
+      "description": "UTC ISO-8601 timestamp when USACE last updated the NID record."
+    },
+    {
+      "name": "WEBSITE_URL",
+      "type": "string",
+      "description": "State dam safety reference URL."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 68,
+  "assets": {
+    "data": {
+      "href": "./usace-bexar-dams.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "USACE National Inventory of Dams (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for USACE National Inventory of Dams (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 16353,
+      "file:checksum": "122058c13b4cbfe2983227adf0acd675382aef6374268c14b091e20fdb8fd3fcf590"
+    },
+    "visual": {
+      "href": "./usace-bexar-dams.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USACE National Inventory of Dams (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of USACE National Inventory of Dams (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 138752,
+      "file:checksum": "12209912ce54aaa065bd86ebc97c95b7b0e07d127497297f369a48c5b96c7a0cbf81"
+    },
+    "thumbnail": {
+      "href": "./usace-bexar-dams.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USACE National Inventory of Dams (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for USACE National Inventory of Dams (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 32270,
+      "file:checksum": "122086f344b4baac526e6b547ba973c9eac98053eaaccec031cbff0c2c5c57437d93"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Hazard Potential",
+      "description": "Data-driven MapLibre `match` style coloring dams by downstream `HAZARD_POTENTIAL` (`High` crimson, `Significant` amber, `Low` teal).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1054,
+      "file:checksum": "1220149928099713eb88197c3126dc4d40a63aa0e395c0fff36d151d1fa54e315008"
+    },
+    "style-by-purpose": {
+      "href": "./styles/by-purpose.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Primary Purpose",
+      "description": "Data-driven MapLibre `match` style coloring dams by `PRIMARY_PURPOSE`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1331,
+      "file:checksum": "12203a4cde4a0814103b1ade3d9bdb396536532b18f047bb1e8506784775b9274668"
+    },
+    "style-by-height": {
+      "href": "./styles/by-height.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Dam Height (Feet)",
+      "description": "Graduated MapLibre `step` style coloring dams by `NID_HEIGHT` in feet.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1080,
+      "file:checksum": "1220ad7900825597b94932ce26315ee780af2e74fe4cc2983db7f39b7b6fd0adedd8"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USACE National Inventory of Dams (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USACE National Inventory of Dams (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NID_v1/FeatureServer/0",
+      "type": "text/html",
+      "title": "USACE National Inventory of Dams (NID_v1) ArcGIS FeatureServer Layer 0"
+    },
+    {
+      "rel": "license",
+      "href": "https://nid.sec.usace.army.mil/",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./usace-bexar-dams.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USACE National Inventory of Dams (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "usace-bexar-dams"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/usace-bexar-dams/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 68,
+  "proj:code": "EPSG:4326"
+}

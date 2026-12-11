@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "SmartSA Street Light Sensors — Ambient Sound Level — By  Id",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../smart-streetlights-sound-level.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "smart-streetlights-sound-level-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "smart-streetlights-sound-level",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "_id"
+            ],
+            1.0
+          ],
+          "#FDE68A",
+          206482.0,
+          "#F59E0B",
+          413154.0,
+          "#D97706",
+          619906.5,
+          "#B84A27"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Stormwater Manholes — By Locationtype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../manholes.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "manholes-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "manholes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "LocationType"
+            ]
+          ],
+          "Inlet Access",
+          "#B84A27",
+          "Main Access",
+          "#1B5E63",
+          "Node",
+          "#D97706",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

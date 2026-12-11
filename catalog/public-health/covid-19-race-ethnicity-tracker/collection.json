@@ -1,0 +1,209 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "covid-19-race-ethnicity-tracker",
+  "title": "COVID-19 Cases and Deaths by Race and Ethnicity",
+  "description": "**TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON** CoVID-19 Cases and Deaths reported weekly grouped by Race/Ethnicity. This data is contains the data reported on Monday going back to March 23rd, the first date available for the data. The Attribute fields are either Race non-Hispanic/Latino or Hispanic/Latino. All people of a specific Race that identify as Hispanic/Latino fall into that category in the data. The counts in each record are cumulative up to the date of the record. Historical pandemic archive published by the San Antonio Metropolitan Health District (SAMHD) and Bexar County via the CoSA COVID-19 Data Hub. Mirrored from [City of San Antonio Open Data](https://cosacovid-cosagis.hub.arcgis.com/maps/2b7dc468ec814983a45423a26864a48d_0) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/covid-19-race-ethnicity-tracker/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "CoSA",
+    "CoVID-10",
+    "PSGIS",
+    "SAMHD",
+    "San Antonio",
+    "bexar county",
+    "ethnicity",
+    "public-health",
+    "race",
+    "san antonino"
+  ],
+  "providers": [
+    {
+      "name": "COVID-19",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cosacovid-cosagis.hub.arcgis.com/maps/2b7dc468ec814983a45423a26864a48d_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:25Z",
+  "table:columns": [
+    {
+      "name": "Date",
+      "type": "double",
+      "description": "Publisher field `Date` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Cases_AmInd_AlaskNat",
+      "type": "double",
+      "description": "A count of total Cases that identify as Native American/Alaskan Native by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Cases_Asian",
+      "type": "double",
+      "description": "A count of total Cases that identify as Asian by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Cases_Black",
+      "type": "double",
+      "description": "A count of total Cases that identify as Black by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Cases_White",
+      "type": "double",
+      "description": "A count of total Cases that identify as White by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Cases_Hispanic",
+      "type": "double",
+      "description": "A count of total Cases that identify as Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Cases_Other",
+      "type": "double",
+      "description": "A count of total Cases that do not identify as an particular race or ethnicity."
+    },
+    {
+      "name": "Deaths_AmInd_AlaskNat",
+      "type": "double",
+      "description": "A count of total deaths that identify as Native American/Alaskan Native by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Deaths_Asian",
+      "type": "double",
+      "description": "A count of total deaths that identify as Asian by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Deaths_Black",
+      "type": "double",
+      "description": "A count of total deaths that identify as Black by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Deaths_White",
+      "type": "double",
+      "description": "A count of total deaths that identify as White by race and are non-Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Deaths_Hispanic",
+      "type": "double",
+      "description": "A count of total deaths that identify as Hispanic/Latino by ethnicity."
+    },
+    {
+      "name": "Deaths_Other",
+      "type": "double",
+      "description": "A count of total deaths that do not identify as an particular race or ethnicity."
+    },
+    {
+      "name": "ObjectId",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    }
+  ],
+  "table:row_count": 35,
+  "assets": {
+    "data": {
+      "href": "./covid-19-race-ethnicity-tracker.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "COVID-19 Cases and Deaths by Race and Ethnicity (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for COVID-19 Cases and Deaths by Race and Ethnicity.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 10297,
+      "file:checksum": "122003458e505fe8b3e88183c76e083ba34189e52b2342ae3515e743a00d23fe42f9"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Cases and Deaths by Race and Ethnicity README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Cases and Deaths by Race and Ethnicity agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cosacovid-cosagis.hub.arcgis.com/maps/2b7dc468ec814983a45423a26864a48d_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/covid-19-race-ethnicity-tracker/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

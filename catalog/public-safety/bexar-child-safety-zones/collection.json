@@ -1,0 +1,266 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-child-safety-zones",
+  "title": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City)",
+  "description": "Unified, source-tagged polygon catalog of municipal Child Safety Zone anchor sites across northeast Bexar County suburbs, combining the City of Schertz (`New_Child_Safety_Zones_WFL1/FeatureServer/1`, 113 polygons) and the City of Universal City (`Child_Safe_Zones_Child_Sites/FeatureServer/0`, 41 polygons). Maps 154 public schools, day-care facilities, city parks, trails, swimming pools, playgrounds, HOA parks, and youth recreation venues designated under Texas Health and Safety Code § 481.134 and municipal child safety ordinances. Mirrored from [City of Schertz GIS & City of Universal City GIS](https://services.arcgis.com/NGuKzvJQy9g5KIWy/arcgis/rest/services/New_Child_Safety_Zones_WFL1/FeatureServer/1) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/bexar-child-safety-zones/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "child safety zones",
+    "schools",
+    "parks",
+    "daycare",
+    "schertz",
+    "universal city",
+    "suburban",
+    "bexar county",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "City of Schertz GIS & City of Universal City GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.schertz.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.329961,
+          29.466335,
+          -98.190413,
+          29.650316
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:47:11Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 154,
+  "table:row_count": 154,
+  "table:columns": [
+    {
+      "name": "site_name",
+      "type": "string",
+      "description": "Public school, park, pool, or child-gathering facility name (`Registered Home Day-Care` where individual residential operator names were redacted for privacy)."
+    },
+    {
+      "name": "zone_category",
+      "type": "string",
+      "description": "Standardized child safety site category across Schertz and Universal City."
+    },
+    {
+      "name": "statutory_basis",
+      "type": "string",
+      "description": "Texas Health and Safety Code § 481.134 or municipal child safety ordinance basis cited by the publishing city."
+    },
+    {
+      "name": "address",
+      "type": "string",
+      "description": "Public street address of the school, park, or facility (`null` for redacted residential home day-care sites)."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Publishing suburban municipality (`Schertz` or `Universal City`)."
+    },
+    {
+      "name": "source_agency",
+      "type": "string",
+      "description": "Authoritative municipal GIS publisher (`City of Schertz GIS` or `City of Universal City GIS`)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Upstream ArcGIS FeatureServer service and layer identifier."
+    },
+    {
+      "name": "source_url",
+      "type": "string",
+      "description": "Live ArcGIS REST endpoint URL for the upstream source layer."
+    },
+    {
+      "name": "last_edited",
+      "type": "string",
+      "description": "Last edit date (`YYYY-MM-DD`) published by the source city when available."
+    },
+    {
+      "name": "area_sq_miles",
+      "type": "double",
+      "description": "Site polygon area in square miles computed in `EPSG:2278` (Texas South Central feet)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-child-safety-zones.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 80840,
+      "file:checksum": "122068f79de756c0ad90b30d0329bca91ac2012edd7562cbc23ab6148219291fa127"
+    },
+    "visual": {
+      "href": "./bexar-child-safety-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 132373,
+      "file:checksum": "1220e29a4a9d62e5a8f097f9268c272073e2f03096d4caf89bafccfb0b89f8ca4683"
+    },
+    "thumbnail": {
+      "href": "./bexar-child-safety-zones.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 40451,
+      "file:checksum": "1220d01a5f040f0ead32358204f62aee626caf2e05f59e463aa9011c2a885d37e3e7"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Child Safety Zone Category",
+      "description": "Data-verified MapLibre GL v8 style (By Child Safety Zone Category) for Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1375,
+      "file:checksum": "122089a9aeee099318722bd616c1039cd86e0b950bb6870ef23f6bfaba7551983e12"
+    },
+    "style-municipality": {
+      "href": "./styles/municipality.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Municipality",
+      "description": "Data-verified MapLibre GL v8 style (By Municipality) for Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1041,
+      "file:checksum": "12202dd97b93db55b5f5a87b807094e42d08b2c65e7d457d77088cd6ab74920fff30"
+    },
+    "style-source-agency": {
+      "href": "./styles/source-agency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Publishing Agency",
+      "description": "Data-verified MapLibre GL v8 style (By Publishing Agency) for Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1071,
+      "file:checksum": "122055ecc77d1326f10d5e6035d8e9e02bc7e66622fa347542529d91c515169436e9"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/NGuKzvJQy9g5KIWy/arcgis/rest/services/New_Child_Safety_Zones_WFL1/FeatureServer/1",
+      "type": "text/html",
+      "title": "Upstream City of Schertz GIS & City of Universal City GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.schertz.com/",
+      "type": "text/html",
+      "title": "City of Schertz & City of Universal City Public GIS Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-child-safety-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) PMTiles",
+      "pmtiles:layers": [
+        "bexar-child-safety-zones"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/bexar-child-safety-zones/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

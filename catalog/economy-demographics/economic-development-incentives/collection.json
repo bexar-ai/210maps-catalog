@@ -1,0 +1,254 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "economic-development-incentives",
+  "title": "Economic Development Incentives and Chapter 380 Programs",
+  "description": "Active Incentive Agreements | Economic Development Department. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/economic-development-department-incentives-and-programs) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/economic-development-incentives/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "agreements",
+    "economic development",
+    "economy-demographics",
+    "grant",
+    "incentives",
+    "loan",
+    "programs",
+    "tax abatement",
+    "tax rebate"
+  ],
+  "providers": [
+    {
+      "name": "City Government",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/economic-development-department-incentives-and-programs"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2009-10-29T00:00:00Z",
+          "2049-12-31T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:33Z",
+  "table:columns": [
+    {
+      "name": "Company Name",
+      "type": "string",
+      "description": "Publisher field `Company Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Project Location",
+      "type": "string",
+      "description": "Publisher field `Project Location` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Agreement Type",
+      "type": "string",
+      "description": "Publisher field `Agreement Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Agreement URL",
+      "type": "string",
+      "description": "Publisher field `Agreement URL` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance Date",
+      "type": "datetime",
+      "description": "Publisher field `Ordinance Date` (`TIMESTAMP`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance Number(s)",
+      "type": "string",
+      "description": "Publisher field `Ordinance Number(s)` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance URL",
+      "type": "string",
+      "description": "Publisher field `Ordinance URL` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Monitoring Start Date",
+      "type": "datetime",
+      "description": "Publisher field `Monitoring Start Date` (`TIMESTAMP`); no separate upstream field definition published."
+    },
+    {
+      "name": "Monitoring End Date",
+      "type": "datetime",
+      "description": "Publisher field `Monitoring End Date` (`TIMESTAMP`); no separate upstream field definition published."
+    },
+    {
+      "name": "Estimated Abatement Value",
+      "type": "double",
+      "description": "Publisher field `Estimated Abatement Value` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total Taxes Abated",
+      "type": "double",
+      "description": "Publisher field `Total Taxes Abated` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total Grants/Loans Awarded",
+      "type": "string",
+      "description": "Publisher field `Total Grants/Loans Awarded` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total Grants/Loans Disbursed",
+      "type": "double",
+      "description": "Publisher field `Total Grants/Loans Disbursed` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total Investment Required",
+      "type": "double",
+      "description": "Publisher field `Total Investment Required` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Investment In Compliance",
+      "type": "string",
+      "description": "Publisher field `Investment In Compliance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total Jobs Required",
+      "type": "double",
+      "description": "Publisher field `Total Jobs Required` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total Actual Jobs",
+      "type": "string",
+      "description": "Publisher field `Total Actual Jobs` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Minimum Contract  Wage 1",
+      "type": "double",
+      "description": "Publisher field `Minimum Contract  Wage 1` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "70% Wage Requirement 2",
+      "type": "double",
+      "description": "Publisher field `70% Wage Requirement 2` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Civic Engagement in Agreement",
+      "type": "string",
+      "description": "Publisher field `Civic Engagement in Agreement` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "_source_resource",
+      "type": "string",
+      "description": "Name of the upstream CKAN resource file from which this row was ingested."
+    },
+    {
+      "name": "City Grant Program Award",
+      "type": "string",
+      "description": "Publisher field `City Grant Program Award` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total Grant/Loans Disbursed",
+      "type": "double",
+      "description": "Publisher field `Total Grant/Loans Disbursed` (`DOUBLE`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 56,
+  "assets": {
+    "data": {
+      "href": "./economic-development-incentives.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Economic Development Incentives and Chapter 380 Programs (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for Economic Development Incentives and Chapter 380 Programs.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 23290,
+      "file:checksum": "1220ac009c65a01b5d4938202540e33dde8ca45c11e405c7eca9de78f9c33ac8f2d2"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Economic Development Incentives and Chapter 380 Programs README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Economic Development Incentives and Chapter 380 Programs agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/economic-development-department-incentives-and-programs",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/economic-development-incentives/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/7803f19f-c6fe-465d-9fbb-b9b7dcecccf1/resource/d531b7c6-fe0d-4a23-a436-d8c3494216ff/download/data_dictionary_active_incentive_agreements_v2.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "Upstream Data Dictionary / Guide (data_dictionary_active_incentive_agreements_v2.xlsx)"
+    }
+  ]
+}

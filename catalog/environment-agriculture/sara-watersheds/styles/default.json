@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "SARA Major Watersheds (San Antonio River Basin) — By Major Watershed",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sara-watersheds.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sara-watersheds-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sara-watersheds",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Label"
+            ]
+          ],
+          "Upper San Antonio",
+          "#1B5E63",
+          "Lower San Antonio",
+          "#2B6CB0",
+          "Salado",
+          "#2F6F4E",
+          "Leon",
+          "#D97706",
+          "Medina",
+          "#B84A27",
+          "Cibolo",
+          "#6B46C1",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.56
+      }
+    },
+    {
+      "id": "sara-watersheds-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sara-watersheds",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 1.4,
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

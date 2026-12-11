@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "SARA LOMR & LOMC Floodplain Revisions (Bexar County) — By Effective Year",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sara-lomr-flood-revisions.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sara-lomr-flood-revisions-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sara-lomr-flood-revisions",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "effective_year"
+            ],
+            2010
+          ],
+          "#FDE68A",
+          2012,
+          "#F59E0B",
+          2016,
+          "#EA580C",
+          2020,
+          "#B84A27",
+          2023,
+          "#7A2F17"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "sara-lomr-flood-revisions-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sara-lomr-flood-revisions",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

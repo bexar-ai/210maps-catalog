@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "Street Centerlines — By Material",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../streets.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "streets-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "streets",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Material"
+            ]
+          ],
+          "AC Asphalt Concrete",
+          "#2C5282",
+          "TBD",
+          "#D97706",
+          "PCC Jointed Concrete",
+          "#2F6F4E",
+          "Earth",
+          "#B84A27",
+          "Brick and Block",
+          "#7C3AED",
+          "Gravel",
+          "#0D9488",
+          "Concrete",
+          "#DC2626",
+          "Asphalt",
+          "#CA8A04",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

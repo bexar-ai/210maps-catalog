@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "NOAA Atlas 14 Precipitation Areas — By Areasquaremiles",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../atlas-14-precipitation-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "atlas-14-precipitation-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "atlas-14-precipitation-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "AreaSquareMiles"
+            ],
+            225.8999939
+          ],
+          "#FDE68A",
+          256.7,
+          "#F59E0B",
+          425.4,
+          "#D97706",
+          558.1,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "atlas-14-precipitation-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "atlas-14-precipitation-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "Historic Landmark Sites — By Designation",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../historic-landmark-sites.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "historic-landmark-sites-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "historic-landmark-sites",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Designation"
+            ]
+          ],
+          "HS",
+          "#2F6F4E",
+          "HE",
+          "#B84A27",
+          "HL",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "historic-landmark-sites-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "historic-landmark-sites",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

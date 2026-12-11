@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "Pavement Condition Inventory — By Row Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../pavements.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "pavements-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "pavements",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ROW_Type"
+            ]
+          ],
+          "Street",
+          "#2C5282",
+          "Alley Non-Service",
+          "#D97706",
+          "Alley Service",
+          "#2F6F4E",
+          "Alley Easement",
+          "#B84A27",
+          "TBD",
+          "#7C3AED",
+          "Pathway",
+          "#0D9488",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

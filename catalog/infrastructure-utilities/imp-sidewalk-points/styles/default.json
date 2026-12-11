@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "IMP Sidewalk Projects (Points) — By Projectcategory",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-sidewalk-points.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-sidewalk-points-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "imp-sidewalk-points",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectCategory"
+            ]
+          ],
+          "SW Repair",
+          "#2F6F4E",
+          "IMP Sidewalk",
+          "#B84A27",
+          "NAMP",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

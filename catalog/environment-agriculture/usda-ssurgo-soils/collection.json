@@ -1,0 +1,406 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "usda-ssurgo-soils",
+  "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029)",
+  "description": "Complete countywide USDA Natural Resources Conservation Service (NRCS) Soil Survey Geographic (SSURGO) dataset for Bexar County (`TX029`): 6,090 soil map-unit polygons across 78 soil map units enriched with drainage class, hydrologic soil group (runoff potential), prime farmland classification, shrink-swell dwelling/foundation ratings, flooding frequency, available water storage, bedrock depth, and USDA soil taxonomic order. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/usda-ssurgo-soils/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "USDA",
+    "NRCS",
+    "SSURGO",
+    "soils",
+    "expansive clay",
+    "Blackland Prairie",
+    "Vertisols",
+    "prime farmland",
+    "drainage",
+    "agriculture",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "USDA Natural Resources Conservation Service (NRCS)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://websoilsurvey.nrcs.usda.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806295,
+          29.112763,
+          -98.116794,
+          29.760728
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:34:07Z",
+  "table:columns": [
+    {
+      "name": "mupolygonkey",
+      "type": "integer",
+      "description": "Unique USDA SSURGO soil polygon primary key."
+    },
+    {
+      "name": "areasymbol",
+      "type": "string",
+      "description": "USDA Soil Survey Area code (`TX029` = Bexar County, Texas)."
+    },
+    {
+      "name": "musym",
+      "type": "string",
+      "description": "Map unit symbol (78 symbols in Bexar County, e.g., `HsA` = Houston Black clay, `LvB` = Lewisville silty clay)."
+    },
+    {
+      "name": "mukey",
+      "type": "string",
+      "description": "USDA SSURGO map unit key joining `mupolygon` to `mapunit`, `muaggatt`, and `component`."
+    },
+    {
+      "name": "muname",
+      "type": "string",
+      "description": "Full official soil map unit name including soil series, surface texture, and slope range."
+    },
+    {
+      "name": "mukind",
+      "type": "string",
+      "description": "Map unit kind (`Consociation`, `Undifferentiated group`, `Complex`, `Association`)."
+    },
+    {
+      "name": "farmlndcl",
+      "type": "string",
+      "description": "USDA prime farmland classification (`All areas are prime farmland`, `Prime farmland if irrigated`, `Farmland of statewide importance`, `Not prime farmland`, etc.)."
+    },
+    {
+      "name": "muacres",
+      "type": "integer",
+      "description": "Total countywide acreage of the map unit across Bexar County."
+    },
+    {
+      "name": "drclassdcd",
+      "type": "string",
+      "description": "Dominant condition natural soil drainage class (`Well drained`, `Moderately well drained`, `Somewhat excessively drained`)."
+    },
+    {
+      "name": "drclasswettest",
+      "type": "string",
+      "description": "Wettest component soil drainage class."
+    },
+    {
+      "name": "hydgrpdcd",
+      "type": "string",
+      "description": "Hydrologic Soil Group (`A` = low runoff/high infiltration, `B` = moderate, `C` = slow, `D` = high runoff/clayey or shallow bedrock)."
+    },
+    {
+      "name": "hydclprs",
+      "type": "integer",
+      "description": "Percent of map unit meeting USDA hydric (wetland) soil criteria (`0`, `1`, or `5` in Bexar County)."
+    },
+    {
+      "name": "flodfreqdcd",
+      "type": "string",
+      "description": "Dominant flooding frequency class (`None`, `Rare`, `Occasional`, `Frequent`)."
+    },
+    {
+      "name": "flodfreqmax",
+      "type": "string",
+      "description": "Maximum flooding frequency class among map unit components."
+    },
+    {
+      "name": "pondfreqprs",
+      "type": "integer",
+      "description": "Percent of map unit subject to surface ponding (`0` or `1`)."
+    },
+    {
+      "name": "slopegraddcp",
+      "type": "double",
+      "description": "Representative slope gradient (%) of the dominant component."
+    },
+    {
+      "name": "slopegradwta",
+      "type": "double",
+      "description": "Weighted-average slope gradient (%) across map unit components."
+    },
+    {
+      "name": "wtdepannmin",
+      "type": "double",
+      "description": "Annual minimum water table depth in cm (100% NULL in `TX029` where water table exceeds 200 cm)."
+    },
+    {
+      "name": "wtdepaprjunmin",
+      "type": "double",
+      "description": "April–June minimum water table depth in cm (100% NULL in `TX029`)."
+    },
+    {
+      "name": "aws025wta",
+      "type": "double",
+      "description": "Weighted-average available water storage in the top 0–25 cm (cm of water)."
+    },
+    {
+      "name": "aws050wta",
+      "type": "double",
+      "description": "Weighted-average available water storage in the top 0–50 cm (cm of water)."
+    },
+    {
+      "name": "aws0100wta",
+      "type": "double",
+      "description": "Weighted-average available water storage in the top 0–100 cm (cm of water)."
+    },
+    {
+      "name": "aws0150wta",
+      "type": "double",
+      "description": "Weighted-average available water storage in the top 0–150 cm (cm of water)."
+    },
+    {
+      "name": "niccdcd",
+      "type": "string",
+      "description": "Non-irrigated Land Capability Class (`2`–`8`; lower numbers = higher agricultural suitability)."
+    },
+    {
+      "name": "iccdcd",
+      "type": "string",
+      "description": "Irrigated Land Capability Class (`1`–`5`; NULL where not rated)."
+    },
+    {
+      "name": "engdwobdcd",
+      "type": "string",
+      "description": "Engineering rating for dwellings without basements (`Not limited`, `Somewhat limited`, `Very limited`, `Not rated`) — heavily driven by shrink-swell clay and slope."
+    },
+    {
+      "name": "engdwbdcd",
+      "type": "string",
+      "description": "Engineering rating for dwellings with basements."
+    },
+    {
+      "name": "engsldcd",
+      "type": "string",
+      "description": "Engineering rating for small commercial buildings."
+    },
+    {
+      "name": "engcmssdcd",
+      "type": "string",
+      "description": "Engineering suitability for septic tank absorption fields / local roads (`Fair`, `Poor`, `Not rated`)."
+    },
+    {
+      "name": "brockdepmin",
+      "type": "double",
+      "description": "Minimum depth to bedrock in cm (populated on 23.1% of polygons where bedrock is within 200 cm)."
+    },
+    {
+      "name": "taxorder",
+      "type": "string",
+      "description": "USDA Soil Taxonomy Order of the dominant component (`Mollisols`, `Alfisols`, `Vertisols`, `Inceptisols`, `Entisols`)."
+    },
+    {
+      "name": "taxclname",
+      "type": "string",
+      "description": "Full USDA Soil Taxonomy family/subgroup classification of the dominant component."
+    },
+    {
+      "name": "corcon",
+      "type": "string",
+      "description": "Risk of corrosion to uncoated concrete (`Low`, `Moderate`, `High`)."
+    },
+    {
+      "name": "corsteel",
+      "type": "string",
+      "description": "Risk of corrosion to uncoated steel (`Low`, `Moderate`, `High`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "poly_acres",
+      "type": "double",
+      "description": "Individual polygon area in acres computed in `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 6090,
+  "assets": {
+    "data": {
+      "href": "./usda-ssurgo-soils.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for USDA NRCS SSURGO Soil Survey (Bexar County TX029).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8980978,
+      "file:checksum": "1220ebb2f6c6e061a6f37bbeba97d0b31d597d90af5b7a92421d74828710f49d934b"
+    },
+    "visual": {
+      "href": "./usda-ssurgo-soils.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of USDA NRCS SSURGO Soil Survey (Bexar County TX029).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10656795,
+      "file:checksum": "122055fc93e79260bb6d98d4465b39507a69b213e4d6b80ba3c0234daaa81636562d"
+    },
+    "thumbnail": {
+      "href": "./usda-ssurgo-soils.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for USDA NRCS SSURGO Soil Survey (Bexar County TX029).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 110857,
+      "file:checksum": "122035557794cf05776ec604815ca212b5e4cc60db828c1b769c3802dc4a507f9a3d"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Hydrologic Soil Group",
+      "description": "Data-driven MapLibre `match` style colored by USDA Hydrologic Soil Group (`hydgrpdcd` A–D runoff/infiltration potential).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1041,
+      "file:checksum": "1220b837d3ab97c0ee436ff0ea3a079a3d914bf448f43a2704964138baca8b995bd7"
+    },
+    "style-by-drainage-class": {
+      "href": "./styles/by-drainage-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Soil Drainage Class",
+      "description": "Data-driven MapLibre `match` style colored by natural drainage class (`drclassdcd`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1064,
+      "file:checksum": "1220499c7abeb283344393eeadf6e945902d5c6ff3f3be5c165087fede137d09ecc7"
+    },
+    "style-by-farmland-class": {
+      "href": "./styles/by-farmland-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Prime Farmland Class",
+      "description": "Data-driven MapLibre `match` style highlighting USDA prime and statewide-importance farmland (`farmlndcl`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1222,
+      "file:checksum": "1220f1187d25e61cc338b9af1547caec8625250197d2d861d43bdc98323b71a5f411"
+    },
+    "style-by-soil-order": {
+      "href": "./styles/by-soil-order.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Soil Taxonomic Order",
+      "description": "Data-driven MapLibre `match` style colored by dominant USDA soil order (`taxorder`: Mollisols, Alfisols, Vertisols, Inceptisols, Entisols).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1115,
+      "file:checksum": "1220a38b6a966e3208425a9c6955a5e7b9dc0371bb11c18dcb430ff67619ace2be2e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest",
+      "type": "text/html",
+      "title": "USDA NRCS Soil Data Access (SDA) REST Service (areasymbol='TX029')"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nrcs.usda.gov/resources/data-and-reports/soil-survey-geographic-database-ssurgo",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 USC 105) / USDA NRCS SSURGO"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./usda-ssurgo-soils.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) PMTiles",
+      "pmtiles:layers": [
+        "usda-ssurgo-soils"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/usda-ssurgo-soils/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 6090,
+  "proj:code": "EPSG:4326"
+}

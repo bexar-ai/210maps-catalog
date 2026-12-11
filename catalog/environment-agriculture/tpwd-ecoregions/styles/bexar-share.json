@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "TPWD Ecological Regions of Texas (Gould) — Bexar County — By Bexar County Share (%)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tpwd-ecoregions.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tpwd-ecoregions-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "tpwd-ecoregions",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "bexar_pct"
+            ],
+            7.54
+          ],
+          "#DCFCE7",
+          13.2025,
+          "#86EFAC",
+          19.76,
+          "#22C55E",
+          31.5575,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "tpwd-ecoregions-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "tpwd-ecoregions",
+      "paint": {
+        "line-color": "#14532D",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

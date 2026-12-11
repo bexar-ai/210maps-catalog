@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "USDA Food Access Research Atlas (Bexar County Census Tracts) — By Median Family Income",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usda-food-access.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usda-food-access-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usda-food-access",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "MedianFamilyIncome"
+            ],
+            19870.0
+          ],
+          "#E0E7FF",
+          58956.0,
+          "#A5B4FC",
+          80232.0,
+          "#6366F1",
+          109531.5,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "usda-food-access-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usda-food-access",
+      "paint": {
+        "line-color": "#334155",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

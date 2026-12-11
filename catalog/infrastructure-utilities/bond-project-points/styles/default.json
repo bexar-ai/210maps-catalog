@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "Bond Project Points — By Projectstatus",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bond-project-points.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bond-project-points-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bond-project-points",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectStatus"
+            ]
+          ],
+          "Design",
+          "#1B5E63",
+          "PRE-DESIGN",
+          "#C8643B",
+          "UNDER DESIGN",
+          "#2F6F4E",
+          "Construction",
+          "#9B2C2C",
+          "Pre-Design",
+          "#B7791F",
+          "UNDER CONSTRUCTION",
+          "#4C51BF",
+          "ADVERTISE-ORDINANCE",
+          "#0E7490",
+          "Cancelled",
+          "#9D174D",
+          "Complete",
+          "#65A30D",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

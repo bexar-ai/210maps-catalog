@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "USFWS Endangered Species Final Critical Habitat (Bexar County) — By Endangered Species",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usfws-bexar-critical-habitat.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usfws-bexar-critical-habitat-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usfws-bexar-critical-habitat",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "display_name"
+            ]
+          ],
+          "Government Canyon Bat Cave meshweaver",
+          "#0F766E",
+          "Government Canyon Bat Cave spider",
+          "#B84A27",
+          "Cokendolpher Cave Harvestman",
+          "#2C5282",
+          "Bracted twistflower",
+          "#D97706",
+          "Helotes mold beetle",
+          "#4D7C0F",
+          "Madla Cave Meshweaver",
+          "#6D28D9",
+          "Robber Baron Cave Meshweaver",
+          "#BE185D",
+          "Rhadine infernalis (Cave Beetle)",
+          "#0284C7",
+          "Rhadine exilis (Cave Beetle)",
+          "#92400E",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.58
+      }
+    },
+    {
+      "id": "usfws-bexar-critical-habitat-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usfws-bexar-critical-habitat",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "interlocal-agreements",
+  "title": "Interlocal Agreements",
+  "description": "This is a graphical polygon dataset depicting the location of the City’s Interlocal agreements . Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/77526c15bd0d41259a89c477422e6ee5_10) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/interlocal-agreements/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Agreements",
+    "Bexar County",
+    "Interlocal",
+    "Interlocal Agreements",
+    "Political Boundary",
+    "San Antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/77526c15bd0d41259a89c477422e6ee5_10"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.896497,
+          29.113651,
+          -98.140184,
+          29.803488
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:17Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Publisher field `Acres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "SqMiles",
+      "type": "double",
+      "description": "Publisher field `SqMiles` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "CountyName",
+      "type": "string",
+      "description": "Publisher field `CountyName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 7,
+  "assets": {
+    "data": {
+      "href": "./interlocal-agreements.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Interlocal Agreements (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Interlocal Agreements.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 56716,
+      "file:checksum": "122056713561a1d0bffd1eed5f45aa51602e6061cae8f4b502498cdb5768f2bee4ad"
+    },
+    "visual": {
+      "href": "./interlocal-agreements.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Interlocal Agreements Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Interlocal Agreements.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 98116,
+      "file:checksum": "122025f6e2011ac3b67e431e0f4832a8c2817df5e024775e425a4149b53523dc52f6"
+    },
+    "thumbnail": {
+      "href": "./interlocal-agreements.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Interlocal Agreements Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Interlocal Agreements.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 30433,
+      "file:checksum": "1220911a76d2e1eab3a925c95b2377e38826e03260f193cda1a63547fc5f673bc829"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Acres",
+      "description": "Data-driven MapLibre `match` style colored by `Acres`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1208,
+      "file:checksum": "12202a32f4f86fcac8f6f0a1064b8f9123d0bbdd56f97a41c431e87a60849826eb5f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Interlocal Agreements README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Interlocal Agreements agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/77526c15bd0d41259a89c477422e6ee5_10",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./interlocal-agreements.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Interlocal Agreements PMTiles",
+      "pmtiles:layers": [
+        "interlocal-agreements"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/interlocal-agreements/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 7,
+  "proj:code": "EPSG:4326"
+}

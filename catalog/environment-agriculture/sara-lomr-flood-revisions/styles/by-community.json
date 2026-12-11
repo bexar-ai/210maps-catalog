@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "SARA LOMR & LOMC Floodplain Revisions (Bexar County) — By Community",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sara-lomr-flood-revisions.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sara-lomr-flood-revisions-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sara-lomr-flood-revisions",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Community"
+            ]
+          ],
+          "San Antonio",
+          "#0F766E",
+          "Bexar County",
+          "#B84A27",
+          "Bexar County/San Antonio",
+          "#2C5282",
+          "Selma",
+          "#D97706",
+          "Converse",
+          "#4D7C0F",
+          "Leon Valley",
+          "#6D28D9",
+          "Schertz",
+          "#BE185D",
+          "Fair Oaks Ranch",
+          "#0284C7",
+          "Universal City",
+          "#92400E",
+          "San Antono",
+          "#334155",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "sara-lomr-flood-revisions-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sara-lomr-flood-revisions",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

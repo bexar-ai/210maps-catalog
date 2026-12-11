@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "School Zones — By District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../school-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "school-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "school-zones",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "District"
+            ],
+            0.0
+          ],
+          "#DCFCE7",
+          2.0,
+          "#86EFAC",
+          4.0,
+          "#22C55E",
+          7.0,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "school-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "school-zones",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

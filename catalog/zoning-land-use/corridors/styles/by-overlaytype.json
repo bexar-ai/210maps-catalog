@@ -1,0 +1,48 @@
+{
+  "version": 8,
+  "name": "Corridor Overlay Districts — By Overlaytype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../corridors.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "corridors-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "corridors",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "OverlayType"
+            ],
+            1.0
+          ],
+          "#E0E7FF",
+          2.75,
+          "#A5B4FC",
+          4.5,
+          "#6366F1"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "corridors-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "corridors",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "usfws-bexar-critical-habitat",
+  "title": "USFWS Endangered Species Final Critical Habitat (Bexar County)",
+  "description": "All 9 U.S. Fish and Wildlife Service (USFWS) Final Endangered Species Act (ESA) Critical Habitat feature polygons intersecting Bexar County, covering 8 federally endangered Bexar County karst cave invertebrates (Robber Baron Cave Meshweaver, Madla Cave Meshweaver, Government Canyon Bat Cave Spider & Meshweaver, Helotes Mold Beetle, Cokendolpher Cave Harvestman, Rhadine exilis, and Rhadine infernalis) and 1 endangered plant (Bracted Twistflower). Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/usfws-bexar-critical-habitat/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "USFWS",
+    "critical habitat",
+    "endangered species",
+    "ESA",
+    "karst invertebrates",
+    "bracted twistflower",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Fish and Wildlife Service (USFWS)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://ecos.fws.gov/ecp/report/table/critical-habitat.html"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -99.752114,
+          29.431996,
+          -97.772875,
+          30.369794
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:55:52Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "Upstream ArcGIS feature identifier."
+    },
+    {
+      "name": "display_name",
+      "type": "string",
+      "description": "Clean human-readable species label (substitutes scientific name + '(Cave Beetle)' where upstream `comname` is `[no common name] Beetle`)."
+    },
+    {
+      "name": "comname",
+      "type": "string",
+      "description": "Upstream USFWS common species name."
+    },
+    {
+      "name": "sciname",
+      "type": "string",
+      "description": "Scientific species binomial name."
+    },
+    {
+      "name": "species_group",
+      "type": "string",
+      "description": "Derived ecological grouping (`Bexar Karst Invertebrate`, `Edwards Aquifer Springs Species`, `Endangered Plant`)."
+    },
+    {
+      "name": "spcode",
+      "type": "string",
+      "description": "USFWS ECOS species code."
+    },
+    {
+      "name": "entity_id",
+      "type": "integer",
+      "description": "USFWS ECOS numeric entity identifier."
+    },
+    {
+      "name": "listing_status",
+      "type": "string",
+      "description": "Federal Endangered Species Act listing status (`Endangered`, `Threatened`)."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Critical habitat rulemaking status (`Final`)."
+    },
+    {
+      "name": "singlmulti",
+      "type": "string",
+      "description": "Indicates whether the upstream polygon is a single-unit (`SINGLE`) or dissolved multi-unit (`MULTI`) feature."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "description": "Critical habitat unit code where published on the national layer."
+    },
+    {
+      "name": "unitname",
+      "type": "string",
+      "description": "Critical habitat unit name where published on the national layer."
+    },
+    {
+      "name": "fedreg",
+      "type": "string",
+      "description": "Federal Register final rule citation (volume and page)."
+    },
+    {
+      "name": "pubdate",
+      "type": "string",
+      "description": "Federal Register publication date (`YYYYMMDD`)."
+    },
+    {
+      "name": "leadoffice",
+      "type": "integer",
+      "description": "USFWS lead regional/ecological services office code."
+    },
+    {
+      "name": "area_acres",
+      "type": "double",
+      "description": "Total polygon footprint area in acres computed in `EPSG:2278` (note: polygons may extend across adjacent counties)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 9,
+  "assets": {
+    "data": {
+      "href": "./usfws-bexar-critical-habitat.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "USFWS Endangered Species Final Critical Habitat (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for USFWS Endangered Species Final Critical Habitat (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 56851,
+      "file:checksum": "122089787373e3ea22ab79e8441a3f5ff3c82c5776dce981ab8d7c81d8007fc99279"
+    },
+    "visual": {
+      "href": "./usfws-bexar-critical-habitat.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USFWS Endangered Species Final Critical Habitat (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z7–z14) for interactive browser rendering of USFWS Endangered Species Final Critical Habitat (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 138850,
+      "file:checksum": "12201119c97ceafe519dfccd86d5c3ea354acc2fc93ed88a3fa09237a41061d443f1"
+    },
+    "thumbnail": {
+      "href": "./usfws-bexar-critical-habitat.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USFWS Endangered Species Final Critical Habitat (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for USFWS Endangered Species Final Critical Habitat (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 23049,
+      "file:checksum": "1220da40a029c2082277f45b8118e2acdbfedd9356f91943e2a0e857749211ac2ab5"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Endangered Species",
+      "description": "Data-driven MapLibre `match` style coloring each federally designated critical habitat polygon by `display_name`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1525,
+      "file:checksum": "12209a7cc66a17d346517fd387d40523d2081dd292e3fc93c035c132784b2f65c476"
+    },
+    "style-by-species-group": {
+      "href": "./styles/by-species-group.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Species Group",
+      "description": "Data-driven MapLibre `match` style grouping polygons into `Bexar Karst Invertebrate` and `Endangered Plant` via `species_group`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1070,
+      "file:checksum": "122026a0ffb45b344ca5a66b8275c7e09eb1b0217bdc8c9b6c8220e76c8c5bffdced"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USFWS Endangered Species Final Critical Habitat (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USFWS Endangered Species Final Critical Habitat (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/USFWS_Critical_Habitat/FeatureServer/0",
+      "type": "text/html",
+      "title": "USFWS ECOS Final Critical Habitat ArcGIS FeatureServer Layer 0"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.fws.gov/guidance/policies/data-stewardship",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./usfws-bexar-critical-habitat.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USFWS Endangered Species Final Critical Habitat (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "usfws-bexar-critical-habitat"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/usfws-bexar-critical-habitat/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 9,
+  "proj:code": "EPSG:4326"
+}

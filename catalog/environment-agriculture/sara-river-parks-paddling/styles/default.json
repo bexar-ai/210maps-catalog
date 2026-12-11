@@ -1,0 +1,175 @@
+{
+  "version": 8,
+  "name": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County) — By Recreation Feature Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sara-river-parks-paddling.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sara-river-parks-paddling-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sara-river-parks-paddling",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "feature_category"
+            ]
+          ],
+          "River Park",
+          "#2F6F4E",
+          "Paddling Trail",
+          "#0284C7",
+          "Mission Reach Trail",
+          "#D97706",
+          "River Access Point",
+          "#B84A27",
+          "Mission Portal",
+          "#6D28D9",
+          "Parking & Amenities",
+          "#475569",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.52
+      }
+    },
+    {
+      "id": "sara-river-parks-paddling-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sara-river-parks-paddling",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "line-color": "#14532D",
+        "line-width": 0.9,
+        "line-opacity": 0.75
+      }
+    },
+    {
+      "id": "sara-river-parks-paddling-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sara-river-parks-paddling",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "LineString"
+      ],
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "feature_category"
+            ]
+          ],
+          "River Park",
+          "#2F6F4E",
+          "Paddling Trail",
+          "#0284C7",
+          "Mission Reach Trail",
+          "#D97706",
+          "River Access Point",
+          "#B84A27",
+          "Mission Portal",
+          "#6D28D9",
+          "Parking & Amenities",
+          "#475569",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          2.0,
+          14,
+          4.0
+        ],
+        "line-opacity": 0.92
+      }
+    },
+    {
+      "id": "sara-river-parks-paddling-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "sara-river-parks-paddling",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Point"
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "feature_category"
+            ]
+          ],
+          "River Park",
+          "#2F6F4E",
+          "Paddling Trail",
+          "#0284C7",
+          "Mission Reach Trail",
+          "#D97706",
+          "River Access Point",
+          "#B84A27",
+          "Mission Portal",
+          "#6D28D9",
+          "Parking & Amenities",
+          "#475569",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          3.5,
+          14,
+          7.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 1.0,
+        "circle-opacity": 0.94
+      }
+    }
+  ]
+}

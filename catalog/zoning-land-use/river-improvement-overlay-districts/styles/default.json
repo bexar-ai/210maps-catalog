@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "River Improvement Overlay Districts (RIO) — By Name",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../river-improvement-overlay-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "river-improvement-overlay-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "river-improvement-overlay-districts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Name"
+            ]
+          ],
+          "RIO-1",
+          "#B84A27",
+          "RIO-2",
+          "#1B5E63",
+          "RIO-3",
+          "#D97706",
+          "RIO-4",
+          "#3D7A5A",
+          "RIO-5",
+          "#5B4B8A",
+          "RIO-6",
+          "#C43E5C",
+          "RIO-7A",
+          "#2B6CB0",
+          "RIO-7B",
+          "#8C5A2B",
+          "RIO-7C",
+          "#0F766E",
+          "RIO-7D",
+          "#7C3AED",
+          "RIO-7E",
+          "#A16207",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "river-improvement-overlay-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "river-improvement-overlay-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 8,
+  "name": "City of San Antonio Boundary — City of San Antonio Boundary — Civic Palette",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cosa-boundary.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cosa-boundary-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "cosa-boundary",
+      "paint": {
+        "fill-color": "#B84A27",
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "cosa-boundary-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cosa-boundary",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

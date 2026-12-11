@@ -1,0 +1,226 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-county-commissioner-precincts",
+  "title": "Bexar County Commissioner Precincts",
+  "description": "Bexar_County_Commissioner_Precincts. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Commissioner_Precincts/FeatureServer/0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-county-commissioner-precincts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "boundaries",
+    "commissioners",
+    "precincts"
+  ],
+  "providers": [
+    {
+      "name": "City of San Antonio GIS / Bexar County",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Commissioner_Precincts/FeatureServer/0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.80656,
+          29.11444,
+          -98.11691,
+          29.760718
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:20Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Pricinct",
+      "type": "integer",
+      "description": "Publisher field `Pricinct` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 4,
+  "assets": {
+    "data": {
+      "href": "./bexar-county-commissioner-precincts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Commissioner Precincts (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Bexar County Commissioner Precincts.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 122980,
+      "file:checksum": "12204ca1abfb01acd20854e54308a72ebc8d01c67219b989afb95961314993db445a"
+    },
+    "visual": {
+      "href": "./bexar-county-commissioner-precincts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Commissioner Precincts Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Commissioner Precincts.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 197838,
+      "file:checksum": "12208872679e7b74e15571aead102c45fdeafe535b58a99b0dc6cf85f796cf8e0924"
+    },
+    "thumbnail": {
+      "href": "./bexar-county-commissioner-precincts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Commissioner Precincts Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Commissioner Precincts.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 33237,
+      "file:checksum": "122067d36828802e021d52f385dcc1eaff95450af432cb88cf7b1bad1535e07de412"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Official CoSA Style (Name)",
+      "description": "Official City of San Antonio categorical palette on `Name` verified against real values.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1168,
+      "file:checksum": "12207310d94f72ac986321bbe58f2f4b554f3feec100a1ec9bf92ed73a4c49fab045"
+    },
+    "style-by-pricinct": {
+      "href": "./styles/by-pricinct.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Pricinct",
+      "description": "Graduated MapLibre `step` style on `Pricinct` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1085,
+      "file:checksum": "12207417b1e7c677cd4f5b59098bf77e7d25a19cb31b8a6bdb653fb2eb516ece7f3e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Commissioner Precincts README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Commissioner Precincts agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Commissioner_Precincts/FeatureServer/0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-county-commissioner-precincts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Commissioner Precincts PMTiles",
+      "pmtiles:layers": [
+        "bexar-county-commissioner-precincts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-county-commissioner-precincts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 4,
+  "proj:code": "EPSG:2278"
+}

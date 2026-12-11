@@ -1,0 +1,289 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-jp-precincts",
+  "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations",
+  "description": "Official jurisdictional boundary polygons for Bexar County's four Justice of the Peace (JP) Precincts (`Precinct 1` through `Precinct 4`), enriched with courthouse street addresses, WGS84 coordinates (`court_lon`, `court_lat`), operating and payment/filing window hours, switchboard telephone numbers, and precinct court webpages from `JusticeofthePeace/MapServer/0`. JP courts handle Class C misdemeanors, truancy, small claims, civil debt disputes up to $20,000, and landlord-tenant evictions across Bexar County. Mirrored from [Bexar County GIS / Bexar County Justices of the Peace](https://maps.bexar.org/arcgis/rest/services/JusticeofthePeace/MapServer/1) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-jp-precincts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "justice of the peace",
+    "jp precincts",
+    "courts",
+    "magistrate",
+    "small claims",
+    "evictions",
+    "bexar county",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County GIS / Bexar County Justices of the Peace",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/1636/Justices-of-the-Peace"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806552,
+          29.114435,
+          -98.116902,
+          29.760713
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:47:06Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 4,
+  "table:row_count": 4,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Precinct",
+      "type": "string",
+      "description": "Official Bexar County Justice of the Peace Precinct label (`Precinct 1`–`Precinct 4`)."
+    },
+    {
+      "name": "precinct_number",
+      "type": "integer",
+      "description": "Numeric Justice of the Peace Precinct identifier (`1`–`4`)."
+    },
+    {
+      "name": "Judge",
+      "type": "string",
+      "description": "Elected Justice of the Peace presiding over the precinct court as published in Bexar County GIS."
+    },
+    {
+      "name": "court_location",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: official precinct court bench label (e.g., `Precinct 1 Place 1`)."
+    },
+    {
+      "name": "court_place",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: court place designation."
+    },
+    {
+      "name": "court_address",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: street address and suite of the Justice of the Peace courthouse."
+    },
+    {
+      "name": "court_city",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: municipality of the JP courthouse."
+    },
+    {
+      "name": "court_state",
+      "type": "string",
+      "description": "Two-letter state code (`TX`)."
+    },
+    {
+      "name": "court_zip",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: 5-digit postal ZIP code of the JP courthouse."
+    },
+    {
+      "name": "court_telephone",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: public Bexar County JP court switchboard number."
+    },
+    {
+      "name": "court_hours",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: posted public court hours of operation."
+    },
+    {
+      "name": "payments_filings_hours",
+      "type": "string",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: posted window hours for court payments and filings."
+    },
+    {
+      "name": "court_lon",
+      "type": "double",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: WGS84 longitude of the Justice of the Peace courthouse."
+    },
+    {
+      "name": "court_lat",
+      "type": "double",
+      "description": "Enriched from `JusticeofthePeace/MapServer/0`: WGS84 latitude of the Justice of the Peace courthouse."
+    },
+    {
+      "name": "website",
+      "type": "string",
+      "description": "Official Bexar County Justice of the Peace Precinct court webpage URL."
+    },
+    {
+      "name": "area_sq_miles",
+      "type": "double",
+      "description": "Precinct polygon area in square miles computed in native `EPSG:2278`."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-jp-precincts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 128725,
+      "file:checksum": "1220281c90d274bc916f8362c4fb29cde4a7eb407daa2d7a6737f609632255bc00ca"
+    },
+    "visual": {
+      "href": "./bexar-jp-precincts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Justice of the Peace (JP) Precincts & Court Locations.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 335391,
+      "file:checksum": "1220138015ca0254eefc451400e5cfe0da3bfbc662b33f0c0c5689126738eaf4e5ca"
+    },
+    "thumbnail": {
+      "href": "./bexar-jp-precincts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Justice of the Peace (JP) Precincts & Court Locations.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 31792,
+      "file:checksum": "1220b93d75bc7a17270c13ad7318ea0ab780bb4da17427a5ffc87076b17ae0d20551"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Justice of the Peace Precinct",
+      "description": "Data-verified MapLibre GL v8 style (By Justice of the Peace Precinct) for Bexar County Justice of the Peace (JP) Precincts & Court Locations.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1109,
+      "file:checksum": "1220367cb1fbec885d7a847d08a31e58dd1bb2ae4157b917c8576abceecfc4f525c5"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Precinct Area (Sq. Miles)",
+      "description": "Data-verified MapLibre GL v8 style (By Precinct Area (Sq. Miles)) for Bexar County Justice of the Peace (JP) Precincts & Court Locations.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1069,
+      "file:checksum": "1220149fe1f79d74a10c26ddbeb31a61a815b61ee9af2ea358d9ee0900daeeacfa67"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps.bexar.org/arcgis/rest/services/JusticeofthePeace/MapServer/1",
+      "type": "text/html",
+      "title": "Upstream Bexar County GIS / Bexar County Justices of the Peace source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-jp-precincts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations PMTiles",
+      "pmtiles:layers": [
+        "bexar-jp-precincts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-jp-precincts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

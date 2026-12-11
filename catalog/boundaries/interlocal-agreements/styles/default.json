@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "Interlocal Agreements — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../interlocal-agreements.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "interlocal-agreements-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "interlocal-agreements",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Acres"
+            ]
+          ],
+          "1038.04487353",
+          "#1B5E63",
+          "12045.72847657",
+          "#C8643B",
+          "25326.39898121",
+          "#2F6F4E",
+          "2642.24564705",
+          "#9B2C2C",
+          "39787.89457596",
+          "#B7791F",
+          "6698.70597936",
+          "#4C51BF",
+          "8562.72976772",
+          "#0E7490",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "interlocal-agreements-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "interlocal-agreements",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

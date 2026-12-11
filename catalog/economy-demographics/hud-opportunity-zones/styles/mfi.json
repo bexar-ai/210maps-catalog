@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "HUD Qualified Opportunity Zones (Bexar County) \u2014 By Median Family Income (USD)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../hud-opportunity-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "hud-opportunity-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "hud-opportunity-zones",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "median_family_income_usd"
+            ],
+            21019.0
+          ],
+          "#CCFBF1",
+          42194.0,
+          "#5EEAD4",
+          54269.5,
+          "#14B8A6",
+          63094.0,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "hud-opportunity-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "hud-opportunity-zones",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

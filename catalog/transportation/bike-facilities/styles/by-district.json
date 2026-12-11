@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Bicycle Facilities Network — By District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bike-facilities.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bike-facilities-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bike-facilities",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "District"
+            ],
+            0.0
+          ],
+          "#CCFBF1",
+          2.0,
+          "#5EEAD4",
+          5.0,
+          "#14B8A6",
+          7.0,
+          "#1B5E63"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

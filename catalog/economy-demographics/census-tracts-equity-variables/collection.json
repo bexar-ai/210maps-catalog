@@ -1,0 +1,468 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "census-tracts-equity-variables",
+  "title": "Bexar County Census Tracts — Equity Variables",
+  "description": "Bexar County Census Tracts enriched with City of San Antonio Equity Atlas demographic and socioeconomic indicators. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CensusTracts_EquityVariables/FeatureServer/86) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/census-tracts-equity-variables/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "census tracts",
+    "demographics",
+    "economy-demographics",
+    "equity"
+  ],
+  "providers": [
+    {
+      "name": "City of San Antonio Office of Equity / CoSA GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CensusTracts_EquityVariables/FeatureServer/86"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.80656,
+          29.11444,
+          -98.11691,
+          29.760718
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:32Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "GEOID",
+      "type": "string",
+      "description": "GEO ID (ArcGIS field `GEOID`)."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Publisher field `NAME` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "Publisher field `State` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "County",
+      "type": "string",
+      "description": "Publisher field `County` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PEOPLE_OF_COLOR",
+      "type": "integer",
+      "description": "People of Color (ArcGIS field `PEOPLE_OF_COLOR`)."
+    },
+    {
+      "name": "PEOPLE_OF_COLOR_RANK",
+      "type": "integer",
+      "description": "PEOPLE OF COLOR RANK (ArcGIS field `PEOPLE_OF_COLOR_RANK`)."
+    },
+    {
+      "name": "MED_HSHLD_INCOME",
+      "type": "double",
+      "description": "Median Household Income (ArcGIS field `MED_HSHLD_INCOME`)."
+    },
+    {
+      "name": "MEDIAN_HOUSEHOLD_INCOME_RANK",
+      "type": "double",
+      "description": "MEDIAN HOUSEHOLD INCOME RANK (ArcGIS field `MEDIAN_HOUSEHOLD_INCOME_RANK`)."
+    },
+    {
+      "name": "EDU_LESS_THAN_HS_GRAD",
+      "type": "integer",
+      "description": "Edu Less Than HS Grad (ArcGIS field `EDU_LESS_THAN_HS_GRAD`)."
+    },
+    {
+      "name": "EDU_LESS_THAN_HS_GRAD_RANK",
+      "type": "integer",
+      "description": "EDU LESS THAN HS GRAD RANK (ArcGIS field `EDU_LESS_THAN_HS_GRAD_RANK`)."
+    },
+    {
+      "name": "SPEAK_NOT_ENGLISH",
+      "type": "integer",
+      "description": "Speak Other Than English (ArcGIS field `SPEAK_NOT_ENGLISH`)."
+    },
+    {
+      "name": "SPEAK_OTHER_THAN_ENGLISH_RANK",
+      "type": "integer",
+      "description": "SPEAK OTHER THAN ENGLISH RANK (ArcGIS field `SPEAK_OTHER_THAN_ENGLISH_RANK`)."
+    },
+    {
+      "name": "OVERALL_EQUITY_SCORE",
+      "type": "double",
+      "description": "Overall Equity Score (ArcGIS field `OVERALL_EQUITY_SCORE`)."
+    },
+    {
+      "name": "MALE_POPULATION",
+      "type": "integer",
+      "description": "Male Population (ArcGIS field `MALE_POPULATION`)."
+    },
+    {
+      "name": "FEMALE_POPULATION",
+      "type": "integer",
+      "description": "Female Population (ArcGIS field `FEMALE_POPULATION`)."
+    },
+    {
+      "name": "Population_5_plus",
+      "type": "integer",
+      "description": "Population 5+ (ArcGIS field `Population_5_plus`)."
+    },
+    {
+      "name": "POPULATION_LESS_THAN_18",
+      "type": "integer",
+      "description": "Population < 18 (ArcGIS field `POPULATION_LESS_THAN_18`)."
+    },
+    {
+      "name": "Population_18_plus",
+      "type": "integer",
+      "description": "Population 18+ (ArcGIS field `Population_18_plus`)."
+    },
+    {
+      "name": "Population_65_plus",
+      "type": "integer",
+      "description": "Population 65+ (ArcGIS field `Population_65_plus`)."
+    },
+    {
+      "name": "Population_65_plus_sc",
+      "type": "integer",
+      "description": "Population 65+ Score (ArcGIS field `Population_65_plus_sc`)."
+    },
+    {
+      "name": "total_population",
+      "type": "integer",
+      "description": "Total Population (ArcGIS field `total_population`)."
+    },
+    {
+      "name": "total_population_sc",
+      "type": "integer",
+      "description": "Total Population Score (ArcGIS field `total_population_sc`)."
+    },
+    {
+      "name": "Population_w_dis",
+      "type": "integer",
+      "description": "Population w/ Disability (ArcGIS field `Population_w_dis`)."
+    },
+    {
+      "name": "Population_w_dis_sc",
+      "type": "integer",
+      "description": "Population w/ Disability Score (ArcGIS field `Population_w_dis_sc`)."
+    },
+    {
+      "name": "insurance_cov",
+      "type": "integer",
+      "description": "Population w/ No Health Insurance Coverage (ArcGIS field `insurance_cov`)."
+    },
+    {
+      "name": "insurance_cov_sc",
+      "type": "integer",
+      "description": "Insurance Coverage Score (ArcGIS field `insurance_cov_sc`)."
+    },
+    {
+      "name": "household",
+      "type": "integer",
+      "description": "Total Households (ArcGIS field `household`)."
+    },
+    {
+      "name": "households_sc",
+      "type": "integer",
+      "description": "Households Score (ArcGIS field `households_sc`)."
+    },
+    {
+      "name": "population_bel_pov",
+      "type": "integer",
+      "description": "Population Below Poverty (ArcGIS field `population_bel_pov`)."
+    },
+    {
+      "name": "population_bel_pov_sc",
+      "type": "integer",
+      "description": "Population Below Poverty Score (ArcGIS field `population_bel_pov_sc`)."
+    },
+    {
+      "name": "uhi_rank",
+      "type": "double",
+      "description": "UHI Rank (ArcGIS field `uhi_rank`)."
+    },
+    {
+      "name": "uhi_score",
+      "type": "double",
+      "description": "UHI Score (ArcGIS field `uhi_score`)."
+    },
+    {
+      "name": "tract_description",
+      "type": "string",
+      "description": "Description (ArcGIS field `tract_description`)."
+    },
+    {
+      "name": "Percent_PeopleOfColor",
+      "type": "double",
+      "description": "% People of Color (ArcGIS field `Percent_PeopleOfColor`)."
+    },
+    {
+      "name": "Percent_LessThanHS",
+      "type": "double",
+      "description": "% Less than HS (ArcGIS field `Percent_LessThanHS`)."
+    },
+    {
+      "name": "Percent_NoEnglish",
+      "type": "double",
+      "description": "% No English (ArcGIS field `Percent_NoEnglish`)."
+    },
+    {
+      "name": "Percent_Over65",
+      "type": "double",
+      "description": "% Pop 65+ (ArcGIS field `Percent_Over65`)."
+    },
+    {
+      "name": "Percent_Disability",
+      "type": "double",
+      "description": "% Disability (ArcGIS field `Percent_Disability`)."
+    },
+    {
+      "name": "Percent_NoInsurance",
+      "type": "double",
+      "description": "% No Insurance (ArcGIS field `Percent_NoInsurance`)."
+    },
+    {
+      "name": "Percent_BelowPovery",
+      "type": "double",
+      "description": "% Poverty (ArcGIS field `Percent_BelowPovery`)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "UHI",
+      "type": "double",
+      "description": "Publisher field `UHI` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "UTFV",
+      "type": "double",
+      "description": "Publisher field `UTFV` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "HV",
+      "type": "double",
+      "description": "Publisher field `HV` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "UTFV_Rank",
+      "type": "double",
+      "description": "Publisher field `UTFV_Rank` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "UTFV_Tract_sc",
+      "type": "integer",
+      "description": "Publisher field `UTFV_Tract_sc` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "HV_Tract_sc",
+      "type": "integer",
+      "description": "Publisher field `HV_Tract_sc` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "UHI_BlockGroup",
+      "type": "double",
+      "description": "Publisher field `UHI_BlockGroup` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "CensusTractName",
+      "type": "string",
+      "description": "Publisher field `CensusTractName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 375,
+  "assets": {
+    "data": {
+      "href": "./census-tracts-equity-variables.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Census Tracts — Equity Variables (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Bexar County Census Tracts — Equity Variables.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 694370,
+      "file:checksum": "122052665b3073196be86d6500ad9b7c061630360fc4060ce91e58558cc6acacf247"
+    },
+    "visual": {
+      "href": "./census-tracts-equity-variables.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Census Tracts — Equity Variables Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Census Tracts — Equity Variables.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2552821,
+      "file:checksum": "1220369d701e1e75a229c4245370e44695331991339ba72166c8f5f805c915f6f44f"
+    },
+    "thumbnail": {
+      "href": "./census-tracts-equity-variables.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Census Tracts — Equity Variables Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Census Tracts — Equity Variables.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 75048,
+      "file:checksum": "12208d88f4d01bae60f6aebafa3a983e07ee3f097e83a9cd6adf8f2ac68ef896cad8"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Median Household Income",
+      "description": "Graduated MapLibre `step` style by `MED_HSHLD_INCOME` using measured DuckDB quartiles.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1109,
+      "file:checksum": "1220df8492a1f27c81bef974d59ea2f4e03138f562485606a541fd4824c2ed81f0ac"
+    },
+    "style-by-people-of-color-rank": {
+      "href": "./styles/by-people-of-color-rank.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By People Of Color Rank",
+      "description": "Data-driven MapLibre `match` style colored by `PEOPLE_OF_COLOR_RANK`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1150,
+      "file:checksum": "122040a0fefeefd0047acae4a7a172d87a6d2633188cc7967225154368e5f2443c66"
+    },
+    "style-by-people-of-color": {
+      "href": "./styles/by-people-of-color.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By People Of Color",
+      "description": "Graduated MapLibre `step` style on `PEOPLE_OF_COLOR` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1093,
+      "file:checksum": "1220ec94faffa9e70d3dab29f72a20e4a532b57ad30e7cae911c39dc9b018e58105c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Census Tracts — Equity Variables README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Census Tracts — Equity Variables agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CensusTracts_EquityVariables/FeatureServer/86",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./census-tracts-equity-variables.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Census Tracts — Equity Variables PMTiles",
+      "pmtiles:layers": [
+        "census-tracts-equity-variables"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/census-tracts-equity-variables/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 375,
+  "proj:code": "EPSG:2278"
+}

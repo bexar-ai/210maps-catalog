@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) — By Pipe Diameter (Inches)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../rrc-bexar-pipelines.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "rrc-bexar-pipelines-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "rrc-bexar-pipelines",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "DIAMETER"
+            ],
+            0
+          ],
+          "#CCFBF1",
+          6,
+          "#5EEAD4",
+          12,
+          "#0284C7",
+          20,
+          "#1E40AF",
+          30,
+          "#312E81"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.6,
+          14,
+          3.6
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

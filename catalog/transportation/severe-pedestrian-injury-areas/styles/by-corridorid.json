@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Vision Zero Severe Pedestrian Injury Areas — By Corridorid",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../severe-pedestrian-injury-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "severe-pedestrian-injury-areas-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "severe-pedestrian-injury-areas",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "CorridorID"
+            ],
+            1.0
+          ],
+          "#E0E7FF",
+          57.25,
+          "#A5B4FC",
+          124.5,
+          "#6366F1",
+          165.75,
+          "#4338CA"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

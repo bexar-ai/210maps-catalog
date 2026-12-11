@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Bexar County Watershed Boundaries (USGS WBD HUC12) — By HUC8 Subbasin",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../txgio-wbd-watersheds.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "txgio-wbd-watersheds-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "txgio-wbd-watersheds",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "huc8_name"
+            ]
+          ],
+          "Medina",
+          "#1B5E63",
+          "Upper San Antonio",
+          "#2F6F4E",
+          "Cibolo",
+          "#2C5282",
+          "Atascosa",
+          "#B7791F",
+          "Lower San Antonio",
+          "#B84A27",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "txgio-wbd-watersheds-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "txgio-wbd-watersheds",
+      "paint": {
+        "line-color": "#0F172A",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

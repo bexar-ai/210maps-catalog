@@ -1,0 +1,250 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "safd-calls-for-service",
+  "title": "SAFD Calls for Service",
+  "description": "Fire calls for service within SAFD jurisdiction. Published by the San Antonio Fire Department (SAFD) and the Integrated Community Safety Office (ICSO) covering fire/EMS response demand, fire station locations, response zones, inspections, and arson investigations. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/fire-department-calls-for-service) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/safd-calls-for-service/collection.json) or read [AGENTS.md](https://data.source.coop/isaaccorley/210maps/public-safety/safd-calls-for-service/AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "calls for service",
+    "cfs",
+    "fire",
+    "incidents",
+    "open",
+    "open data",
+    "public safety",
+    "public-safety",
+    "safd",
+    "units"
+  ],
+  "providers": [
+    {
+      "name": "Public  Safety",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/fire-department-calls-for-service"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-01-01T00:02:30Z",
+          "2026-10-31T23:59:53Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T19:27:34Z",
+  "table:columns": [
+    {
+      "name": "master_incident_number",
+      "type": "string",
+      "description": "Publisher field `master_incident_number` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "time_phonepickup",
+      "type": "datetime",
+      "description": "Publisher field `time_phonepickup` (`TIMESTAMP`); no separate upstream field definition published."
+    },
+    {
+      "name": "council_district",
+      "type": "integer",
+      "description": "Publisher field `council_district` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "radio_type",
+      "type": "string",
+      "description": "Publisher field `radio_type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "problem_dash",
+      "type": "string",
+      "description": "Publisher field `problem_dash` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "problem_subgroup_dash",
+      "type": "string",
+      "description": "Publisher field `problem_subgroup_dash` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "problem_group_dash",
+      "type": "string",
+      "description": "Publisher field `problem_group_dash` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "units_dispatched",
+      "type": "double",
+      "description": "Publisher field `units_dispatched` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "vehicle_dash",
+      "type": "string",
+      "description": "Publisher field `vehicle_dash` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "fire_or_ems",
+      "type": "string",
+      "description": "Publisher field `fire_or_ems` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "transported",
+      "type": "integer",
+      "description": "Publisher field `transported` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "transport_incident",
+      "type": "string",
+      "description": "Publisher field `transport_incident` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "assist",
+      "type": "string",
+      "description": "Publisher field `assist` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "disp_group",
+      "type": "string",
+      "description": "Publisher field `disp_group` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "zip_code",
+      "type": "integer",
+      "description": "Publisher field `zip_code` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "short_date",
+      "type": "datetime",
+      "description": "Publisher field `short_date` (`DATE`); no separate upstream field definition published."
+    },
+    {
+      "name": "week_day",
+      "type": "string",
+      "description": "Publisher field `week_day` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "hour",
+      "type": "integer",
+      "description": "Publisher field `hour` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "year",
+      "type": "integer",
+      "description": "Publisher field `year` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "month",
+      "type": "integer",
+      "description": "Publisher field `month` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "seconds",
+      "type": "double",
+      "description": "Publisher field `seconds` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "cal_resp",
+      "type": "boolean",
+      "description": "Publisher field `cal_resp` (`BOOLEAN`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 1214511,
+  "assets": {
+    "data": {
+      "href": "./safd-calls-for-service.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAFD Calls for Service (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for SAFD Calls for Service.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 13782575,
+      "file:checksum": "1220ae357f21e2796d73660ccd2517c959abb2db037d4d9f00e5a291709773ba4fae"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAFD Calls for Service README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAFD Calls for Service agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/fire-department-calls-for-service",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/safd-calls-for-service/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/fe77e6c3-bdcf-4729-956e-788fe263662b/resource/ba233d38-6f11-45e0-b739-ea4aab74d046/download/data-preparation-cfs.pdf",
+      "type": "application/pdf",
+      "title": "Upstream Data Dictionary / Guide (data-preparation-cfs.pdf)"
+    }
+  ]
+}

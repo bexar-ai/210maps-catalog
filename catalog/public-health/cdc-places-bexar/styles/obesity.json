@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025) \u2014 By Adult Obesity Prevalence (%)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cdc-places-bexar.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cdc-places-bexar-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "cdc-places-bexar",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "obesity_pct"
+            ],
+            22.7
+          ],
+          "#E0E7FF",
+          30.8,
+          "#A5B4FC",
+          34.3,
+          "#6366F1",
+          38.55,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "cdc-places-bexar-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cdc-places-bexar",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

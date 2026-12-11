@@ -1,0 +1,232 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "other-cities-towns",
+  "title": "Other Cities and Towns in Bexar County",
+  "description": "This is a graphical polygon dataset depicting the polygon boundaries of Cities within Bexar County Texas and Surrounding Counties. (excluding San Antonio)Updated per Ordinance No. 564, No. 565, and No. 567 on April 9, 2015 extending the Helotes City limits with the annexation of four parcels of vacant property known as Bricewood Subdivision. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/670799c7fb4c4d549877a462b25ef557_5) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/other-cities-towns/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Boundaries",
+    "Jurisdiction",
+    "Political Boundary",
+    "San Antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/670799c7fb4c4d549877a462b25ef557_5"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.924354,
+          29.123129,
+          -97.835812,
+          29.832166
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:56Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Publisher field `Acres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "SqMiles",
+      "type": "integer",
+      "description": "Publisher field `SqMiles` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 40,
+  "assets": {
+    "data": {
+      "href": "./other-cities-towns.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Other Cities and Towns in Bexar County (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Other Cities and Towns in Bexar County.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 446815,
+      "file:checksum": "1220b4487021200174bcae083c30a22d6cc8444ba7d647321fd9222242ddb6b87f3e"
+    },
+    "visual": {
+      "href": "./other-cities-towns.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Other Cities and Towns in Bexar County Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Other Cities and Towns in Bexar County.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 335885,
+      "file:checksum": "12207d2c31c22418721823e4183523dd799ba20b7dcf2c8152f4f07e98c15316019b"
+    },
+    "thumbnail": {
+      "href": "./other-cities-towns.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Other Cities and Towns in Bexar County Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Other Cities and Towns in Bexar County.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 51218,
+      "file:checksum": "12206e90a64bf150a344308e091f58260de2e46ff82b9055630f6b8cbd1de553e325"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sqmiles",
+      "description": "Data-driven MapLibre `match` style colored by `SqMiles`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1312,
+      "file:checksum": "12209512c2432005bd7b99ac084080531802f73b56eb7bc495fca7e8649d49200904"
+    },
+    "style-by-acres": {
+      "href": "./styles/by-acres.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Acres",
+      "description": "Graduated MapLibre `step` style on `Acres` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1021,
+      "file:checksum": "1220c15297bdd4baa01d161f516f18892571934515af1c7c20d2e2c49661b75a3f5a"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Other Cities and Towns in Bexar County README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Other Cities and Towns in Bexar County agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/670799c7fb4c4d549877a462b25ef557_5",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./other-cities-towns.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Other Cities and Towns in Bexar County PMTiles",
+      "pmtiles:layers": [
+        "other-cities-towns"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/other-cities-towns/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 40,
+  "proj:code": "EPSG:4326"
+}

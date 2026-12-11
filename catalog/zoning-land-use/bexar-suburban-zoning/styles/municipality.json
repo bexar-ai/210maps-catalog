@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "Bexar County Suburban Municipal Zoning (6 Live Cities) \u2014 By Suburban Municipality",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-suburban-zoning.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-suburban-zoning-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-suburban-zoning",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "municipality"
+            ]
+          ],
+          "Universal City",
+          "#B84A27",
+          "Live Oak",
+          "#1B5E63",
+          "Selma",
+          "#D97706",
+          "Von Ormy",
+          "#C43E5C",
+          "Windcrest",
+          "#5B4B8A",
+          "Fair Oaks Ranch",
+          "#2F6F4E",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-suburban-zoning-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-suburban-zoning",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

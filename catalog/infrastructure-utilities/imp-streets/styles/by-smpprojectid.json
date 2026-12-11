@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "IMP Street Projects (Lines) — By Smpprojectid",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-streets.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-streets-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "imp-streets",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SMPProjectID"
+            ],
+            28.0
+          ],
+          "#CCFBF1",
+          11769.0,
+          "#5EEAD4",
+          15978.0,
+          "#14B8A6",
+          19337.0,
+          "#1B5E63"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

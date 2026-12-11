@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "IMP Street Projects (Points) — By Projectcategory",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-street-points.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-street-points-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "imp-street-points",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectCategory"
+            ]
+          ],
+          "Preservation",
+          "#1B5E63",
+          "IMP",
+          "#C8643B",
+          "IMP-F Streets",
+          "#2F6F4E",
+          "IMP-BOND",
+          "#9B2C2C",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "USDA NRCS SSURGO Soil Survey (Bexar County TX029) — By Prime Farmland Class",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usda-ssurgo-soils.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usda-ssurgo-soils-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usda-ssurgo-soils",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "farmlndcl"
+            ]
+          ],
+          "All areas are prime farmland",
+          "#15803D",
+          "Prime farmland if irrigated",
+          "#65A30D",
+          "Farmland of statewide importance",
+          "#CA8A04",
+          "Farmland of statewide importance, if irrigated",
+          "#EA580C",
+          "Not prime farmland",
+          "#CBD5E1",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.65
+      }
+    },
+    {
+      "id": "usda-ssurgo-soils-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usda-ssurgo-soils",
+      "paint": {
+        "line-color": "#475569",
+        "line-width": 0.35,
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

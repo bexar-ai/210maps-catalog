@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "AAMPO Congestion Management Process (CMP) Corridors 2025 \u2014 By Corridor Performance Level",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-congestion-corridors.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-congestion-corridors-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "aampo-congestion-corridors",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Perf_Level"
+            ]
+          ],
+          "Sufficient",
+          "#D97706",
+          "Poor",
+          "#DC2626",
+          "Good",
+          "#16A34A",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

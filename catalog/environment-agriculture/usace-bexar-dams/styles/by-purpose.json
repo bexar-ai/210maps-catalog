@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "USACE National Inventory of Dams (Bexar County) — By Primary Purpose",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usace-bexar-dams.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usace-bexar-dams-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "usace-bexar-dams",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "PRIMARY_PURPOSE"
+            ]
+          ],
+          "Flood Risk Reduction",
+          "#0F766E",
+          "Recreation",
+          "#B84A27",
+          "Irrigation",
+          "#2C5282",
+          "Fire Protection, Stock, Or Small Fish Pond",
+          "#D97706",
+          "Hydroelectric",
+          "#4D7C0F",
+          "Other",
+          "#6D28D9",
+          "Water Supply",
+          "#BE185D",
+          "Navigation",
+          "#0284C7",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          5.0,
+          14,
+          9.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

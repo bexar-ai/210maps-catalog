@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "Bexar County Building Footprints (FEMA USA Structures) — By Footprint Area (Sq. Ft.)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fema-bexar-buildings.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fema-bexar-buildings-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "fema-bexar-buildings",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SQFEET"
+            ],
+            0
+          ],
+          "#FDE68A",
+          1500,
+          "#F59E0B",
+          2500,
+          "#D97706",
+          5000,
+          "#B84A27",
+          15000,
+          "#7A2F17"
+        ],
+        "fill-opacity": 0.78
+      }
+    },
+    {
+      "id": "fema-bexar-buildings-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "fema-bexar-buildings",
+      "minzoom": 13,
+      "paint": {
+        "line-color": "#3B1D0E",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.3,
+          16,
+          0.9
+        ],
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

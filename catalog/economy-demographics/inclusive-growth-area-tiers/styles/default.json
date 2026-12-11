@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "Inclusive Growth Area Tiers — By Tier",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../inclusive-growth-area-tiers.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "inclusive-growth-area-tiers-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "inclusive-growth-area-tiers",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Tier"
+            ]
+          ],
+          "Tier I",
+          "#2F6F4E",
+          "Tier II",
+          "#B84A27",
+          "Tier III",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "inclusive-growth-area-tiers-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "inclusive-growth-area-tiers",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

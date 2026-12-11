@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Bond Projects (Current Lines) — By Total Budget",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bond-project-line.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bond-project-line-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bond-project-line",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Total_Budget"
+            ],
+            62656.87
+          ],
+          "#E0E7FF",
+          5048532.8875,
+          "#A5B4FC",
+          9468273.19,
+          "#6366F1",
+          13209778.62,
+          "#4338CA"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

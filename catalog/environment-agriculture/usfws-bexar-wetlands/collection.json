@@ -1,0 +1,236 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "usfws-bexar-wetlands",
+  "title": "USFWS National Wetlands Inventory (Bexar County)",
+  "description": "Complete U.S. Fish and Wildlife Service (USFWS) National Wetlands Inventory (NWI) for Bexar County comprising 10,447 Cowardin-classified wetland and deepwater habitat polygons (17,648.1 total mapped acres), including riverine channels, freshwater ponds, emergent and forested/shrub wetlands, and reservoirs (Calaveras, Braunig, Mitchell, Woodlawn). Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/usfws-bexar-wetlands/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "USFWS",
+    "NWI",
+    "wetlands",
+    "Cowardin",
+    "riparian",
+    "freshwater ponds",
+    "lakes",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Fish and Wildlife Service (USFWS)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.fws.gov/program/national-wetlands-inventory"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.883208,
+          29.104638,
+          -98.000319,
+          29.790946
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:55:10Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "Upstream ArcGIS feature identifier."
+    },
+    {
+      "name": "ATTRIBUTE",
+      "type": "string",
+      "description": "Full Cowardin et al. (1979) wetland classification code (e.g., `PUBHh`, `R4SBC`, `PFO1A`, `L1UBHh`)."
+    },
+    {
+      "name": "WETLAND_TYPE",
+      "type": "string",
+      "description": "Human-readable USFWS wetland group (`Riverine`, `Freshwater Pond`, `Freshwater Forested/Shrub Wetland`, `Freshwater Emergent Wetland`, `Lake`, `Other`)."
+    },
+    {
+      "name": "cowardin_system",
+      "type": "string",
+      "description": "Top-level Cowardin ecological system decoded from `ATTRIBUTE` (`Palustrine`, `Riverine`, `Lacustrine`)."
+    },
+    {
+      "name": "ACRES",
+      "type": "double",
+      "description": "Mapped wetland feature area in acres."
+    },
+    {
+      "name": "QAQC_CODE",
+      "type": "integer",
+      "description": "USFWS quality-assurance review code where populated."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 10447,
+  "assets": {
+    "data": {
+      "href": "./usfws-bexar-wetlands.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "USFWS National Wetlands Inventory (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for USFWS National Wetlands Inventory (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 18199043,
+      "file:checksum": "1220ff20244de47e66256f2b5eddca5dd009c209a2936a45a44b6bd295d9ccad9be3"
+    },
+    "visual": {
+      "href": "./usfws-bexar-wetlands.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USFWS National Wetlands Inventory (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of USFWS National Wetlands Inventory (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4967255,
+      "file:checksum": "12208645a8baa9c6abb22e38db34e1432d44e1d793cf6bfbd672d6cad0760c653b1a"
+    },
+    "thumbnail": {
+      "href": "./usfws-bexar-wetlands.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USFWS National Wetlands Inventory (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for USFWS National Wetlands Inventory (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 119743,
+      "file:checksum": "12206ff14dbe8587f4de22912d33a66a5194c29fbc9f03759599dcf73a5de9eace5a"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Wetland Type",
+      "description": "Data-driven MapLibre `match` style coloring wetland polygons by `WETLAND_TYPE` (Riverine, Freshwater Pond, Lake, Emergent, Forested/Shrub).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1167,
+      "file:checksum": "1220720bebbfb91e56eea204171bb7819afded6af4c1773eabbff5a8ab1040db995c"
+    },
+    "style-by-acres": {
+      "href": "./styles/by-acres.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Wetland Area (Acres)",
+      "description": "Graduated MapLibre `step` style coloring wetland polygons by mapped `ACRES`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1066,
+      "file:checksum": "1220af94e510ce5de92682d4839ad78e39977996b06b9751b0d0a81fbd2d126b966f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USFWS National Wetlands Inventory (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USFWS National Wetlands Inventory (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0",
+      "type": "text/html",
+      "title": "USFWS National Wetlands Inventory MapServer Layer 0 (fwspublicservices.wim.usgs.gov)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.fws.gov/program/national-wetlands-inventory/wetlands-data",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./usfws-bexar-wetlands.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USFWS National Wetlands Inventory (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "usfws-bexar-wetlands"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/usfws-bexar-wetlands/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 10447,
+  "proj:code": "EPSG:4326"
+}

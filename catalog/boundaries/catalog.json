@@ -1,0 +1,221 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "boundaries",
+  "title": "Boundaries & Governance",
+  "description": "Municipal limits, City Council districts, Bexar County boundaries, school districts, annexation history, and neighborhood boundaries for San Antonio, Texas. Browse collections in the [210maps data browser](https://210maps.com/#/boundaries/catalog.json) or read [AGENTS.md](AGENTS.md) for DuckDB query conventions.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Boundaries & Governance README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Boundaries & Governance agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/catalog.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./annexation-ordinances/collection.json",
+      "type": "application/json",
+      "title": "Annexation Ordinances"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-constable-precincts/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Constable Precincts & Office Locations"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-county-boundary/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Boundary"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-county-commissioner-precincts/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Commissioner Precincts"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-county-school-districts/collection.json",
+      "type": "application/json",
+      "title": "Bexar County School Districts"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-elections-2024/collection.json",
+      "type": "application/json",
+      "title": "Bexar County 2024 Presidential Election Results by Precinct"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-emergency-service-districts/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Emergency Services Districts (ESDs)"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-green-book-sites/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966)"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-jp-precincts/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Justice of the Peace (JP) Precincts & Court Locations"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-polling-locations/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Early Voting & Election Day Polling Locations"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-redlining-1935/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Historic 1935 HOLC Redlining & Racial Concentration Map"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-voter-precincts/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Voter Precincts"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-zip-codes/collection.json",
+      "type": "application/json",
+      "title": "Bexar County ZIP Code Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./city-hall/collection.json",
+      "type": "application/json",
+      "title": "San Antonio City Hall"
+    },
+    {
+      "rel": "child",
+      "href": "./community-organizations/collection.json",
+      "type": "application/json",
+      "title": "Community Organizations"
+    },
+    {
+      "rel": "child",
+      "href": "./cosa-boundary/collection.json",
+      "type": "application/json",
+      "title": "City of San Antonio Boundary"
+    },
+    {
+      "rel": "child",
+      "href": "./cosa-imagery-areas/collection.json",
+      "type": "application/json",
+      "title": "CoSA Aerial Imagery Coverage Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./council-districts/collection.json",
+      "type": "application/json",
+      "title": "City Council Districts"
+    },
+    {
+      "rel": "child",
+      "href": "./etj-cosa/collection.json",
+      "type": "application/json",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ)"
+    },
+    {
+      "rel": "child",
+      "href": "./etj-other-cities/collection.json",
+      "type": "application/json",
+      "title": "Other Cities Extraterritorial Jurisdiction (ETJ)"
+    },
+    {
+      "rel": "child",
+      "href": "./interlocal-agreements/collection.json",
+      "type": "application/json",
+      "title": "Interlocal Agreements"
+    },
+    {
+      "rel": "child",
+      "href": "./jbsa-military-compatibility/collection.json",
+      "type": "application/json",
+      "title": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones"
+    },
+    {
+      "rel": "child",
+      "href": "./limited-annexation/collection.json",
+      "type": "application/json",
+      "title": "Limited Purpose Annexation Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./neighborhood-associations/collection.json",
+      "type": "application/json",
+      "title": "Neighborhood Associations"
+    },
+    {
+      "rel": "child",
+      "href": "./non-annexation-agreements/collection.json",
+      "type": "application/json",
+      "title": "Non-Annexation Agreements"
+    },
+    {
+      "rel": "child",
+      "href": "./other-cities-towns/collection.json",
+      "type": "application/json",
+      "title": "Other Cities and Towns in Bexar County"
+    },
+    {
+      "rel": "child",
+      "href": "./redistricted-council-districts-2022/collection.json",
+      "type": "application/json",
+      "title": "Redistricted City Council Districts (2022)"
+    }
+  ],
+  "updated": "2026-12-07T02:47:06Z"
+}

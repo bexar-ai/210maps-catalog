@@ -1,0 +1,353 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "imp-streets",
+  "title": "IMP Street Projects (Lines)",
+  "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure. Service needs are identified city wide and are scheduled for street maintenance, alley maintenance, drainage maintenance, sidewalks, traffic signals, pavement markings and Advanced Transportation District (ATD) related projects.Street Maintenance ProgramThe goal of the Street Maintenance Program (SMP) is to provide a structured method for maintaining over 4,100 miles of streets. The SMP facilitates efficient and effective coordination and planning of required improvement projects using a combination of in-house and contract forces. Published by the City of San Antonio Public Works Department (PWD) and Capital Delivery Department (CDD) tracking voter-approved municipal Bond programs and the Infrastructure Management Program (IMP). Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/d19459afd6184bba923f44b86be41f3b_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/imp-streets/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "IMP",
+    "Infrastructure Management Program",
+    "PWD",
+    "San Antonio",
+    "Streets",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/d19459afd6184bba923f44b86be41f3b_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.758778,
+          29.265575,
+          -98.284149,
+          29.694792
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:02Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SMPProjectID",
+      "type": "integer",
+      "description": "Publisher field `SMPProjectID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "SegmentCount",
+      "type": "integer",
+      "description": "Segment Count (ArcGIS field `SegmentCount`)."
+    },
+    {
+      "name": "ProjectCategory",
+      "type": "string",
+      "description": "Project Category (ArcGIS field `ProjectCategory`)."
+    },
+    {
+      "name": "ProjectType",
+      "type": "integer",
+      "description": "Project Type (ArcGIS field `ProjectType`)."
+    },
+    {
+      "name": "CouncilDistrictList",
+      "type": "string",
+      "description": "Council District List (ArcGIS field `CouncilDistrictList`)."
+    },
+    {
+      "name": "ProjectStreet",
+      "type": "string",
+      "description": "Project Street (ArcGIS field `ProjectStreet`)."
+    },
+    {
+      "name": "StreetFrom",
+      "type": "string",
+      "description": "From Street (ArcGIS field `StreetFrom`)."
+    },
+    {
+      "name": "StreetTo",
+      "type": "string",
+      "description": "To Street (ArcGIS field `StreetTo`)."
+    },
+    {
+      "name": "FiscalYear",
+      "type": "integer",
+      "description": "Fiscal Year (ArcGIS field `FiscalYear`)."
+    },
+    {
+      "name": "PBaseFail",
+      "type": "integer",
+      "description": "% of Base Failures (ArcGIS field `PBaseFail`)."
+    },
+    {
+      "name": "FieldBasePave",
+      "type": "double",
+      "description": "Additional % of Base Failures (ArcGIS field `FieldBasePave`)."
+    },
+    {
+      "name": "PFlatWork",
+      "type": "double",
+      "description": "% of Flat Work (ArcGIS field `PFlatWork`)."
+    },
+    {
+      "name": "WeightedPCI",
+      "type": "integer",
+      "description": "Weighted Pavement Condition Index (ArcGIS field `WeightedPCI`)."
+    },
+    {
+      "name": "Application",
+      "type": "string",
+      "description": "Publisher field `Application` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Force",
+      "type": "string",
+      "description": "Publisher field `Force` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EstTotalCost",
+      "type": "double",
+      "description": "Estimated Total Cost (ArcGIS field `EstTotalCost`)."
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "description": "Publisher field `Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectStatus",
+      "type": "string",
+      "description": "Project Status (ArcGIS field `ProjectStatus`)."
+    },
+    {
+      "name": "ScheduleStart",
+      "type": "double",
+      "description": "Schedule Start (ArcGIS field `ScheduleStart`)."
+    },
+    {
+      "name": "ScheduleFinish",
+      "type": "double",
+      "description": "Schedule Finish (ArcGIS field `ScheduleFinish`)."
+    },
+    {
+      "name": "ActualStart",
+      "type": "double",
+      "description": "Actual Start (ArcGIS field `ActualStart`)."
+    },
+    {
+      "name": "ActualFinish",
+      "type": "double",
+      "description": "Actual Finish (ArcGIS field `ActualFinish`)."
+    },
+    {
+      "name": "ProjectManager",
+      "type": "string",
+      "description": "Project Manager (ArcGIS field `ProjectManager`)."
+    },
+    {
+      "name": "Contact",
+      "type": "string",
+      "description": "Publisher field `Contact` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Classification",
+      "type": "integer",
+      "description": "Publisher field `Classification` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "INSIDE_X",
+      "type": "double",
+      "description": "Publisher field `INSIDE_X` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "INSIDE_Y",
+      "type": "double",
+      "description": "Publisher field `INSIDE_Y` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "CouncilDistrict",
+      "type": "integer",
+      "description": "Council District (ArcGIS field `CouncilDistrict`)."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 5453,
+  "assets": {
+    "data": {
+      "href": "./imp-streets.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "IMP Street Projects (Lines) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for IMP Street Projects (Lines).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1204043,
+      "file:checksum": "12201f26ef5380e83cf8a693ad06f1aebc8b46f3d987038458017b4c3fc65940af13"
+    },
+    "visual": {
+      "href": "./imp-streets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IMP Street Projects (Lines) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of IMP Street Projects (Lines).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4130945,
+      "file:checksum": "1220db5ac352d73ce34a33a378be65731fd0a1c7b138164716dc6cacb0403adad78d"
+    },
+    "thumbnail": {
+      "href": "./imp-streets.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "IMP Street Projects (Lines) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for IMP Street Projects (Lines).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 81594,
+      "file:checksum": "1220aa0f7dcad106f6f084e324d66fb15a3b36eefa489e996dc0c39bf6fd7ccfdaae"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Projectcategory",
+      "description": "Data-driven MapLibre `match` style colored by `ProjectCategory`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 981,
+      "file:checksum": "12207f38a9f228a85a8d82411bacdc45f36935fd86110c9c171b8f68550aa3d58b8e"
+    },
+    "style-by-smpprojectid": {
+      "href": "./styles/by-smpprojectid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Smpprojectid",
+      "description": "Graduated MapLibre `step` style on `SMPProjectID` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 936,
+      "file:checksum": "12207c59649c8af460000f44df62b7395f7407213fa4a3ad17e26503ca07588e8270"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "IMP Street Projects (Lines) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "IMP Street Projects (Lines) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/d19459afd6184bba923f44b86be41f3b_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./imp-streets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IMP Street Projects (Lines) PMTiles",
+      "pmtiles:layers": [
+        "imp-streets"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/imp-streets/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 5453,
+  "proj:code": "EPSG:2278"
+}

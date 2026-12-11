@@ -1,0 +1,261 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "schertz-pd-beats",
+  "title": "Schertz Police Department Patrol Beats & Regional Response Areas",
+  "description": "Authoritative Computer-Aided Dispatch (CAD) police patrol beats and regional mutual-aid response polygons published by the City of Schertz GIS (`PD_ResponseAreas_Schertz`). Covers 33 Schertz Police Department primary beats organized into five patrol districts (`SZPD 1`–`SZPD 5`) spanning Bexar, Guadalupe, and Comal counties, plus 6 adjacent Cibolo Police Department mutual-aid districts (`CBPD 1`–`CBPD 6`) and 3 countywide mutual-aid response areas (Bexar, Comal, and Guadalupe counties). Mirrored from [City of Schertz Police Department / City of Schertz GIS](https://services.arcgis.com/NGuKzvJQy9g5KIWy/arcgis/rest/services/PD_ResponseAreas_Schertz/FeatureServer/0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/schertz-pd-beats/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "schertz",
+    "police",
+    "patrol beats",
+    "response areas",
+    "cibolo",
+    "suburban",
+    "law enforcement",
+    "bexar county",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "City of Schertz Police Department / City of Schertz GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.schertz.com/169/Police-Department"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805898,
+          29.11433,
+          -97.630898,
+          30.037952
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:47:08Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 42,
+  "table:row_count": 42,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "UNIQUEID",
+      "type": "integer",
+      "description": "City of Schertz GIS unique response-area identifier."
+    },
+    {
+      "name": "BEAT",
+      "type": "integer",
+      "description": "Numeric Schertz CAD police reporting beat code (e.g., `501`–`510` in Schertz; county FIPS codes for mutual-aid counties)."
+    },
+    {
+      "name": "DISTRICT",
+      "type": "integer",
+      "description": "Numeric police reporting district (`1`–`6` for municipal sectors; county FIPS `48029`/`48091`/`48187` for Bexar/Comal/Guadalupe mutual aid)."
+    },
+    {
+      "name": "UNIQUEDESC",
+      "type": "string",
+      "description": "Human-readable patrol beat or mutual-aid response zone description."
+    },
+    {
+      "name": "JURISDICTION",
+      "type": "string",
+      "description": "Primary policing jurisdiction (`Schertz`, `Cibolo`, `Bexar`, `Comal`, or `Guadalupe`)."
+    },
+    {
+      "name": "PDDISTRICT",
+      "type": "string",
+      "description": "CAD patrol district grouping (`SZPD 1`–`SZPD 5`, `CBPD 1`–`CBPD 6`, `XPDB 1`, `XPDC 1`, `XPDG 1`)."
+    },
+    {
+      "name": "response_tier",
+      "type": "string",
+      "description": "Derived operational classification (`Schertz PD Primary Beat`, `Cibolo PD Mutual Aid`, or `County Mutual Aid`)."
+    },
+    {
+      "name": "area_sq_miles",
+      "type": "double",
+      "description": "Response polygon area in square miles computed in `EPSG:2278`."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (MULTIPOLYGON) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./schertz-pd-beats.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Schertz Police Department Patrol Beats & Regional Response Areas (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 177365,
+      "file:checksum": "12202b83fe194151b19cc82f9c6232571d6261923e8f8e98f7ca4ffc2432b61913eb"
+    },
+    "visual": {
+      "href": "./schertz-pd-beats.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Schertz Police Department Patrol Beats & Regional Response Areas Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Schertz Police Department Patrol Beats & Regional Response Areas.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 333849,
+      "file:checksum": "12204c9eb3d2ae65f8d610f278b78d0f5b8c2031b994b06ac840c9070a7ecc45cd71"
+    },
+    "thumbnail": {
+      "href": "./schertz-pd-beats.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Schertz Police Department Patrol Beats & Regional Response Areas Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Schertz Police Department Patrol Beats & Regional Response Areas.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 30220,
+      "file:checksum": "1220d898b684d1b674df152c0fd1ff1ab0e32314f3ac24944cb1f82f22544b923c4c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By CAD Patrol District",
+      "description": "Data-verified MapLibre GL v8 style (By CAD Patrol District) for Schertz Police Department Patrol Beats & Regional Response Areas.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1401,
+      "file:checksum": "122060b778023b4de0d4d2fe721ff75f1d45c636e2d590505e364704329e376700d5"
+    },
+    "style-jurisdiction": {
+      "href": "./styles/jurisdiction.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Jurisdiction",
+      "description": "Data-verified MapLibre GL v8 style (By Jurisdiction) for Schertz Police Department Patrol Beats & Regional Response Areas.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1111,
+      "file:checksum": "1220b72295eb142d32b1e4422610c6bdd4b85f6c80c508b584ef5f4ab14f149f854d"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Beat Area (Sq. Miles)",
+      "description": "Data-verified MapLibre GL v8 style (By Beat Area (Sq. Miles)) for Schertz Police Department Patrol Beats & Regional Response Areas.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1049,
+      "file:checksum": "1220f129a40d4b4882c3e612744d6cb80e4aac6102e0691e5c1c08027dcaf8d57d9d"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Schertz Police Department Patrol Beats & Regional Response Areas README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Schertz Police Department Patrol Beats & Regional Response Areas agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/NGuKzvJQy9g5KIWy/arcgis/rest/services/PD_ResponseAreas_Schertz/FeatureServer/0",
+      "type": "text/html",
+      "title": "Upstream City of Schertz Police Department / City of Schertz GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.schertz.com/",
+      "type": "text/html",
+      "title": "City of Schertz Public GIS Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./schertz-pd-beats.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Schertz Police Department Patrol Beats & Regional Response Areas PMTiles",
+      "pmtiles:layers": [
+        "schertz-pd-beats"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/schertz-pd-beats/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

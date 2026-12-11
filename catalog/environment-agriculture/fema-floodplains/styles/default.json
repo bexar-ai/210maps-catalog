@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "FEMA National Flood Hazard Layer (Bexar County) — By FEMA Flood Zone",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fema-floodplains.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fema-floodplains-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "fema-floodplains",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "FLD_ZONE"
+            ]
+          ],
+          "AE",
+          "#0284C7",
+          "A",
+          "#1D4ED8",
+          "AO",
+          "#D97706",
+          "AH",
+          "#7C3AED",
+          "X",
+          "#CBD5E1",
+          "#94A3B8"
+        ],
+        "fill-opacity": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "FLD_ZONE"
+            ]
+          ],
+          "X",
+          0.14,
+          0.72
+        ]
+      }
+    },
+    {
+      "id": "fema-floodplains-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "fema-floodplains",
+      "paint": {
+        "line-color": "#1E3A5F",
+        "line-width": 0.5,
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

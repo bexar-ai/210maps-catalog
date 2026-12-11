@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County Watershed Boundaries (USGS WBD HUC12) — By Clipped Area (Acres)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../txgio-wbd-watersheds.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "txgio-wbd-watersheds-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "txgio-wbd-watersheds",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "bexar_acres"
+            ],
+            0.03
+          ],
+          "#CCFBF1",
+          8084.4575,
+          "#5EEAD4",
+          18683.62,
+          "#14B8A6",
+          26105.2275,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "txgio-wbd-watersheds-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "txgio-wbd-watersheds",
+      "paint": {
+        "line-color": "#0E3C40",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

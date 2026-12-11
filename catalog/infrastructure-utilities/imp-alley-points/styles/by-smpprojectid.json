@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "IMP Alley Projects (Points) — By Smpprojectid",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-alley-points.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-alley-points-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "imp-alley-points",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SMPProjectID"
+            ],
+            10012.0
+          ],
+          "#FDE68A",
+          10433.75,
+          "#F59E0B",
+          10976.5,
+          "#D97706",
+          12417.25,
+          "#B84A27"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

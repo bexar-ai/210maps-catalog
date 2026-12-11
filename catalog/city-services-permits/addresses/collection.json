@@ -1,0 +1,282 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "addresses",
+  "title": "San Antonio Address Points",
+  "description": "This is a graphical point dataset depicting Addresses of San Antonio, Texas. Maintained by the City of San Antonio ITSD GIS Division and Development Services Department as the authoritative municipal street address point registry. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/35fc212b7d944dd0ac7527d6d839729e_15) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/addresses/collection.json) or read [AGENTS.md](https://data.source.coop/isaaccorley/210maps/city-services-permits/addresses/AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Address",
+    "Bexar County",
+    "COSA Address",
+    "Development",
+    "San Antonio",
+    "city-services-permits"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/35fc212b7d944dd0ac7527d6d839729e_15"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.843276,
+          29.12749,
+          -98.119771,
+          29.749812
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T19:21:13Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "AddrKey",
+      "type": "integer",
+      "description": "Publisher field `AddrKey` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "HouseNumber",
+      "type": "integer",
+      "description": "Publisher field `HouseNumber` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "StreetNameID",
+      "type": "double",
+      "description": "Publisher field `StreetNameID` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "PreDirection",
+      "type": "string",
+      "description": "Publisher field `PreDirection` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AbbrevType",
+      "type": "string",
+      "description": "Publisher field `AbbrevType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PostDirection",
+      "type": "string",
+      "description": "Publisher field `PostDirection` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TownCode",
+      "type": "string",
+      "description": "Publisher field `TownCode` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CouncilDist",
+      "type": "string",
+      "description": "Publisher field `CouncilDist` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "XCoord",
+      "type": "double",
+      "description": "Publisher field `XCoord` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "YCoord",
+      "type": "double",
+      "description": "Publisher field `YCoord` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "EntryDate",
+      "type": "datetime",
+      "description": "Publisher field `EntryDate` (`TIMESTAMP WITH TIME ZONE`); no separate upstream field definition published."
+    },
+    {
+      "name": "ModifiedDate",
+      "type": "datetime",
+      "description": "Publisher field `ModifiedDate` (`TIMESTAMP WITH TIME ZONE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Publisher field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ExpiredDate",
+      "type": "datetime",
+      "description": "Publisher field `ExpiredDate` (`TIMESTAMP WITH TIME ZONE`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 626168,
+  "assets": {
+    "data": {
+      "href": "./addresses.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "San Antonio Address Points (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for San Antonio Address Points.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 30645804,
+      "file:checksum": "1220fd3feb4c6884936b148d3dcdd3b04e3e3103925e62f20ef046baeb80c66edb30"
+    },
+    "visual": {
+      "href": "./addresses.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Address Points Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of San Antonio Address Points.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 51819699,
+      "file:checksum": "1220dc23bc3fa1fffcaeb4d99fff74b5469340a2070e7ec2c3c0413dc17b3c0595af"
+    },
+    "thumbnail": {
+      "href": "./addresses.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "San Antonio Address Points Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for San Antonio Address Points.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 91637,
+      "file:checksum": "12204bcfd3317fd1c7990a66043e4489e0295d567084e7b58f992de3fc58fab3a8e7"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Abbrevtype",
+      "description": "Data-driven MapLibre `match` style colored by `AbbrevType`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1119,
+      "file:checksum": "1220da00a6ef5d5de3ed06c1c3b7092128397682b4f923c99cea086fb2ce37e0cdc0"
+    },
+    "style-by-addrkey": {
+      "href": "./styles/by-addrkey.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Addrkey",
+      "description": "Graduated MapLibre `step` style on `AddrKey` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1018,
+      "file:checksum": "1220c29d95c9b26accc935e8f68deffd4db0f1b1f67203c0477b5e59ca9ab74b39a6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "San Antonio Address Points README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "San Antonio Address Points agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/35fc212b7d944dd0ac7527d6d839729e_15",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./addresses.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Address Points PMTiles",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/addresses/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 626168,
+  "proj:code": "EPSG:2278"
+}

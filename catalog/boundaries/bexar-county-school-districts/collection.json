@@ -1,0 +1,226 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-county-school-districts",
+  "title": "Bexar County School Districts",
+  "description": "Bexar County School Districts. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BexarCountySchoolDistricts/FeatureServer/9) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-county-school-districts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "ISD",
+    "San Antonio",
+    "boundaries",
+    "education",
+    "school districts"
+  ],
+  "providers": [
+    {
+      "name": "City of San Antonio GIS / Bexar County",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BexarCountySchoolDistricts/FeatureServer/9"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -99.039112,
+          29.033534,
+          -97.975173,
+          30.065078
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:04Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SDName",
+      "type": "string",
+      "description": "Publisher field `SDName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SDName2",
+      "type": "string",
+      "description": "Publisher field `SDName2` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SDCode",
+      "type": "string",
+      "description": "Publisher field `SDCode` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Website",
+      "type": "string",
+      "description": "Publisher field `Website` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 20,
+  "assets": {
+    "data": {
+      "href": "./bexar-county-school-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County School Districts (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Bexar County School Districts.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 283091,
+      "file:checksum": "12203a060d1ffa7b0c9f33cc9030bed01c83341fadbc0bf7a35c343a7ad85b3fed71"
+    },
+    "visual": {
+      "href": "./bexar-county-school-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County School Districts Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County School Districts.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 575751,
+      "file:checksum": "12208296b45f6aa44fdf0ed39974619d5c30d88a8f616b649a346ef1a40262a2cc6e"
+    },
+    "thumbnail": {
+      "href": "./bexar-county-school-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County School Districts Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County School Districts.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 38084,
+      "file:checksum": "1220752be93831eb9283314096ee19ed4c02942085cca2e823b230b2c9e07e1a3e22"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Bexar County School Districts — Civic Palette",
+      "description": "Clean San Antonio civic style for Bexar County School Districts.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 794,
+      "file:checksum": "1220a42b094af23bcb5bac4693979e5b1e363b5b53ec8761989f3ea15823328ef249"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County School Districts README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County School Districts agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BexarCountySchoolDistricts/FeatureServer/9",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-county-school-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County School Districts PMTiles",
+      "pmtiles:layers": [
+        "bexar-county-school-districts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-county-school-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 20,
+  "proj:code": "EPSG:4326"
+}

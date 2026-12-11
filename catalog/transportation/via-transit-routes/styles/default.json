@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "VIA Metropolitan Transit Bus & Rapid Routes \u2014 By Service Tier",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../via-transit-routes.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "via-transit-routes-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "via-transit-routes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "route_type_label"
+            ]
+          ],
+          "Local Bus",
+          "#1B5E63",
+          "Express / Park & Ride",
+          "#2B6CB0",
+          "VIA Primo Rapid",
+          "#B84A27",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

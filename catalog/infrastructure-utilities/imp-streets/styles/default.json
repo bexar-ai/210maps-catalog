@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "IMP Street Projects (Lines) — By Projectcategory",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-streets.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-streets-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "imp-streets",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectCategory"
+            ]
+          ],
+          "Preservation",
+          "#2F6F4E",
+          "IMP",
+          "#B84A27",
+          "IMP-F Streets",
+          "#2B6CB0",
+          "IMP-BOND",
+          "#C05621",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

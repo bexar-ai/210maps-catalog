@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "Non-Annexation Agreements — By Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../non-annexation-agreements.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "non-annexation-agreements-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "non-annexation-agreements",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Type"
+            ]
+          ],
+          "Agricultural",
+          "#2C5282",
+          "Public Improvement District (PID)",
+          "#D97706",
+          "Other",
+          "#2F6F4E",
+          "Special Improvement District (SID)",
+          "#B84A27",
+          "Water Control Improvement District (WCID)",
+          "#7C3AED",
+          "Industrial",
+          "#0D9488",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "non-annexation-agreements-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "non-annexation-agreements",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

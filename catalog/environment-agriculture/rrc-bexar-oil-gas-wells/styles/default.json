@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "Texas RRC Oil & Gas Wells (Bexar County) — By Well Status & Orphan/Injection Flag",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../rrc-bexar-oil-gas-wells.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "rrc-bexar-oil-gas-wells-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "rrc-bexar-oil-gas-wells",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "well_status_category"
+            ]
+          ],
+          "Orphan Well",
+          "#DC2626",
+          "Injection / Disposal",
+          "#7C3AED",
+          "Active Oil Well",
+          "#B84A27",
+          "Active Gas Well",
+          "#D97706",
+          "Plugged Oil / Other Well",
+          "#0F766E",
+          "Plugged Gas Well",
+          "#0284C7",
+          "Dry Hole",
+          "#64748B",
+          "Permitted / Canceled Location",
+          "#94A3B8",
+          "Other Well",
+          "#475569",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          2.2,
+          14,
+          6.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

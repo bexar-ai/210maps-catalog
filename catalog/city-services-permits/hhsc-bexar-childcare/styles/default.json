@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "TX HHSC Licensed Childcare Facilities (Bexar County) \u2014 By Operation Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../hhsc-bexar-childcare.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "hhsc-bexar-childcare-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "hhsc-bexar-childcare",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "operation_type"
+            ]
+          ],
+          "Licensed Center",
+          "#1B5E63",
+          "Registered Child-Care Home",
+          "#D97706",
+          "Listed Family Home",
+          "#64748B",
+          "Licensed Child-Care Home",
+          "#B84A27",
+          "Child Placing Agency",
+          "#5B4B8A",
+          "General Residential Operation",
+          "#2F6F4E",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

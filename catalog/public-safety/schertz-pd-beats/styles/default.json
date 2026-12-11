@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Schertz Police Department Patrol Beats & Regional Response Areas \u2014 By CAD Patrol District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../schertz-pd-beats.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "schertz-pd-beats-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "schertz-pd-beats",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "PDDISTRICT"
+            ]
+          ],
+          "SZPD 5",
+          "#2C5282",
+          "SZPD 1",
+          "#D97706",
+          "SZPD 2",
+          "#2F6F4E",
+          "SZPD 4",
+          "#B84A27",
+          "SZPD 3",
+          "#7C3AED",
+          "CBPD 2",
+          "#0D9488",
+          "CBPD 4",
+          "#DC2626",
+          "CBPD 5",
+          "#CA8A04",
+          "XPDG 1",
+          "#4F46E5",
+          "XPDB 1",
+          "#BE185D",
+          "CBPD 1",
+          "#15803D",
+          "CBPD 6",
+          "#4B5563",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "schertz-pd-beats-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "schertz-pd-beats",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

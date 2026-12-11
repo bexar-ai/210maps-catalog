@@ -1,0 +1,280 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "usda-snap-farmers-markets",
+  "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County)",
+  "description": "Unified Bexar County food-access point layer combining active USDA Food and Nutrition Service (FNS) SNAP-authorized retail locations (supermarkets, grocery stores, superstores, convenience stores, specialty food stores) with geocoded Bexar County farmers markets from the USDA Local Food Directory. Source-tagged via `source_dataset` with store types, SNAP/EBT acceptance, and nutrition incentive program details. Mirrored from [U.S. Department of Agriculture (USDA FNS / AMS)](https://www.fns.usda.gov/snap/retailer-locator) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/usda-snap-farmers-markets/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "snap",
+    "ebt",
+    "farmers markets",
+    "food access",
+    "grocery",
+    "usda",
+    "nutrition",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Department of Agriculture (USDA FNS / AMS)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.usda.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.812553,
+          29.154785,
+          -98.197586,
+          29.73143
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:52:32Z",
+  "table:row_count": 1263,
+  "table:columns": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "description": "Prefixed source record identifier (`SNAP-*` for USDA FNS SNAP retailers, `FM-*` for USDA Local Food Farmers Markets)."
+    },
+    {
+      "name": "source_dataset",
+      "type": "string",
+      "description": "Origin dataset (`USDA SNAP Retailer` or `USDA Farmers Market`)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Retail store or farmers market name."
+    },
+    {
+      "name": "store_type",
+      "type": "string",
+      "description": "USDA retail store classification (e.g., `Convenience Store`, `Supermarket`, `Super Store`, `Small Grocery Store`, `Farmers Market`)."
+    },
+    {
+      "name": "address",
+      "type": "string",
+      "description": "Physical street address."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "Municipality name."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "Two-letter state abbreviation (`TX`)."
+    },
+    {
+      "name": "zip_code",
+      "type": "string",
+      "description": "Five-digit ZIP code."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "County name (`BEXAR`)."
+    },
+    {
+      "name": "snap_authorized",
+      "type": "string",
+      "description": "Whether the location accepts SNAP / EBT (`Yes` or `Not Reported`)."
+    },
+    {
+      "name": "incentive_program",
+      "type": "string",
+      "description": "Nutrition incentive or federal nutrition assistance programs accepted (e.g., Double Up Food Bucks, WIC FMNP, SFMNP)."
+    },
+    {
+      "name": "grantee_name",
+      "type": "string",
+      "description": "Incentive program grantee or farmers market sponsoring organization."
+    },
+    {
+      "name": "accepted_payment",
+      "type": "string",
+      "description": "Payment methods reported (SNAP/EBT, Credit/Debit, WIC, etc.)."
+    },
+    {
+      "name": "location_site",
+      "type": "string",
+      "description": "Farmers market site setting (e.g., public park, community center, parking lot)."
+    },
+    {
+      "name": "description",
+      "type": "integer",
+      "description": "Farmers market description where provided in the USDA Local Food Directory."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./usda-snap-farmers-markets.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 71354,
+      "file:checksum": "122053ea8d4214ca6a30a89089175fa2a2209c48a338e3fe9a59de1c8924db90b8b0"
+    },
+    "visual": {
+      "href": "./usda-snap-farmers-markets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 278560,
+      "file:checksum": "1220d43f3f99eb28c58a018865d84735360243b71587a75ace26ddc51dc15912ff26"
+    },
+    "thumbnail": {
+      "href": "./usda-snap-farmers-markets.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 57231,
+      "file:checksum": "12204ec1c609dac89a4fcff7734015c49fba1cc908b5bb36457eecc6b6f448824b8f"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Store / Market Type",
+      "description": "Data-verified MapLibre GL v8 style (By Store / Market Type) for USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1359,
+      "file:checksum": "1220bbc744eaae277180e8671c9dbd8eecd223cc906618918cbd128275c53ae1e8ba"
+    },
+    "style-source": {
+      "href": "./styles/source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Source Dataset",
+      "description": "Data-verified MapLibre GL v8 style (By Source Dataset) for USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1080,
+      "file:checksum": "12209b380a7f80c72ab5417879eb2d6de39774556e4669f7294e0cf2f3c109a44d5b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fns.usda.gov/snap/retailer-locator",
+      "type": "text/html",
+      "title": "Upstream U.S. Department of Agriculture (USDA FNS / AMS) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Government Public Domain"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./usda-snap-farmers-markets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "usda-snap-farmers-markets"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/usda-snap-farmers-markets/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 1263
+}

@@ -1,0 +1,243 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "river-improvement-overlay-districts",
+  "title": "River Improvement Overlay Districts (RIO)",
+  "description": "This is a graphical polygon dataset depicting the polygon boundaries of the Historic River Overlay Districts of San Antonio, Texas. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/a7669e5bc8ce488299d65f9c619b5f3a_9) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/river-improvement-overlay-districts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "RIO Districts",
+    "River Overlay Districts",
+    "San Antonio",
+    "Zoning",
+    "Zoning Overlay",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/a7669e5bc8ce488299d65f9c619b5f3a_9"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.509254,
+          29.316526,
+          -98.443414,
+          29.465793
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:11Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Coded values (2): `Adopted`=Adopted, `Proposed`=Proposed."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Publisher field `Acres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "OverlayCode",
+      "type": "string",
+      "description": "Coded values (12): `RIO-1`=RIO-1, `RIO-2`=RIO-2, `RIO-3`=RIO-3, `RIO-4`=RIO-4, `RIO-5`=RIO-5, `RIO-6`=RIO-6 (+6 more in AGENTS.md)."
+    },
+    {
+      "name": "Ordinance",
+      "type": "string",
+      "description": "Publisher field `Ordinance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 11,
+  "assets": {
+    "data": {
+      "href": "./river-improvement-overlay-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "River Improvement Overlay Districts (RIO) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for River Improvement Overlay Districts (RIO).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 27434,
+      "file:checksum": "1220d753744b85c031ad348969bce399a99c72a6c1b0e6260be03f9e0461d9c06c75"
+    },
+    "visual": {
+      "href": "./river-improvement-overlay-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "River Improvement Overlay Districts (RIO) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of River Improvement Overlay Districts (RIO).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 22914,
+      "file:checksum": "12201fe810ded6a6843845b337fecc75e0d13a0f9560c756957d0d3a95fe825f9b81"
+    },
+    "thumbnail": {
+      "href": "./river-improvement-overlay-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "River Improvement Overlay Districts (RIO) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for River Improvement Overlay Districts (RIO).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 41938,
+      "file:checksum": "1220b613a9923c7ae1b7af40e573dba8e78943dd5fe7623c5a0b6ad68e2557c63883"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Name",
+      "description": "Data-driven MapLibre `match` style colored by `Name`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1402,
+      "file:checksum": "122043d1a89add7e60c56322ad32ec8b83c66dc1ba0db70e7d28bbdd351b7dc55ded"
+    },
+    "style-by-acres": {
+      "href": "./styles/by-acres.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Acres",
+      "description": "Graduated MapLibre `step` style on `Acres` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1104,
+      "file:checksum": "12201046f05c45c320a25cb886711c9f061c47e5239c84e887f4645fa09864181476"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "River Improvement Overlay Districts (RIO) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "River Improvement Overlay Districts (RIO) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/a7669e5bc8ce488299d65f9c619b5f3a_9",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./river-improvement-overlay-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "River Improvement Overlay Districts (RIO) PMTiles",
+      "pmtiles:layers": [
+        "river-improvement-overlay-districts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/river-improvement-overlay-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 11,
+  "proj:code": "EPSG:2278"
+}

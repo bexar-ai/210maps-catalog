@@ -1,0 +1,222 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "covid-19-daily-surveillance",
+  "title": "COVID-19 Daily Surveillance Data",
+  "description": "This is the daily information that are used in the public CoVID-19 Surveillance, Trends, and Progress and Warnings Dashboards. Each field is updated after 6pm CST Monday through Friday. Weekend data is added on Monday as individual records, along with Monday's reported data. The Surveillance Dashboard is live and available here . Backlog CoVID-19 cases are cases that are reported more than 14-days after the event date (date of Test or date of onset of symptoms). Historical pandemic archive published by the San Antonio Metropolitan Health District (SAMHD) and Bexar County via the CoSA COVID-19 Data Hub. Mirrored from [City of San Antonio Open Data](https://cosacovid-cosagis.hub.arcgis.com/datasets/169c6f6f455f48cea585f3624d11d393_0) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/covid-19-daily-surveillance/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "CoSA",
+    "EOC",
+    "PSGIS",
+    "SAMHD",
+    "San Antonio",
+    "bexar county",
+    "public-health",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "COVID-19",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cosacovid-cosagis.hub.arcgis.com/datasets/169c6f6f455f48cea585f3624d11d393_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:33:52Z",
+  "table:columns": [
+    {
+      "name": "objectid",
+      "type": "integer",
+      "description": "Publisher field `objectid` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "globalid",
+      "type": "string",
+      "description": "Publisher field `globalid` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "reporting_date",
+      "type": "integer",
+      "description": "The date that the daily data is reported to the public."
+    },
+    {
+      "name": "total_case_daily_change",
+      "type": "double",
+      "description": "Total daily change refers to the difference in number of Bexar County Resident positive CoVID-19 cases from one day to the next. Data provided daily by the San Antonio Metropolitan Health District."
+    },
+    {
+      "name": "total_case_cumulative",
+      "type": "double",
+      "description": "Total Case Cumulative refers to the cumulative number of Bexar County Resident positive CoVID-19 cases by the reported date. Data provided daily by the San Antonio Metropolitan Health District."
+    },
+    {
+      "name": "deaths_daily_change",
+      "type": "double",
+      "description": "Deaths daily change refers to the difference in number of Bexar County Resident CoVID-19 deaths from one day to the next. Data provided daily by the San Antonio Metropolitan Health District."
+    },
+    {
+      "name": "deaths_cumulative",
+      "type": "double",
+      "description": "Deaths Cumulative refers to the cumulative number of Bexar County Resident CoVID-19 deaths by the reported date. Data provided daily by the San Antonio Metropolitan Health District."
+    },
+    {
+      "name": "strac_covid_positive_in_hospita",
+      "type": "double",
+      "description": "The total number of patients hospitalized in Bexar County Hospitals on the reported date who have tested positive for CoVID-19. Total number of ventilators at Bexar County Hospitals on the specified date."
+    },
+    {
+      "name": "strac_covid_positive_in_icu",
+      "type": "double",
+      "description": "The total number of patients in Intensive Care Units in Bexar County Hospitals on the reported date, who have tested positive for CoVID-19. Total number of ventilators at Bexar County Hospitals on the specified date."
+    },
+    {
+      "name": "strac_covid_positive_on_ventila",
+      "type": "double",
+      "description": "The total number of patients on ventilators in Bexar County Hospitals on the reported date, who have tested positive for CoVID-19. Total number of ventilators at Bexar County Hospitals on the specified date."
+    },
+    {
+      "name": "strac_total_ventilators",
+      "type": "double",
+      "description": "Total number of ventilators at Bexar County Hospitals on the specified date. Total number of ventilators at Bexar County Hospitals on the specified date."
+    },
+    {
+      "name": "strac_available_ventilators",
+      "type": "double",
+      "description": "Total number of available ventilators at Bexar County Hospitals on the specified date. Ventilators that are not currently being used. Total number of ventilators at Bexar County Hospitals on the specified date."
+    },
+    {
+      "name": "strac_total_staffed_beds",
+      "type": "double",
+      "description": "Total number of Staffed beds at Bexar County Hospitals on the specified date. Data reported daily by the Southwest Texas Regional Advisory Council (STRAC)."
+    },
+    {
+      "name": "strac_available_staffed_beds",
+      "type": "double",
+      "description": "Total number of Available Staffed beds at Bexar County Hospitals on the specified date. Staffed beds that are currently not in use on the specified day. Data reported daily by the Southwest Texas Regional Advisory Council (STRAC)."
+    },
+    {
+      "name": "count_7_day_moving_avg",
+      "type": "double",
+      "description": "7-day Moving Average (Daily cases) (ArcGIS field `count_7_day_moving_avg`)."
+    },
+    {
+      "name": "change_in_7_day_moving_avg",
+      "type": "double",
+      "description": "Change in 7-day Moving Average (Daily cases) (ArcGIS field `change_in_7_day_moving_avg`)."
+    },
+    {
+      "name": "deaths_under_investigation",
+      "type": "double",
+      "description": "Deaths Under Investigation (ArcGIS field `deaths_under_investigation`)."
+    }
+  ],
+  "table:row_count": 1051,
+  "assets": {
+    "data": {
+      "href": "./covid-19-daily-surveillance.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "COVID-19 Daily Surveillance Data (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for COVID-19 Daily Surveillance Data.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 70117,
+      "file:checksum": "122001de664cef03ceb354fb7c3201fcd6bb6e1c9f1b316ff1aa55e39b21c9460fbb"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Daily Surveillance Data README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Daily Surveillance Data agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cosacovid-cosagis.hub.arcgis.com/datasets/169c6f6f455f48cea585f3624d11d393_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/covid-19-daily-surveillance/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

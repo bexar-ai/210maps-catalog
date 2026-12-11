@@ -1,0 +1,220 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "etj-cosa",
+  "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ)",
+  "description": "This is a graphical polygon dataset depicting the polygon boundaries of San Antonio's extraterritorial jurisdiction within Bexar County, Texas for the year 2014Updated per Ordinance 2015-01-15-0020, Boundary Adjustment of approx. 1,906.12 Acres (Government Cayon) increases the ETJ as a function of state law. Updated per Ordinance 2014-09-04-0658 Boundary Adjustment of approx. 1.73 Acres from the City of Live Oak to the City of San Antonio. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/8f0ecc2ec2af46a789a154e36cccf54b_3) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/etj-cosa/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "ETJ",
+    "Political Boundary",
+    "San Antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/8f0ecc2ec2af46a789a154e36cccf54b_3"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.896497,
+          29.113651,
+          -98.140022,
+          29.803488
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:33Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Publisher field `Acres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "SqMiles",
+      "type": "double",
+      "description": "Publisher field `SqMiles` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 1,
+  "assets": {
+    "data": {
+      "href": "./etj-cosa.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for City of San Antonio Extraterritorial Jurisdiction (ETJ).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 253855,
+      "file:checksum": "12209ec6174aeb56c3d22e0bef1357385207278444c86525e0884609c372f68f7e8d"
+    },
+    "visual": {
+      "href": "./etj-cosa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of City of San Antonio Extraterritorial Jurisdiction (ETJ).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 215471,
+      "file:checksum": "1220966fca2bebc599fed27b1f0ec978ccd13b9ebfd0abccfb03ec86bfda3079b4a9"
+    },
+    "thumbnail": {
+      "href": "./etj-cosa.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for City of San Antonio Extraterritorial Jurisdiction (ETJ).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 43247,
+      "file:checksum": "1220365d538060eb8416878aff5421b68a473bd9c30bb4a07eafc35c12637eca23f7"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ) — Civic Palette",
+      "description": "Clean San Antonio civic style for City of San Antonio Extraterritorial Jurisdiction (ETJ).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 741,
+      "file:checksum": "1220f1c36c61fe7da0343d7dde04e51e476a966f9ba2cd2828c3f8d5fa1d616dc943"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/8f0ecc2ec2af46a789a154e36cccf54b_3",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./etj-cosa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ) PMTiles",
+      "pmtiles:layers": [
+        "etj-cosa"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/etj-cosa/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 1,
+  "proj:code": "EPSG:4326"
+}

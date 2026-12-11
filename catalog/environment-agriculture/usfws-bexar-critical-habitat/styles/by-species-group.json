@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "name": "USFWS Endangered Species Final Critical Habitat (Bexar County) — By Species Group",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usfws-bexar-critical-habitat.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usfws-bexar-critical-habitat-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usfws-bexar-critical-habitat",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "species_group"
+            ]
+          ],
+          "Bexar Karst Invertebrate",
+          "#7C3AED",
+          "Endangered Plant",
+          "#15803D",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "usfws-bexar-critical-habitat-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usfws-bexar-critical-habitat",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

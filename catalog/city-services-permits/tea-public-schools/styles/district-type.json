@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Texas Education Agency Public & Charter Schools (Bexar County) \u2014 By District Type (ISD vs Charter)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tea-public-schools.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tea-public-schools-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "tea-public-schools",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "USER_District_Type"
+            ]
+          ],
+          "INDEPENDENT",
+          "#1B5E63",
+          "CHARTER",
+          "#B84A27",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

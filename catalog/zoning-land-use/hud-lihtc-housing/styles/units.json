@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "HUD LIHTC Affordable Housing Properties (Bexar County) \u2014 By Low-Income Units",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../hud-lihtc-housing.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "hud-lihtc-housing-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "hud-lihtc-housing",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "LI_UNITS"
+            ],
+            1.0
+          ],
+          "#FDE68A",
+          70.5,
+          "#F59E0B",
+          142.0,
+          "#D97706",
+          224.25,
+          "#B84A27"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

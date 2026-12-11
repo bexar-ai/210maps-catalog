@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "Bexar County Sheriff's Office (BCSO) Incidents \u2014 Rolling 30 Days \u2014 By Call Priority",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bcso-incidents-30d.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bcso-incidents-30d-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bcso-incidents-30d",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "PriorityNumber"
+            ]
+          ],
+          "4",
+          "#2C5282",
+          "3",
+          "#D97706",
+          "6",
+          "#2F6F4E",
+          "2",
+          "#B84A27",
+          "1",
+          "#7C3AED",
+          "0",
+          "#0D9488",
+          "7",
+          "#DC2626",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

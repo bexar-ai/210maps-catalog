@@ -1,0 +1,540 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "aampo-congestion-corridors",
+  "title": "AAMPO Congestion Management Process (CMP) Corridors 2025",
+  "description": "2025 Congestion Management Process (CMP) regional roadway corridor network published by the Alamo Area Metropolitan Planning Organization (AAMPO). Tracks 157 major freeway, expressway, and arterial corridors with performance ratings (`Perf_Level`), composite CMP congestion scores (`CMP_Total_`), volume-to-capacity ratios (`VC_Avg`), average speeds, daily traffic volumes, truck counts, crash totals, and multimodal option indicators. Mirrored from [Alamo Area Metropolitan Planning Organization (AAMPO)](https://openmap-nexus-aampo.hub.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/aampo-congestion-corridors/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "congestion",
+    "cmp",
+    "corridors",
+    "traffic",
+    "freight",
+    "aampo",
+    "bexar county",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "Alamo Area Metropolitan Planning Organization (AAMPO)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.alamoareampo.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -99.200571,
+          29.088915,
+          -97.632623,
+          29.986561
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:11Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 157,
+  "table:row_count": 157,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "CMP_Corrid",
+      "type": "integer",
+      "description": "CMP Corridor ID (upstream field `CMP_Corrid`)."
+    },
+    {
+      "name": "Shape_Leng",
+      "type": "double",
+      "description": "Upstream field `Shape_Leng` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "CMP_Corr_1",
+      "type": "integer",
+      "description": "CMP Corridor (upstream field `CMP_Corr_1`)."
+    },
+    {
+      "name": "Street_Nam",
+      "type": "string",
+      "description": "Street Name (upstream field `Street_Nam`)."
+    },
+    {
+      "name": "LimitTo_1",
+      "type": "string",
+      "description": "Limit To (upstream field `LimitTo_1`)."
+    },
+    {
+      "name": "LimitFro_1",
+      "type": "string",
+      "description": "Limit From (upstream field `LimitFro_1`)."
+    },
+    {
+      "name": "ParallelEx",
+      "type": "string",
+      "description": "Upstream field `ParallelEx` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PE_Score",
+      "type": "string",
+      "description": "PE Score (upstream field `PE_Score`)."
+    },
+    {
+      "name": "ParallelAr",
+      "type": "string",
+      "description": "Upstream field `ParallelAr` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PA_Score",
+      "type": "integer",
+      "description": "PA Score (upstream field `PA_Score`)."
+    },
+    {
+      "name": "DirectCon_",
+      "type": "string",
+      "description": "DirectCon (upstream field `DirectCon_`)."
+    },
+    {
+      "name": "DC_Score",
+      "type": "string",
+      "description": "DC Score (upstream field `DC_Score`)."
+    },
+    {
+      "name": "Atl_Roadwa",
+      "type": "integer",
+      "description": "Alternative Roadway Infrastructure Score (upstream field `Atl_Roadwa`)."
+    },
+    {
+      "name": "VC_Avg",
+      "type": "double",
+      "description": "VC Avg (upstream field `VC_Avg`)."
+    },
+    {
+      "name": "VC_Score",
+      "type": "string",
+      "description": "VC Score (upstream field `VC_Score`)."
+    },
+    {
+      "name": "PHED_Flag",
+      "type": "string",
+      "description": "PHED Flag (upstream field `PHED_Flag`)."
+    },
+    {
+      "name": "PH_Score",
+      "type": "string",
+      "description": "PH Score (upstream field `PH_Score`)."
+    },
+    {
+      "name": "Truck_Vol_",
+      "type": "double",
+      "description": "Truck Vol. Avg. (upstream field `Truck_Vol_`)."
+    },
+    {
+      "name": "TV_Score",
+      "type": "string",
+      "description": "TV Score (upstream field `TV_Score`)."
+    },
+    {
+      "name": "Roadway_Si",
+      "type": "string",
+      "description": "Roadway Significance (upstream field `Roadway_Si`)."
+    },
+    {
+      "name": "RS_Score",
+      "type": "string",
+      "description": "RS Score (upstream field `RS_Score`)."
+    },
+    {
+      "name": "System_Dem",
+      "type": "integer",
+      "description": "System Demand (Recurring) Score (upstream field `System_Dem`)."
+    },
+    {
+      "name": "F2024_Cras",
+      "type": "string",
+      "description": "2024 Crash Rate (upstream field `F2024_Cras`)."
+    },
+    {
+      "name": "CR_Score",
+      "type": "integer",
+      "description": "CR Score (upstream field `CR_Score`)."
+    },
+    {
+      "name": "Shoulders_",
+      "type": "string",
+      "description": "Shoulders (upstream field `Shoulders_`)."
+    },
+    {
+      "name": "SH_Score",
+      "type": "integer",
+      "description": "SH Score (upstream field `SH_Score`)."
+    },
+    {
+      "name": "SafeServPa",
+      "type": "string",
+      "description": "Upstream field `SafeServPa` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SS_Score",
+      "type": "integer",
+      "description": "SS Score (upstream field `SS_Score`)."
+    },
+    {
+      "name": "IntelTranS",
+      "type": "string",
+      "description": "ITS Cameras (upstream field `IntelTranS`)."
+    },
+    {
+      "name": "IT_Score",
+      "type": "integer",
+      "description": "IT Score (upstream field `IT_Score`)."
+    },
+    {
+      "name": "System_D_1",
+      "type": "integer",
+      "description": "System Demand (Non-Recurring) Score (upstream field `System_D_1`)."
+    },
+    {
+      "name": "PublicTran",
+      "type": "string",
+      "description": "Upstream field `PublicTran` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PT_Score",
+      "type": "integer",
+      "description": "PT Score (upstream field `PT_Score`)."
+    },
+    {
+      "name": "Rideshare_",
+      "type": "string",
+      "description": "Rideshare (upstream field `Rideshare_`)."
+    },
+    {
+      "name": "RS_Score1",
+      "type": "integer",
+      "description": "RS Score (upstream field `RS_Score1`)."
+    },
+    {
+      "name": "ManagedHOV",
+      "type": "string",
+      "description": "Upstream field `ManagedHOV` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MH_Score",
+      "type": "string",
+      "description": "MH Score (upstream field `MH_Score`)."
+    },
+    {
+      "name": "BikePedFac",
+      "type": "string",
+      "description": "Bicycle Pedestrian Facilities (upstream field `BikePedFac`)."
+    },
+    {
+      "name": "BP_Score",
+      "type": "integer",
+      "description": "BP Score (upstream field `BP_Score`)."
+    },
+    {
+      "name": "Modal_Opti",
+      "type": "integer",
+      "description": "Modal Options Score (upstream field `Modal_Opti`)."
+    },
+    {
+      "name": "CMP_Total_",
+      "type": "integer",
+      "description": "CMP Total Score (upstream field `CMP_Total_`)."
+    },
+    {
+      "name": "Speed_Avg",
+      "type": "double",
+      "description": "Speed Avg. (upstream field `Speed_Avg`)."
+    },
+    {
+      "name": "Daily_Volu",
+      "type": "integer",
+      "description": "Daily Volume (upstream field `Daily_Volu`)."
+    },
+    {
+      "name": "F__of_Lane",
+      "type": "integer",
+      "description": "Number of Lanes (upstream field `F__of_Lane`)."
+    },
+    {
+      "name": "AreaType_2",
+      "type": "string",
+      "description": "Area Type (upstream field `AreaType_2`)."
+    },
+    {
+      "name": "TruckLnRes",
+      "type": "string",
+      "description": "Upstream field `TruckLnRes` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Population",
+      "type": "integer",
+      "description": "Population within 1/4 mile (upstream field `Population`)."
+    },
+    {
+      "name": "Employment",
+      "type": "integer",
+      "description": "Employment within 1/4 mile (upstream field `Employment`)."
+    },
+    {
+      "name": "ObjectID_1",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "VC_ScoreNu",
+      "type": "integer",
+      "description": "Upstream field `VC_ScoreNu` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "VC_Rank",
+      "type": "string",
+      "description": "VC Rank (upstream field `VC_Rank`)."
+    },
+    {
+      "name": "PH_ScoreNu",
+      "type": "integer",
+      "description": "Upstream field `PH_ScoreNu` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "PH_Rank",
+      "type": "string",
+      "description": "PH Rank (upstream field `PH_Rank`)."
+    },
+    {
+      "name": "TV_ScoreNu",
+      "type": "integer",
+      "description": "Upstream field `TV_ScoreNu` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "TV_Rank",
+      "type": "string",
+      "description": "TV Rank (upstream field `TV_Rank`)."
+    },
+    {
+      "name": "FacilityTp",
+      "type": "string",
+      "description": "Facility Type (upstream field `FacilityTp`)."
+    },
+    {
+      "name": "AreaType",
+      "type": "string",
+      "description": "Area Type (upstream field `AreaType`)."
+    },
+    {
+      "name": "Perf_Level",
+      "type": "string",
+      "description": "Performance Level (upstream field `Perf_Level`)."
+    },
+    {
+      "name": "PageNumber",
+      "type": "string",
+      "description": "Upstream field `PageNumber` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FreightNet",
+      "type": "integer",
+      "description": "Freight Network (upstream field `FreightNet`)."
+    },
+    {
+      "name": "Top100Corr",
+      "type": "integer",
+      "description": "Top 100 Congested Corridor (upstream field `Top100Corr`)."
+    },
+    {
+      "name": "EvacRoutes",
+      "type": "integer",
+      "description": "Evacuation Routes (upstream field `EvacRoutes`)."
+    },
+    {
+      "name": "Num_Crash",
+      "type": "integer",
+      "description": "Number of Crashes (upstream field `Num_Crash`)."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LINESTRING) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./aampo-congestion-corridors.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "AAMPO Congestion Management Process (CMP) Corridors 2025 (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 185738,
+      "file:checksum": "12206bb5d422460cfb970c48a377ceaccf1271b9b13c2a8339989dee0ecb8e27f258"
+    },
+    "visual": {
+      "href": "./aampo-congestion-corridors.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Congestion Management Process (CMP) Corridors 2025 Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of AAMPO Congestion Management Process (CMP) Corridors 2025.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1921437,
+      "file:checksum": "12203af6ce2b9086d7eff9d0d4299ca2e733f14567d8c086d1f2043c61c0d6db255d"
+    },
+    "thumbnail": {
+      "href": "./aampo-congestion-corridors.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "AAMPO Congestion Management Process (CMP) Corridors 2025 Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for AAMPO Congestion Management Process (CMP) Corridors 2025.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 61668,
+      "file:checksum": "12202fb196979090e20e068cf1ce94b62e441a29eb9960ef8cd59bdca8fd6251842f"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Corridor Performance Level",
+      "description": "Data-verified MapLibre GL v8 style (By Corridor Performance Level) for AAMPO Congestion Management Process (CMP) Corridors 2025.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1011,
+      "file:checksum": "122087a6359beb43b5fb493ada52648751239a6fd5e18af0ec1eca52fded8f4c0e1a"
+    },
+    "style-cmp-score": {
+      "href": "./styles/cmp-score.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By CMP Congestion Score",
+      "description": "Data-verified MapLibre GL v8 style (By CMP Congestion Score) for AAMPO Congestion Management Process (CMP) Corridors 2025.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1010,
+      "file:checksum": "1220ed94467d4d8277f01c951fa686561b3c13e785023c1861852ee51921e691d4cc"
+    },
+    "style-facility-type": {
+      "href": "./styles/facility-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Roadway Facility Type",
+      "description": "Data-verified MapLibre GL v8 style (By Roadway Facility Type) for AAMPO Congestion Management Process (CMP) Corridors 2025.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 979,
+      "file:checksum": "1220653041dfed95760465c79de592fac794abaae44c214801dae845fd38b4583dc6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "AAMPO Congestion Management Process (CMP) Corridors 2025 README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "AAMPO Congestion Management Process (CMP) Corridors 2025 agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://openmap-nexus-aampo.hub.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Alamo Area Metropolitan Planning Organization (AAMPO) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.alamoareampo.org/",
+      "type": "text/html",
+      "title": "Alamo Area Metropolitan Planning Organization (AAMPO) Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./aampo-congestion-corridors.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Congestion Management Process (CMP) Corridors 2025 PMTiles",
+      "pmtiles:layers": [
+        "aampo-congestion-corridors"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/aampo-congestion-corridors/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

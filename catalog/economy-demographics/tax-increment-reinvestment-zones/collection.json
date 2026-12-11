@@ -1,0 +1,232 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "tax-increment-reinvestment-zones",
+  "title": "Tax Increment Reinvestment Zones (TIRZ)",
+  "description": "This is a graphical polygon dataset of the Tax Improvement Reinvestment Zone (TIRZ) which is a geographic area of the zone covers approximately 5.53 square miles or 3,540 acres which includes 4,903 tax parcels representing approximately 2,734 parcel acres. Over the life of the TIRZ the boundary has been amended 8 times both adding and removing parcels. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/aaa1340d2e9948e7bc272d5a180e7c83_11) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/tax-increment-reinvestment-zones/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "TIRZ",
+    "Tax",
+    "Tax Increment Reinvestment Zones",
+    "Zoning",
+    "economy-demographics"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/aaa1340d2e9948e7bc272d5a180e7c83_11"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.657405,
+          29.219247,
+          -98.357906,
+          29.571838
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:47Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "TIRZNumber",
+      "type": "integer",
+      "description": "TIRZNum (ArcGIS field `TIRZNumber`)."
+    },
+    {
+      "name": "TIRZName",
+      "type": "string",
+      "description": "Publisher field `TIRZName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIRZStatus",
+      "type": "string",
+      "description": "Publisher field `TIRZStatus` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Publisher field `Acres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "YearDesignated",
+      "type": "integer",
+      "description": "Publisher field `YearDesignated` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 21,
+  "assets": {
+    "data": {
+      "href": "./tax-increment-reinvestment-zones.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Tax Increment Reinvestment Zones (TIRZ) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Tax Increment Reinvestment Zones (TIRZ).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 128636,
+      "file:checksum": "122019282512471def5b96692d48fbae8ffeac4ad684a51e78d435a56896861f52e9"
+    },
+    "visual": {
+      "href": "./tax-increment-reinvestment-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Tax Increment Reinvestment Zones (TIRZ) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Tax Increment Reinvestment Zones (TIRZ).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 101031,
+      "file:checksum": "1220cbfe98d47a40e527f719115867f6a4e363733c505dfb1cc774c41ea485add857"
+    },
+    "thumbnail": {
+      "href": "./tax-increment-reinvestment-zones.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Tax Increment Reinvestment Zones (TIRZ) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Tax Increment Reinvestment Zones (TIRZ).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 40832,
+      "file:checksum": "12204192d03bd14d32e48773e1d25aea1e460b1e0542ddd2270bf46155e3ff1fdcc7"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Tirznumber",
+      "description": "Graduated MapLibre `step` style on `TIRZNumber` using measured quartiles.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1079,
+      "file:checksum": "12202e50b717ac8024f527b3288d7107c1a03efa3f3ea51a372241cf07c500f9de16"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Tax Increment Reinvestment Zones (TIRZ) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Tax Increment Reinvestment Zones (TIRZ) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/aaa1340d2e9948e7bc272d5a180e7c83_11",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./tax-increment-reinvestment-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Tax Increment Reinvestment Zones (TIRZ) PMTiles",
+      "pmtiles:layers": [
+        "tax-increment-reinvestment-zones"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/tax-increment-reinvestment-zones/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 21,
+  "proj:code": "EPSG:2278"
+}

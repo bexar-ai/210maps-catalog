@@ -1,0 +1,33 @@
+{
+  "version": 8,
+  "name": "Central Business District (CBD) — Central Business District (CBD) — Civic Palette",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../central-business-district.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "central-business-district-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "central-business-district",
+      "paint": {
+        "fill-color": "#2F6F4E",
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "central-business-district-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "central-business-district",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

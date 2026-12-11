@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Other Cities and Towns in Bexar County — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../other-cities-towns.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "other-cities-towns-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "other-cities-towns",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Acres"
+            ],
+            393.8413777
+          ],
+          "#E0E7FF",
+          1183.8516,
+          "#A5B4FC",
+          2075.6902,
+          "#6366F1",
+          4645.0377,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "other-cities-towns-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "other-cities-towns",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

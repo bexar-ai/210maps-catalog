@@ -1,0 +1,2840 @@
+{
+  "generated_at_utc": "2026-12-06T16:01:17Z",
+  "total_collections": 154,
+  "probe_errors": 0,
+  "sources": [
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "annexation-ordinances",
+      "title": "Annexation Ordinances",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Annexation_Ordinances/FeatureServer/6"
+      ],
+      "updated": "2026-12-06T15:23:40Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014881618,
+        "feature_count": 801
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "bexar-county-boundary",
+      "title": "Bexar County Boundary",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Boundary/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:27Z",
+      "baseline": {
+        "editing_last_edit_ms": 1768927574380,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "bexar-county-commissioner-precincts",
+      "title": "Bexar County Commissioner Precincts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bexar_County_Commissioner_Precincts/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:20Z",
+      "baseline": {
+        "editing_last_edit_ms": 1613675272003,
+        "feature_count": 4
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "bexar-county-school-districts",
+      "title": "Bexar County School Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BexarCountySchoolDistricts/FeatureServer/9"
+      ],
+      "updated": "2026-12-06T15:24:04Z",
+      "baseline": {
+        "editing_last_edit_ms": 1725648827338,
+        "feature_count": 20
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "city-hall",
+      "title": "San Antonio City Hall",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/City_Hall/FeatureServer/14"
+      ],
+      "updated": "2026-12-06T15:24:29Z",
+      "baseline": {
+        "editing_last_edit_ms": 1765317704688,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "community-organizations",
+      "title": "Community Organizations",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Community_Organizations/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:51Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015613986,
+        "feature_count": 137
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "cosa-boundary",
+      "title": "City of San Antonio Boundary",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/COSABoundary/FeatureServer/1"
+      ],
+      "updated": "2026-12-06T15:24:30Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014937144,
+        "feature_count": 1
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "cosa-imagery-areas",
+      "title": "CoSA Aerial Imagery Coverage Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CoSA_ImageryAreas/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:32Z",
+      "baseline": {
+        "editing_last_edit_ms": 1698356901268,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "council-districts",
+      "title": "City Council Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CouncilDistricts/FeatureServer/2"
+      ],
+      "updated": "2026-12-06T15:19:08Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014962892,
+        "feature_count": 10
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "etj-cosa",
+      "title": "City of San Antonio Extraterritorial Jurisdiction (ETJ)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/COSA_ETJ/FeatureServer/3"
+      ],
+      "updated": "2026-12-06T15:24:33Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014949893,
+        "feature_count": 1
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "etj-other-cities",
+      "title": "Other Cities Extraterritorial Jurisdiction (ETJ)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Other_Cities_ETJ/FeatureServer/4"
+      ],
+      "updated": "2026-12-06T15:24:02Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014866389,
+        "feature_count": 27
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "interlocal-agreements",
+      "title": "Interlocal Agreements",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Interlocal_Agreement/FeatureServer/10"
+      ],
+      "updated": "2026-12-06T15:24:17Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014923944,
+        "feature_count": 7
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "limited-annexation",
+      "title": "Limited Purpose Annexation Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Limited_Annexation/FeatureServer/7"
+      ],
+      "updated": "2026-12-06T15:24:37Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014896337,
+        "feature_count": 1
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "neighborhood-associations",
+      "title": "Neighborhood Associations",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Neighborhood_Associations/FeatureServer/9"
+      ],
+      "updated": "2026-12-06T15:23:44Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014830225,
+        "feature_count": 326
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "non-annexation-agreements",
+      "title": "Non-Annexation Agreements",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Non_Annexation_Agreements/FeatureServer/9"
+      ],
+      "updated": "2026-12-06T15:23:52Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014910004,
+        "feature_count": 125
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "other-cities-towns",
+      "title": "Other Cities and Towns in Bexar County",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Other_Cities_Towns/FeatureServer/5"
+      ],
+      "updated": "2026-12-06T15:23:56Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014845812,
+        "feature_count": 40
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "boundaries",
+      "collection_id": "redistricted-council-districts-2022",
+      "title": "Redistricted City Council Districts (2022)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/RedistrictedCouncilDistricts2022/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:14Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201182823,
+        "feature_count": 10
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "addresses",
+      "title": "San Antonio Address Points",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/COSA_Address/FeatureServer/15"
+      ],
+      "updated": "2026-12-06T15:25:11Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796540518391,
+        "feature_count": 626168
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "board-of-adjustments",
+      "title": "Board of Adjustment Cases",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/2e673ced-b810-44fb-949b-a8fe6f389067/resource/97199309-d2db-458c-a13c-afe61e39fa6e/download/board_of_adjustment.csv"
+      ],
+      "updated": "2026-12-06T15:19:10Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 10 Apr 2024 21:07:09 GMT"
+        ],
+        "content_length": 423807,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/2e673ced-b810-44fb-949b-a8fe6f389067/resource/97199309-d2db-458c-a13c-afe61e39fa6e/download/board_of_adjustment.csv",
+            "last_modified": "Wed, 10 Apr 2024 21:07:09 GMT",
+            "content_length": 423807
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "building-permit-applications",
+      "title": "Building Permit Applications Submitted",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/05012dcb-ba1b-4ade-b5f3-7403bc7f52eb/resource/fbb7202e-c6c1-475b-849e-c5c2cfb65833/download/accelasubmitpermitsextract.csv"
+      ],
+      "updated": "2026-12-06T15:33:53Z",
+      "baseline": {
+        "last_modified": [
+          "Sun, 06 Dec 2026 05:01:56 GMT"
+        ],
+        "content_length": 13544239,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/05012dcb-ba1b-4ade-b5f3-7403bc7f52eb/resource/fbb7202e-c6c1-475b-849e-c5c2cfb65833/download/accelasubmitpermitsextract.csv",
+            "last_modified": "Sun, 06 Dec 2026 05:01:56 GMT",
+            "content_length": 13544239
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "building-permits",
+      "title": "Building Permits Issued",
+      "source_type": "ckan_s3_multi",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/05012dcb-ba1b-4ade-b5f3-7403bc7f52eb/resource/c22b1ef2-dcf8-4d77-be1a-ee3638092aab/download/permits_issued_ending_12312024.csv",
+        "https://data.sanantonio.gov/dataset/05012dcb-ba1b-4ade-b5f3-7403bc7f52eb/resource/c21106f9-3ef5-4f3a-8604-f992b4db7512/download/permits_issued.csv"
+      ],
+      "updated": "2026-12-06T15:34:15Z",
+      "baseline": {
+        "last_modified": [
+          "Thu, 04 Sep 2025 20:49:26 GMT",
+          "Sun, 06 Dec 2026 05:01:51 GMT"
+        ],
+        "content_length": 108303377,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/05012dcb-ba1b-4ade-b5f3-7403bc7f52eb/resource/c22b1ef2-dcf8-4d77-be1a-ee3638092aab/download/permits_issued_ending_12312024.csv",
+            "last_modified": "Thu, 04 Sep 2025 20:49:26 GMT",
+            "content_length": 78311953
+          },
+          {
+            "url": "https://data.sanantonio.gov/dataset/05012dcb-ba1b-4ade-b5f3-7403bc7f52eb/resource/c21106f9-3ef5-4f3a-8604-f992b4db7512/download/permits_issued.csv",
+            "last_modified": "Sun, 06 Dec 2026 05:01:51 GMT",
+            "content_length": 29991424
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "daily-shelter-intake",
+      "title": "Animal Care Services Daily Shelter Intake",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/8f40a5fd-4389-4529-acbe-8c6ec045d8d0/resource/11c648aa-ebd3-46b4-a3b6-192b7568bc60/download/daily_shelter_intake.csv"
+      ],
+      "updated": "2026-12-06T15:22:18Z",
+      "baseline": {
+        "last_modified": [
+          "Sun, 06 Dec 2026 11:30:02 GMT"
+        ],
+        "content_length": 258553,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/8f40a5fd-4389-4529-acbe-8c6ec045d8d0/resource/11c648aa-ebd3-46b4-a3b6-192b7568bc60/download/daily_shelter_intake.csv",
+            "last_modified": "Sun, 06 Dec 2026 11:30:02 GMT",
+            "content_length": 258553
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "libraries",
+      "title": "San Antonio Public Libraries",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Libraries/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:29Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382450684,
+        "feature_count": 30
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "library-branches",
+      "title": "San Antonio Public Library Branches with Amenities",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/LibraryBranches/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:32Z",
+      "baseline": {
+        "editing_last_edit_ms": 1730470422466,
+        "feature_count": 31
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "preliminary-plan-reviews",
+      "title": "Preliminary Plan Review Meetings",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/90db2528-2962-4555-b323-7aaf81c24dcf/resource/5a69cee9-643d-4707-a108-66fd77d170fb/download/accelalanddevplanrevextract.csv"
+      ],
+      "updated": "2026-12-06T15:33:48Z",
+      "baseline": {
+        "last_modified": [
+          "Sun, 06 Dec 2026 05:01:57 GMT"
+        ],
+        "content_length": 132857,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/90db2528-2962-4555-b323-7aaf81c24dcf/resource/5a69cee9-643d-4707-a108-66fd77d170fb/download/accelalanddevplanrevextract.csv",
+            "last_modified": "Sun, 06 Dec 2026 05:01:57 GMT",
+            "content_length": 132857
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "service-calls-311",
+      "title": "311 Service Calls",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/93b0e7ee-3a55-4aa9-b27b-d1817e91aec3/resource/20eb6d22-7eac-425a-85c1-fdb365fd3cd7/download/allservicecalls.csv"
+      ],
+      "updated": "2026-12-06T15:34:26Z",
+      "baseline": {
+        "last_modified": [
+          "Sun, 06 Dec 2026 05:01:39 GMT"
+        ],
+        "content_length": 173309020,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/93b0e7ee-3a55-4aa9-b27b-d1817e91aec3/resource/20eb6d22-7eac-425a-85c1-fdb365fd3cd7/download/allservicecalls.csv",
+            "last_modified": "Sun, 06 Dec 2026 05:01:39 GMT",
+            "content_length": 173309020
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "city-services-permits",
+      "collection_id": "tree-variance-requests",
+      "title": "Tree Variance Requests",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/d3bf33eb-a379-4052-bc1c-95e6448acbed/resource/be86bb42-93ca-493a-8260-6217de4f3bea/download/aevr.csv"
+      ],
+      "updated": "2026-12-06T15:22:36Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 24 Jan 2024 14:31:08 GMT"
+        ],
+        "content_length": 323298,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/d3bf33eb-a379-4052-bc1c-95e6448acbed/resource/be86bb42-93ca-493a-8260-6217de4f3bea/download/aevr.csv",
+            "last_modified": "Wed, 24 Jan 2024 14:31:08 GMT",
+            "content_length": 323298
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "access-to-capital",
+      "title": "Access to Capital by Census Tract",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/a5e5273b-2ee6-42b4-bb58-6309ec237aed/resource/f673e09b-b505-4fab-bcee-79345f135c94/download/accesstocapital.csv"
+      ],
+      "updated": "2026-12-06T15:22:29Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 18 Jun 2025 10:30:28 GMT"
+        ],
+        "content_length": 805103,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/a5e5273b-2ee6-42b4-bb58-6309ec237aed/resource/f673e09b-b505-4fab-bcee-79345f135c94/download/accesstocapital.csv",
+            "last_modified": "Wed, 18 Jun 2025 10:30:28 GMT",
+            "content_length": 805103
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "business-by-zip-code",
+      "title": "Businesses by ZIP Code",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/949d88d7-56f2-41b4-83a0-1efec8d778ff/resource/578c80e3-8f61-45e1-a1ec-aa6bc1343fda/download/businessbyzipcode.csv"
+      ],
+      "updated": "2026-12-06T15:22:28Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 16 Apr 2025 10:30:19 GMT"
+        ],
+        "content_length": 2125,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/949d88d7-56f2-41b4-83a0-1efec8d778ff/resource/578c80e3-8f61-45e1-a1ec-aa6bc1343fda/download/businessbyzipcode.csv",
+            "last_modified": "Wed, 16 Apr 2025 10:30:19 GMT",
+            "content_length": 2125
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "businesses-by-industry",
+      "title": "Businesses by Industry",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/172fde8d-ef74-4558-855d-1f25d20d45ce/resource/09a134b3-7985-45cf-81c5-1f8958e9c173/download/businessesbyindustry.csv"
+      ],
+      "updated": "2026-12-06T15:22:28Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 18 Jun 2025 10:30:30 GMT"
+        ],
+        "content_length": 2066,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/172fde8d-ef74-4558-855d-1f25d20d45ce/resource/09a134b3-7985-45cf-81c5-1f8958e9c173/download/businessesbyindustry.csv",
+            "last_modified": "Wed, 18 Jun 2025 10:30:30 GMT",
+            "content_length": 2066
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "capital-data",
+      "title": "Small Business Capital Data by Census Tract",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/f7723fc9-e904-4fb8-809a-a1821c772c62/resource/3a0a5629-323f-4e3f-a3fc-9b0a78c19f41/download/capitaldata.csv"
+      ],
+      "updated": "2026-12-06T15:22:30Z",
+      "baseline": {
+        "last_modified": [
+          "Thu, 20 Mar 2025 21:11:26 GMT"
+        ],
+        "content_length": 3677476,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/f7723fc9-e904-4fb8-809a-a1821c772c62/resource/3a0a5629-323f-4e3f-a3fc-9b0a78c19f41/download/capitaldata.csv",
+            "last_modified": "Thu, 20 Mar 2025 21:11:26 GMT",
+            "content_length": 3677476
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "census-tracts-equity-variables",
+      "title": "Bexar County Census Tracts — Equity Variables",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CensusTracts_EquityVariables/FeatureServer/86"
+      ],
+      "updated": "2026-12-06T15:22:32Z",
+      "baseline": {
+        "editing_last_edit_ms": 1712933029739,
+        "feature_count": 375
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "economic-development-incentive-metrics",
+      "title": "Economic Development Incentive Metrics",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/74072d93-7219-4c62-973b-d694715924be/resource/8ddedfdf-4f32-4409-925a-39b298b3a3b4/download/edincentivemetrics.csv"
+      ],
+      "updated": "2026-12-06T15:22:30Z",
+      "baseline": {
+        "last_modified": [
+          "Thu, 20 Mar 2025 21:17:51 GMT"
+        ],
+        "content_length": 421,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/74072d93-7219-4c62-973b-d694715924be/resource/8ddedfdf-4f32-4409-925a-39b298b3a3b4/download/edincentivemetrics.csv",
+            "last_modified": "Thu, 20 Mar 2025 21:17:51 GMT",
+            "content_length": 421
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "economic-development-incentives",
+      "title": "Economic Development Incentives and Chapter 380 Programs",
+      "source_type": "ckan_s3_multi",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/7803f19f-c6fe-465d-9fbb-b9b7dcecccf1/resource/647f3135-a54a-4af0-a2bf-e39d461278d1/download/2026-compliance-open-data-updated.xlsx",
+        "https://data.sanantonio.gov/dataset/7803f19f-c6fe-465d-9fbb-b9b7dcecccf1/resource/647b0a5b-943b-4edb-8e0e-9499e7703c8e/download/final_sbir-sttr-chapter-380-agreements-1.xlsx",
+        "https://data.sanantonio.gov/dataset/7803f19f-c6fe-465d-9fbb-b9b7dcecccf1/resource/aa2069df-f489-4bce-9359-d7b6ee5037b6/download/final_second-stage-chapter-380-agreements_7.1.2025.xlsx"
+      ],
+      "updated": "2026-12-06T15:22:33Z",
+      "baseline": {
+        "last_modified": [
+          "Mon, 31 Aug 2026 18:06:23 GMT",
+          "Tue, 29 Jul 2025 20:56:52 GMT",
+          "Tue, 29 Jul 2025 20:53:33 GMT"
+        ],
+        "content_length": 55668,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/7803f19f-c6fe-465d-9fbb-b9b7dcecccf1/resource/647f3135-a54a-4af0-a2bf-e39d461278d1/download/2026-compliance-open-data-updated.xlsx",
+            "last_modified": "Mon, 31 Aug 2026 18:06:23 GMT",
+            "content_length": 32035
+          },
+          {
+            "url": "https://data.sanantonio.gov/dataset/7803f19f-c6fe-465d-9fbb-b9b7dcecccf1/resource/647b0a5b-943b-4edb-8e0e-9499e7703c8e/download/final_sbir-sttr-chapter-380-agreements-1.xlsx",
+            "last_modified": "Tue, 29 Jul 2025 20:56:52 GMT",
+            "content_length": 11086
+          },
+          {
+            "url": "https://data.sanantonio.gov/dataset/7803f19f-c6fe-465d-9fbb-b9b7dcecccf1/resource/aa2069df-f489-4bce-9359-d7b6ee5037b6/download/final_second-stage-chapter-380-agreements_7.1.2025.xlsx",
+            "last_modified": "Tue, 29 Jul 2025 20:53:33 GMT",
+            "content_length": 12547
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "economic-performance-metrics",
+      "title": "Economic Development Performance Metrics and Outcomes",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/db952673-e0d5-42f6-9779-e53470d14b66/resource/3b3e7c21-c090-46dd-b8e1-7cca509ff66a/download/pmetricsoutcomes.csv"
+      ],
+      "updated": "2026-12-06T15:22:31Z",
+      "baseline": {
+        "last_modified": [
+          "Sat, 14 Feb 2026 11:30:45 GMT"
+        ],
+        "content_length": 32254,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/db952673-e0d5-42f6-9779-e53470d14b66/resource/3b3e7c21-c090-46dd-b8e1-7cca509ff66a/download/pmetricsoutcomes.csv",
+            "last_modified": "Sat, 14 Feb 2026 11:30:45 GMT",
+            "content_length": 32254
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "education-levels",
+      "title": "Educational Attainment Levels",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/6e7e4f69-ac90-4c1d-b1c0-7d8a07101117/resource/ea5e6ecb-b595-4528-b269-a5cd55b481f4/download/educationlevels.csv"
+      ],
+      "updated": "2026-12-06T15:22:32Z",
+      "baseline": {
+        "last_modified": [
+          "Fri, 21 Mar 2025 13:29:58 GMT"
+        ],
+        "content_length": 5934,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/6e7e4f69-ac90-4c1d-b1c0-7d8a07101117/resource/ea5e6ecb-b595-4528-b269-a5cd55b481f4/download/educationlevels.csv",
+            "last_modified": "Fri, 21 Mar 2025 13:29:58 GMT",
+            "content_length": 5934
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "employment-data",
+      "title": "San Antonio Employment Data",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/be7f36b9-133c-4f07-8475-5117c773e774/resource/0d0a2713-b811-4812-8ade-187dd88ba3ad/download/employmentdata.csv"
+      ],
+      "updated": "2026-12-06T15:22:34Z",
+      "baseline": {
+        "last_modified": [
+          "Thu, 12 Feb 2026 11:30:41 GMT"
+        ],
+        "content_length": 151720,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/be7f36b9-133c-4f07-8475-5117c773e774/resource/0d0a2713-b811-4812-8ade-187dd88ba3ad/download/employmentdata.csv",
+            "last_modified": "Thu, 12 Feb 2026 11:30:41 GMT",
+            "content_length": 151720
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "firm-ownership",
+      "title": "Firm Ownership Demographics",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/409b4981-5865-4136-956b-86e9b7b6b2c5/resource/3887eb46-bc75-42ee-9802-9322452c4b0a/download/firmownership.csv"
+      ],
+      "updated": "2026-12-06T15:22:34Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 16 Apr 2025 10:30:26 GMT"
+        ],
+        "content_length": 6520,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/409b4981-5865-4136-956b-86e9b7b6b2c5/resource/3887eb46-bc75-42ee-9802-9322452c4b0a/download/firmownership.csv",
+            "last_modified": "Wed, 16 Apr 2025 10:30:26 GMT",
+            "content_length": 6520
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "gdp-satx-and-peers",
+      "title": "Gross Domestic Product — San Antonio and Peer Cities",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/2877b49d-4692-4b6c-b71e-6d0b0b4b663b/resource/d2bb4061-c120-494a-831c-de17ead8d993/download/gdpsatxandpeer.csv"
+      ],
+      "updated": "2026-12-06T15:22:34Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 18 Jun 2025 10:30:38 GMT"
+        ],
+        "content_length": 4977,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/2877b49d-4692-4b6c-b71e-6d0b0b4b663b/resource/d2bb4061-c120-494a-831c-de17ead8d993/download/gdpsatxandpeer.csv",
+            "last_modified": "Wed, 18 Jun 2025 10:30:38 GMT",
+            "content_length": 4977
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "graduates-satx-and-peers",
+      "title": "College Graduates — San Antonio and Peer Cities",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/b78e5eb0-c484-43c5-a187-347d416db067/resource/8440e05b-409b-48e5-87ca-673a77317d1b/download/graduatessatxandpeers.csv"
+      ],
+      "updated": "2026-12-06T15:22:35Z",
+      "baseline": {
+        "last_modified": [
+          "Fri, 21 Mar 2025 13:57:54 GMT"
+        ],
+        "content_length": 5215,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/b78e5eb0-c484-43c5-a187-347d416db067/resource/8440e05b-409b-48e5-87ca-673a77317d1b/download/graduatessatxandpeers.csv",
+            "last_modified": "Fri, 21 Mar 2025 13:57:54 GMT",
+            "content_length": 5215
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "inclusive-growth-area",
+      "title": "Inclusive Growth Area",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/InclusiveGrowthArea/FeatureServer/4"
+      ],
+      "updated": "2026-12-06T15:22:42Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427934710,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "inclusive-growth-area-tiers",
+      "title": "Inclusive Growth Area Tiers",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/InclusiveGrowthAreaTiers/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:47Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427943217,
+        "feature_count": 3
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "income-computer-access",
+      "title": "Household Income and Computer Access",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/d9d134a6-85d1-4cac-804a-34998b8f30f8/resource/27378ff0-0b20-4efe-b748-7d948343844a/download/incomecomputeraccess.csv"
+      ],
+      "updated": "2026-12-06T15:22:36Z",
+      "baseline": {
+        "last_modified": [
+          "Fri, 21 Mar 2025 14:35:04 GMT"
+        ],
+        "content_length": 38898,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/d9d134a6-85d1-4cac-804a-34998b8f30f8/resource/27378ff0-0b20-4efe-b748-7d948343844a/download/incomecomputeraccess.csv",
+            "last_modified": "Fri, 21 Mar 2025 14:35:04 GMT",
+            "content_length": 38898
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "median-income",
+      "title": "Median Household Income",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/b248b968-3ed2-4f1a-ab62-f6d7b50701dd/resource/d0edc082-ea1a-4226-9429-81c6cc8925de/download/medianincome.csv"
+      ],
+      "updated": "2026-12-06T15:22:37Z",
+      "baseline": {
+        "last_modified": [
+          "Fri, 21 Mar 2025 14:40:39 GMT"
+        ],
+        "content_length": 1790,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/b248b968-3ed2-4f1a-ab62-f6d7b50701dd/resource/d0edc082-ea1a-4226-9429-81c6cc8925de/download/medianincome.csv",
+            "last_modified": "Fri, 21 Mar 2025 14:40:39 GMT",
+            "content_length": 1790
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "occupation-data",
+      "title": "San Antonio Occupation Data",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/d74efebb-7c30-47ee-b9e9-115eabffc8bf/resource/71b71e4a-f364-46b3-a326-f5c96b8dda8d/download/occupationdata.csv"
+      ],
+      "updated": "2026-12-06T15:22:38Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 18 Jun 2025 10:30:42 GMT"
+        ],
+        "content_length": 4506,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/d74efebb-7c30-47ee-b9e9-115eabffc8bf/resource/71b71e4a-f364-46b3-a326-f5c96b8dda8d/download/occupationdata.csv",
+            "last_modified": "Wed, 18 Jun 2025 10:30:42 GMT",
+            "content_length": 4506
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "opportunity-zones",
+      "title": "Federal Opportunity Zones",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/OpportunityZone/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:41Z",
+      "baseline": {
+        "editing_last_edit_ms": 1555358651820,
+        "feature_count": 24
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "peer-city-industry-data",
+      "title": "Peer City Industry Comparison",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/248d6290-6ad5-4edc-9a77-827be6d09e8a/resource/430da598-f262-45a4-bc6c-e6b8837b3657/download/peercityindustrydata.csv"
+      ],
+      "updated": "2026-12-06T15:22:43Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 18 Jun 2025 10:30:43 GMT"
+        ],
+        "content_length": 5473,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/248d6290-6ad5-4edc-9a77-827be6d09e8a/resource/430da598-f262-45a4-bc6c-e6b8837b3657/download/peercityindustrydata.csv",
+            "last_modified": "Wed, 18 Jun 2025 10:30:43 GMT",
+            "content_length": 5473
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "satx-industry-clusters",
+      "title": "San Antonio Industry Clusters",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/45e73833-32e2-47c4-8bcb-a83b2b05fdae/resource/9781531e-4a74-426b-8a78-11565e12e2be/download/satxindustryclusters.csv"
+      ],
+      "updated": "2026-12-06T15:22:43Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 18 Jun 2025 10:30:45 GMT"
+        ],
+        "content_length": 463,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/45e73833-32e2-47c4-8bcb-a83b2b05fdae/resource/9781531e-4a74-426b-8a78-11565e12e2be/download/satxindustryclusters.csv",
+            "last_modified": "Wed, 18 Jun 2025 10:30:45 GMT",
+            "content_length": 463
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "sbeda-annual-report",
+      "title": "SBEDA Annual Report",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/e5f7d9ff-8331-42df-91e8-ea350e3eab44/resource/aec29659-aac6-40a7-a683-fa0db64428a8/download/sbeda-annual-report.xlsx"
+      ],
+      "updated": "2026-12-06T15:22:44Z",
+      "baseline": {
+        "last_modified": [
+          "Fri, 15 Mar 2024 13:57:54 GMT"
+        ],
+        "content_length": 41445,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/e5f7d9ff-8331-42df-91e8-ea350e3eab44/resource/aec29659-aac6-40a7-a683-fa0db64428a8/download/sbeda-annual-report.xlsx",
+            "last_modified": "Fri, 15 Mar 2024 13:57:54 GMT",
+            "content_length": 41445
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "economy-demographics",
+      "collection_id": "tax-increment-reinvestment-zones",
+      "title": "Tax Increment Reinvestment Zones (TIRZ)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/TIRZ/FeatureServer/11"
+      ],
+      "updated": "2026-12-06T15:22:47Z",
+      "baseline": {
+        "editing_last_edit_ms": 1791909448617,
+        "feature_count": 21
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "atlas-14-precipitation-areas",
+      "title": "NOAA Atlas 14 Precipitation Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Atlas14PrecipitationAreas/FeatureServer/7"
+      ],
+      "updated": "2026-12-06T15:22:19Z",
+      "baseline": {
+        "editing_last_edit_ms": 1557839838797,
+        "feature_count": 5
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "bond-project-line",
+      "title": "Bond Projects (Current Lines)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BondProjectLine/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:40Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796318962840,
+        "feature_count": 134
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "bond-project-lines",
+      "title": "Bond Project Lines",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bond_Project_Lines_2017/FeatureServer/3"
+      ],
+      "updated": "2026-12-06T15:22:40Z",
+      "baseline": {
+        "editing_last_edit_ms": 1709845122533,
+        "feature_count": 138
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "bond-project-lines-2012",
+      "title": "2012 Bond Project Lines",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bond_Project_Lines_2012/FeatureServer/4"
+      ],
+      "updated": "2026-12-06T15:22:40Z",
+      "baseline": {
+        "editing_last_edit_ms": 1708361757507,
+        "feature_count": 60
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "bond-project-points",
+      "title": "Bond Project Points",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bond_Project_Points_2017/FeatureServer/1"
+      ],
+      "updated": "2026-12-06T15:22:43Z",
+      "baseline": {
+        "editing_last_edit_ms": 1709842205155,
+        "feature_count": 308
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "bond-project-points-2012",
+      "title": "2012 Bond Project Points",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bond_Project_Points_2012/FeatureServer/2"
+      ],
+      "updated": "2026-12-06T15:22:43Z",
+      "baseline": {
+        "editing_last_edit_ms": 1708361740173,
+        "feature_count": 92
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "bond-projects",
+      "title": "Bond Projects (Current Points)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BondProject/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:43Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796318977527,
+        "feature_count": 370
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "cchip",
+      "title": "CCHIP Capital Improvement Projects",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CCHIP/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:15Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201042024,
+        "feature_count": 20365
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-alley-points",
+      "title": "IMP Alley Projects (Points)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Alley_Point/FeatureServer/10"
+      ],
+      "updated": "2026-12-06T15:22:46Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560236976,
+        "feature_count": 228
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-alleys",
+      "title": "IMP Alley Projects (Lines)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Alley/FeatureServer/9"
+      ],
+      "updated": "2026-12-06T15:22:46Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560234158,
+        "feature_count": 228
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-drainage",
+      "title": "IMP Drainage Projects (Lines)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Drainage/FeatureServer/1"
+      ],
+      "updated": "2026-12-06T15:22:47Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560282331,
+        "feature_count": 628
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-drainage-points",
+      "title": "IMP Drainage Projects (Points)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Drainage_Point/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:49Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560289870,
+        "feature_count": 628
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-sidewalk-points",
+      "title": "IMP Sidewalk Projects (Points)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Sidewalk_Point/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:49Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560388011,
+        "feature_count": 502
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-sidewalks",
+      "title": "IMP Sidewalk Projects (Lines)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Sidewalk/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:50Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560383681,
+        "feature_count": 502
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-street-points",
+      "title": "IMP Street Projects (Points)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Street_Point/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:02Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560684816,
+        "feature_count": 5453
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "imp-streets",
+      "title": "IMP Street Projects (Lines)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/IMP_Street_NEW/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:02Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796560679928,
+        "feature_count": 5453
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "mandatory-detention-areas",
+      "title": "Mandatory Detention Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/MandatoryDetentionArea/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:52Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015086286,
+        "feature_count": 19
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "mandatory-lid-areas",
+      "title": "Mandatory Low Impact Development (LID) Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/MandatoryLidAreas/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:55Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201052873,
+        "feature_count": 10
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "manholes",
+      "title": "Stormwater Manholes",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Manholes/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:19Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796014996811,
+        "feature_count": 33103
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "neighborhood-improvement-bond-areas",
+      "title": "Neighborhood Improvement Bond Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/NeighborhoodImprBondAreas/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:55Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201016696,
+        "feature_count": 12
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "outfalls",
+      "title": "Stormwater Outfalls",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Outfalls/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:06Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015018689,
+        "feature_count": 17069
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "park-boundaries",
+      "title": "City Park Boundaries",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Park_Boundaries/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:57Z",
+      "baseline": {
+        "editing_last_edit_ms": 1737651008029,
+        "feature_count": 337
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "park-trailheads",
+      "title": "Park Trailheads",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Park_Trailheads/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:58Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382641417,
+        "feature_count": 83
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "park-trails",
+      "title": "Park Trails",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Park_Trails/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:01Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382626119,
+        "feature_count": 4976
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "smart-streetlights-air-quality",
+      "title": "SmartSA Street Light Sensors — Air Quality",
+      "source_type": "ckan_datastore",
+      "urls": [
+        "https://data.sanantonio.gov/datastore/dump/81661d35-a5c5-40d1-af16-92edd3946579",
+        "https://data.sanantonio.gov/datastore/dump/12ebf68f-95b0-4d96-9a1b-9c4f4e25497e",
+        "https://data.sanantonio.gov/datastore/dump/0f16d9bc-fdf4-45fb-8198-dab84dc67ad7"
+      ],
+      "updated": "2026-12-06T15:27:51Z",
+      "baseline": {
+        "feature_count": 2457587,
+        "datastore_resources": [
+          {
+            "resource_id": "81661d35-a5c5-40d1-af16-92edd3946579",
+            "total": 842575
+          },
+          {
+            "resource_id": "12ebf68f-95b0-4d96-9a1b-9c4f4e25497e",
+            "total": 810020
+          },
+          {
+            "resource_id": "0f16d9bc-fdf4-45fb-8198-dab84dc67ad7",
+            "total": 804992
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "smart-streetlights-flood",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level",
+      "source_type": "ckan_datastore",
+      "urls": [
+        "https://data.sanantonio.gov/datastore/dump/c0c546cd-fbfa-479c-b1ca-ac7a7244aa53",
+        "https://data.sanantonio.gov/datastore/dump/346d33b7-0b74-4b92-aa22-452456954ed1",
+        "https://data.sanantonio.gov/datastore/dump/aaf0e6a5-8df7-4f0c-bf22-7b2f6ad6943d"
+      ],
+      "updated": "2026-12-06T15:23:40Z",
+      "baseline": {
+        "feature_count": 439167,
+        "datastore_resources": [
+          {
+            "resource_id": "c0c546cd-fbfa-479c-b1ca-ac7a7244aa53",
+            "total": 205184
+          },
+          {
+            "resource_id": "346d33b7-0b74-4b92-aa22-452456954ed1",
+            "total": 127971
+          },
+          {
+            "resource_id": "aaf0e6a5-8df7-4f0c-bf22-7b2f6ad6943d",
+            "total": 106012
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "smart-streetlights-sound-level",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level",
+      "source_type": "ckan_datastore",
+      "urls": [
+        "https://data.sanantonio.gov/datastore/dump/3cc6c00e-0874-423f-ac81-de6081c1b532",
+        "https://data.sanantonio.gov/datastore/dump/f21099d0-22d7-43e7-bf06-3dac304b6765",
+        "https://data.sanantonio.gov/datastore/dump/31f8a3f4-bc73-48c4-96bf-768388129f85"
+      ],
+      "updated": "2026-12-06T15:29:44Z",
+      "baseline": {
+        "feature_count": 2474979,
+        "datastore_resources": [
+          {
+            "resource_id": "3cc6c00e-0874-423f-ac81-de6081c1b532",
+            "total": 782236
+          },
+          {
+            "resource_id": "f21099d0-22d7-43e7-bf06-3dac304b6765",
+            "total": 887277
+          },
+          {
+            "resource_id": "31f8a3f4-bc73-48c4-96bf-768388129f85",
+            "total": 805466
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "smart-streetlights-weather",
+      "title": "SmartSA Street Light Sensors — Weather",
+      "source_type": "ckan_datastore",
+      "urls": [
+        "https://data.sanantonio.gov/datastore/dump/4dc78055-6ca6-4ce8-8a36-4c22804f6a9b",
+        "https://data.sanantonio.gov/datastore/dump/f6038372-b38f-42bb-8cf5-5d6419a46cf1",
+        "https://data.sanantonio.gov/datastore/dump/7c2649a6-bb5a-4579-ab86-fbaee4e7024a"
+      ],
+      "updated": "2026-12-06T15:25:53Z",
+      "baseline": {
+        "feature_count": 2443701,
+        "datastore_resources": [
+          {
+            "resource_id": "4dc78055-6ca6-4ce8-8a36-4c22804f6a9b",
+            "total": 822710
+          },
+          {
+            "resource_id": "f6038372-b38f-42bb-8cf5-5d6419a46cf1",
+            "total": 814316
+          },
+          {
+            "resource_id": "7c2649a6-bb5a-4579-ab86-fbaee4e7024a",
+            "total": 806675
+          }
+        ]
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "spark-sites",
+      "title": "SPark School Park Sites",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SPark_Sites/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:58Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382653046,
+        "feature_count": 32
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "storm-channels",
+      "title": "Stormwater Channels",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/StormChannels/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:10Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201073859,
+        "feature_count": 12381
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "storm-inlets",
+      "title": "Stormwater Inlets",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/StormInlets/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:15Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201097567,
+        "feature_count": 30212
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "infrastructure-utilities",
+      "collection_id": "stormwater-underground",
+      "title": "Underground Stormwater Pipes",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/StormwaterUnderground/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:29Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015067508,
+        "feature_count": 39400
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-age-groups-tracker",
+      "title": "COVID-19 Cases and Deaths by Age Group",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vAgeGroupsTracker_Public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:24Z",
+      "baseline": {
+        "editing_last_edit_ms": 1601235350061,
+        "feature_count": 35
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-cases-by-zip-code",
+      "title": "Bexar County COVID-19 Cases by ZIP Code",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vBexarCountyZipCodes_EnrichClip/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:29Z",
+      "baseline": {
+        "editing_last_edit_ms": 1668794029910,
+        "feature_count": 73
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-daily-surveillance",
+      "title": "COVID-19 Daily Surveillance Data",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAMHD_DailySurveillance_Data_Public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:33:52Z",
+      "baseline": {
+        "editing_last_edit_ms": 1674064196296,
+        "feature_count": 1051
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-deaths-by-zip-code",
+      "title": "COVID-19 Deaths by ZIP Code",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CoVID19_Deaths_byZipCode/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:28Z",
+      "baseline": {
+        "editing_last_edit_ms": 1668794029910,
+        "feature_count": 66
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-deaths-by-zip-code-under-5",
+      "title": "COVID-19 Deaths by ZIP Code (Counts Under 5)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CoVID19_Deaths__byZipCode_LessThan5/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:17Z",
+      "baseline": {
+        "editing_last_edit_ms": 1668794029910,
+        "feature_count": 12
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-event-dates",
+      "title": "COVID-19 Event Timeline",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vOnsetDates/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:40Z",
+      "baseline": {
+        "editing_last_edit_ms": 1603300653388,
+        "feature_count": 216
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-event-dates-public",
+      "title": "COVID-19 Public Event Timeline",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vEventDates_public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:48Z",
+      "baseline": {
+        "editing_last_edit_ms": 1664484598411,
+        "feature_count": 953
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-race-ethnicity-tracker",
+      "title": "COVID-19 Cases and Deaths by Race and Ethnicity",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vRaceEthnicityTracker_Public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:25Z",
+      "baseline": {
+        "editing_last_edit_ms": 1601235604263,
+        "feature_count": 35
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-vaccinations-by-zip-code",
+      "title": "COVID-19 Vaccinations by ZIP Code",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CoVID19_Vaccinations_byZipCode/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:32Z",
+      "baseline": {
+        "editing_last_edit_ms": 1668794029910,
+        "feature_count": 74
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-vaccinations-county-stats",
+      "title": "COVID-19 County Vaccination Statistics",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vVaccinations_CountyStats_Public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:22Z",
+      "baseline": {
+        "editing_last_edit_ms": 1683239509364,
+        "feature_count": 28
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-vaccinations-county-stats-share",
+      "title": "COVID-19 County Vaccination Time Series",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vVaccinations_CountyStats_Archive_Public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:54Z",
+      "baseline": {
+        "editing_last_edit_ms": 1683239545997,
+        "feature_count": 2099
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-vaccinations-county-summary",
+      "title": "COVID-19 County Vaccination Summary",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Vaccinations_CountyStats_public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:21Z",
+      "baseline": {
+        "editing_last_edit_ms": 1651265889032,
+        "feature_count": 26
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-vaccinations-weekly-totals",
+      "title": "COVID-19 Weekly Vaccination Totals",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vVaccinations_WeeklyTotals_PublicShare/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:30Z",
+      "baseline": {
+        "editing_last_edit_ms": 1683239520887,
+        "feature_count": 115
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-weekly-data",
+      "title": "COVID-19 Weekly Summary Data",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/vSAMHD_COVID19_DataEntry/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:33:54Z",
+      "baseline": {
+        "editing_last_edit_ms": 1673990120878,
+        "feature_count": 144
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-weekly-lab-testing",
+      "title": "COVID-19 Weekly Lab Testing Data",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAMHD_COVID19_Data_Entry_Weekly_Lab_Testing_Public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:33:55Z",
+      "baseline": {
+        "editing_last_edit_ms": 1683669515297,
+        "feature_count": 160
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-health",
+      "collection_id": "covid-19-weekly-surveillance",
+      "title": "COVID-19 Weekly Surveillance Data",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Weekly_Bexar_County_CoVID19_Surveillance_Data_Public/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:33:51Z",
+      "baseline": {
+        "editing_last_edit_ms": 1709677841040,
+        "feature_count": 211
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "fire-stations",
+      "title": "San Antonio Fire Stations",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Fire_Stations/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:47Z",
+      "baseline": {
+        "editing_last_edit_ms": 1787923726098,
+        "feature_count": 54
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "good-neighbor-engagement-events",
+      "title": "Good Neighbor Engagement Events",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/be7ce8f9-b77e-4d2a-b24b-1db74de4da59/resource/577bf558-8d8a-45b0-a9fe-10f631e040f1/download/gn_engagement_events.csv"
+      ],
+      "updated": "2026-12-06T15:22:48Z",
+      "baseline": {
+        "last_modified": [
+          "Sat, 05 Dec 2026 11:34:19 GMT"
+        ],
+        "content_length": 11596,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/be7ce8f9-b77e-4d2a-b24b-1db74de4da59/resource/577bf558-8d8a-45b0-a9fe-10f631e040f1/download/gn_engagement_events.csv",
+            "last_modified": "Sat, 05 Dec 2026 11:34:19 GMT",
+            "content_length": 11596
+          }
+        ]
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "public-safety-facilities",
+      "title": "Public Safety Facilities",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Public_Safety_Facilities/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:50Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397886792,
+        "feature_count": 108
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "safd-areas",
+      "title": "SAFD Response Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAFD_Areas/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:53Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397915568,
+        "feature_count": 12
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "safd-areas-of-responsibility",
+      "title": "SAFD Areas of Responsibility",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAFD_Areas_Of_Responsibility/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:52Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397931180,
+        "feature_count": 53
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "safd-arson-investigations",
+      "title": "SAFD Arson Investigations",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/e97fb17a-cb82-4da2-8f52-249dd64e46bc/resource/aa0b0527-2738-4a65-93a8-091cc320e4d7/download/fire_arson.csv"
+      ],
+      "updated": "2026-12-06T15:22:52Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 04 Nov 2026 16:08:57 GMT"
+        ],
+        "content_length": 113177,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/e97fb17a-cb82-4da2-8f52-249dd64e46bc/resource/aa0b0527-2738-4a65-93a8-091cc320e4d7/download/fire_arson.csv",
+            "last_modified": "Wed, 04 Nov 2026 16:08:57 GMT",
+            "content_length": 113177
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "safd-battalion-aor",
+      "title": "SAFD Battalion Areas of Responsibility",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAFD_Battalion_AOR/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:55Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397976188,
+        "feature_count": 8
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "safd-calls-for-service",
+      "title": "SAFD Calls for Service",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/fe77e6c3-bdcf-4729-956e-788fe263662b/resource/e187bc11-9e5a-4181-9797-6e63021f958d/download/fire_cfs.csv"
+      ],
+      "updated": "2026-12-06T15:23:12Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 04 Nov 2026 16:11:10 GMT"
+        ],
+        "content_length": 217347320,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/fe77e6c3-bdcf-4729-956e-788fe263662b/resource/e187bc11-9e5a-4181-9797-6e63021f958d/download/fire_cfs.csv",
+            "last_modified": "Wed, 04 Nov 2026 16:11:10 GMT",
+            "content_length": 217347320
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "safd-inspections",
+      "title": "SAFD Fire Inspections",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/bde82e26-feac-466d-9b4a-16f98414fbad/resource/f368f9d8-f5fa-4c0e-b661-46fd4534d21c/download/fire_inspections.csv"
+      ],
+      "updated": "2026-12-06T15:22:53Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 04 Nov 2026 16:10:27 GMT"
+        ],
+        "content_length": 4257259,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/bde82e26-feac-466d-9b4a-16f98414fbad/resource/f368f9d8-f5fa-4c0e-b661-46fd4534d21c/download/fire_inspections.csv",
+            "last_modified": "Wed, 04 Nov 2026 16:10:27 GMT",
+            "content_length": 4257259
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "sapd-arrests",
+      "title": "SAPD Arrests",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/b9900625-f890-4413-8bab-a7ff09f3836e/resource/5bf98f1b-25c2-488c-aba7-082d7f8d38aa/download/pubsafedash_arrests.csv"
+      ],
+      "updated": "2026-12-06T15:23:02Z",
+      "baseline": {
+        "last_modified": [
+          "Thu, 03 Dec 2026 11:30:09 GMT"
+        ],
+        "content_length": 26121940,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/b9900625-f890-4413-8bab-a7ff09f3836e/resource/5bf98f1b-25c2-488c-aba7-082d7f8d38aa/download/pubsafedash_arrests.csv",
+            "last_modified": "Thu, 03 Dec 2026 11:30:09 GMT",
+            "content_length": 26121940
+          }
+        ]
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "sapd-bike-patrol-districts",
+      "title": "SAPD Bike Patrol Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAPD_Bike_Patrol_Districts/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:58Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397958776,
+        "feature_count": 12
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "sapd-calls-for-service",
+      "title": "SAPD Calls for Service",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/111a6b75-a125-410c-b483-8470e9bf9324/resource/9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5/download/pubsafedash_cfs.csv"
+      ],
+      "updated": "2026-12-06T15:23:35Z",
+      "baseline": {
+        "last_modified": [
+          "Wed, 04 Nov 2026 16:20:29 GMT"
+        ],
+        "content_length": 782473888,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/111a6b75-a125-410c-b483-8470e9bf9324/resource/9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5/download/pubsafedash_cfs.csv",
+            "last_modified": "Wed, 04 Nov 2026 16:20:29 GMT",
+            "content_length": 782473888
+          }
+        ]
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "sapd-districts",
+      "title": "SAPD Patrol Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAPD_Districts/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:56Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397993592,
+        "feature_count": 115
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "sapd-offenses",
+      "title": "SAPD Reported Offenses",
+      "source_type": "ckan_s3",
+      "urls": [
+        "https://data.sanantonio.gov/dataset/04991fd6-25aa-47ed-946c-4ea204ab3558/resource/f36bb931-8fb4-481c-83d9-a3589108bb20/download/pubsafedash_offenses.csv"
+      ],
+      "updated": "2026-12-06T15:23:05Z",
+      "baseline": {
+        "last_modified": [
+          "Thu, 03 Dec 2026 11:30:20 GMT"
+        ],
+        "content_length": 58116223,
+        "resources": [
+          {
+            "url": "https://data.sanantonio.gov/dataset/04991fd6-25aa-47ed-946c-4ea204ab3558/resource/f36bb931-8fb4-481c-83d9-a3589108bb20/download/pubsafedash_offenses.csv",
+            "last_modified": "Thu, 03 Dec 2026 11:30:20 GMT",
+            "content_length": 58116223
+          }
+        ]
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "sapd-saffe-zones",
+      "title": "SAPD SAFFE Zones",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAPD_SAFFE_Zones/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:58Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397946242,
+        "feature_count": 88
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "public-safety",
+      "collection_id": "sapd-service-areas",
+      "title": "SAPD Service Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SAPD_Service_Areas/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:00Z",
+      "baseline": {
+        "editing_last_edit_ms": 1789397902710,
+        "feature_count": 7
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "bike-facilities",
+      "title": "Bicycle Facilities Network",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Bike_Facilities/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:58Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015242975,
+        "feature_count": 3446
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "cosa-sidewalks",
+      "title": "CoSA Sidewalks",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CoSA_Sidewalks/FeatureServer/1"
+      ],
+      "updated": "2026-12-06T15:25:11Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796541340456,
+        "feature_count": 141633
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "crosswalks",
+      "title": "Crosswalks",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Crosswalks/FeatureServer/3"
+      ],
+      "updated": "2026-12-06T15:24:02Z",
+      "baseline": {
+        "editing_last_edit_ms": 1776969134580,
+        "feature_count": 7624
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "downtown-parking",
+      "title": "Downtown Public Parking Facilities",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Downtown_ParkingREV2/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:19Z",
+      "baseline": {
+        "editing_last_edit_ms": 1459519072344,
+        "feature_count": 14
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "low-water-crossings",
+      "title": "Low Water Crossings",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/LowWaterCrossings/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:36Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015099320,
+        "feature_count": 156
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "major-thoroughfare-plan",
+      "title": "Major Thoroughfare Plan (MTP)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Major_Thoroughfare_Plan__MTP/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:52Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382464575,
+        "feature_count": 1405
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "pavements",
+      "title": "Pavement Condition Inventory",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Pavements/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:35Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015590225,
+        "feature_count": 98674
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "row-inspector-boundaries",
+      "title": "Right-of-Way Inspector Boundaries",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/ROWInspectorBoundary/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:22:19Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201107245,
+        "feature_count": 5
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "school-zones",
+      "title": "School Zones",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/School_Zones/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:47Z",
+      "baseline": {
+        "editing_last_edit_ms": 1776799533339,
+        "feature_count": 928
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "severe-bicyclist-injury-areas",
+      "title": "Vision Zero Severe Bicyclist Injury Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/pwSevereBicyclistInjuryAreas/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:22Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201157001,
+        "feature_count": 14
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "severe-pedestrian-injury-areas",
+      "title": "Vision Zero Severe Pedestrian Injury Areas",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/pwSeverePedestrianInjuryAreas/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:39Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201170411,
+        "feature_count": 166
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "streets",
+      "title": "Street Centerlines",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Streets/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:02Z",
+      "baseline": {
+        "editing_last_edit_ms": 1722706067029,
+        "feature_count": 92216
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "traffic-signs",
+      "title": "Traffic Signs",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/TrafficSigns/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:25:14Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015722419,
+        "feature_count": 180263
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "traffic-speed-humps",
+      "title": "Traffic Speed Humps",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/TrafficSpeedHumps/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:58Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015257103,
+        "feature_count": 2439
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "traffic-supports",
+      "title": "Traffic Sign Supports",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/TrafficSupports/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:32Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015776326,
+        "feature_count": 90535
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "transportation",
+      "collection_id": "vision-zero-projects",
+      "title": "Vision Zero Safety Projects",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/pwVisionZeroProjects/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:43Z",
+      "baseline": {
+        "editing_last_edit_ms": 1794201146905,
+        "feature_count": 365
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "airport-hazard-overlay-district",
+      "title": "Airport Hazard Overlay District (AHOD)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Airport_Hazard_Overlay_District_AHOD/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:36Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427878566,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "alamo-viewshed",
+      "title": "Alamo Viewshed Protection Area",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Alamo_Viewshed/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:41Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382437638,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "central-business-district",
+      "title": "Central Business District (CBD)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Central_Business_District_CBD/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:39Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382551428,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "corridor-plans",
+      "title": "Corridor Plans",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CorridorPlans/FeatureServer/1"
+      ],
+      "updated": "2026-12-06T15:24:09Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427924208,
+        "feature_count": 12
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "corridors",
+      "title": "Corridor Overlay Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Corridors/FeatureServer/2"
+      ],
+      "updated": "2026-12-06T15:24:05Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427448284,
+        "feature_count": 20
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "cosa-zoning",
+      "title": "CoSA Zoning Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/COSA_Zoning/FeatureServer/12"
+      ],
+      "updated": "2026-12-06T15:29:57Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796541668165,
+        "feature_count": 790486
+      },
+      "update_cadence": "daily",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "downtown-district-land-use",
+      "title": "Downtown District Land Use",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Downtown_District_LandUse/FeatureServer/3"
+      ],
+      "updated": "2026-12-06T15:24:08Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427459949,
+        "feature_count": 15
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "future-land-use",
+      "title": "Future Land Use",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Future_Land_Use/FeatureServer/4"
+      ],
+      "updated": "2026-12-06T15:23:48Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427591723,
+        "feature_count": 115567
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "historic-districts",
+      "title": "Historic Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Historic_Districts/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:58Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382560780,
+        "feature_count": 32
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "historic-landmark-sites",
+      "title": "Historic Landmark Sites",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Historic_Landmark_Sites/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:25Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382582551,
+        "feature_count": 1459
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "master-development-plans",
+      "title": "Master Development Plans (MDP)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/MDP/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:36Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382540127,
+        "feature_count": 918
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "military-airport-overlay-zone",
+      "title": "Military Airport Overlay Zone (MAOZ)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Military_Airport_Overlay_Zone_MAOZ/FeatureServer/5"
+      ],
+      "updated": "2026-12-06T15:24:17Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427888654,
+        "feature_count": 6
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "military-lighting-overlay-district",
+      "title": "Military Lighting Overlay District (MLOD)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Military_Lighting_Overlay_District_MLOD/FeatureServer/6"
+      ],
+      "updated": "2026-12-06T15:24:11Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427866372,
+        "feature_count": 11
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "military-protection-area",
+      "title": "Military Protection Area (MPA)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Military_Protection_Area_MPA/FeatureServer/7"
+      ],
+      "updated": "2026-12-06T15:24:25Z",
+      "baseline": {
+        "editing_last_edit_ms": 1774972071131,
+        "feature_count": 2
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "mission-protection-overlay-district",
+      "title": "Mission Protection Overlay District (MPOD)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Mission_Protection_Overlay_District_MPOD/FeatureServer/8"
+      ],
+      "updated": "2026-12-06T15:24:22Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427898724,
+        "feature_count": 4
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "neighborhood-community-perimeter-plans",
+      "title": "Neighborhood, Community, and Perimeter Plans",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/NeighborhoodComPerimPlans/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:23:54Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382489152,
+        "feature_count": 43
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "neighborhood-conservation-districts",
+      "title": "Neighborhood Conservation Districts",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Neighborhood_Conservation_Districts/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:14Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792382476159,
+        "feature_count": 10
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "preliminary-plats",
+      "title": "Preliminary Plats",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/PreliminaryPlat/FeatureServer/2"
+      ],
+      "updated": "2026-12-06T15:23:30Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015477070,
+        "feature_count": 1240
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "recorded-plats",
+      "title": "Recorded Plats",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/RecordedPlat/FeatureServer/1"
+      ],
+      "updated": "2026-12-06T15:23:16Z",
+      "baseline": {
+        "editing_last_edit_ms": 1796015501178,
+        "feature_count": 6880
+      },
+      "update_cadence": "weekly",
+      "auto_refresh": true
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "river-improvement-overlay-districts",
+      "title": "River Improvement Overlay Districts (RIO)",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/River_Improvement_Overlay_Districts_RIO/FeatureServer/9"
+      ],
+      "updated": "2026-12-06T15:24:11Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427911554,
+        "feature_count": 11
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "sa-tomorrow-subarea-plans",
+      "title": "SA Tomorrow Sub-Area Plans",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/SATomorrowSubAreaPlans/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:00Z",
+      "baseline": {
+        "editing_last_edit_ms": 1757529465025,
+        "feature_count": 30
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "sector-plan-land-use",
+      "title": "Sector Plan Land Use",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Sector_Plan_Land_Use/FeatureServer/10"
+      ],
+      "updated": "2026-12-06T15:23:06Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792427629670,
+        "feature_count": 8511
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "vapor-case-zone",
+      "title": "Vapor Intrusion Case Zones",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/VaporCaseZone/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:24Z",
+      "baseline": {
+        "editing_last_edit_ms": 1792428005939,
+        "feature_count": 3
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    },
+    {
+      "subcatalog": "zoning-land-use",
+      "collection_id": "world-heritage-buffer",
+      "title": "World Heritage Buffer Zone",
+      "source_type": "arcgis_rest",
+      "urls": [
+        "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/WorldHeritageBuffer/FeatureServer/0"
+      ],
+      "updated": "2026-12-06T15:24:42Z",
+      "baseline": {
+        "editing_last_edit_ms": 1555358897635,
+        "feature_count": 1
+      },
+      "update_cadence": "monthly",
+      "auto_refresh": false
+    }
+  ]
+}

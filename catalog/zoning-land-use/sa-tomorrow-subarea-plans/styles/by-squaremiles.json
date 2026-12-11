@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "SA Tomorrow Sub-Area Plans — By Squaremiles",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sa-tomorrow-subarea-plans.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sa-tomorrow-subarea-plans-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sa-tomorrow-subarea-plans",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SquareMiles"
+            ],
+            3.69740495
+          ],
+          "#FDE68A",
+          9.6929,
+          "#F59E0B",
+          15.9706,
+          "#D97706",
+          22.952,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "sa-tomorrow-subarea-plans-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sa-tomorrow-subarea-plans",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

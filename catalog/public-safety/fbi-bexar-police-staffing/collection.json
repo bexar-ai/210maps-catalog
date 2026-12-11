@@ -1,0 +1,249 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "fbi-bexar-police-staffing",
+  "title": "FBI Law Enforcement Employees & Police Staffing — Bexar County Agencies (1960–2025)",
+  "description": "66-year annual panel (1960–2025) of sworn police officers, civilian personnel, total law enforcement employees, agency-served population, and officers per 1,000 residents from the FBI Crime Data Explorer Law Enforcement Employees (`lee_1960_2025.csv`) dataset, filtered to all 42 verified Bexar County and Bexar-straddling ORIs. Published by the Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer) in the U.S. Federal Public Domain (17 U.S.C. § 105). Mirrored as cloud-native ZSTD Parquet (sorted by `(ori, data_year)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression). Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/fbi-bexar-police-staffing/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "fbi",
+    "police staffing",
+    "law enforcement employees",
+    "officers",
+    "public safety",
+    "policing",
+    "bexar county",
+    "san antonio",
+    "suburbs",
+    "historical"
+  ],
+  "providers": [
+    {
+      "name": "Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cde.ucr.cjis.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1960-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:48:28Z",
+  "table:row_count": 1374,
+  "table:columns": [
+    {
+      "name": "ori",
+      "type": "string",
+      "description": "9-character FBI Originating Agency Identifier (ORI) for the Bexar County or straddling-county agency (primary Parquet sort key)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Canonical FBI Crime Data Explorer law enforcement agency name."
+    },
+    {
+      "name": "agency_type",
+      "type": "string",
+      "description": "FBI agency classification (`City`, `County`, `University or College`, or `Other`)."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Normalized Bexar-area municipality, unincorporated county (`Unincorporated Bexar County`), or school district label."
+    },
+    {
+      "name": "counties",
+      "type": "string",
+      "description": "Comma-separated Texas county name(s) served by the agency."
+    },
+    {
+      "name": "straddles_county_line",
+      "type": "boolean",
+      "description": "Boolean flag indicating whether the agency jurisdiction straddles Bexar County and an adjacent county."
+    },
+    {
+      "name": "data_year",
+      "type": "integer",
+      "description": "Annual reporting year (1960–2025; FBI annual staffing census taken as of October 31 each year; secondary Parquet sort key)."
+    },
+    {
+      "name": "population_group_desc",
+      "type": "string",
+      "description": "FBI population-size stratum description for the agency in `data_year`."
+    },
+    {
+      "name": "population",
+      "type": "integer",
+      "description": "FBI-estimated resident population served by the agency in `data_year` (0 for campus, ISD, and transit agencies without resident populations)."
+    },
+    {
+      "name": "male_officer_ct",
+      "type": "integer",
+      "description": "Count of full-time male sworn law enforcement officers."
+    },
+    {
+      "name": "male_civilian_ct",
+      "type": "integer",
+      "description": "Count of full-time male civilian law enforcement employees (corrected from upstream `male_cilvilian_ct`)."
+    },
+    {
+      "name": "male_total_ct",
+      "type": "integer",
+      "description": "Total full-time male law enforcement employees (`male_officer_ct + male_civilian_ct`)."
+    },
+    {
+      "name": "female_officer_ct",
+      "type": "integer",
+      "description": "Count of full-time female sworn law enforcement officers."
+    },
+    {
+      "name": "female_civilian_ct",
+      "type": "integer",
+      "description": "Count of full-time female civilian law enforcement employees (corrected from upstream `female_cilvilian_ct`)."
+    },
+    {
+      "name": "female_total_ct",
+      "type": "integer",
+      "description": "Total full-time female law enforcement employees (`female_officer_ct + female_civilian_ct`)."
+    },
+    {
+      "name": "officer_ct",
+      "type": "integer",
+      "description": "Total full-time sworn law enforcement officers (`male_officer_ct + female_officer_ct`)."
+    },
+    {
+      "name": "civilian_ct",
+      "type": "integer",
+      "description": "Total full-time civilian law enforcement employees (`male_civilian_ct + female_civilian_ct`)."
+    },
+    {
+      "name": "total_employees_ct",
+      "type": "integer",
+      "description": "Total full-time law enforcement employees (`officer_ct + civilian_ct`)."
+    },
+    {
+      "name": "officers_per_1k",
+      "type": "double",
+      "description": "Computed sworn officers per 1,000 served residents (`ROUND(officer_ct * 1000.0 / NULLIF(population, 0), 3)`), null when `population = 0`."
+    },
+    {
+      "name": "total_employees_per_1k",
+      "type": "double",
+      "description": "Upstream FBI total police employees (sworn + civilian) per 1,000 served residents (`pe_ct_per_1000`)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./fbi-bexar-police-staffing.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FBI Law Enforcement Employees & Police Staffing — Bexar County Agencies (1960–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by `(ori, data_year)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 29973,
+      "file:checksum": "122068ca04605f697db48de4080331d1c54f24f081c677a96fb7fb619d1dc38440b6"
+    },
+    "thumbnail": {
+      "href": "./fbi-bexar-police-staffing.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "FBI Law Enforcement Employees & Police Staffing — Bexar County Agencies (1960–2025) Area of Interest Preview",
+      "description": "3:2 (900x600) Bexar County area-of-interest choropleth preview for FBI Law Enforcement Employees & Police Staffing — Bexar County Agencies (1960–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 45730,
+      "file:checksum": "1220a72449db69d0062356b16a8c0afbf9801f843d043661d81d6fbd565ac1d95d92"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "FBI Law Enforcement Employees & Police Staffing — Bexar County Agencies (1960–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "FBI Law Enforcement Employees & Police Staffing — Bexar County Agencies (1960–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads",
+      "type": "text/html",
+      "title": "Upstream FBI Crime Data Explorer Downloads Portal"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/fbi-bexar-police-staffing/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

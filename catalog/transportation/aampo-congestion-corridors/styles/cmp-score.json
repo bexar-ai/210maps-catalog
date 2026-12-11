@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "AAMPO Congestion Management Process (CMP) Corridors 2025 \u2014 By CMP Congestion Score",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../aampo-congestion-corridors.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "aampo-congestion-corridors-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "aampo-congestion-corridors",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "CMP_Total_"
+            ],
+            16.0
+          ],
+          "#FDE68A",
+          40.0,
+          "#F59E0B",
+          49.0,
+          "#D97706",
+          62.0,
+          "#B84A27"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

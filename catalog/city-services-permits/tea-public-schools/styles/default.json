@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Texas Education Agency Public & Charter Schools (Bexar County) \u2014 By School Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tea-public-schools.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tea-public-schools-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "tea-public-schools",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "School_Type"
+            ]
+          ],
+          "Elementary School",
+          "#1B5E63",
+          "Middle School",
+          "#D97706",
+          "High School",
+          "#B84A27",
+          "Elementary/Secondary",
+          "#5B4B8A",
+          "Junior High School",
+          "#2B6CB0",
+          "Other",
+          "#64748B",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

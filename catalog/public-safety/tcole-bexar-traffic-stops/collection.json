@@ -1,0 +1,444 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "tcole-bexar-traffic-stops",
+  "title": "TCOLE Annual Traffic Stops & Racial Profiling Reports (Bexar County, 2011–2025)",
+  "description": "Fifteen-year longitudinal panel (2011–2025) of Texas Commission on Law Enforcement (TCOLE) Annual Racial Profiling & Motor Vehicle Stop Reports covering all Bexar County and Bexar-straddling law enforcement agencies (63 agencies in 2025, including all 27 suburban municipalities such as Grey Forest PD and Saint Hedwig Marshal's Office, all 4 Bexar County Constables, BCSO, SAPD, Airport/Park/Municipal Marshals, VIA Metro Transit PD, ISD PDs, and university PDs). Harmonizes four TCOLE schema vintages (2011–2015, 2016–2017, 2018, 2019–2025) into a clean agency-year table covering total stops, driver sex and race/ethnicity, race known prior to stop, stop reasons, roadway locations, searches, search reasons, contraband discoveries, warnings/citations/arrests, and physical force. Mirrored from [Texas Commission on Law Enforcement (TCOLE)](https://www.tcole.texas.gov/content/racial-profiling-reports) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/tcole-bexar-traffic-stops/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "traffic stops",
+    "racial profiling",
+    "tcole",
+    "policing",
+    "searches",
+    "contraband",
+    "constables",
+    "bexar county",
+    "san antonio",
+    "public safety"
+  ],
+  "providers": [
+    {
+      "name": "Texas Commission on Law Enforcement (TCOLE)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.tcole.texas.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:53:00Z",
+  "table:row_count": 912,
+  "table:columns": [
+    {
+      "name": "year",
+      "type": "integer",
+      "description": "Reporting calendar year (2011–2025)."
+    },
+    {
+      "name": "department_number",
+      "type": "string",
+      "description": "6-digit TCOLE agency department identifier (zero-padded; `029xxx` denotes Bexar County agencies)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Canonical TCOLE law enforcement agency name (latest reported name per department number, primary Parquet sort key)."
+    },
+    {
+      "name": "agency_name_raw",
+      "type": "string",
+      "description": "Agency name as filed in that calendar year's TCOLE racial profiling workbook."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "Primary county of the agency (`Bexar`, plus Bexar-straddling `Guadalupe` [Schertz/Cibolo] and `Atascosa` [Lytle])."
+    },
+    {
+      "name": "zip_code",
+      "type": "string",
+      "description": "5-digit agency ZIP code."
+    },
+    {
+      "name": "filing_status",
+      "type": "string",
+      "description": "TCOLE statutory filing status (`Full`, `Exempt`, `Partial`, or legacy pre-2019 tier)."
+    },
+    {
+      "name": "total_stops",
+      "type": "integer",
+      "description": "Total motor vehicle stops reported for the year (derived from race sum in 2011–2015 where TCOLE did not publish a total column)."
+    },
+    {
+      "name": "sex_female",
+      "type": "integer",
+      "description": "Stops involving female drivers."
+    },
+    {
+      "name": "sex_male",
+      "type": "integer",
+      "description": "Stops involving male drivers."
+    },
+    {
+      "name": "race_alaska_native_american_indian",
+      "type": "integer",
+      "description": "Stops involving Alaska Native / American Indian drivers."
+    },
+    {
+      "name": "race_asian_pacific_islander",
+      "type": "integer",
+      "description": "Stops involving Asian / Pacific Islander drivers."
+    },
+    {
+      "name": "race_black",
+      "type": "integer",
+      "description": "Stops involving Black / African American drivers."
+    },
+    {
+      "name": "race_white",
+      "type": "integer",
+      "description": "Stops involving White / Caucasian drivers."
+    },
+    {
+      "name": "race_hispanic_latino",
+      "type": "integer",
+      "description": "Stops involving Hispanic / Latino drivers."
+    },
+    {
+      "name": "race_middle_eastern",
+      "type": "integer",
+      "description": "Stops involving Middle Eastern drivers (separate TCOLE category in 2011–2018; merged by TCOLE into other categories starting 2019)."
+    },
+    {
+      "name": "race_known_yes",
+      "type": "integer",
+      "description": "Stops where driver race/ethnicity was known to the officer prior to the stop."
+    },
+    {
+      "name": "race_known_no",
+      "type": "integer",
+      "description": "Stops where driver race/ethnicity was not known prior to the stop."
+    },
+    {
+      "name": "reason_violation_of_law",
+      "type": "integer",
+      "description": "Stops initiated for a non-traffic violation of law."
+    },
+    {
+      "name": "reason_preexisting_knowledge",
+      "type": "integer",
+      "description": "Stops initiated based on preexisting knowledge (e.g., warrant or BOLO)."
+    },
+    {
+      "name": "reason_moving_traffic",
+      "type": "integer",
+      "description": "Stops initiated for a moving traffic violation."
+    },
+    {
+      "name": "reason_vehicle_traffic",
+      "type": "integer",
+      "description": "Stops initiated for a vehicle equipment or registration traffic violation."
+    },
+    {
+      "name": "location_city_street",
+      "type": "integer",
+      "description": "Stops occurring on a city street."
+    },
+    {
+      "name": "location_us_highway",
+      "type": "integer",
+      "description": "Stops occurring on a U.S. highway."
+    },
+    {
+      "name": "location_county_road",
+      "type": "integer",
+      "description": "Stops occurring on a county road."
+    },
+    {
+      "name": "location_state_highway",
+      "type": "integer",
+      "description": "Stops occurring on a state highway (reported separately starting 2019)."
+    },
+    {
+      "name": "location_private_other",
+      "type": "integer",
+      "description": "Stops occurring on private property or other roadway locations."
+    },
+    {
+      "name": "search_conducted_yes",
+      "type": "integer",
+      "description": "Motor vehicle stops in which a search was conducted."
+    },
+    {
+      "name": "search_conducted_no",
+      "type": "integer",
+      "description": "Motor vehicle stops in which no search was conducted."
+    },
+    {
+      "name": "search_reason_consent",
+      "type": "integer",
+      "description": "Searches conducted based on driver consent."
+    },
+    {
+      "name": "search_reason_contraband_plain_view",
+      "type": "integer",
+      "description": "Searches conducted due to contraband or evidence in plain view."
+    },
+    {
+      "name": "search_reason_probable_cause",
+      "type": "integer",
+      "description": "Searches conducted based on probable cause."
+    },
+    {
+      "name": "search_reason_inventory",
+      "type": "integer",
+      "description": "Inventory searches of impounded vehicles."
+    },
+    {
+      "name": "search_reason_incident_to_arrest",
+      "type": "integer",
+      "description": "Searches conducted incident to arrest."
+    },
+    {
+      "name": "contraband_discovered_yes",
+      "type": "integer",
+      "description": "Searches in which contraband was discovered."
+    },
+    {
+      "name": "contraband_discovered_no",
+      "type": "integer",
+      "description": "Searches in which no contraband was discovered."
+    },
+    {
+      "name": "contraband_drugs",
+      "type": "integer",
+      "description": "Searches discovering illegal drugs or paraphernalia."
+    },
+    {
+      "name": "contraband_currency",
+      "type": "integer",
+      "description": "Searches discovering illicit currency."
+    },
+    {
+      "name": "contraband_weapons",
+      "type": "integer",
+      "description": "Searches discovering weapons."
+    },
+    {
+      "name": "contraband_alcohol",
+      "type": "integer",
+      "description": "Searches discovering contraband alcohol."
+    },
+    {
+      "name": "contraband_stolen_property",
+      "type": "integer",
+      "description": "Searches discovering stolen property."
+    },
+    {
+      "name": "contraband_other",
+      "type": "integer",
+      "description": "Searches discovering other contraband."
+    },
+    {
+      "name": "result_verbal_warning",
+      "type": "integer",
+      "description": "Stops resulting in a verbal warning (reported separately starting 2019)."
+    },
+    {
+      "name": "result_written_warning",
+      "type": "integer",
+      "description": "Stops resulting in a written warning (reported separately starting 2019)."
+    },
+    {
+      "name": "result_citation",
+      "type": "integer",
+      "description": "Stops resulting in a traffic citation."
+    },
+    {
+      "name": "result_written_warning_and_arrest",
+      "type": "integer",
+      "description": "Stops resulting in both a written warning and an arrest (starting 2019)."
+    },
+    {
+      "name": "result_citation_and_arrest",
+      "type": "integer",
+      "description": "Stops resulting in both a citation and an arrest."
+    },
+    {
+      "name": "result_arrest",
+      "type": "integer",
+      "description": "Stops resulting in an arrest."
+    },
+    {
+      "name": "arrest_penal_code",
+      "type": "integer",
+      "description": "Arrests based on a Texas Penal Code violation."
+    },
+    {
+      "name": "arrest_traffic",
+      "type": "integer",
+      "description": "Arrests based on a Texas Traffic Law violation."
+    },
+    {
+      "name": "arrest_city_ordinance",
+      "type": "integer",
+      "description": "Arrests based on a municipal ordinance violation."
+    },
+    {
+      "name": "arrest_warrant",
+      "type": "integer",
+      "description": "Arrests based on an outstanding warrant."
+    },
+    {
+      "name": "physical_force_yes",
+      "type": "integer",
+      "description": "Stops in which physical force resulting in bodily injury was used (reported starting 2019)."
+    },
+    {
+      "name": "physical_force_no",
+      "type": "integer",
+      "description": "Stops in which no physical force resulting in bodily injury was used (reported starting 2019)."
+    },
+    {
+      "name": "physical_force_injury_suspect",
+      "type": "integer",
+      "description": "Physical-force stops resulting in bodily injury to the suspect (reported starting 2022)."
+    },
+    {
+      "name": "physical_force_injury_officer",
+      "type": "integer",
+      "description": "Physical-force stops resulting in bodily injury to the officer (reported starting 2022)."
+    },
+    {
+      "name": "physical_force_injury_both",
+      "type": "integer",
+      "description": "Physical-force stops resulting in bodily injury to both suspect and officer (reported starting 2022)."
+    },
+    {
+      "name": "search_rate_pct",
+      "type": "double",
+      "description": "Derived percentage of total stops resulting in a search (`100 * search_conducted_yes / total_stops`)."
+    },
+    {
+      "name": "contraband_hit_rate_pct",
+      "type": "double",
+      "description": "Derived percentage of searches discovering contraband (`100 * contraband_discovered_yes / search_conducted_yes`)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tcole-bexar-traffic-stops.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "TCOLE Annual Traffic Stops & Racial Profiling Reports (Bexar County, 2011–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by (agency_name, year) with ROW_GROUP_SIZE=16384.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 94039,
+      "file:checksum": "1220f2806d5c1548546e31f1b8ce0d8968d719f021ca929d16a325d0114a32592dba"
+    },
+    "thumbnail": {
+      "href": "./tcole-bexar-traffic-stops.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "TCOLE Annual Traffic Stops & Racial Profiling Reports (Bexar County, 2011–2025) Area of Interest Preview",
+      "description": "3:2 Bexar County area-of-interest locator preview for TCOLE Annual Traffic Stops & Racial Profiling Reports (Bexar County, 2011–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25992,
+      "file:checksum": "1220981ff3b7974c5cf8b8852ccfe24ecedac794fd70d2d7551cc416a523fe3edd81"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TCOLE Annual Traffic Stops & Racial Profiling Reports (Bexar County, 2011–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TCOLE Annual Traffic Stops & Racial Profiling Reports (Bexar County, 2011–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.tcole.texas.gov/content/racial-profiling-reports",
+      "type": "text/html",
+      "title": "Upstream Texas Commission on Law Enforcement (TCOLE) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.tcole.texas.gov/content/racial-profiling-reports",
+      "type": "text/html",
+      "title": "Texas Public Government Statistical Data (Tex. Code Crim. Proc. Art. 2B.0054)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/tcole-bexar-traffic-stops/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

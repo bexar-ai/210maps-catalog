@@ -1,0 +1,228 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-esd-fire-stations",
+  "title": "Bexar County ESD & Suburban Municipal Fire Stations",
+  "description": "Point locations for 56 Emergency Services District (ESD) and suburban municipal fire stations serving unincorporated Bexar County and suburban enclave cities outside the San Antonio Fire Department (SAFD) service footprint. Mirrored from [Bexar County Office of Emergency Management / Bexar County GIS](https://gis-bexar.opendata.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/bexar-esd-fire-stations/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "fire stations",
+    "esd",
+    "emergency services",
+    "suburban",
+    "public safety",
+    "bexar county",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County Office of Emergency Management / Bexar County GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/694/Emergency-Management"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805101,
+          29.178072,
+          -98.202084,
+          29.754771
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:17Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 56,
+  "table:row_count": 56,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ADDRESS",
+      "type": "string",
+      "description": "Street address of the fire station."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Fire station name or number."
+    },
+    {
+      "name": "TYPE",
+      "type": "string",
+      "description": "Operating Emergency Services District (ESD) or suburban municipal fire department."
+    },
+    {
+      "name": "agency_type",
+      "type": "string",
+      "description": "Derived agency category (`Emergency Services District (ESD)` vs `Suburban Municipal Fire Department`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-esd-fire-stations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County ESD & Suburban Municipal Fire Stations (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9756,
+      "file:checksum": "12201bbca827d6fb981b28f2e3392e54d358857f26f2ae4de12373ae7f12ab60539f"
+    },
+    "visual": {
+      "href": "./bexar-esd-fire-stations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County ESD & Suburban Municipal Fire Stations Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County ESD & Suburban Municipal Fire Stations.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 57394,
+      "file:checksum": "12202d0f9c4dd016d4999c6fabfe4864789a8f00cb4ec0bc9fe6a4bb79617e5a5221"
+    },
+    "thumbnail": {
+      "href": "./bexar-esd-fire-stations.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County ESD & Suburban Municipal Fire Stations Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County ESD & Suburban Municipal Fire Stations.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 26236,
+      "file:checksum": "12205c65a7042655646785476b8374638d973495830e66f6717505ff6cef4bf883bf"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Fire Agency Type (ESD vs Municipal)",
+      "description": "Data-verified MapLibre GL v8 style (By Fire Agency Type (ESD vs Municipal)) for Bexar County ESD & Suburban Municipal Fire Stations.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1110,
+      "file:checksum": "1220644a19333a634f3afb09ab1dd6401d88ca03cbb9f9bf2002fdec8da1700dd2d8"
+    },
+    "style-department": {
+      "href": "./styles/department.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Fire Department / ESD",
+      "description": "Data-verified MapLibre GL v8 style (By Fire Department / ESD) for Bexar County ESD & Suburban Municipal Fire Stations.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1593,
+      "file:checksum": "1220f6f4b3a1f6b9eb219d2d570131b74deb63a4232ae66d87684dad0620763e2db3"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County ESD & Suburban Municipal Fire Stations README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County ESD & Suburban Municipal Fire Stations agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Bexar County Office of Emergency Management / Bexar County GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-esd-fire-stations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County ESD & Suburban Municipal Fire Stations PMTiles",
+      "pmtiles:layers": [
+        "bexar-esd-fire-stations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/bexar-esd-fire-stations/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

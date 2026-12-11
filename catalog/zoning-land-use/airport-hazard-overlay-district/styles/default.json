@@ -1,0 +1,33 @@
+{
+  "version": 8,
+  "name": "Airport Hazard Overlay District (AHOD) — Airport Hazard Overlay District (AHOD) — Civic Palette",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../airport-hazard-overlay-district.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "airport-hazard-overlay-district-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "airport-hazard-overlay-district",
+      "paint": {
+        "fill-color": "#2F6F4E",
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "airport-hazard-overlay-district-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "airport-hazard-overlay-district",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

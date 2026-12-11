@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "name": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections \u2014 By Patrol Role (Primary vs Secondary)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bcso-patrol-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bcso-patrol-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bcso-patrol-districts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "patrol_role"
+            ]
+          ],
+          "Primary Unincorporated Patrol",
+          "#1B5E63",
+          "San Antonio Secondary / Mutual Aid",
+          "#94A3B8",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bcso-patrol-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bcso-patrol-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

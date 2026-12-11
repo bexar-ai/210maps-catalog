@@ -1,0 +1,93 @@
+{
+  "version": 8,
+  "name": "USGS Geologic Atlas, Balcones Fault Zone & Carbonate Karst (Bexar County) — By Feature Layer (Geology, Karst & Faults)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usgs-bexar-geology-karst.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usgs-bexar-geology-karst-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "usgs-bexar-geology-karst",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "feature_layer"
+            ]
+          ],
+          "geologic_unit",
+          "#0F766E",
+          "carbonate_karst",
+          "#7C3AED",
+          "balcones_fault",
+          "#B91C1C",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.5
+      }
+    },
+    {
+      "id": "usgs-bexar-geology-karst-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usgs-bexar-geology-karst",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "line-color": "#334155",
+        "line-width": 0.65,
+        "line-opacity": 0.55
+      }
+    },
+    {
+      "id": "usgs-bexar-geology-karst-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "usgs-bexar-geology-karst",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "LineString"
+      ],
+      "paint": {
+        "line-color": "#B91C1C",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.8,
+          14,
+          3.6
+        ],
+        "line-opacity": 0.95
+      }
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "peer-city-industry-data",
+  "title": "Peer City Industry Comparison",
+  "description": "Payrolled businesses, employment concentration, jobs, percent change, competitive effect, GDP per strategic industry cluster and city. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/peer-city-industry-data) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/peer-city-industry-data/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "economic development",
+    "economy-demographics",
+    "edd"
+  ],
+  "providers": [
+    {
+      "name": "City Government",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/peer-city-industry-data"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:43Z",
+  "table:columns": [
+    {
+      "name": "Sector",
+      "type": "string",
+      "description": "Publisher field `Sector` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MSA",
+      "type": "string",
+      "description": "Publisher field `MSA` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PayrolledBusinessLocations",
+      "type": "double",
+      "description": "Publisher field `PayrolledBusinessLocations` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "EmploymentConcentration",
+      "type": "double",
+      "description": "Publisher field `EmploymentConcentration` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Jobs",
+      "type": "double",
+      "description": "Publisher field `Jobs` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "PercentChangeJobs",
+      "type": "double",
+      "description": "Publisher field `PercentChangeJobs` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "CompetitiveEffect",
+      "type": "double",
+      "description": "Publisher field `CompetitiveEffect` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IndustryGDP",
+      "type": "double",
+      "description": "Publisher field `IndustryGDP` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "PercentageofIndustrysGDPtoRegionGDP",
+      "type": "double",
+      "description": "Publisher field `PercentageofIndustrysGDPtoRegionGDP` (`DOUBLE`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 40,
+  "assets": {
+    "data": {
+      "href": "./peer-city-industry-data.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Peer City Industry Comparison (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for Peer City Industry Comparison.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3721,
+      "file:checksum": "122037604f4a5a383479b924e447ef4a2f9e1bf55b081b491d48909177941bec1254"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Peer City Industry Comparison README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Peer City Industry Comparison agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/peer-city-industry-data",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/peer-city-industry-data/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

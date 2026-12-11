@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "USACE National Inventory of Dams (Bexar County) — By Dam Height (Feet)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usace-bexar-dams.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usace-bexar-dams-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "usace-bexar-dams",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "NID_HEIGHT"
+            ],
+            0
+          ],
+          "#CCFBF1",
+          20,
+          "#5EEAD4",
+          35,
+          "#14B8A6",
+          50,
+          "#1B5E63",
+          75,
+          "#0E3C40"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          5.0,
+          14,
+          9.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

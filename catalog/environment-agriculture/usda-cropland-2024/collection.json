@@ -1,0 +1,425 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json"
+  ],
+  "id": "usda-cropland-2024",
+  "title": "USDA NASS Cropland Data Layer 2024 (Bexar County)",
+  "description": "Annual 30-meter crop-specific and land-cover classification raster covering Bexar County, Texas (FIPS 48029) for the 2024 growing season, produced by the USDA National Agricultural Statistics Service (NASS) from moderate-resolution satellite imagery and agricultural ground truth. Encoded as a lossless Cloud-Optimized GeoTIFF (DEFLATE) preserving the official USDA CDL color table and pixel values across 31 observed land-cover and crop classes. Explore on the [210maps data browser](https://210maps.com/#/environment-agriculture/usda-cropland-2024/collection.json) or read [AGENTS.md](AGENTS.md) for rasterio, rioxarray, and GDAL HTTP streaming recipes.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "USDA NASS",
+    "Cropland Data Layer",
+    "CDL",
+    "land cover",
+    "agriculture",
+    "COG",
+    "raster",
+    "30m"
+  ],
+  "providers": [
+    {
+      "name": "USDA National Agricultural Statistics Service (NASS)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.821823,
+          29.104721,
+          -98.108145,
+          29.769925
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-01-01T00:00:00Z",
+          "2024-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:24:24Z",
+  "proj:code": "EPSG:5070",
+  "proj:shape": [
+    2400,
+    2247
+  ],
+  "proj:transform": [
+    30.0,
+    0.0,
+    -272745.0,
+    0.0,
+    -30.0,
+    746145.0
+  ],
+  "assets": {
+    "data": {
+      "href": "./usda-cropland-2024.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "USDA NASS 2024 Cropland Data Layer — Bexar County (30m COG)",
+      "description": "Single-band 8-bit thematic Cloud-Optimized GeoTIFF (30m resolution, EPSG:5070 NAD83 / Conus Albers, DEFLATE compression with predictor 2, 512x512 internal tiles, NEAREST overviews, nodata=0) preserving the USDA NASS CDL palette.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1432452,
+      "file:checksum": "12209971ae276977cc74475018047dd518fe834cc808a6b63ac6fb9c18fc1ed13d18",
+      "proj:code": "EPSG:5070",
+      "proj:shape": [
+        2400,
+        2247
+      ],
+      "proj:transform": [
+        30.0,
+        0.0,
+        -272745.0,
+        0.0,
+        -30.0,
+        746145.0
+      ],
+      "nodata": 0,
+      "data_type": "uint8",
+      "bands": [
+        {
+          "name": "cropland_class",
+          "description": "USDA NASS 2024 Cropland Data Layer thematic class code (0 = nodata collar outside Bexar County).",
+          "data_type": "uint8",
+          "nodata": 0,
+          "statistics": {
+            "minimum": 1.0,
+            "maximum": 236.0,
+            "mean": 137.5659,
+            "stddev": 25.3258,
+            "valid_percent": 67.03
+          },
+          "raster:sampling": "area",
+          "raster:spatial_resolution": 30
+        }
+      ],
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "background",
+          "title": "Background / Outside Bexar County",
+          "description": "No-data collar pixels outside the Bexar County boundary.",
+          "nodata": true
+        },
+        {
+          "value": 1,
+          "name": "corn",
+          "title": "Corn",
+          "description": "USDA NASS CDL class 1: Corn (5,954.2 acres in Bexar County, 0.74% of county area).",
+          "color_hint": "FFD200"
+        },
+        {
+          "value": 2,
+          "name": "cotton",
+          "title": "Cotton",
+          "description": "USDA NASS CDL class 2: Cotton (721.9 acres in Bexar County, 0.09% of county area).",
+          "color_hint": "FF2525"
+        },
+        {
+          "value": 4,
+          "name": "sorghum",
+          "title": "Sorghum",
+          "description": "USDA NASS CDL class 4: Sorghum (3,829.4 acres in Bexar County, 0.48% of county area).",
+          "color_hint": "FF9E0A"
+        },
+        {
+          "value": 5,
+          "name": "soybeans",
+          "title": "Soybeans",
+          "description": "USDA NASS CDL class 5: Soybeans (16.7 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "256F00"
+        },
+        {
+          "value": 10,
+          "name": "peanuts",
+          "title": "Peanuts",
+          "description": "USDA NASS CDL class 10: Peanuts (159.5 acres in Bexar County, 0.02% of county area).",
+          "color_hint": "6FA400"
+        },
+        {
+          "value": 23,
+          "name": "spring_wheat",
+          "title": "Spring Wheat",
+          "description": "USDA NASS CDL class 23: Spring Wheat (1,252.1 acres in Bexar County, 0.16% of county area).",
+          "color_hint": "D7B56B"
+        },
+        {
+          "value": 24,
+          "name": "winter_wheat",
+          "title": "Winter Wheat",
+          "description": "USDA NASS CDL class 24: Winter Wheat (989.4 acres in Bexar County, 0.12% of county area).",
+          "color_hint": "A46F00"
+        },
+        {
+          "value": 27,
+          "name": "rye",
+          "title": "Rye",
+          "description": "USDA NASS CDL class 27: Rye (2.4 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "AC007B"
+        },
+        {
+          "value": 28,
+          "name": "oats",
+          "title": "Oats",
+          "description": "USDA NASS CDL class 28: Oats (766.6 acres in Bexar County, 0.10% of county area).",
+          "color_hint": "9F5888"
+        },
+        {
+          "value": 34,
+          "name": "rape_seed",
+          "title": "Rape Seed",
+          "description": "USDA NASS CDL class 34: Rape Seed (24.0 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "D1FF00"
+        },
+        {
+          "value": 37,
+          "name": "other_hay_non_alfalfa",
+          "title": "Other Hay/Non Alfalfa",
+          "description": "USDA NASS CDL class 37: Other Hay/Non Alfalfa (14.0 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "A4F18B"
+        },
+        {
+          "value": 47,
+          "name": "misc_vegs_fruits",
+          "title": "Misc Vegs & Fruits",
+          "description": "USDA NASS CDL class 47: Misc Vegs & Fruits (11.1 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "FF6666"
+        },
+        {
+          "value": 57,
+          "name": "herbs",
+          "title": "Herbs",
+          "description": "USDA NASS CDL class 57: Herbs (189.3 acres in Bexar County, 0.02% of county area).",
+          "color_hint": "7DD2FF"
+        },
+        {
+          "value": 59,
+          "name": "sod_grass_seed",
+          "title": "Sod/Grass Seed",
+          "description": "USDA NASS CDL class 59: Sod/Grass Seed (7.1 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "AEFFDD"
+        },
+        {
+          "value": 61,
+          "name": "fallow_idle_cropland",
+          "title": "Fallow/Idle Cropland",
+          "description": "USDA NASS CDL class 61: Fallow/Idle Cropland (648.9 acres in Bexar County, 0.08% of county area).",
+          "color_hint": "BEBE77"
+        },
+        {
+          "value": 74,
+          "name": "pecans",
+          "title": "Pecans",
+          "description": "USDA NASS CDL class 74: Pecans (10.9 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "B56F5B"
+        },
+        {
+          "value": 111,
+          "name": "open_water",
+          "title": "Open Water",
+          "description": "USDA NASS CDL class 111: Open Water (7,150.0 acres in Bexar County, 0.89% of county area).",
+          "color_hint": "4A6FA2"
+        },
+        {
+          "value": 121,
+          "name": "developed_open_space",
+          "title": "Developed/Open Space",
+          "description": "USDA NASS CDL class 121: Developed/Open Space (81,575.9 acres in Bexar County, 10.15% of county area).",
+          "color_hint": "9A9A9A"
+        },
+        {
+          "value": 122,
+          "name": "developed_low_intensity",
+          "title": "Developed/Low Intensity",
+          "description": "USDA NASS CDL class 122: Developed/Low Intensity (104,499.2 acres in Bexar County, 13.00% of county area).",
+          "color_hint": "9A9A9A"
+        },
+        {
+          "value": 123,
+          "name": "developed_medium_intensity",
+          "title": "Developed/Medium Intensity",
+          "description": "USDA NASS CDL class 123: Developed/Medium Intensity (116,198.5 acres in Bexar County, 14.45% of county area).",
+          "color_hint": "9A9A9A"
+        },
+        {
+          "value": 124,
+          "name": "developed_high_intensity",
+          "title": "Developed/High Intensity",
+          "description": "USDA NASS CDL class 124: Developed/High Intensity (42,098.0 acres in Bexar County, 5.24% of county area).",
+          "color_hint": "9A9A9A"
+        },
+        {
+          "value": 131,
+          "name": "barren",
+          "title": "Barren",
+          "description": "USDA NASS CDL class 131: Barren (7,388.2 acres in Bexar County, 0.92% of county area).",
+          "color_hint": "CCBEA2"
+        },
+        {
+          "value": 141,
+          "name": "deciduous_forest",
+          "title": "Deciduous Forest",
+          "description": "USDA NASS CDL class 141: Deciduous Forest (6,206.8 acres in Bexar County, 0.77% of county area).",
+          "color_hint": "92CC92"
+        },
+        {
+          "value": 142,
+          "name": "evergreen_forest",
+          "title": "Evergreen Forest",
+          "description": "USDA NASS CDL class 142: Evergreen Forest (94,323.1 acres in Bexar County, 11.73% of county area).",
+          "color_hint": "92CC92"
+        },
+        {
+          "value": 143,
+          "name": "mixed_forest",
+          "title": "Mixed Forest",
+          "description": "USDA NASS CDL class 143: Mixed Forest (98.3 acres in Bexar County, 0.01% of county area).",
+          "color_hint": "92CC92"
+        },
+        {
+          "value": 152,
+          "name": "shrubland",
+          "title": "Shrubland",
+          "description": "USDA NASS CDL class 152: Shrubland (248,377.9 acres in Bexar County, 30.90% of county area).",
+          "color_hint": "C5D59E"
+        },
+        {
+          "value": 176,
+          "name": "grass_pasture",
+          "title": "Grass/Pasture",
+          "description": "USDA NASS CDL class 176: Grass/Pasture (68,280.3 acres in Bexar County, 8.49% of county area).",
+          "color_hint": "E8FFBE"
+        },
+        {
+          "value": 190,
+          "name": "woody_wetlands",
+          "title": "Woody Wetlands",
+          "description": "USDA NASS CDL class 190: Woody Wetlands (13,065.9 acres in Bexar County, 1.63% of county area).",
+          "color_hint": "7DB0B0"
+        },
+        {
+          "value": 195,
+          "name": "herbaceous_wetlands",
+          "title": "Herbaceous Wetlands",
+          "description": "USDA NASS CDL class 195: Herbaceous Wetlands (14.9 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "7DB0B0"
+        },
+        {
+          "value": 205,
+          "name": "triticale",
+          "title": "Triticale",
+          "description": "USDA NASS CDL class 205: Triticale (8.9 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "D59EBB"
+        },
+        {
+          "value": 236,
+          "name": "dbl_crop_winwht_sorghum",
+          "title": "Dbl Crop WinWht/Sorghum",
+          "description": "USDA NASS CDL class 236: Dbl Crop WinWht/Sorghum (2.7 acres in Bexar County, 0.00% of county area).",
+          "color_hint": "A46F00"
+        }
+      ]
+    },
+    "thumbnail": {
+      "href": "./usda-cropland-2024.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "USDA NASS 2024 Cropland Data Layer Preview",
+      "description": "3:2 map preview thumbnail rendered from the 2024 Bexar County USDA CDL palette with county boundary.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 101124,
+      "file:checksum": "122002ce1d7bf1f21b166942282fb50b987cc8a01b331d02bb78ac29a580193136b1"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "USDA NASS Cropland Data Layer 2024 README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "USDA NASS Cropland Data Layer 2024 agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://nassgeodata.gmu.edu/CropScape/",
+      "type": "text/html",
+      "title": "USDA NASS CropScape Cropland Data Layer portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://nassgeodata.gmu.edu/axis2/services/CDLService/GetCDLFile?year=2024&fips=48029",
+      "type": "application/xml",
+      "title": "USDA NASS CropScape CDL 2024 API endpoint for Bexar County (FIPS 48029)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal (U.S. Federal Public Domain, 17 USC 105)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/usda-cropland-2024/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "VIA Metropolitan Transit Bus & Rapid Routes \u2014 By Scheduled Trip Count",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../via-transit-routes.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "via-transit-routes-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "via-transit-routes",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "trip_count"
+            ],
+            15.0
+          ],
+          "#CCFBF1",
+          102.0,
+          "#5EEAD4",
+          145.0,
+          "#14B8A6",
+          225.0,
+          "#1B5E63"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

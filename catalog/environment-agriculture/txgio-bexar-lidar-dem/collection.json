@@ -1,0 +1,367 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json"
+  ],
+  "id": "txgio-bexar-lidar-dem",
+  "title": "TxGIO 2021 Bexar County LiDAR Bare-Earth DEM (5m)",
+  "description": "Countywide 5-meter bare-earth Digital Elevation Model (DEM) covering 100% of Bexar County, Texas, mosaicked from 98 TxGIO StratMap 2021 2-foot airborne LiDAR DEM quarter-quads (collected January–March 2021). Elevations are converted to NAVD88 meters (Float32) in NAD83 / UTM Zone 14N (`EPSG:26914`) for direct terrain, slope, watershed, and floodplain modeling, paired with a Web Mercator (`EPSG:3857`) multidirectional hillshaded hypsometric visual COG for instant interactive browsing. Explore on the [210maps data browser](https://210maps.com/#/environment-agriculture/txgio-bexar-lidar-dem/collection.json) or read [AGENTS.md](AGENTS.md) for rasterio, rioxarray, and GDAL HTTP streaming recipes.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "TxGIO",
+    "StratMap",
+    "LiDAR",
+    "DEM",
+    "elevation",
+    "terrain",
+    "hillshade",
+    "COG",
+    "5m"
+  ],
+  "providers": [
+    {
+      "name": "Texas Geographic Information Office (TxGIO) / StratMap",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.geographic.texas.gov/collection/?c=447db89a-58ee-4a1b-a61f-b918af2fb0bb"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.807434,
+          29.112818,
+          -98.114266,
+          29.76115
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2021-01-26T00:00:00Z",
+          "2021-03-07T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:38:22Z",
+  "proj:code": "EPSG:26914",
+  "proj:shape": [
+    14306,
+    13380
+  ],
+  "proj:transform": [
+    5.0,
+    0.0,
+    518735.0,
+    0.0,
+    -5.0,
+    3292335.0
+  ],
+  "renders": {
+    "hillshade": {
+      "title": "Shaded Relief (Hypsometric Hillshade)",
+      "assets": [
+        "visual"
+      ],
+      "bidx": [
+        1,
+        2,
+        3
+      ],
+      "rescale": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "elevation": {
+      "title": "Bare-Earth Elevation (NAVD88 Meters)",
+      "assets": [
+        "data"
+      ],
+      "bidx": [
+        1
+      ],
+      "rescale": [
+        [
+          142.6,
+          501.9
+        ]
+      ],
+      "nodata": -9999.0,
+      "colormap": [
+        [
+          0.0,
+          [
+            48,
+            104,
+            92
+          ]
+        ],
+        [
+          0.2,
+          [
+            96,
+            148,
+            104
+          ]
+        ],
+        [
+          0.4,
+          [
+            166,
+            194,
+            128
+          ]
+        ],
+        [
+          0.6,
+          [
+            226,
+            218,
+            158
+          ]
+        ],
+        [
+          0.8,
+          [
+            214,
+            166,
+            112
+          ]
+        ],
+        [
+          0.95,
+          [
+            174,
+            114,
+            82
+          ]
+        ],
+        [
+          1.0,
+          [
+            238,
+            232,
+            224
+          ]
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "./txgio-bexar-lidar-dem.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Bexar County 5m Bare-Earth LiDAR DEM (Float32 COG, NAVD88 Meters)",
+      "description": "Single-band Float32 Cloud-Optimized GeoTIFF (5m resolution, EPSG:26914 NAD83 / UTM Zone 14N, NAVD88 meters, DEFLATE with floating-point predictor 3, 512x512 tiles, AVERAGE internal overviews, nodata=-9999).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 375138552,
+      "file:checksum": "122075d7fcef39de144ea6b08c0a382d5a54a412dfa3971bd1060c9b9e80d5139c08",
+      "proj:code": "EPSG:26914",
+      "proj:shape": [
+        14306,
+        13380
+      ],
+      "proj:transform": [
+        5.0,
+        0.0,
+        518735.0,
+        0.0,
+        -5.0,
+        3292335.0
+      ],
+      "nodata": -9999.0,
+      "data_type": "float32",
+      "bands": [
+        {
+          "name": "elevation",
+          "description": "Bare-earth ground elevation in meters above NAVD88 (converted from native 2-ft US survey feet).",
+          "data_type": "float32",
+          "nodata": -9999.0,
+          "unit": "metre",
+          "statistics": {
+            "minimum": 115.693,
+            "maximum": 578.856,
+            "mean": 247.011,
+            "stddev": 81.991,
+            "valid_percent": 67.92
+          },
+          "raster:sampling": "area",
+          "raster:spatial_resolution": 5
+        }
+      ]
+    },
+    "visual": {
+      "href": "./txgio-bexar-lidar-dem-hillshade.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Bexar County Shaded Relief (Hypsometric Hillshade Visual COG)",
+      "description": "Pre-rendered 8-bit RGBA Web Mercator (EPSG:3857) multidirectional hillshade blended with hypsometric elevation tint (WEBP Q88, 512x512 tiles, LANCZOS overviews) for fast interactive terrain visualization.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 13038672,
+      "file:checksum": "12208f6765c016e254bafe4e9aa92bb93dfa66b15e3240d5d68b404c0a7aeb0a75e8",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        14413,
+        13420
+      ],
+      "proj:transform": [
+        5.75,
+        0.0,
+        -10999192.25,
+        0.0,
+        -5.75,
+        3472885.0
+      ],
+      "data_type": "uint8",
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8",
+          "statistics": {
+            "minimum": 26.0,
+            "maximum": 255.0,
+            "mean": 156.509,
+            "stddev": 52.874,
+            "valid_percent": 100.0
+          }
+        },
+        {
+          "name": "green",
+          "data_type": "uint8",
+          "statistics": {
+            "minimum": 57.0,
+            "maximum": 255.0,
+            "mean": 162.053,
+            "stddev": 32.234,
+            "valid_percent": 100.0
+          }
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8",
+          "statistics": {
+            "minimum": 45.0,
+            "maximum": 248.0,
+            "mean": 114.98,
+            "stddev": 22.485,
+            "valid_percent": 100.0
+          }
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 255.0,
+            "mean": 171.648,
+            "stddev": 119.613,
+            "valid_percent": 100.0
+          }
+        }
+      ]
+    },
+    "thumbnail": {
+      "href": "./txgio-bexar-lidar-dem.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County LiDAR Bare-Earth DEM Shaded Relief Preview",
+      "description": "3:2 shaded relief terrain preview of the 2021 TxGIO Bexar County 5m LiDAR DEM.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 55925,
+      "file:checksum": "1220fd5b7e749adfd0a040dd2fda73a02cd6106c7d16633d5b05af91dd77a7d28800"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TxGIO 2021 Bexar County LiDAR Bare-Earth DEM README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TxGIO 2021 Bexar County LiDAR Bare-Earth DEM agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.geographic.texas.gov/collection/?c=447db89a-58ee-4a1b-a61f-b918af2fb0bb",
+      "type": "text/html",
+      "title": "TxGIO DataHub — 2021 Bexar & Travis Counties StratMap LiDAR"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal Public Domain Dedication"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/txgio-bexar-lidar-dem/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

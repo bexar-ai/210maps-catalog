@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "CoSA Sidewalks — By Sidewalk Condition / Status",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cosa-sidewalks.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cosa-sidewalks-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cosa-sidewalks",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Condition"
+            ]
+          ],
+          "TBD",
+          "#2F6F4E",
+          "Excellent",
+          "#B84A27",
+          "Good",
+          "#2B6CB0",
+          "Poor",
+          "#C05621",
+          "Fair",
+          "#6B46C1",
+          "Failed",
+          "#0F766E",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

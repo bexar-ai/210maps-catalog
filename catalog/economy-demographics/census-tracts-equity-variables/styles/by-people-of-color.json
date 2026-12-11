@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County Census Tracts — Equity Variables — By People Of Color",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../census-tracts-equity-variables.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "census-tracts-equity-variables-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "census-tracts-equity-variables",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "PEOPLE_OF_COLOR"
+            ],
+            0.0
+          ],
+          "#FDE68A",
+          2528.0,
+          "#F59E0B",
+          3645.0,
+          "#D97706",
+          4906.5,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "census-tracts-equity-variables-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "census-tracts-equity-variables",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

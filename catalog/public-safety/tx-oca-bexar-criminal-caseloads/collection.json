@@ -1,0 +1,214 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "tx-oca-bexar-criminal-caseloads",
+  "title": "Texas OCA Bexar County Criminal Court Caseloads (2018–2026)",
+  "description": "Nine-year time series (2018–2026) of Bexar County District (felony) and County (misdemeanor) criminal court dockets published by the Texas Office of Court Administration (OCA) on `data.texas.gov`. Combines annual calendar-year totals for 2018–2022 (`bxc4-y9ux`, 10 rows) with monthly docket activity from 2023 through 2026 (`hp5g-u8vi`, 86 rows), reporting pending cases at beginning and end of period, cases added, cases disposed, and derived court clearance rate (`clearance_rate_pct`) and net backlog change (`net_backlog_change`). Mirrored from [Texas Office of Court Administration (OCA)](https://data.texas.gov/dataset/Criminal-Caseload-CY-2023-2026/hp5g-u8vi) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/tx-oca-bexar-criminal-caseloads/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "courts",
+    "caseloads",
+    "oca",
+    "criminal justice",
+    "district court",
+    "county court",
+    "backlog",
+    "bexar county",
+    "san antonio",
+    "public safety"
+  ],
+  "providers": [
+    {
+      "name": "Texas Office of Court Administration (OCA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.txcourts.gov/oca/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:53:19Z",
+  "table:row_count": 96,
+  "table:columns": [
+    {
+      "name": "period_granularity",
+      "type": "string",
+      "description": "Reporting cadence (`annual` for CY 2018–2022 from `bxc4-y9ux`, `monthly` for CY 2023–2026 from `hp5g-u8vi`)."
+    },
+    {
+      "name": "court",
+      "type": "string",
+      "description": "Court level (`District` for felony criminal courts, `County` for misdemeanor criminal courts, primary Parquet sort key)."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "Texas county (`Bexar`)."
+    },
+    {
+      "name": "year",
+      "type": "integer",
+      "description": "Calendar year (2018–2026)."
+    },
+    {
+      "name": "month",
+      "type": "integer",
+      "description": "Calendar month number (1–12 for monthly records; null for 2018–2022 annual summaries)."
+    },
+    {
+      "name": "period_start_date",
+      "type": "string",
+      "description": "Start date of the reporting period (`YYYY-MM-DD`, secondary Parquet sort key)."
+    },
+    {
+      "name": "population",
+      "type": "integer",
+      "description": "Bexar County population estimate published by Texas OCA."
+    },
+    {
+      "name": "pending_beginning",
+      "type": "integer",
+      "description": "Criminal cases pending on the docket at the start of the reporting period."
+    },
+    {
+      "name": "cases_added",
+      "type": "integer",
+      "description": "New criminal cases filed, reactivated, or otherwise added to the docket during the period."
+    },
+    {
+      "name": "cases_disposed",
+      "type": "integer",
+      "description": "Criminal cases disposed during the reporting period."
+    },
+    {
+      "name": "pending_end",
+      "type": "integer",
+      "description": "Criminal cases pending on the docket at the end of the reporting period."
+    },
+    {
+      "name": "clearance_rate_pct",
+      "type": "double",
+      "description": "Derived court clearance rate (`100 * cases_disposed / cases_added`; >100% indicates net backlog reduction)."
+    },
+    {
+      "name": "net_backlog_change",
+      "type": "integer",
+      "description": "Derived change in pending docket (`pending_end - pending_beginning`)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tx-oca-bexar-criminal-caseloads.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas OCA Bexar County Criminal Court Caseloads (2018–2026) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by (court, period_start_date) with ROW_GROUP_SIZE=16384.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 10610,
+      "file:checksum": "122057ceafdb3c66286b64352c90827fdaf3486e2081a77b86b2c2b394dc247cc3b6"
+    },
+    "thumbnail": {
+      "href": "./tx-oca-bexar-criminal-caseloads.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas OCA Bexar County Criminal Court Caseloads (2018–2026) Area of Interest Preview",
+      "description": "3:2 Bexar County area-of-interest locator preview for Texas OCA Bexar County Criminal Court Caseloads (2018–2026).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25992,
+      "file:checksum": "1220981ff3b7974c5cf8b8852ccfe24ecedac794fd70d2d7551cc416a523fe3edd81"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas OCA Bexar County Criminal Court Caseloads (2018–2026) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas OCA Bexar County Criminal Court Caseloads (2018–2026) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.texas.gov/dataset/Criminal-Caseload-CY-2023-2026/hp5g-u8vi",
+      "type": "text/html",
+      "title": "Upstream Texas Office of Court Administration (OCA) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.texas.gov/about",
+      "type": "text/html",
+      "title": "Texas Public Government Data (Texas OCA via data.texas.gov)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/tx-oca-bexar-criminal-caseloads/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

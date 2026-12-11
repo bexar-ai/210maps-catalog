@@ -1,0 +1,320 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "aampo-bike-stress",
+  "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS)",
+  "description": "Regional roadway network scored for Bicycle Level of Traffic Stress (LTS) across Bexar County and the Alamo Area MPO region (`AAMPO_LTS`). Each road segment evaluates posted speed limit, number of lanes, traffic volume-to-capacity ratio, and dedicated bike lane credit to classify cycling comfort from low-stress (`Green`, `Comfortable`) to high-stress (`Confident`, `Strong`). Mirrored from [Alamo Area Metropolitan Planning Organization (AAMPO)](https://openmap-nexus-aampo.hub.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/aampo-bike-stress/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "bicycle",
+    "bike network",
+    "level of traffic stress",
+    "lts",
+    "active transportation",
+    "aampo",
+    "bexar county",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "Alamo Area Metropolitan Planning Organization (AAMPO)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.alamoareampo.org/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.920768,
+          28.919148,
+          -97.632841,
+          30.138197
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:09Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 8358,
+  "table:row_count": 8358,
+  "table:columns": [
+    {
+      "name": "FID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "POSTED_SPE",
+      "type": "double",
+      "description": "Upstream field `POSTED_SPE` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "SPEED",
+      "type": "double",
+      "description": "Upstream field `SPEED` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LANES",
+      "type": "double",
+      "description": "Upstream field `LANES` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "COUNT2010",
+      "type": "double",
+      "description": "Upstream field `COUNT2010` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "VOL_VC10",
+      "type": "double",
+      "description": "Upstream field `VOL_VC10` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "STREET_NAM",
+      "type": "string",
+      "description": "Upstream field `STREET_NAM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LTS_SP",
+      "type": "double",
+      "description": "Upstream field `LTS_SP` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Bike_Ln",
+      "type": "string",
+      "description": "Upstream field `Bike_Ln` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SP_Score",
+      "type": "double",
+      "description": "Upstream field `SP_Score` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lane_Score",
+      "type": "double",
+      "description": "Upstream field `Lane_Score` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "VC_Score",
+      "type": "double",
+      "description": "Upstream field `VC_Score` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "BK_Credit",
+      "type": "double",
+      "description": "Upstream field `BK_Credit` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LTS_Score",
+      "type": "double",
+      "description": "Upstream field `LTS_Score` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LTS_Cat",
+      "type": "string",
+      "description": "Upstream field `LTS_Cat` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Notes",
+      "type": "string",
+      "description": "Upstream field `Notes` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "CreationDate",
+      "type": "integer",
+      "description": "Upstream field `CreationDate` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Creator",
+      "type": "string",
+      "description": "Upstream field `Creator` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EditDate",
+      "type": "integer",
+      "description": "Upstream field `EditDate` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Editor",
+      "type": "string",
+      "description": "Upstream field `Editor` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LINESTRING) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./aampo-bike-stress.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2178293,
+      "file:checksum": "122078bec3d3bcf9284934b63de00a89091314db6d9d5b6220a5cfa2cdcf11e8c867"
+    },
+    "visual": {
+      "href": "./aampo-bike-stress.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of AAMPO Regional Bicycle Level of Traffic Stress (LTS).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5134687,
+      "file:checksum": "12209ae0cb0ec114f1ca7c71772fb5b2d0610783f4a48bd1b15479a4c91c3816317c"
+    },
+    "thumbnail": {
+      "href": "./aampo-bike-stress.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for AAMPO Regional Bicycle Level of Traffic Stress (LTS).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 81988,
+      "file:checksum": "122048533d6d5cffe791603e8217c1308a9efce8d0d5ac2d495745222c1c27cf82fd"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Bike Stress Category (LTS)",
+      "description": "Data-verified MapLibre GL v8 style (By Bike Stress Category (LTS)) for AAMPO Regional Bicycle Level of Traffic Stress (LTS).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1025,
+      "file:checksum": "12200b596aeebf6ff9f69b7e138ba3c36f64195f4db512f05e419124d55b8c710a97"
+    },
+    "style-lts-score": {
+      "href": "./styles/lts-score.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Traffic Stress Score (1–9)",
+      "description": "Data-verified MapLibre GL v8 style (By Traffic Stress Score (1–9)) for AAMPO Regional Bicycle Level of Traffic Stress (LTS).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 985,
+      "file:checksum": "1220338977066b5d61fe4a0e0c0ffbb10a0bd2f7c6a484bcf196ad2c689f90027f67"
+    },
+    "style-speed": {
+      "href": "./styles/speed.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Posted Speed Limit (MPH)",
+      "description": "Data-verified MapLibre GL v8 style (By Posted Speed Limit (MPH)) for AAMPO Regional Bicycle Level of Traffic Stress (LTS).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 982,
+      "file:checksum": "12200d08e81a5077ca37a24af057d0e270056e5f8f3a25dc3d910b156f0a22b1ffe2"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://openmap-nexus-aampo.hub.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Alamo Area Metropolitan Planning Organization (AAMPO) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.alamoareampo.org/",
+      "type": "text/html",
+      "title": "Alamo Area Metropolitan Planning Organization (AAMPO) Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./aampo-bike-stress.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "AAMPO Regional Bicycle Level of Traffic Stress (LTS) PMTiles",
+      "pmtiles:layers": [
+        "aampo-bike-stress"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/aampo-bike-stress/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

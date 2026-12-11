@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County) — By Commodity",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../rrc-bexar-pipelines.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "rrc-bexar-pipelines-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "rrc-bexar-pipelines",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "COMMODITY_DESCRIPTION"
+            ]
+          ],
+          "NATURAL GAS",
+          "#D97706",
+          "REFINED LIQUID PRODUCT",
+          "#B91C1C",
+          "CRUDE OIL",
+          "#7A2F17",
+          "HIGHLY VOLATILE LIQUID",
+          "#7C3AED",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.6,
+          14,
+          3.6
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

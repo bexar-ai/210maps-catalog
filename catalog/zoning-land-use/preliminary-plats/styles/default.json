@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Preliminary Plats — By Created Date",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../preliminary-plats.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "preliminary-plats-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "preliminary-plats",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "created_date"
+            ],
+            1494530512000.0
+          ],
+          "#E0E7FF",
+          1666970020250.0,
+          "#A5B4FC",
+          1738941732000.0,
+          "#6366F1",
+          1774621544000.0,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "preliminary-plats-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "preliminary-plats",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

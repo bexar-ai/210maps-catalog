@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "Park Trails — By Trail Type / Surface",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../park-trails.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "park-trails-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "park-trails",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "TrailType"
+            ]
+          ],
+          "Trail",
+          "#2F6F4E",
+          "Sidewalk",
+          "#B84A27",
+          "Connector",
+          "#2B6CB0",
+          "Park Road",
+          "#C05621",
+          "Bridge",
+          "#6B46C1",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

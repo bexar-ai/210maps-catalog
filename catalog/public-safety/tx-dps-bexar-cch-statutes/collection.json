@@ -1,0 +1,229 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "tx-dps-bexar-cch-statutes",
+  "title": "Texas DPS CCH Bexar County Arrests & Convictions by Penal Code Statute (2023–2025)",
+  "description": "Unified Bexar County table of Texas Department of Public Safety Computerized Criminal History (CCH) annual arrest and conviction counts broken down by exact Texas statutory code, citation, and offense description for 2023–2025, split by Adult and Juvenile totals. Combines Texas DPS `aareststatscnty26.xlsx` (`record_type = 'arrest'`, 857 Bexar statute rows) and `convstatscnty26.xlsx` (`record_type = 'conviction'`, 525 Bexar statute rows) as of January 2026. Mirrored from [Texas Department of Public Safety (Crime Records Division)](https://www.dps.texas.gov/section/crime-records/criminal-history-statistics) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/tx-dps-bexar-cch-statutes/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "arrests",
+    "convictions",
+    "penal code",
+    "statutes",
+    "cch",
+    "dps",
+    "criminal history",
+    "bexar county",
+    "san antonio",
+    "public safety"
+  ],
+  "providers": [
+    {
+      "name": "Texas Department of Public Safety (Crime Records Division)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.dps.texas.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:53:19Z",
+  "table:row_count": 1382,
+  "table:columns": [
+    {
+      "name": "record_type",
+      "type": "string",
+      "description": "Criminal history event type (`arrest` or `conviction`, primary Parquet sort key)."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "Texas county (`Bexar`)."
+    },
+    {
+      "name": "statute",
+      "type": "string",
+      "description": "Texas statutory code abbreviation (e.g., `PC` for Penal Code, `HSC` for Health & Safety Code, `TC` for Transportation Code)."
+    },
+    {
+      "name": "citation",
+      "type": "string",
+      "description": "Exact statutory section and subsection citation (e.g., `22.01(a)(1)`)."
+    },
+    {
+      "name": "offense_code",
+      "type": "string",
+      "description": "8-digit Texas DPS Computerized Criminal History (CCH) offense code."
+    },
+    {
+      "name": "offense_description",
+      "type": "string",
+      "description": "Official Texas DPS statute offense description."
+    },
+    {
+      "name": "adult_2023",
+      "type": "integer",
+      "description": "2023 adult arrest or conviction count in Bexar County."
+    },
+    {
+      "name": "juvenile_2023",
+      "type": "integer",
+      "description": "2023 juvenile arrest or conviction count in Bexar County."
+    },
+    {
+      "name": "total_2023",
+      "type": "integer",
+      "description": "2023 combined adult + juvenile count."
+    },
+    {
+      "name": "adult_2024",
+      "type": "integer",
+      "description": "2024 adult arrest or conviction count in Bexar County."
+    },
+    {
+      "name": "juvenile_2024",
+      "type": "integer",
+      "description": "2024 juvenile arrest or conviction count in Bexar County."
+    },
+    {
+      "name": "total_2024",
+      "type": "integer",
+      "description": "2024 combined adult + juvenile count."
+    },
+    {
+      "name": "adult_2025",
+      "type": "integer",
+      "description": "2025 adult arrest or conviction count in Bexar County."
+    },
+    {
+      "name": "juvenile_2025",
+      "type": "integer",
+      "description": "2025 juvenile arrest or conviction count in Bexar County."
+    },
+    {
+      "name": "total_2025",
+      "type": "integer",
+      "description": "2025 combined adult + juvenile count."
+    },
+    {
+      "name": "total_3yr",
+      "type": "integer",
+      "description": "3-year combined Bexar County total across 2023–2025."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tx-dps-bexar-cch-statutes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas DPS CCH Bexar County Arrests & Convictions by Penal Code Statute (2023–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by (record_type, statute, citation, offense_description) with ROW_GROUP_SIZE=16384.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 41823,
+      "file:checksum": "12209bbf6c2d5b69b262fadfd4e81c61d7409b5dfd99038542cbc20506d5221bbe6c"
+    },
+    "thumbnail": {
+      "href": "./tx-dps-bexar-cch-statutes.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas DPS CCH Bexar County Arrests & Convictions by Penal Code Statute (2023–2025) Area of Interest Preview",
+      "description": "3:2 Bexar County area-of-interest locator preview for Texas DPS CCH Bexar County Arrests & Convictions by Penal Code Statute (2023–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25992,
+      "file:checksum": "1220981ff3b7974c5cf8b8852ccfe24ecedac794fd70d2d7551cc416a523fe3edd81"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas DPS CCH Bexar County Arrests & Convictions by Penal Code Statute (2023–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas DPS CCH Bexar County Arrests & Convictions by Penal Code Statute (2023–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dps.texas.gov/section/crime-records/criminal-history-statistics",
+      "type": "text/html",
+      "title": "Upstream Texas Department of Public Safety (Crime Records Division) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.dps.texas.gov/section/crime-records/criminal-history-statistics",
+      "type": "text/html",
+      "title": "Texas Public Government Statistical Data (Texas DPS CCH)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/tx-dps-bexar-cch-statutes/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

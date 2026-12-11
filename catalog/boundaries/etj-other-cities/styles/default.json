@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Other Cities Extraterritorial Jurisdiction (ETJ) — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../etj-other-cities.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "etj-other-cities-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "etj-other-cities",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Acres"
+            ],
+            9.40575469
+          ],
+          "#CCFBF1",
+          627.1968,
+          "#5EEAD4",
+          2698.148,
+          "#14B8A6",
+          8903.3203,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "etj-other-cities-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "etj-other-cities",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

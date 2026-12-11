@@ -1,0 +1,211 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "annexation-ordinances",
+  "title": "Annexation Ordinances",
+  "description": "This is a graphical polygon dataset depicting the polygon Annexation Ordinances in the City of San Antonio. Maintained by the City of San Antonio Information Technology Services Department (ITSD) GIS Division and Bexar County to define municipal, electoral, annexation, and neighborhood boundaries. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/0f04936d71ed42a2b3e2780cd7a2ff4a_6) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/annexation-ordinances/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Annexation",
+    "Annexation Ordinances",
+    "Bexar County",
+    "Political Boundary",
+    "San Antonio",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/0f04936d71ed42a2b3e2780cd7a2ff4a_6"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813451,
+          29.183854,
+          -98.222843,
+          29.730888
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:40Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Ordinance",
+      "type": "string",
+      "description": "Publisher field `Ordinance` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 801,
+  "assets": {
+    "data": {
+      "href": "./annexation-ordinances.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Annexation Ordinances (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for Annexation Ordinances.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 828287,
+      "file:checksum": "122071793792390f6a241f5cca590ceaa0d718bc1c0384732ed5e6ee438ff2fa04da"
+    },
+    "visual": {
+      "href": "./annexation-ordinances.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Annexation Ordinances Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Annexation Ordinances.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 826091,
+      "file:checksum": "122074ac29f15db58ea5f96a965c373f21f337a6a9070d7c94f31581ea66c96c604e"
+    },
+    "thumbnail": {
+      "href": "./annexation-ordinances.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Annexation Ordinances Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Annexation Ordinances.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 66954,
+      "file:checksum": "1220b2ee5c53415439e25ef3d219f8f2ca759469fe87499a7a43755681356aa54f49"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Annexation Ordinances — Civic Palette",
+      "description": "Clean San Antonio civic style for Annexation Ordinances.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 738,
+      "file:checksum": "1220ba5b12023139f11f2db5f52700e70bceae0f5ff34ea0d9ee6ef4eafbc93d8f0c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Annexation Ordinances README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Annexation Ordinances agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/0f04936d71ed42a2b3e2780cd7a2ff4a_6",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./annexation-ordinances.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Annexation Ordinances PMTiles",
+      "pmtiles:layers": [
+        "annexation-ordinances"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/annexation-ordinances/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 801,
+  "proj:code": "EPSG:4326"
+}

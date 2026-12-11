@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Bexar County HALT Flood Warning Sensors — By Sensor Status",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-halt-flood-sensors.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-halt-flood-sensors-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bexar-halt-flood-sensors",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "status"
+            ]
+          ],
+          "1",
+          "#0F766E",
+          "0",
+          "#B91C1C",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          4.5,
+          14,
+          8.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 1.0,
+        "circle-opacity": 0.92
+      }
+    }
+  ]
+}

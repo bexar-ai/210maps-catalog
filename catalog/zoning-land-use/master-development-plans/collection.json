@@ -1,0 +1,368 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "master-development-plans",
+  "title": "Master Development Plans (MDP)",
+  "description": "This is a geographic dataset of the Mater Development Plans (MDP). A MDP is required for any development of two or more phases. The agreement includes the location and widths of proposed streets, lots, blocks, floodplains and easement information. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/b4fd8c22e02e48dbb458935ba0916959_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/master-development-plans/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Development",
+    "MDP",
+    "Master Development Plans",
+    "Proposed Street",
+    "San Antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/b4fd8c22e02e48dbb458935ba0916959_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.827602,
+          29.141564,
+          -98.160547,
+          29.738726
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:36Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "MDPID",
+      "type": "string",
+      "description": "Publisher field `MDPID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MDPName",
+      "type": "string",
+      "description": "Publisher field `MDPName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AmendmentID",
+      "type": "string",
+      "description": "Publisher field `AmendmentID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Received",
+      "type": "double",
+      "description": "Date Received (ArcGIS field `Received`)."
+    },
+    {
+      "name": "Accepted",
+      "type": "double",
+      "description": "Date Accepted (ArcGIS field `Accepted`)."
+    },
+    {
+      "name": "Validity",
+      "type": "string",
+      "description": "Coded values (2): `Yes`=Yes, `No`=No."
+    },
+    {
+      "name": "PlattedArea",
+      "type": "integer",
+      "description": "Publisher field `PlattedArea` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "GISRecorded",
+      "type": "integer",
+      "description": "Publisher field `GISRecorded` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Engineer",
+      "type": "string",
+      "description": "Publisher field `Engineer` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Developer",
+      "type": "string",
+      "description": "Publisher field `Developer` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Aquifer",
+      "type": "integer",
+      "description": "Coded values (2): `Yes`=Yes, `No`=No."
+    },
+    {
+      "name": "CCD",
+      "type": "string",
+      "description": "Council District (ArcGIS field `CCD`). Coded values (21): `OCL`=Outside City Limits, `1`=1, `2`=2, `3`=3, `4`=4, `5`=5 (+15 more in AGENTS.md)."
+    },
+    {
+      "name": "Landuse",
+      "type": "string",
+      "description": "Coded values (9): `Comm`=Commercial, `Comm/MF`=Commercial/MultiFamily, `Industrial`=Industrial, `MF`=MultiFamily, `Res`=Residential, `Res/Comm`=Residential/Commercial (+3 more in AGENTS.md)."
+    },
+    {
+      "name": "ResidentialLots",
+      "type": "double",
+      "description": "Publisher field `ResidentialLots` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "TotalAcres",
+      "type": "double",
+      "description": "Publisher field `TotalAcres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "ResidentialAcres",
+      "type": "double",
+      "description": "Publisher field `ResidentialAcres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Multifamily",
+      "type": "double",
+      "description": "Multifamily Acreage (ArcGIS field `Multifamily`)."
+    },
+    {
+      "name": "Commercial",
+      "type": "double",
+      "description": "Commercial Acreage (ArcGIS field `Commercial`)."
+    },
+    {
+      "name": "Industrial",
+      "type": "double",
+      "description": "Industrial Acreage (ArcGIS field `Industrial`)."
+    },
+    {
+      "name": "School",
+      "type": "double",
+      "description": "School Acreage (ArcGIS field `School`)."
+    },
+    {
+      "name": "Park",
+      "type": "double",
+      "description": "Park Acreage (ArcGIS field `Park`)."
+    },
+    {
+      "name": "Amenity",
+      "type": "double",
+      "description": "Amenity Acreage (ArcGIS field `Amenity`)."
+    },
+    {
+      "name": "DocLink",
+      "type": "integer",
+      "description": "Publisher field `DocLink` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "PUDLink",
+      "type": "integer",
+      "description": "Publisher field `PUDLink` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIALink",
+      "type": "integer",
+      "description": "Publisher field `TIALink` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Year",
+      "type": "integer",
+      "description": "Publisher field `Year` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Completed",
+      "type": "string",
+      "description": "Coded values (2): `Yes`=Yes, `No`=No."
+    },
+    {
+      "name": "ExpirationDate",
+      "type": "double",
+      "description": "Publisher field `ExpirationDate` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "MDPLink",
+      "type": "string",
+      "description": "MDP Link (ArcGIS field `MDPLink`)."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 918,
+  "assets": {
+    "data": {
+      "href": "./master-development-plans.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Master Development Plans (MDP) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Master Development Plans (MDP).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1623025,
+      "file:checksum": "12200cb371fe8ac0c6c446fc8fcd3572929ad301a40a27b81f3deab227574f4e27c5"
+    },
+    "visual": {
+      "href": "./master-development-plans.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Master Development Plans (MDP) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Master Development Plans (MDP).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1824215,
+      "file:checksum": "1220c3f40b26d41d731dfce8364e401e842457f3eb42789e4acdc72401b3ed89218e"
+    },
+    "thumbnail": {
+      "href": "./master-development-plans.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Master Development Plans (MDP) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Master Development Plans (MDP).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 65622,
+      "file:checksum": "12205573e78e6c5cd8358438a892ac9520ca930c2defe532d99042677ba8beb5b431"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Validity",
+      "description": "Data-driven MapLibre `match` style colored by `Validity`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 974,
+      "file:checksum": "12205cdd1c3170546782d947ac16490db6ceb7bc57ce8fb43499a418425c45a7a39c"
+    },
+    "style-by-accepted": {
+      "href": "./styles/by-accepted.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Accepted",
+      "description": "Graduated MapLibre `step` style on `Accepted` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1071,
+      "file:checksum": "1220b0b7287e4494a623cc4cba23898aea52179a7230b699eafc68441ec2047f993a"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Master Development Plans (MDP) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Master Development Plans (MDP) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/b4fd8c22e02e48dbb458935ba0916959_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./master-development-plans.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Master Development Plans (MDP) PMTiles",
+      "pmtiles:layers": [
+        "master-development-plans"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/master-development-plans/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 918,
+  "proj:code": "EPSG:2278"
+}

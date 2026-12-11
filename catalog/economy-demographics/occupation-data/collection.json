@@ -1,0 +1,152 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "occupation-data",
+  "title": "San Antonio Occupation Data",
+  "description": "Employment, hourly earnings, employment concentration in industry sectors by occupation. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/occupation-data) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/occupation-data/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "economic development",
+    "economy-demographics",
+    "edd"
+  ],
+  "providers": [
+    {
+      "name": "City Government",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/occupation-data"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:38Z",
+  "table:columns": [
+    {
+      "name": "Industry",
+      "type": "string",
+      "description": "Publisher field `Industry` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Occupation",
+      "type": "string",
+      "description": "Publisher field `Occupation` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EmployedinIndustryGroup",
+      "type": "double",
+      "description": "Publisher field `EmployedinIndustryGroup` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "MedianHourlyEarnings",
+      "type": "double",
+      "description": "Publisher field `MedianHourlyEarnings` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "EmploymentConcentration",
+      "type": "double",
+      "description": "Publisher field `EmploymentConcentration` (`DOUBLE`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 50,
+  "assets": {
+    "data": {
+      "href": "./occupation-data.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "San Antonio Occupation Data (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for San Antonio Occupation Data.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2668,
+      "file:checksum": "12208c5c695656b5aa9345e042879da8a577786a148645f3f087bd39fb612cec5534"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "San Antonio Occupation Data README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "San Antonio Occupation Data agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/occupation-data",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/occupation-data/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

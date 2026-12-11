@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Edwards Aquifer Monitoring Wells, Springs & Gauges — By Operational Status",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../edwards-aquifer-wells-springs.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "edwards-aquifer-wells-springs-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "edwards-aquifer-wells-springs",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SiteStatus"
+            ]
+          ],
+          "Active",
+          "#15803D",
+          "Historic",
+          "#64748B",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          4.2,
+          14,
+          7.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 1.0,
+        "circle-opacity": 0.92
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Mandatory Low Impact Development (LID) Areas — By Acres",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../mandatory-lid-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "mandatory-lid-areas-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "mandatory-lid-areas",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Acres"
+            ],
+            10.92
+          ],
+          "#DCFCE7",
+          30.63,
+          "#86EFAC",
+          68.94,
+          "#22C55E",
+          359.465,
+          "#15803D"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "mandatory-lid-areas-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "mandatory-lid-areas",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

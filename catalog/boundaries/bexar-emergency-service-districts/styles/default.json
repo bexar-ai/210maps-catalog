@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Bexar County Emergency Services Districts (ESDs) \u2014 By Emergency Services District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-emergency-service-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-emergency-service-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-emergency-service-districts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "NAME"
+            ]
+          ],
+          "ESD7",
+          "#1B5E63",
+          "ESD5",
+          "#C8643B",
+          "ESD4",
+          "#2F6F4E",
+          "ESD1",
+          "#9B2C2C",
+          "ESD6",
+          "#B7791F",
+          "ESD10",
+          "#4C51BF",
+          "ESD2",
+          "#0E7490",
+          "ESD9",
+          "#9D174D",
+          "ESD3",
+          "#65A30D",
+          "ESD12",
+          "#EA580C",
+          "ESD11",
+          "#6D28D9",
+          "ESD8",
+          "#64748B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-emergency-service-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-emergency-service-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

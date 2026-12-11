@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "SARA Watershed Master Plan Flood Damage Centers (Bexar County) — By Watershed",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sara-flood-damage-centers.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sara-flood-damage-centers-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sara-flood-damage-centers",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Watershed"
+            ]
+          ],
+          "Upper San Antonio",
+          "#0F766E",
+          "Leon Creek",
+          "#B84A27",
+          "Salado Creek",
+          "#2C5282",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "sara-flood-damage-centers-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sara-flood-damage-centers",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

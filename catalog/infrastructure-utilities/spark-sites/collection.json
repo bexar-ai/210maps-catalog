@@ -1,0 +1,212 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "spark-sites",
+  "title": "SPark School Park Sites",
+  "description": "This is a geographic database of SPark Sites within the City of San Antonio. Published by the City of San Antonio Parks and Recreation Department covering municipal parks, greenway trails, trailheads, and shared-use school park (SPark) sites. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/1c9fc1749bfb4222ab8a5d1f9728ca60_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/spark-sites/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Park Recreation",
+    "Park Recreation  Historic Preservation",
+    "Parks",
+    "SPark Sites",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/1c9fc1749bfb4222ab8a5d1f9728ca60_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.679097,
+          29.324046,
+          -98.376058,
+          29.644824
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:58Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "SchoolName",
+      "type": "string",
+      "description": "Publisher field `SchoolName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Publisher field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ZipCode",
+      "type": "double",
+      "description": "Publisher field `ZipCode` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 32,
+  "assets": {
+    "data": {
+      "href": "./spark-sites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SPark School Park Sites (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for SPark School Park Sites.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7384,
+      "file:checksum": "12205daa196999f4bed873cac9838e0a7c78afb200342c0c028dcb27fa5f7f6bed32"
+    },
+    "visual": {
+      "href": "./spark-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SPark School Park Sites Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SPark School Park Sites.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 16310,
+      "file:checksum": "12205dbeacb5cb99dfb17e018a73234e088ca74e30947d77bd9415203c7d86c8c4df"
+    },
+    "thumbnail": {
+      "href": "./spark-sites.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SPark School Park Sites Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SPark School Park Sites.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 28530,
+      "file:checksum": "12203975acc787b12ba2005a91720cee36baa1d87fe4a9e7cede23995470d5858f2c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Zipcode",
+      "description": "Graduated MapLibre `step` style on `ZipCode` using measured quartiles.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1015,
+      "file:checksum": "122066327ade4d2916c220c7f7ac6354b8b0fda69f2c5e7ace54711020587cf36148"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SPark School Park Sites README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SPark School Park Sites agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/1c9fc1749bfb4222ab8a5d1f9728ca60_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./spark-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SPark School Park Sites PMTiles",
+      "pmtiles:layers": [
+        "spark-sites"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/spark-sites/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 32,
+  "proj:code": "EPSG:2278"
+}

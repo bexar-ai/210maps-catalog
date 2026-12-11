@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "SAPD Patrol Districts — By Sqmiles",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sapd-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sapd-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sapd-districts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SqMiles"
+            ],
+            0.34052423
+          ],
+          "#E0E7FF",
+          1.9101,
+          "#A5B4FC",
+          2.8747,
+          "#6366F1",
+          4.6498,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "sapd-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sapd-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

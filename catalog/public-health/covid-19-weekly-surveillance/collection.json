@@ -1,0 +1,340 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "covid-19-weekly-surveillance",
+  "title": "COVID-19 Weekly Surveillance Data",
+  "description": "**TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON** This is the weekly information that is used in the public CoVID-19 Surveillance and Progress and Warnings Dashboards. Each field is updated weekly since the first date the data was tracked. The Surveillance Dashboard is live and available here . This data reflects information provided by the City of San Antonio Metro Health Department, and is released weekly on Tuesday evenings; on the City of San Antonio CoVID-19 website. Historical pandemic archive published by the San Antonio Metropolitan Health District (SAMHD) and Bexar County via the CoSA COVID-19 Data Hub. Mirrored from [City of San Antonio Open Data](https://cosacovid-cosagis.hub.arcgis.com/datasets/d4ae05fe721c420789604e54abfed6af_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/covid-19-weekly-surveillance/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "CoSA",
+    "CoVID-19",
+    "PSGIS",
+    "SAMHD",
+    "San Antonio",
+    "bexar county",
+    "metro health",
+    "public-health",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "COVID-19",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cosacovid-cosagis.hub.arcgis.com/datasets/d4ae05fe721c420789604e54abfed6af_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.49424,
+          29.42621,
+          -98.49424,
+          29.426212
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:33:51Z",
+  "table:columns": [
+    {
+      "name": "objectid",
+      "type": "integer",
+      "description": "Publisher field `objectid` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "globalid",
+      "type": "string",
+      "description": "Publisher field `globalid` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CreationDate",
+      "type": "integer",
+      "description": "ArcGIS Online feature creation timestamp (UTC milliseconds or ISO timestamp)."
+    },
+    {
+      "name": "Creator",
+      "type": "string",
+      "description": "ArcGIS Online account identifier that created the feature."
+    },
+    {
+      "name": "EditDate",
+      "type": "integer",
+      "description": "ArcGIS Online last-edit timestamp (UTC milliseconds or ISO timestamp)."
+    },
+    {
+      "name": "Editor",
+      "type": "string",
+      "description": "ArcGIS Online account identifier that last modified the feature."
+    },
+    {
+      "name": "reporting_date",
+      "type": "integer",
+      "description": "Reporting Date (ArcGIS field `reporting_date`)."
+    },
+    {
+      "name": "report_week",
+      "type": "string",
+      "description": "Report Week (ArcGIS field `report_week`)."
+    },
+    {
+      "name": "case_count_weekly_change",
+      "type": "double",
+      "description": "Case Count Weekly Change (ArcGIS field `case_count_weekly_change`)."
+    },
+    {
+      "name": "cumulative_case_count",
+      "type": "double",
+      "description": "Cumulative Case Count (ArcGIS field `cumulative_case_count`)."
+    },
+    {
+      "name": "death_count_weekly_change",
+      "type": "double",
+      "description": "Death Count Weekly Change (ArcGIS field `death_count_weekly_change`)."
+    },
+    {
+      "name": "cumulative_death_count",
+      "type": "double",
+      "description": "Cumulative Death Count (ArcGIS field `cumulative_death_count`)."
+    },
+    {
+      "name": "average_strac_covid_pos_hosp",
+      "type": "double",
+      "description": "Average of STRAC COVID Positive in Hospital (ArcGIS field `average_strac_covid_pos_hosp`)."
+    },
+    {
+      "name": "average_strac_covid_pos_icu",
+      "type": "double",
+      "description": "Average of STRAC COVID Positive in ICU (ArcGIS field `average_strac_covid_pos_icu`)."
+    },
+    {
+      "name": "average_strac_covid_pos_vent",
+      "type": "double",
+      "description": "Average of STRAC COVID Positive on Ventilator (ArcGIS field `average_strac_covid_pos_vent`)."
+    },
+    {
+      "name": "average_of_strac_total_vent",
+      "type": "double",
+      "description": "Average of STRAC Total Ventilators (ArcGIS field `average_of_strac_total_vent`)."
+    },
+    {
+      "name": "average_of_strac_avail_vent",
+      "type": "double",
+      "description": "Average of STRAC Available Ventilators (ArcGIS field `average_of_strac_avail_vent`)."
+    },
+    {
+      "name": "average_of_strac_total_staffbds",
+      "type": "double",
+      "description": "Average of STRAC Total Staffed Beds (ArcGIS field `average_of_strac_total_staffbds`)."
+    },
+    {
+      "name": "average_of_strac_avail_staffbds",
+      "type": "double",
+      "description": "Average of STRAC Available Staffed Beds (ArcGIS field `average_of_strac_avail_staffbds`)."
+    },
+    {
+      "name": "note_1",
+      "type": "integer",
+      "description": "Note 1 (ArcGIS field `note_1`)."
+    },
+    {
+      "name": "note_2",
+      "type": "integer",
+      "description": "Note 2 (ArcGIS field `note_2`)."
+    },
+    {
+      "name": "cases_per_100k_pop",
+      "type": "double",
+      "description": "Cases per 100k Population (ArcGIS field `cases_per_100k_pop`)."
+    },
+    {
+      "name": "cases_per_100k_pop_change",
+      "type": "double",
+      "description": "Change in Cases per 100k Population (ArcGIS field `cases_per_100k_pop_change`)."
+    },
+    {
+      "name": "new_covid19_adm_per100k",
+      "type": "double",
+      "description": "New CoVID-19 Admissions per 100k Population (ArcGIS field `new_covid19_adm_per100k`)."
+    },
+    {
+      "name": "new_covid19_adm_per100k_chng",
+      "type": "double",
+      "description": "Change in New CoVID-19 Admissions per 100k Population (ArcGIS field `new_covid19_adm_per100k_chng`)."
+    },
+    {
+      "name": "perc_of_staffed_covid",
+      "type": "double",
+      "description": "Percent of Staffed Inpatient Beds in Use by Patients with Confirmed COVID-19 (ArcGIS field `perc_of_staffed_covid`)."
+    },
+    {
+      "name": "perc_of_staffed_covid_change",
+      "type": "double",
+      "description": "Change in Percent of Staffed Inpatient Beds in Use by Patients with Confirmed COVID-19 (ArcGIS field `perc_of_staffed_covid_change`)."
+    },
+    {
+      "name": "_7_day_case_average",
+      "type": "double",
+      "description": "7-Day Case Average (ArcGIS field `_7_day_case_average`)."
+    },
+    {
+      "name": "change_in_7_day_case_average",
+      "type": "double",
+      "description": "Change in 7-Day Case Average (ArcGIS field `change_in_7_day_case_average`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 211,
+  "assets": {
+    "data": {
+      "href": "./covid-19-weekly-surveillance.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "COVID-19 Weekly Surveillance Data (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for COVID-19 Weekly Surveillance Data.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 20586,
+      "file:checksum": "1220f7649a020b8a367ecb0ee5b9bd8c5620be9cd03ce4d28a5f8631fccf0ee260da"
+    },
+    "visual": {
+      "href": "./covid-19-weekly-surveillance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Weekly Surveillance Data Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of COVID-19 Weekly Surveillance Data.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 53448,
+      "file:checksum": "12203f40ca48d492756d8712d2f6585eeebc66d7b65b16780baa864a969087e77c21"
+    },
+    "thumbnail": {
+      "href": "./covid-19-weekly-surveillance.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "COVID-19 Weekly Surveillance Data Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for COVID-19 Weekly Surveillance Data.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 14183,
+      "file:checksum": "12209b17ccb3ffe9c25a2e62773e00e5de8d3e8d090bb7fd28d4c42e3916de010543"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Reporting Date",
+      "description": "Graduated MapLibre `step` style on `reporting_date` using measured quartiles.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1121,
+      "file:checksum": "12207afac11f5308dcd8c7df607d24aaace4b020750cdbd279566c3bba93401f5824"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Weekly Surveillance Data README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Weekly Surveillance Data agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cosacovid-cosagis.hub.arcgis.com/datasets/d4ae05fe721c420789604e54abfed6af_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./covid-19-weekly-surveillance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "COVID-19 Weekly Surveillance Data PMTiles",
+      "pmtiles:layers": [
+        "covid-19-weekly-surveillance"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/covid-19-weekly-surveillance/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 211,
+  "proj:code": "EPSG:4326"
+}

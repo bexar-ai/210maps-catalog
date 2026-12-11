@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones \u2014 By Compatibility Zone Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../jbsa-military-compatibility.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "jbsa-military-compatibility-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "jbsa-military-compatibility",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "zone_category"
+            ]
+          ],
+          "AICUZ Accident Potential Zone (APZ)",
+          "#EA580C",
+          "Military Lighting Overlay (MLOD)",
+          "#1B5E63",
+          "Military Installation",
+          "#1E3A8A",
+          "Military Airport Overlay (MAOZ)",
+          "#D97706",
+          "Bexar Military Lighting Region (MLR)",
+          "#0F766E",
+          "AICUZ Clear Zone",
+          "#DC2626",
+          "Camp Bullis Dark-Sky / MLR",
+          "#5B4B8A",
+          "Military Protection Area (MPA)",
+          "#3D7A5A",
+          "Airport Hazard Overlay (AHOD)",
+          "#64748B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "jbsa-military-compatibility-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "jbsa-military-compatibility",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

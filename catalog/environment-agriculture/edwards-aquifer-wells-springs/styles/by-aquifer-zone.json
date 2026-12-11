@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Edwards Aquifer Monitoring Wells, Springs & Gauges — By Aquifer Zone",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../edwards-aquifer-wells-springs.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "edwards-aquifer-wells-springs-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "edwards-aquifer-wells-springs",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "AquiferZone"
+            ]
+          ],
+          "Recharge Zone",
+          "#0F766E",
+          "Artesian Zone",
+          "#1D4ED8",
+          "Contributing Zone",
+          "#4D7C0F",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          4.2,
+          14,
+          7.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 1.0,
+        "circle-opacity": 0.92
+      }
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "rrc-bexar-oil-gas-wells",
+  "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County)",
+  "description": "All 12,248 Railroad Commission of Texas (RRC) mapped oil and gas well surface locations in Bexar County (`API LIKE '029%'`), enriched with official RRC Orphan Well (`57` wells) and Injection/Disposal Well (`7` wells) flags across the Somerset, Gas Ridge, Cooksey, and southern Bexar fields. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/rrc-bexar-oil-gas-wells/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "RRC",
+    "oil wells",
+    "gas wells",
+    "orphan wells",
+    "injection wells",
+    "energy",
+    "subsurface",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "Railroad Commission of Texas (RRC)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.rrc.texas.gov/resource-center/research/gis-viewer/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.803786,
+          29.11667,
+          -98.125634,
+          29.529145
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:54:48Z",
+  "table:columns": [
+    {
+      "name": "UNIQID",
+      "type": "integer",
+      "description": "RRC GIS unique numeric well identifier."
+    },
+    {
+      "name": "API",
+      "type": "string",
+      "description": "8-digit Texas API well number (`029` county code for Bexar + 5-digit unique well ID)."
+    },
+    {
+      "name": "GIS_API5",
+      "type": "string",
+      "description": "5-digit well suffix within Bexar County."
+    },
+    {
+      "name": "GIS_WELL_NUMBER",
+      "type": "string",
+      "description": "Operator lease well number label."
+    },
+    {
+      "name": "SYMNUM",
+      "type": "integer",
+      "description": "Numeric RRC map symbol code corresponding to `GIS_SYMBOL_DESCRIPTION`."
+    },
+    {
+      "name": "GIS_SYMBOL_DESCRIPTION",
+      "type": "string",
+      "description": "Official Railroad Commission well status/type description (e.g., `Oil Well`, `Plugged Oil Well`, `Dry Hole`)."
+    },
+    {
+      "name": "well_status_category",
+      "type": "string",
+      "description": "Normalized status category elevating `Orphan Well` and `Injection / Disposal` flags above base RRC well symbols."
+    },
+    {
+      "name": "is_orphan",
+      "type": "boolean",
+      "description": "True when the well's `API` appears in RRC Public Viewer Layer 2 (`Orphan Wells` — inactive, non-compliant wells eligible for state plugging)."
+    },
+    {
+      "name": "is_injection_disposal",
+      "type": "boolean",
+      "description": "True when the well's `API` appears in RRC Public Viewer Layer 4 (`Injection/Disposal`)."
+    },
+    {
+      "name": "RELIAB",
+      "type": "string",
+      "description": "RRC spatial location reliability code."
+    },
+    {
+      "name": "GIS_LOCATION_SOURCE",
+      "type": "string",
+      "description": "Digitization/survey provenance of the surface well coordinate."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 12248,
+  "assets": {
+    "data": {
+      "href": "./rrc-bexar-oil-gas-wells.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 485682,
+      "file:checksum": "122050b5221cfb1a1dc37242dc5f386bda2c9ba9bff67f8cee1087883ea8cb102a6d"
+    },
+    "visual": {
+      "href": "./rrc-bexar-oil-gas-wells.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 676689,
+      "file:checksum": "122090e8bfaf846387d0f9e0cca03762ebf66276ae14a9b4ee201a2f29355f2d1e13"
+    },
+    "thumbnail": {
+      "href": "./rrc-bexar-oil-gas-wells.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 66688,
+      "file:checksum": "1220fa18ff0a3c467c4968ea3ebb04a2e72352294820bec985c216d1c3dc43594a4c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Well Status & Orphan/Injection Flag",
+      "description": "Data-driven MapLibre `match` style highlighting Orphan Wells (crimson), Injection/Disposal Wells (purple), Active Oil/Gas, Plugged, and Dry Holes via `well_status_category`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1431,
+      "file:checksum": "12204ca3ceeb8fddf5d102b261c905a27ddaa430e9b6b5a1e86f5bb09d0a86485ddf"
+    },
+    "style-by-symbol": {
+      "href": "./styles/by-symbol.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Official RRC Well Symbol",
+      "description": "Data-driven MapLibre `match` style coloring wells by the top 10 upstream `GIS_SYMBOL_DESCRIPTION` classes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1469,
+      "file:checksum": "12206fb3855bab03eb823e7827c0414d98501fa49257b283b88c1f69df1d83dc6312"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1",
+      "type": "text/html",
+      "title": "Texas RRC Public GIS Viewer MapServer Layers 1 (Wells), 2 (Orphan Wells) & 4 (Injection/Disposal)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.rrc.texas.gov/about-us/organization-activities/open-records/",
+      "type": "text/html",
+      "title": "Railroad Commission of Texas Public GIS Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./rrc-bexar-oil-gas-wells.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "rrc-bexar-oil-gas-wells"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/rrc-bexar-oil-gas-wells/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 12248,
+  "proj:code": "EPSG:4326"
+}

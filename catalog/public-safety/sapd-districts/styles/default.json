@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "SAPD Patrol Districts — By Substn",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sapd-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sapd-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sapd-districts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SUBSTN"
+            ]
+          ],
+          "NORTH",
+          "#2C5282",
+          "SOUTH",
+          "#D97706",
+          "WEST",
+          "#2F6F4E",
+          "PRUE",
+          "#B84A27",
+          "EAST",
+          "#7C3AED",
+          "CENTRAL",
+          "#0D9488",
+          "DOWNTOWN",
+          "#DC2626",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "sapd-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sapd-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

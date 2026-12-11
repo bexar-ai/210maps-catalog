@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Bexar County Watershed Boundaries (USGS WBD HUC12) — By HUC10 Watershed",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../txgio-wbd-watersheds.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "txgio-wbd-watersheds-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "txgio-wbd-watersheds",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "huc10_name"
+            ]
+          ],
+          "Lower Medina River",
+          "#1B5E63",
+          "Headwaters Salado Creek",
+          "#C8643B",
+          "Leon Creek",
+          "#2F6F4E",
+          "Upper Cibolo Creek",
+          "#2C5282",
+          "Headwaters San Antonio River",
+          "#B7791F",
+          "Calaveras Creek-San Antonio River",
+          "#6B46C1",
+          "Galvan Creek-Atascosa River",
+          "#0F766E",
+          "Headwaters Cibolo Creek",
+          "#9B2C2C",
+          "Middle Cibolo Creek",
+          "#4D7C0F",
+          "Middle Medina River",
+          "#D97706",
+          "Borrego Creek-Atascosa River",
+          "#4C51BF",
+          "Headwaters Atascosa River",
+          "#9D174D",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "txgio-wbd-watersheds-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "txgio-wbd-watersheds",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

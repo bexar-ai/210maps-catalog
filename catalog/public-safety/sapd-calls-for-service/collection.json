@@ -1,0 +1,198 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "sapd-calls-for-service",
+  "title": "SAPD Calls for Service",
+  "description": "Police calls for service within SAPD jurisdiction. Published by the San Antonio Police Department (SAPD) and the Integrated Community Safety Office (ICSO) through Open Data SA and CoSA GIS. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/sapd-calls-for-service) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/sapd-calls-for-service/collection.json) or read [AGENTS.md](https://data.source.coop/isaaccorley/210maps/public-safety/sapd-calls-for-service/AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "911",
+    "Bexar County",
+    "San Antonio",
+    "calls for service",
+    "cfs",
+    "icso",
+    "integrated community safety office",
+    "open",
+    "open data",
+    "police",
+    "police activity",
+    "public safety",
+    "public-safety",
+    "reports",
+    "sapd"
+  ],
+  "providers": [
+    {
+      "name": "Public  Safety",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2023-01-01T00:00:12Z",
+          "2026-10-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T19:27:52Z",
+  "table:columns": [
+    {
+      "name": "Master_Incident_Number",
+      "type": "string",
+      "description": "Publisher field `Master_Incident_Number` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Response_Date",
+      "type": "datetime",
+      "description": "Publisher field `Response_Date` (`TIMESTAMP`); no separate upstream field definition published."
+    },
+    {
+      "name": "Priority",
+      "type": "integer",
+      "description": "Publisher field `Priority` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Problem",
+      "type": "string",
+      "description": "Publisher field `Problem` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Service_Area",
+      "type": "string",
+      "description": "Publisher field `Service_Area` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "description": "Publisher field `Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Seconds",
+      "type": "double",
+      "description": "Publisher field `Seconds` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Weekday",
+      "type": "string",
+      "description": "Publisher field `Weekday` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Disposition_Groups",
+      "type": "string",
+      "description": "Publisher field `Disposition_Groups` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Disposition_Type",
+      "type": "string",
+      "description": "Publisher field `Disposition_Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Postal_Code",
+      "type": "string",
+      "description": "Publisher field `Postal_Code` (`VARCHAR`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 6577152,
+  "assets": {
+    "data": {
+      "href": "./sapd-calls-for-service.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAPD Calls for Service (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for SAPD Calls for Service.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 74478811,
+      "file:checksum": "1220416c536a83351f8a19ec3a5f7babe75c562e069b5def63fee048e2d967b3d908"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAPD Calls for Service README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAPD Calls for Service agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/sapd-calls-for-service",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/sapd-calls-for-service/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.sanantonio.gov/dataset/111a6b75-a125-410c-b483-8470e9bf9324/resource/0d505071-a8df-4690-83b3-7b3194cafd9a/download/data-preparation-cfs.pdf",
+      "type": "application/pdf",
+      "title": "Upstream Data Dictionary / Guide (data-preparation-cfs.pdf)"
+    }
+  ]
+}

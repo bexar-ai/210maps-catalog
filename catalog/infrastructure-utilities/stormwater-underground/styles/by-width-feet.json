@@ -1,0 +1,48 @@
+{
+  "version": 8,
+  "name": "Underground Stormwater Pipes — By Width Feet",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../stormwater-underground.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "stormwater-underground-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "stormwater-underground",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Width_Feet"
+            ],
+            0.0
+          ],
+          "#FDE68A",
+          36.0,
+          "#F59E0B"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

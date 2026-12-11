@@ -1,0 +1,358 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "txdot-traffic-counts",
+  "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County)",
+  "description": "Texas Department of Transportation (TxDOT) Annual Average Daily Traffic (AADT) count stations in Bexar County, including multi-year historical traffic volumes across state highways, loops, interstates, and major arterial corridors. Mirrored from [Texas Department of Transportation (TxDOT)](https://gis-txdot.opendata.arcgis.com/datasets/d5f56ecd2b274b4d8dc3c2d6fe67d37_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/txdot-traffic-counts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "traffic",
+    "aadt",
+    "txdot",
+    "highways",
+    "volume",
+    "bexar county",
+    "san antonio",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "Texas Department of Transportation (TxDOT)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://gis-txdot.opendata.arcgis.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805433,
+          29.125458,
+          -98.18876,
+          29.742688
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:03Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 893,
+  "table:row_count": 893,
+  "table:columns": [
+    {
+      "name": "DIST_NBR",
+      "type": "integer",
+      "description": "Upstream field `DIST_NBR` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "DIST_NM",
+      "type": "string",
+      "description": "Upstream field `DIST_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CNTY_NBR",
+      "type": "integer",
+      "description": "Upstream field `CNTY_NBR` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "CNTY_NM",
+      "type": "string",
+      "description": "Upstream field `CNTY_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TRFC_STATN_ID",
+      "type": "string",
+      "description": "Upstream field `TRFC_STATN_ID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CATEGORY",
+      "type": "string",
+      "description": "Upstream field `CATEGORY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ACTIVE",
+      "type": "integer",
+      "description": "Upstream field `ACTIVE` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "AADT_RPT_YEAR",
+      "type": "integer",
+      "description": "Upstream field `AADT_RPT_YEAR` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "AADT_RPT_QTY",
+      "type": "integer",
+      "description": "AADT 2025 (upstream field `AADT_RPT_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_01_QTY",
+      "type": "double",
+      "description": "AADT 2024 (upstream field `AADT_RPT_HIST_01_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_02_QTY",
+      "type": "double",
+      "description": "AADT 2023 (upstream field `AADT_RPT_HIST_02_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_03_QTY",
+      "type": "double",
+      "description": "AADT 2022 (upstream field `AADT_RPT_HIST_03_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_04_QTY",
+      "type": "double",
+      "description": "AADT 2021 (upstream field `AADT_RPT_HIST_04_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_05_QTY",
+      "type": "double",
+      "description": "AADT 2020 (upstream field `AADT_RPT_HIST_05_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_06_QTY",
+      "type": "double",
+      "description": "AADT 2019 (upstream field `AADT_RPT_HIST_06_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_07_QTY",
+      "type": "double",
+      "description": "AADT 2018 (upstream field `AADT_RPT_HIST_07_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_08_QTY",
+      "type": "double",
+      "description": "AADT 2017 (upstream field `AADT_RPT_HIST_08_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_09_QTY",
+      "type": "double",
+      "description": "AADT 2016 (upstream field `AADT_RPT_HIST_09_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_10_QTY",
+      "type": "double",
+      "description": "AADT 2015 (upstream field `AADT_RPT_HIST_10_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_11_QTY",
+      "type": "double",
+      "description": "AADT 2014 (upstream field `AADT_RPT_HIST_11_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_12_QTY",
+      "type": "double",
+      "description": "AADT 2013 (upstream field `AADT_RPT_HIST_12_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_13_QTY",
+      "type": "double",
+      "description": "AADT 2012 (upstream field `AADT_RPT_HIST_13_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_14_QTY",
+      "type": "double",
+      "description": "AADT 2011 (upstream field `AADT_RPT_HIST_14_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_15_QTY",
+      "type": "double",
+      "description": "AADT 2010 (upstream field `AADT_RPT_HIST_15_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_16_QTY",
+      "type": "double",
+      "description": "AADT 2009 (upstream field `AADT_RPT_HIST_16_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_17_QTY",
+      "type": "double",
+      "description": "AADT 2008 (upstream field `AADT_RPT_HIST_17_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_18_QTY",
+      "type": "double",
+      "description": "AADT 2007 (upstream field `AADT_RPT_HIST_18_QTY`)."
+    },
+    {
+      "name": "AADT_RPT_HIST_19_QTY",
+      "type": "double",
+      "description": "AADT 2006 (upstream field `AADT_RPT_HIST_19_QTY`)."
+    },
+    {
+      "name": "ON_ROAD",
+      "type": "string",
+      "description": "Upstream field `ON_ROAD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "COUNT_CYCLE",
+      "type": "integer",
+      "description": "Upstream field `COUNT_CYCLE` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "LATITUDE",
+      "type": "double",
+      "description": "Upstream field `LATITUDE` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LONGITUDE",
+      "type": "double",
+      "description": "Upstream field `LONGITUDE` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "OBJECTID_1",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./txdot-traffic-counts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 89644,
+      "file:checksum": "12206bc196231b34958e4529c1771816f6182a3fdb8a463e8664cc3e5ee79bde406e"
+    },
+    "visual": {
+      "href": "./txdot-traffic-counts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 418694,
+      "file:checksum": "1220c72dbac8afd1bd926e8be99e19a656bde00867e21c07038bf25d948f85005b44"
+    },
+    "thumbnail": {
+      "href": "./txdot-traffic-counts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 43450,
+      "file:checksum": "122036be464ca33c5a2042c475f1352c22bfb8a92dba92238369233d90ca0a1fbed7"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Daily Traffic Volume (AADT)",
+      "description": "Data-verified MapLibre GL v8 style (By Daily Traffic Volume (AADT)) for TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1105,
+      "file:checksum": "122055b73365ae0f137d59c6e22a54a5458e84d2b84af1fc84926480cdcb709be61b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-txdot.opendata.arcgis.com/datasets/d5f56ecd2b274b4d8dc3c2d6fe67d37_0",
+      "type": "text/html",
+      "title": "Upstream Texas Department of Transportation (TxDOT) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-txdot.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "TxDOT Open Data Portal Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./txdot-traffic-counts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "txdot-traffic-counts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/txdot-traffic-counts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Office of Historic Preservation Vacant Buildings Registry \u2014 By Registration Status",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../vacant-buildings.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "vacant-buildings-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "vacant-buildings",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "RegistrationStatus"
+            ]
+          ],
+          "Pending",
+          "#D97706",
+          "Hold",
+          "#5B4B8A",
+          "Incomplete",
+          "#B84A27",
+          "Registered",
+          "#2F6F4E",
+          "Extension",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "vacant-buildings-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "vacant-buildings",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Neighborhood, Community, and Perimeter Plans — By Plantype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-community-perimeter-plans.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-community-perimeter-plans-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-community-perimeter-plans",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "PlanType"
+            ]
+          ],
+          "Neighborhood Plan",
+          "#1B5E63",
+          "Community Plan",
+          "#C8643B",
+          "Master Plan",
+          "#2F6F4E",
+          "Perimeter Plan",
+          "#9B2C2C",
+          "Strategic Implementation",
+          "#B7791F",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-community-perimeter-plans-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-community-perimeter-plans",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

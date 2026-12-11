@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Vision Zero Safety Projects — Vision Zero Safety Projects — Civic Palette",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../vision-zero-projects.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "vision-zero-projects-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "vision-zero-projects",
+      "paint": {
+        "circle-color": "#1B5E63",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

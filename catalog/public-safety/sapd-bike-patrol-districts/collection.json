@@ -1,0 +1,223 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sapd-bike-patrol-districts",
+  "title": "SAPD Bike Patrol Districts",
+  "description": "The SAPD Bike Patrol Areas are not used as beats, districts, etc, but rather as areas to help break apart their service area. It is not clear to what extent that the San Antonio Police Department uses these areas outside illustrating Bike Patrol's service area. Published by the San Antonio Police Department (SAPD) and the Integrated Community Safety Office (ICSO) through Open Data SA and CoSA GIS. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/3d8cd3600cb24d5587e1b78729aa8854_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/sapd-bike-patrol-districts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Public Safety",
+    "SAPD",
+    "San Antonio",
+    "TX",
+    "bike patrol",
+    "boundaries",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/3d8cd3600cb24d5587e1b78729aa8854_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.512287,
+          29.409629,
+          -98.476175,
+          29.445463
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:58Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "DISTRICT",
+      "type": "integer",
+      "description": "Publisher field `DISTRICT` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "SQUAREMILES",
+      "type": "double",
+      "description": "Publisher field `SQUAREMILES` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "created_date",
+      "type": "integer",
+      "description": "Publisher field `created_date` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 12,
+  "assets": {
+    "data": {
+      "href": "./sapd-bike-patrol-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAPD Bike Patrol Districts (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for SAPD Bike Patrol Districts.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9258,
+      "file:checksum": "122034bfb55afc0c66a4220e9db108ca748d8dfe2c2c2f6f64c0698379aa336379b9"
+    },
+    "visual": {
+      "href": "./sapd-bike-patrol-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAPD Bike Patrol Districts Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SAPD Bike Patrol Districts.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 13380,
+      "file:checksum": "1220aa8969bb496ea6b524b6b2ab0b8147299e051c4e8f4a420e4ef1113e2d2df1db"
+    },
+    "thumbnail": {
+      "href": "./sapd-bike-patrol-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SAPD Bike Patrol Districts Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SAPD Bike Patrol Districts.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 68357,
+      "file:checksum": "1220acf3f55e53e4972213b0f17438e3617793116bcfe9e39980ed87957b01b06ab1"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District",
+      "description": "Data-driven MapLibre `match` style colored by `DISTRICT`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1340,
+      "file:checksum": "12203297127cbccf72236af16a3a3129c0b726e517960c45613b5c1a80c658398161"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAPD Bike Patrol Districts README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAPD Bike Patrol Districts agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/3d8cd3600cb24d5587e1b78729aa8854_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sapd-bike-patrol-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAPD Bike Patrol Districts PMTiles",
+      "pmtiles:layers": [
+        "sapd-bike-patrol-districts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/sapd-bike-patrol-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 12,
+  "proj:code": "EPSG:4326"
+}

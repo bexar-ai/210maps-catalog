@@ -1,0 +1,68 @@
+name: Check Upstream San Antonio Data Updates
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install probe dependencies
+        run: python -m pip install 'httpx>=0.27.0'
+
+      - name: Probe upstream San Antonio sources
+        run: |
+          python3 tools/check_upstream_updates.py \
+            --sources tools/sources.json \
+            --workers 6 \
+            --write-report /tmp/upstream_report.md \
+            --json-out /tmp/upstream_summary.json
+
+      - name: Open or update deduped GitHub Issue when changes detected
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CHANGED=$(python3 -c "import json; print(json.load(open('/tmp/upstream_summary.json'))['changed_count'])")
+          ERRORS=$(python3 -c "import json; print(json.load(open('/tmp/upstream_summary.json'))['error_count'])")
+          echo "changed_count=$CHANGED error_count=$ERRORS"
+
+          if [ "$CHANGED" -eq 0 ] && [ "$ERRORS" -eq 0 ]; then
+            echo "No upstream changes or probe errors detected; skipping issue update."
+            exit 0
+          fi
+
+          gh label create "upstream-update" \
+            --description "Upstream City of San Antonio dataset update detected" \
+            --color "B84A27" 2>/dev/null || true
+
+          EXISTING=$(gh issue list \
+            --label "upstream-update" \
+            --state open \
+            --limit 1 \
+            --json number \
+            -q '.[0].number // empty')
+
+          if [ "$CHANGED" -gt 0 ]; then
+            TITLE="Upstream San Antonio data updates detected ($CHANGED collection(s))"
+          else
+            TITLE="Upstream San Antonio data probe errors ($ERRORS collection(s))"
+          fi
+          if [ -n "$EXISTING" ]; then
+            echo "Updating existing open issue #$EXISTING"
+            gh issue edit "$EXISTING" --title "$TITLE" --body-file /tmp/upstream_report.md
+          else
+            echo "Opening new upstream-update issue"
+            gh issue create --label "upstream-update" --title "$TITLE" --body-file /tmp/upstream_report.md
+          fi

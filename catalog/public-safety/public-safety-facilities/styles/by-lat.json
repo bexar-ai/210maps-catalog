@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Public Safety Facilities — By Lat",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../public-safety-facilities.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "public-safety-facilities-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "public-safety-facilities",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "LAT"
+            ],
+            29.273889
+          ],
+          "#DCFCE7",
+          29.3937,
+          "#86EFAC",
+          29.4316,
+          "#22C55E",
+          29.5171,
+          "#15803D"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

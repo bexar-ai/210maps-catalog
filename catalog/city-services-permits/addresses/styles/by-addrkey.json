@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "San Antonio Address Points — By Addrkey",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../addresses.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "addresses-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "AddrKey"
+            ],
+            487210.0
+          ],
+          "#FDE68A",
+          675968.75,
+          "#F59E0B",
+          847980.5,
+          "#D97706",
+          1020924.25,
+          "#B84A27"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

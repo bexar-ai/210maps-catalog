@@ -1,0 +1,264 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "major-thoroughfare-plan",
+  "title": "Major Thoroughfare Plan (MTP)",
+  "description": "This is a geographic database of San Antonio's Major Thoroughfare Plan, last updated February 6, 2014. Published by the City of San Antonio Transportation Department and Public Works Department (PWD) supporting the Major Thoroughfare Plan (MTP), Vision Zero San Antonio, pavement management, and bicycle/pedestrian infrastructure. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/0c02ad7d064947babc487a13783429b5_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/major-thoroughfare-plan/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Development",
+    "MTP",
+    "Major Thoroughfare Plan",
+    "San Antonio",
+    "Streets",
+    "Traffic",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/0c02ad7d064947babc487a13783429b5_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813016,
+          29.125251,
+          -98.13543,
+          29.748568
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:52Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "StreetName",
+      "type": "string",
+      "description": "Publisher field `StreetName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Color",
+      "type": "string",
+      "description": "Publisher field `Color` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CurrentRow",
+      "type": "string",
+      "description": "Publisher field `CurrentRow` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PropRow",
+      "type": "string",
+      "description": "Publisher field `PropRow` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ChangeCode",
+      "type": "string",
+      "description": "Publisher field `ChangeCode` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "description": "Publisher field `Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "StreetName1",
+      "type": "integer",
+      "description": "Publisher field `StreetName1` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Downtown",
+      "type": "string",
+      "description": "Publisher field `Downtown` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Ordinance",
+      "type": "double",
+      "description": "Publisher field `Ordinance` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 1405,
+  "assets": {
+    "data": {
+      "href": "./major-thoroughfare-plan.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Major Thoroughfare Plan (MTP) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Major Thoroughfare Plan (MTP).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 461622,
+      "file:checksum": "1220cf93430e10a9097b9944b559bcdbc85fe5fab3dc81c83cfe0e1a599cbd3488b0"
+    },
+    "visual": {
+      "href": "./major-thoroughfare-plan.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Major Thoroughfare Plan (MTP) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Major Thoroughfare Plan (MTP).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1251081,
+      "file:checksum": "1220126d72b50c07a30b6e8aa57a9132ba856b224aca2f50edacc78cd5731b77bc60"
+    },
+    "thumbnail": {
+      "href": "./major-thoroughfare-plan.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Major Thoroughfare Plan (MTP) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Major Thoroughfare Plan (MTP).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 85648,
+      "file:checksum": "122092d13d64a178e526edd4b16cf3e13d4d365d96f1ce2a44c4932dedfc18ac0b40"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Color",
+      "description": "Data-driven MapLibre `match` style colored by `Color`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1302,
+      "file:checksum": "122058c8923d874113956b1623e85e8666b248df6279e5938643b0f64ff5947b76e3"
+    },
+    "style-by-ordinance": {
+      "href": "./styles/by-ordinance.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Ordinance",
+      "description": "Graduated MapLibre `step` style on `Ordinance` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 894,
+      "file:checksum": "1220a33a7c3ad2343a21f6f8985e270332320f32463365bda7401e758fbf87daab67"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Major Thoroughfare Plan (MTP) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Major Thoroughfare Plan (MTP) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/0c02ad7d064947babc487a13783429b5_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./major-thoroughfare-plan.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Major Thoroughfare Plan (MTP) PMTiles",
+      "pmtiles:layers": [
+        "major-thoroughfare-plan"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/major-thoroughfare-plan/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 1405,
+  "proj:code": "EPSG:2278"
+}

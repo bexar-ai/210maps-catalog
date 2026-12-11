@@ -1,0 +1,371 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "cosa-sidewalks",
+  "title": "CoSA Sidewalks",
+  "description": "The purpose of the PW Sidewalk data is for inventory of Sidewalks that are maintained within the City of San Antonio. Published by the City of San Antonio Transportation Department and Public Works Department (PWD) supporting the Major Thoroughfare Plan (MTP), Vision Zero San Antonio, pavement management, and bicycle/pedestrian infrastructure. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/15ee38a697814ccb94395e1e631e3482_1) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/cosa-sidewalks/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Transportation",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/15ee38a697814ccb94395e1e631e3482_1"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.811941,
+          29.199382,
+          -98.218857,
+          29.737261
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:25:11Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "SW_CartID",
+      "type": "string",
+      "description": "Publisher field `SW_CartID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SidewalkType",
+      "type": "string",
+      "description": "Publisher field `SidewalkType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Width",
+      "type": "double",
+      "description": "Publisher field `Width` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Condition",
+      "type": "string",
+      "description": "Publisher field `Condition` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MSAG_Name",
+      "type": "string",
+      "description": "Publisher field `MSAG_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SideOfPavement",
+      "type": "string",
+      "description": "Publisher field `SideOfPavement` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProjectName",
+      "type": "string",
+      "description": "Publisher field `ProjectName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "InstallDate",
+      "type": "integer",
+      "description": "Publisher field `InstallDate` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "MaterialType",
+      "type": "string",
+      "description": "Publisher field `MaterialType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Publisher field `Jurisdiction` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Publisher field `District` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Owner",
+      "type": "string",
+      "description": "Publisher field `Owner` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Comments",
+      "type": "string",
+      "description": "Publisher field `Comments` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FromStreet",
+      "type": "string",
+      "description": "Publisher field `FromStreet` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ToStreet",
+      "type": "string",
+      "description": "Publisher field `ToStreet` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LengthFeet",
+      "type": "double",
+      "description": "Publisher field `LengthFeet` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "MaintenanceResponsibility",
+      "type": "string",
+      "description": "Publisher field `MaintenanceResponsibility` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Publisher field `Status` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SidewalkScore",
+      "type": "double",
+      "description": "Publisher field `SidewalkScore` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "VendorID",
+      "type": "string",
+      "description": "Publisher field `VendorID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Stage",
+      "type": "string",
+      "description": "Publisher field `Stage` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "GoogleMapView",
+      "type": "string",
+      "description": "Publisher field `GoogleMapView` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CrossSlopeIndex",
+      "type": "double",
+      "description": "Publisher field `CrossSlopeIndex` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "VerticalDisplacementIndex",
+      "type": "double",
+      "description": "Publisher field `VerticalDisplacementIndex` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "HorizontalDiscontinuityIndex",
+      "type": "double",
+      "description": "Publisher field `HorizontalDiscontinuityIndex` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "HorizontalObstructionIndex",
+      "type": "double",
+      "description": "Publisher field `HorizontalObstructionIndex` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "VerticalObstructionIndex",
+      "type": "double",
+      "description": "Publisher field `VerticalObstructionIndex` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "SidewalkConditionIndex",
+      "type": "double",
+      "description": "Publisher field `SidewalkConditionIndex` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "SidewalkUtilityIndex",
+      "type": "double",
+      "description": "Publisher field `SidewalkUtilityIndex` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 141632,
+  "assets": {
+    "data": {
+      "href": "./cosa-sidewalks.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "CoSA Sidewalks (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for CoSA Sidewalks.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 30085587,
+      "file:checksum": "1220fe2b9e4c2c0c8282350d666af6d705fda39984144f669b69a96b80ace7828f44"
+    },
+    "visual": {
+      "href": "./cosa-sidewalks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "CoSA Sidewalks Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of CoSA Sidewalks.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 59894092,
+      "file:checksum": "1220280a2139a30e7a5fd9a58e9d62bc7341b630416382a52cf9967f847658a8297b"
+    },
+    "thumbnail": {
+      "href": "./cosa-sidewalks.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "CoSA Sidewalks Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for CoSA Sidewalks.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 91062,
+      "file:checksum": "12203497ba7a099ed52e06255ff30bae5ac9faf2c64b69d9496889d131a5c067d62a"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sidewalk Condition / Status",
+      "description": "Categorical MapLibre `match` style colored by `Condition` (verified against published values).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1047,
+      "file:checksum": "122010fe1a08c5631ffd4f3a3469189f0b646f481061911fcae99e99ffdd071b63ca"
+    },
+    "style-width": {
+      "href": "./styles/width.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sidewalk Width",
+      "description": "Graduated MapLibre `step` style by `Width` using measured DuckDB quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 878,
+      "file:checksum": "122007b4d6eddc6d9e43ed4d7d815e5b4aa8fd76069b1321a36c86d67af25ffcec72"
+    },
+    "style-by-sidewalktype": {
+      "href": "./styles/by-sidewalktype.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sidewalktype",
+      "description": "Data-driven MapLibre `match` style colored by `SidewalkType`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 967,
+      "file:checksum": "1220a9874664448d88c1a554f09e6a4d949e7df8a942dc56153fcd105687cf64086e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "CoSA Sidewalks README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "CoSA Sidewalks agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/15ee38a697814ccb94395e1e631e3482_1",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./cosa-sidewalks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "CoSA Sidewalks PMTiles",
+      "pmtiles:layers": [
+        "cosa-sidewalks"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/cosa-sidewalks/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 141632,
+  "proj:code": "EPSG:2278"
+}

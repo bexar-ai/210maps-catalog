@@ -1,0 +1,78 @@
+{
+  "version": 8,
+  "name": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD) — By Land Use Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../txgio-bexar-parcels.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "txgio-bexar-parcels-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "txgio-bexar-parcels",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "land_use_group"
+            ]
+          ],
+          "Single-Family Residential",
+          "#D97706",
+          "Vacant Land",
+          "#94A3B8",
+          "Commercial",
+          "#B84A27",
+          "Residential Inventory",
+          "#F59E0B",
+          "Rural / Farm & Ranch",
+          "#65A30D",
+          "Multifamily Residential",
+          "#7C3AED",
+          "Other / Unclassified",
+          "#CBD5E1",
+          "Agricultural / Open Space",
+          "#2F6F4E",
+          "Industrial",
+          "#475569",
+          "Utility / Infrastructure",
+          "#0F766E",
+          "Exempt / Civic",
+          "#2C5282",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.68
+      }
+    },
+    {
+      "id": "txgio-bexar-parcels-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "txgio-bexar-parcels",
+      "minzoom": 13,
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.35,
+          16,
+          1.1
+        ],
+        "line-opacity": 0.65
+      }
+    }
+  ]
+}

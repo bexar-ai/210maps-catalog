@@ -1,0 +1,895 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "txdot-bridges",
+  "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County",
+  "description": "TxDOT Specifications for the National Bridge Inventory (SNBI) highway and roadway bridge locations across Bexar County, including facility carried, feature crossed, year built, structure dimensions, and bridge inspection condition ratings. Mirrored from [Texas Department of Transportation (TxDOT)](https://gis-txdot.opendata.arcgis.com/datasets/8eed197947bd4936aff4eab4eda9d55e_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/txdot-bridges/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "bridges",
+    "snbi",
+    "txdot",
+    "infrastructure",
+    "inspections",
+    "bexar county",
+    "san antonio",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "Texas Department of Transportation (TxDOT)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://gis-txdot.opendata.arcgis.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.80524,
+          29.141551,
+          -98.168944,
+          29.739099
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:03Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 2406,
+  "table:row_count": 2406,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ID01_BRDG_NBR",
+      "type": "string",
+      "description": "Upstream field `ID01_BRDG_NBR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ID02_BRDG_NM",
+      "type": "string",
+      "description": "Upstream field `ID02_BRDG_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ID03_PREV_BRDG_NBR",
+      "type": "string",
+      "description": "Upstream field `ID03_PREV_BRDG_NBR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FACLTY_CARRD_BY_STRUC",
+      "type": "string",
+      "description": "Upstream field `FACLTY_CARRD_BY_STRUC` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FEAT_CROSSED",
+      "type": "string",
+      "description": "Upstream field `FEAT_CROSSED` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BRDG_DESC",
+      "type": "string",
+      "description": "Upstream field `BRDG_DESC` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TXDOT_CNTY_CD",
+      "type": "string",
+      "description": "Upstream field `TXDOT_CNTY_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TXDOT_CNTY_DESC",
+      "type": "string",
+      "description": "Upstream field `TXDOT_CNTY_DESC` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L03_PLC_CD",
+      "type": "string",
+      "description": "Upstream field `L03_PLC_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L04_HWY_AGCY_DIST_CD",
+      "type": "string",
+      "description": "Upstream field `L04_HWY_AGCY_DIST_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L04_HWY_AGCY_DIST_DESC",
+      "type": "string",
+      "description": "Upstream field `L04_HWY_AGCY_DIST_DESC` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L07_BRDR_BRDG_NBR",
+      "type": "string",
+      "description": "Upstream field `L07_BRDR_BRDG_NBR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L08_BRDR_BRDG_STATE_CTRY_CD",
+      "type": "integer",
+      "description": "Upstream field `L08_BRDR_BRDG_STATE_CTRY_CD` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "L09_BRDR_BRDG_INSP_RSPNBL_CD",
+      "type": "string",
+      "description": "Upstream field `L09_BRDR_BRDG_INSP_RSPNBL_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L10_BRDR_BRDG_DSGNAT_LD_ST_CD",
+      "type": "string",
+      "description": "Upstream field `L10_BRDR_BRDG_DSGNAT_LD_ST_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L11_BRDG_LOCN",
+      "type": "string",
+      "description": "Upstream field `L11_BRDG_LOCN` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L12_MPO_CD",
+      "type": "string",
+      "description": "Upstream field `L12_MPO_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L12_MPO_DESC",
+      "type": "string",
+      "description": "Upstream field `L12_MPO_DESC` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CSJ_WHEN_BLT",
+      "type": "string",
+      "description": "Upstream field `CSJ_WHEN_BLT` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CL01_OWNR_CD",
+      "type": "string",
+      "description": "Upstream field `CL01_OWNR_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CL02_MAINT_RSPNBL_CD",
+      "type": "string",
+      "description": "Upstream field `CL02_MAINT_RSPNBL_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MAINT_SECT_NBR",
+      "type": "string",
+      "description": "Upstream field `MAINT_SECT_NBR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CL03_FED_TRIBAL_LND_ACCESS_CD",
+      "type": "string",
+      "description": "Upstream field `CL03_FED_TRIBAL_LND_ACCESS_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CL04_HIST_SIG_CD",
+      "type": "string",
+      "description": "Upstream field `CL04_HIST_SIG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CL05_TOLL_CD",
+      "type": "string",
+      "description": "Upstream field `CL05_TOLL_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CL06_EMRG_EVAC_DSGNAT_CD",
+      "type": "string",
+      "description": "Upstream field `CL06_EMRG_EVAC_DSGNAT_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LAND_LOCKED",
+      "type": "string",
+      "description": "Upstream field `LAND_LOCKED` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SYS_DSGNAT_CD",
+      "type": "string",
+      "description": "Upstream field `SYS_DSGNAT_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PS011_LD_POST_STAT_STRUC_CD",
+      "type": "string",
+      "description": "Upstream field `PS011_LD_POST_STAT_STRUC_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PS012_LD_POST_STAT_RSTRNCN_CD",
+      "type": "string",
+      "description": "Upstream field `PS012_LD_POST_STAT_RSTRNCN_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PS01_LD_POST_STAT_CURR_CD",
+      "type": "string",
+      "description": "Upstream field `PS01_LD_POST_STAT_CURR_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PS02_POST_STAT_CHNG_DT",
+      "type": "integer",
+      "description": "Upstream field `PS02_POST_STAT_CHNG_DT` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "RH01_BRDG_RLG_CD",
+      "type": "string",
+      "description": "Upstream field `RH01_BRDG_RLG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "RH02_TRNS_CD",
+      "type": "string",
+      "description": "Upstream field `RH02_TRNS_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "G01_NBIS_BRDG_LNGTH",
+      "type": "double",
+      "description": "Upstream field `G01_NBIS_BRDG_LNGTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G02_TOT_BRDG_LNGTH",
+      "type": "double",
+      "description": "Upstream field `G02_TOT_BRDG_LNGTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G03_MAX_SPAN_LNGTH",
+      "type": "double",
+      "description": "Upstream field `G03_MAX_SPAN_LNGTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G04_MIN_SPAN_LNGTH",
+      "type": "double",
+      "description": "Upstream field `G04_MIN_SPAN_LNGTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G05_BRDG_WDTH_OUT_OUT",
+      "type": "double",
+      "description": "Upstream field `G05_BRDG_WDTH_OUT_OUT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G06_BRDG_WDTH_CURB_CURB",
+      "type": "double",
+      "description": "Upstream field `G06_BRDG_WDTH_CURB_CURB` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G07_LT_CURB_SDWALK_WDTH",
+      "type": "double",
+      "description": "Upstream field `G07_LT_CURB_SDWALK_WDTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G08_RT_CURB_SDWALK_WDTH",
+      "type": "double",
+      "description": "Upstream field `G08_RT_CURB_SDWALK_WDTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G09_APRCH_RDWAY_WIDTH",
+      "type": "double",
+      "description": "Upstream field `G09_APRCH_RDWAY_WIDTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G10_BRDG_MDN",
+      "type": "string",
+      "description": "Upstream field `G10_BRDG_MDN` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "G11_SKEW",
+      "type": "double",
+      "description": "Upstream field `G11_SKEW` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G12_CURVED_BRDG_CD",
+      "type": "string",
+      "description": "Upstream field `G12_CURVED_BRDG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "G13_MAX_BRDG_HGHT",
+      "type": "double",
+      "description": "Upstream field `G13_MAX_BRDG_HGHT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G14_SIDEHILL_BRDG_CD",
+      "type": "string",
+      "description": "Upstream field `G14_SIDEHILL_BRDG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "G15_IRREG_DECK_AREA",
+      "type": "double",
+      "description": "Upstream field `G15_IRREG_DECK_AREA` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "G16_CALC_DECK_AREA",
+      "type": "double",
+      "description": "Upstream field `G16_CALC_DECK_AREA` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR01_DESGN_LD_CD",
+      "type": "string",
+      "description": "Upstream field `LR01_DESGN_LD_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR02_DESGN_MTHD_CD",
+      "type": "string",
+      "description": "Upstream field `LR02_DESGN_MTHD_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR03_LD_RTNG_DT",
+      "type": "double",
+      "description": "Upstream field `LR03_LD_RTNG_DT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR04_LD_RTNG_MTHD_CD",
+      "type": "string",
+      "description": "Upstream field `LR04_LD_RTNG_MTHD_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR05_INV_LD_RTNG_FCTR",
+      "type": "double",
+      "description": "Upstream field `LR05_INV_LD_RTNG_FCTR` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR06_OPRTG_LD_RTNG_FCTR",
+      "type": "double",
+      "description": "Upstream field `LR06_OPRTG_LD_RTNG_FCTR` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR07_CTRL_LEGL_LD_FCTR",
+      "type": "double",
+      "description": "Upstream field `LR07_CTRL_LEGL_LD_FCTR` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LR08_RTN_PRMT_LDS_CD",
+      "type": "string",
+      "description": "Upstream field `LR08_RTN_PRMT_LDS_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "IR01_NTSM_INSP_RQRD_CD",
+      "type": "string",
+      "description": "Upstream field `IR01_NTSM_INSP_RQRD_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "IR02_FATIGUE_DTLS_CD",
+      "type": "string",
+      "description": "Upstream field `IR02_FATIGUE_DTLS_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "IR03_UW_INSP_RQRD_CD",
+      "type": "string",
+      "description": "Upstream field `IR03_UW_INSP_RQRD_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "IR04_CMPLX_FEAT_CD",
+      "type": "string",
+      "description": "Upstream field `IR04_CMPLX_FEAT_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE02_INSP_BEGIN_DT_INIT",
+      "type": "double",
+      "description": "Upstream field `IE02_INSP_BEGIN_DT_INIT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE03_INSP_CMPLT_DT_INIT",
+      "type": "double",
+      "description": "Upstream field `IE03_INSP_CMPLT_DT_INIT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE05_INSP_INTVL_INIT",
+      "type": "double",
+      "description": "Upstream field `IE05_INSP_INTVL_INIT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE06_INSP_DUE_DT_INIT",
+      "type": "double",
+      "description": "Upstream field `IE06_INSP_DUE_DT_INIT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE02_INSP_BEGIN_DT_RTN",
+      "type": "double",
+      "description": "Upstream field `IE02_INSP_BEGIN_DT_RTN` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE03_INSP_CMPLT_DT_RTN",
+      "type": "double",
+      "description": "Upstream field `IE03_INSP_CMPLT_DT_RTN` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE05_INSP_INTVL_RTN",
+      "type": "integer",
+      "description": "Upstream field `IE05_INSP_INTVL_RTN` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE06_INSP_DUE_DT_RTN",
+      "type": "integer",
+      "description": "Upstream field `IE06_INSP_DUE_DT_RTN` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE02_INSP_BEGIN_DT_UW",
+      "type": "double",
+      "description": "Upstream field `IE02_INSP_BEGIN_DT_UW` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE03_INSP_CMPLT_DT_UW",
+      "type": "double",
+      "description": "Upstream field `IE03_INSP_CMPLT_DT_UW` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE05_INSP_INTVL_UW",
+      "type": "double",
+      "description": "Upstream field `IE05_INSP_INTVL_UW` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE06_INSP_DUE_DT_UW",
+      "type": "double",
+      "description": "Upstream field `IE06_INSP_DUE_DT_UW` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE02_INSP_BEGIN_DT_NSTM",
+      "type": "double",
+      "description": "Upstream field `IE02_INSP_BEGIN_DT_NSTM` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE03_INSP_CMPLT_DT_NSTM",
+      "type": "double",
+      "description": "Upstream field `IE03_INSP_CMPLT_DT_NSTM` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE05_INSP_INTVL_NSTM",
+      "type": "double",
+      "description": "Upstream field `IE05_INSP_INTVL_NSTM` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE06_INSP_DUE_DT_NSTM",
+      "type": "double",
+      "description": "Upstream field `IE06_INSP_DUE_DT_NSTM` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE02_INSP_BEGIN_DT_SVC",
+      "type": "integer",
+      "description": "Upstream field `IE02_INSP_BEGIN_DT_SVC` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE03_INSP_CMPLT_DT_SVC",
+      "type": "integer",
+      "description": "Upstream field `IE03_INSP_CMPLT_DT_SVC` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE05_INSP_INTVL_SVC",
+      "type": "integer",
+      "description": "Upstream field `IE05_INSP_INTVL_SVC` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE06_INSP_DUE_DT_SVC",
+      "type": "integer",
+      "description": "Upstream field `IE06_INSP_DUE_DT_SVC` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE02_INSP_BEGIN_DT_SCOUR_MNTR",
+      "type": "integer",
+      "description": "Upstream field `IE02_INSP_BEGIN_DT_SCOUR_MNTR` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE03_INSP_CMPLT_DT_SCOUR_MNTR",
+      "type": "integer",
+      "description": "Upstream field `IE03_INSP_CMPLT_DT_SCOUR_MNTR` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE05_INSP_INTVL_SCOUR_MNTR",
+      "type": "double",
+      "description": "Upstream field `IE05_INSP_INTVL_SCOUR_MNTR` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "IE06_INSP_DUE_DT_SCOUR_MNTR",
+      "type": "integer",
+      "description": "Upstream field `IE06_INSP_DUE_DT_SCOUR_MNTR` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "C01_DECK_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C01_DECK_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C02_SUPRSTRUC_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C02_SUPRSTRUC_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C03_SUBSTRUC_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C03_SUBSTRUC_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C04_CULV_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C04_CULV_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C05_RLG_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C05_RLG_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C06_RLG_TRANS_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C06_RLG_TRANS_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C07_BEARING_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C07_BEARING_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C08_JOINT_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C08_JOINT_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C09_CHNL_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C09_CHNL_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C10_CHNL_PROT_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C10_CHNL_PROT_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C11_SCOUR_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C11_SCOUR_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C12_BRDG_COND_CLASS_CD",
+      "type": "string",
+      "description": "Upstream field `C12_BRDG_COND_CLASS_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C13_LWST_COND_RTNG_CD",
+      "type": "string",
+      "description": "Upstream field `C13_LWST_COND_RTNG_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C14_NSTM_INSP_COND_CD",
+      "type": "string",
+      "description": "Upstream field `C14_NSTM_INSP_COND_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "C15_UW_INSP_COND_CD",
+      "type": "string",
+      "description": "Upstream field `C15_UW_INSP_COND_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "RDWY_APRCH_COND_RTNG",
+      "type": "string",
+      "description": "Upstream field `RDWY_APRCH_COND_RTNG` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "F011_FEAT_TYP_SLCTN_CD",
+      "type": "string",
+      "description": "Upstream field `F011_FEAT_TYP_SLCTN_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "F01_FEAT_TYP",
+      "type": "string",
+      "description": "Upstream field `F01_FEAT_TYP` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "F02_FEAT_LOC_CD",
+      "type": "string",
+      "description": "Upstream field `F02_FEAT_LOC_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "F03_FEAT_NM",
+      "type": "string",
+      "description": "Upstream field `F03_FEAT_NM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "H01_FUNCL_CLASS_CD",
+      "type": "string",
+      "description": "Upstream field `H01_FUNCL_CLASS_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "H02_URB_CD",
+      "type": "string",
+      "description": "Upstream field `H02_URB_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "H03_NHS_DSGNAT_CD",
+      "type": "string",
+      "description": "Upstream field `H03_NHS_DSGNAT_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "H04_NATL_HWY_FRGHT_NTWK_CD",
+      "type": "string",
+      "description": "Upstream field `H04_NATL_HWY_FRGHT_NTWK_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "H05_STRAHNET_DSGNAT_CD",
+      "type": "string",
+      "description": "Upstream field `H05_STRAHNET_DSGNAT_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "H06_LRS_RTE_ID",
+      "type": "string",
+      "description": "Upstream field `H06_LRS_RTE_ID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "H07_LRS_MILE_PNT",
+      "type": "double",
+      "description": "Upstream field `H07_LRS_MILE_PNT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H08_LN_ON_HWY",
+      "type": "double",
+      "description": "Upstream field `H08_LN_ON_HWY` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H09_AADT",
+      "type": "double",
+      "description": "Upstream field `H09_AADT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H10_AADTT",
+      "type": "double",
+      "description": "Upstream field `H10_AADTT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H11_YR_OF_AADT",
+      "type": "double",
+      "description": "Upstream field `H11_YR_OF_AADT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H12_HWY_MAX_USBL_VERT_CLRNC",
+      "type": "double",
+      "description": "Upstream field `H12_HWY_MAX_USBL_VERT_CLRNC` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H13_HWY_MIN_VERT_CLRNC",
+      "type": "double",
+      "description": "Upstream field `H13_HWY_MIN_VERT_CLRNC` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H14_HWY_MIN_HRZNTL_CLRNC_LT",
+      "type": "double",
+      "description": "Upstream field `H14_HWY_MIN_HRZNTL_CLRNC_LT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H15_HWY_MIN_HRZNTL_CLRNC_RT",
+      "type": "double",
+      "description": "Upstream field `H15_HWY_MIN_HRZNTL_CLRNC_RT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H16_HWY_MAX_USBL_SRFC_WDTH",
+      "type": "double",
+      "description": "Upstream field `H16_HWY_MAX_USBL_SRFC_WDTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H17_BYPASS_DETOUR_LNGTH",
+      "type": "double",
+      "description": "Upstream field `H17_BYPASS_DETOUR_LNGTH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "H18_XING_BRDG_NBR",
+      "type": "string",
+      "description": "Upstream field `H18_XING_BRDG_NBR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "MIN_VERT_CLRNC",
+      "type": "integer",
+      "description": "Upstream field `MIN_VERT_CLRNC` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "HAS_NAVIGBL_WATRWY",
+      "type": "integer",
+      "description": "Upstream field `HAS_NAVIGBL_WATRWY` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "AP01_APRCH_RDWAY_ALGN_CD",
+      "type": "string",
+      "description": "Upstream field `AP01_APRCH_RDWAY_ALGN_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AP02_OVRTOP_LIKELIHOOD_CD",
+      "type": "string",
+      "description": "Upstream field `AP02_OVRTOP_LIKELIHOOD_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AP03_SCOUR_VULN_CD",
+      "type": "string",
+      "description": "Upstream field `AP03_SCOUR_VULN_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AP04_SCOUR_PLAN_ACTN_CD",
+      "type": "string",
+      "description": "Upstream field `AP04_SCOUR_PLAN_ACTN_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AP05_SEISMIC_VULN_CD",
+      "type": "string",
+      "description": "Upstream field `AP05_SEISMIC_VULN_CD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "W01_YR_BLT",
+      "type": "double",
+      "description": "Upstream field `W01_YR_BLT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "L05_LAT_DD",
+      "type": "string",
+      "description": "Upstream field `L05_LAT_DD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "L06_LONG_DD",
+      "type": "string",
+      "description": "Upstream field `L06_LONG_DD` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "GOOGLE_MAPS",
+      "type": "string",
+      "description": "Upstream field `GOOGLE_MAPS` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./txdot-bridges.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 376554,
+      "file:checksum": "1220e4d7fb2b00c90d0c9031ee9d8038e835c55f883fd4fa4e16d776dfa34b31f695"
+    },
+    "visual": {
+      "href": "./txdot-bridges.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of TxDOT National Bridge Inventory (SNBI) — Bexar County.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2410740,
+      "file:checksum": "12200b9b1bbcf5e304f0d2c357e4552b5f4c556e7c55516f406e4cf6694339ca4521"
+    },
+    "thumbnail": {
+      "href": "./txdot-bridges.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for TxDOT National Bridge Inventory (SNBI) — Bexar County.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 58311,
+      "file:checksum": "12204ec0e27fe65f990fc37cfb646d9c8d52fc6b293e30f5136d595447bbf25b02f1"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Bridge Condition Class (SNBI)",
+      "description": "Data-verified MapLibre GL v8 style (By Bridge Condition Class (SNBI)) for TxDOT National Bridge Inventory (SNBI) — Bexar County.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1099,
+      "file:checksum": "12203d3934d81434a5aa617cbc14a9c1e7498f27f66ebc222559a580c92a75cf1206"
+    },
+    "style-year-built": {
+      "href": "./styles/year-built.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Year Built",
+      "description": "Data-verified MapLibre GL v8 style (By Year Built) for TxDOT National Bridge Inventory (SNBI) — Bexar County.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1060,
+      "file:checksum": "12205c2fbf69bc541ceacc966ec1d7d0f3d2a142839c20dc32a4f91073de069ff2ab"
+    },
+    "style-traffic": {
+      "href": "./styles/traffic.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Bridge Daily Traffic (AADT)",
+      "description": "Data-verified MapLibre GL v8 style (By Bridge Daily Traffic (AADT)) for TxDOT National Bridge Inventory (SNBI) — Bexar County.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1074,
+      "file:checksum": "122015ac9adb263194db885762dba201ae69844ff6a02f9da038ebc7303debf7ffc2"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-txdot.opendata.arcgis.com/datasets/8eed197947bd4936aff4eab4eda9d55e_0",
+      "type": "text/html",
+      "title": "Upstream Texas Department of Transportation (TxDOT) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-txdot.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "TxDOT Open Data Portal Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./txdot-bridges.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "TxDOT National Bridge Inventory (SNBI) — Bexar County PMTiles",
+      "pmtiles:layers": [
+        "txdot-bridges"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/txdot-bridges/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

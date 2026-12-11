@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City) \u2014 By Child Safety Zone Category",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-child-safety-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-child-safety-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-child-safety-zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "zone_category"
+            ]
+          ],
+          "Day-Care Center",
+          "#D97706",
+          "Public Park & Trail",
+          "#16A34A",
+          "School",
+          "#2563EB",
+          "Swimming Pool & Amenity",
+          "#0891B2",
+          "Playground",
+          "#B84A27",
+          "Youth & Recreation Facility",
+          "#7C3AED",
+          "HOA Park",
+          "#65A30D",
+          "Church / Youth Program",
+          "#C43E5C",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-child-safety-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-child-safety-zones",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

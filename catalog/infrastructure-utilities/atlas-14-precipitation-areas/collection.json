@@ -1,0 +1,252 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "atlas-14-precipitation-areas",
+  "title": "NOAA Atlas 14 Precipitation Areas",
+  "description": "Atlas14PrecipitationAreas. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas 14 rainfall zones, detention, and Low Impact Development (LID) areas. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/f9a163635fa9421d899e6382a1b1184e_7) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/atlas-14-precipitation-areas/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Storm Water",
+    "atlas 14",
+    "infrastructure-utilities",
+    "rainfall areas"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/f9a163635fa9421d899e6382a1b1184e_7"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.988482,
+          29.11444,
+          -97.939665,
+          29.858292
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:19Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Area_ID",
+      "type": "string",
+      "description": "Publisher field `Area_ID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AreaSquareMiles",
+      "type": "double",
+      "description": "Publisher field `AreaSquareMiles` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Created_User",
+      "type": "string",
+      "description": "Publisher field `Created_User` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Created_Date",
+      "type": "integer",
+      "description": "Publisher field `Created_Date` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Last_Edited_User",
+      "type": "string",
+      "description": "Publisher field `Last_Edited_User` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Last_Edited_Date",
+      "type": "integer",
+      "description": "Publisher field `Last_Edited_Date` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 5,
+  "assets": {
+    "data": {
+      "href": "./atlas-14-precipitation-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "NOAA Atlas 14 Precipitation Areas (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for NOAA Atlas 14 Precipitation Areas.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 279234,
+      "file:checksum": "122032d86236c033471464c54dddc50075605557654bea9a3a5d7e237896a41a366a"
+    },
+    "visual": {
+      "href": "./atlas-14-precipitation-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "NOAA Atlas 14 Precipitation Areas Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of NOAA Atlas 14 Precipitation Areas.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 511230,
+      "file:checksum": "1220e545d9d2b56045443c8e465b0d6434bfe5ad3292b2618b6b7c31ffe9b6040599"
+    },
+    "thumbnail": {
+      "href": "./atlas-14-precipitation-areas.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "NOAA Atlas 14 Precipitation Areas Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for NOAA Atlas 14 Precipitation Areas.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 42216,
+      "file:checksum": "122043e7c573a0d2b7543e6405a4966d5d6afff0d09132e5f1adb1e651826742c1d8"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Area Id",
+      "description": "Data-driven MapLibre `match` style colored by `Area_ID`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1115,
+      "file:checksum": "12209dad4e4abbcbb9209bc06f62b8ffb884f35f3b7a4d273a18a76bc9ce679caf5a"
+    },
+    "style-by-areasquaremiles": {
+      "href": "./styles/by-areasquaremiles.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Areasquaremiles",
+      "description": "Graduated MapLibre `step` style on `AreaSquareMiles` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1074,
+      "file:checksum": "12201cd06c8816860071fdc8c05e7835ad73fa6c76e692d062a6fe05534ff20c045b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "NOAA Atlas 14 Precipitation Areas README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "NOAA Atlas 14 Precipitation Areas agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/f9a163635fa9421d899e6382a1b1184e_7",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./atlas-14-precipitation-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "NOAA Atlas 14 Precipitation Areas PMTiles",
+      "pmtiles:layers": [
+        "atlas-14-precipitation-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/atlas-14-precipitation-areas/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 5,
+  "proj:code": "EPSG:2278"
+}

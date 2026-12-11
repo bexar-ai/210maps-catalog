@@ -1,0 +1,213 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "tree-variance-requests",
+  "title": "Tree Variance Requests",
+  "description": "Variances are not waivers or exceptions. They are specifically listed in the code and are alternative ways to meet intent of the code when hardships exist. Staff and developers coordinate daily to comply with the code (preliminary meetings, technical reviews, staff review of potential variance requests by applicant). Published by the City of San Antonio Development Services Department (DSD / BuildSA) covering building permits, permit applications, preliminary plan reviews, Board of Adjustment cases, and tree variances. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/variance-requests) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/tree-variance-requests/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "city-services-permits",
+    "development",
+    "trees",
+    "variances"
+  ],
+  "providers": [
+    {
+      "name": "Land and Building Development",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/variance-requests"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2020-09-25T00:00:00Z",
+          "2023-12-13T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:36Z",
+  "table:columns": [
+    {
+      "name": "Reporting Period",
+      "type": "string",
+      "description": "Publisher field `Reporting Period` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TPV #",
+      "type": "string",
+      "description": "Publisher field `TPV #` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Variance Type",
+      "type": "string",
+      "description": "Publisher field `Variance Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Plat/AP#",
+      "type": "string",
+      "description": "Publisher field `Plat/AP#` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Council District/ETJ",
+      "type": "string",
+      "description": "Publisher field `Council District/ETJ` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Location",
+      "type": "string",
+      "description": "Publisher field `Location` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Date Submitted",
+      "type": "datetime",
+      "description": "Publisher field `Date Submitted` (`DATE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Decision Date",
+      "type": "string",
+      "description": "Publisher field `Decision Date` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Decision Outcome",
+      "type": "string",
+      "description": "Publisher field `Decision Outcome` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Owner",
+      "type": "string",
+      "description": "Publisher field `Owner` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Land Use",
+      "type": "string",
+      "description": "Publisher field `Land Use` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Hardship",
+      "type": "string",
+      "description": "Publisher field `Hardship` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Project Acreage",
+      "type": "string",
+      "description": "Publisher field `Project Acreage` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Impacted Tree Category",
+      "type": "string",
+      "description": "Publisher field `Impacted Tree Category` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Dollars Into Fund",
+      "type": "string",
+      "description": "Publisher field `Dollars Into Fund` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Applicant Mitigated above Code",
+      "type": "string",
+      "description": "Publisher field `Applicant Mitigated above Code` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Staff Comments",
+      "type": "string",
+      "description": "Publisher field `Staff Comments` (`VARCHAR`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 364,
+  "assets": {
+    "data": {
+      "href": "./tree-variance-requests.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Tree Variance Requests (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for Tree Variance Requests.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 98530,
+      "file:checksum": "1220152dcd05cb76e0c26060d315757e00369de84497ea6ec487f5dd3a5bc6e53cc6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Tree Variance Requests README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Tree Variance Requests agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/variance-requests",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/tree-variance-requests/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

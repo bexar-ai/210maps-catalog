@@ -1,0 +1,372 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "fcc-bexar-broadband",
+  "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8)",
+  "description": "Aggregated FCC Broadband Data Collection (December 2025 release) terrestrial broadband availability summarized across 5,055 Uber H3 Resolution 8 hexagons covering Bexar County, Texas. Each hexagon reports total Broadband Serviceable Locations (BSLs), served (>=100/20 Mbps), underserved (>=25/3 and <100/20 Mbps), and unserved (<25/3 Mbps) counts overall and by technology (Fiber, Cable, Licensed Terrestrial Fixed Wireless, Copper), plus unique provider counts and 6-/12-month trend baselines. Mirrored from [Federal Communications Commission (FCC)](https://broadbandmap.fcc.gov/home) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/fcc-bexar-broadband/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "broadband",
+    "internet",
+    "fiber",
+    "fcc",
+    "bdc",
+    "h3",
+    "connectivity",
+    "bexar county",
+    "san antonio",
+    "infrastructure"
+  ],
+  "providers": [
+    {
+      "name": "Federal Communications Commission (FCC)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://broadbandmap.fcc.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.820283,
+          29.099888,
+          -98.099504,
+          29.770133
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:52:14Z",
+  "table:row_count": 5055,
+  "table:columns": [
+    {
+      "name": "GEOID",
+      "type": "string",
+      "description": "Uber H3 Resolution 8 hexagonal cell identifier covering the Bexar County area."
+    },
+    {
+      "name": "TotalBSLs",
+      "type": "integer",
+      "description": "Total Broadband Serviceable Locations (BSLs) in the H3-8 hexagon (FCC BDC December 2025)."
+    },
+    {
+      "name": "ServedBSLs",
+      "type": "integer",
+      "description": "BSLs served with >=100 Mbps download and >=20 Mbps upload terrestrial broadband."
+    },
+    {
+      "name": "UnderservedBSLs",
+      "type": "integer",
+      "description": "BSLs with speeds >=25/3 Mbps but below 100/20 Mbps."
+    },
+    {
+      "name": "UnservedBSLs",
+      "type": "integer",
+      "description": "BSLs lacking >=25 Mbps download and >=3 Mbps upload terrestrial broadband."
+    },
+    {
+      "name": "ServedBSLsFiber",
+      "type": "integer",
+      "description": "BSLs served at >=100/20 Mbps via Fiber-to-the-Premises (FTTP)."
+    },
+    {
+      "name": "UnderservedBSLsFiber",
+      "type": "integer",
+      "description": "BSLs underserved by Fiber-to-the-Premises."
+    },
+    {
+      "name": "UnservedBSLsFiber",
+      "type": "integer",
+      "description": "BSLs without >=25/3 Mbps Fiber-to-the-Premises availability."
+    },
+    {
+      "name": "ServedBSLsCable",
+      "type": "integer",
+      "description": "BSLs served at >=100/20 Mbps via coaxial Cable."
+    },
+    {
+      "name": "UnderservedBSLsCable",
+      "type": "integer",
+      "description": "BSLs underserved by coaxial Cable."
+    },
+    {
+      "name": "UnservedBSLsCable",
+      "type": "integer",
+      "description": "BSLs without >=25/3 Mbps coaxial Cable availability."
+    },
+    {
+      "name": "ServedBSLsLTFW",
+      "type": "integer",
+      "description": "BSLs served at >=100/20 Mbps via Licensed Terrestrial Fixed Wireless."
+    },
+    {
+      "name": "UnderservedBSLsLTFW",
+      "type": "integer",
+      "description": "BSLs underserved by Licensed Terrestrial Fixed Wireless."
+    },
+    {
+      "name": "UnservedBSLsLTFW",
+      "type": "integer",
+      "description": "BSLs without >=25/3 Mbps Licensed Terrestrial Fixed Wireless."
+    },
+    {
+      "name": "ServedBSLsLBRTFW",
+      "type": "integer",
+      "description": "BSLs served at >=100/20 Mbps via Licensed-by-Rule Terrestrial Fixed Wireless."
+    },
+    {
+      "name": "ServedBSLsCopper",
+      "type": "integer",
+      "description": "BSLs served at >=100/20 Mbps via Copper / DSL."
+    },
+    {
+      "name": "ServedBSLs_6monthPrevious",
+      "type": "double",
+      "description": "Served BSL count from the prior 6-month FCC BDC filing."
+    },
+    {
+      "name": "UnderservedBSLs_6monthPrevious",
+      "type": "double",
+      "description": "Underserved BSL count from the prior 6-month FCC BDC filing."
+    },
+    {
+      "name": "UnservedBSLs_6monthPrevious",
+      "type": "double",
+      "description": "Unserved BSL count from the prior 6-month FCC BDC filing."
+    },
+    {
+      "name": "ServedBSLs_12monthPrevious",
+      "type": "double",
+      "description": "Served BSL count from 12 months prior."
+    },
+    {
+      "name": "UnderservedBSLs_12monthPrevious",
+      "type": "double",
+      "description": "Underserved BSL count from 12 months prior."
+    },
+    {
+      "name": "UnservedBSLs_12monthPrevious",
+      "type": "double",
+      "description": "Unserved BSL count from 12 months prior."
+    },
+    {
+      "name": "UniqueProviders",
+      "type": "integer",
+      "description": "Count of unique terrestrial broadband providers reporting service in the hex (any technology)."
+    },
+    {
+      "name": "UniqueProvidersFiber",
+      "type": "double",
+      "description": "Count of unique providers offering Fiber service in the hex."
+    },
+    {
+      "name": "UniqueProvidersCable",
+      "type": "double",
+      "description": "Count of unique providers offering Cable service in the hex."
+    },
+    {
+      "name": "UniqueProvidersLTFW",
+      "type": "double",
+      "description": "Count of unique providers offering Licensed Terrestrial Fixed Wireless in the hex."
+    },
+    {
+      "name": "UniqueProvidersLBRTFW",
+      "type": "double",
+      "description": "Count of unique providers offering Licensed-by-Rule Fixed Wireless in the hex."
+    },
+    {
+      "name": "UniqueProvidersCopper",
+      "type": "double",
+      "description": "Count of unique providers offering Copper / DSL service in the hex."
+    },
+    {
+      "name": "served_pct",
+      "type": "double",
+      "description": "Derived percentage of TotalBSLs served at >=100/20 Mbps (null where TotalBSLs = 0)."
+    },
+    {
+      "name": "fiber_pct",
+      "type": "double",
+      "description": "Derived percentage of TotalBSLs served by Fiber at >=100/20 Mbps (null where TotalBSLs = 0)."
+    },
+    {
+      "name": "broadband_tier",
+      "type": "string",
+      "description": "Derived service tier summarizing fiber coverage and underserved/unserved gaps per hex."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in WGS84 (`EPSG:4326`)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./fcc-bexar-broadband.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192, ZSTD) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 414010,
+      "file:checksum": "1220ab3ffb95397564714b5c36f0169dc3b796765747d80de66f2d02599283737845"
+    },
+    "visual": {
+      "href": "./fcc-bexar-broadband.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3564632,
+      "file:checksum": "12209b400dbc4a525b4941d217ed34919caa6dc50037a4775065298623fad0a8cfa7"
+    },
+    "thumbnail": {
+      "href": "./fcc-bexar-broadband.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 160151,
+      "file:checksum": "12202328d6fdf0071b8222469867ee0944c13a4695877ae26907e0563ddf18ff4107"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Broadband Service Tier",
+      "description": "Data-verified MapLibre GL v8 style (By Broadband Service Tier) for FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1161,
+      "file:checksum": "1220e0f0bbb0236a896178d86e8cd8aafdbc7e775d9b578bfca06bbe82bf6fe8a6e5"
+    },
+    "style-fiber-pct": {
+      "href": "./styles/fiber-pct.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Fiber Coverage (%)",
+      "description": "Data-verified MapLibre GL v8 style (By Fiber Coverage (%)) for FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1009,
+      "file:checksum": "12200582bc109c08b70244af6c3bc11dd78969614dc1790c329c31b77fa5d62c8bd0"
+    },
+    "style-providers": {
+      "href": "./styles/providers.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Unique Providers",
+      "description": "Data-verified MapLibre GL v8 style (By Unique Providers) for FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1048,
+      "file:checksum": "1220a3d23c1e73284e53ddbff58bd7f62040224d12886e1ed65a75aa477e41195309"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://broadbandmap.fcc.gov/home",
+      "type": "text/html",
+      "title": "Upstream Federal Communications Commission (FCC) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://broadbandmap.fcc.gov/about",
+      "type": "text/html",
+      "title": "Public FCC Broadband Data Collection Aggregates"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./fcc-bexar-broadband.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) PMTiles",
+      "pmtiles:layers": [
+        "fcc-bexar-broadband"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/fcc-bexar-broadband/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 5055
+}

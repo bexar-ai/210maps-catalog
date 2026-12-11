@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "FEMA National Flood Hazard Layer (Bexar County) — By Flood Zone Subtype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fema-floodplains.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fema-floodplains-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "fema-floodplains",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ZONE_SUBTY"
+            ]
+          ],
+          "FLOODWAY",
+          "#B91C1C",
+          "1 PCT FUTURE CONDITIONS",
+          "#EA580C",
+          "0.2 PCT ANNUAL CHANCE FLOOD HAZARD",
+          "#F59E0B",
+          "1 PCT DEPTH LESS THAN 1 FOOT",
+          "#0D9488",
+          "AREA OF MINIMAL FLOOD HAZARD",
+          "#E2E8F0",
+          "#94A3B8"
+        ],
+        "fill-opacity": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ZONE_SUBTY"
+            ]
+          ],
+          "AREA OF MINIMAL FLOOD HAZARD",
+          0.12,
+          0.72
+        ]
+      }
+    },
+    {
+      "id": "fema-floodplains-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "fema-floodplains",
+      "paint": {
+        "line-color": "#334155",
+        "line-width": 0.4,
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

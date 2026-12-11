@@ -1,0 +1,225 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "opportunity-zones",
+  "title": "Federal Opportunity Zones",
+  "description": "OpportunityZone. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/89e3c7fd4eb34b4cbcb59d24cb6faa93_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/opportunity-zones/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Development",
+    "Opportunity Zone",
+    "San Antonio",
+    "economy-demographics"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/89e3c7fd4eb34b4cbcb59d24cb6faa93_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.672415,
+          29.140749,
+          -98.287028,
+          29.555703
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:41Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "GEOID10",
+      "type": "string",
+      "description": "Publisher field `GEOID10` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NAMELSAD10",
+      "type": "string",
+      "description": "Publisher field `NAMELSAD10` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CensusTract",
+      "type": "string",
+      "description": "Publisher field `CensusTract` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Selection",
+      "type": "string",
+      "description": "Publisher field `Selection` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 24,
+  "assets": {
+    "data": {
+      "href": "./opportunity-zones.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Federal Opportunity Zones (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Federal Opportunity Zones.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 75612,
+      "file:checksum": "1220db178ddcfa2e4c57c9a40d2dc082d625881cf222e82ac5e51f3407c3e9915bd6"
+    },
+    "visual": {
+      "href": "./opportunity-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Federal Opportunity Zones Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Federal Opportunity Zones.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 120763,
+      "file:checksum": "12203083436209582c261893a2eb37c56dab3df79240f5b33df93f0f40282c397f1e"
+    },
+    "thumbnail": {
+      "href": "./opportunity-zones.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Federal Opportunity Zones Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Federal Opportunity Zones.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 32349,
+      "file:checksum": "1220e7bbc3ac3e35ae2729588d01ff2601dd64585a3a123636126290290db7d636cf"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Selection",
+      "description": "Data-driven MapLibre `match` style colored by `Selection`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 944,
+      "file:checksum": "122022d62090535f7a4d915eafaaadb2795786c38902dbb1686904c23ac9af6d0802"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Federal Opportunity Zones README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Federal Opportunity Zones agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/89e3c7fd4eb34b4cbcb59d24cb6faa93_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./opportunity-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Federal Opportunity Zones PMTiles",
+      "pmtiles:layers": [
+        "opportunity-zones"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/opportunity-zones/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 24,
+  "proj:code": "EPSG:2278"
+}

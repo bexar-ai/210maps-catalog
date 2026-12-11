@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Mission Protection Overlay District (MPOD) — By Address",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../mission-protection-overlay-district.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "mission-protection-overlay-district-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "mission-protection-overlay-district",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Address"
+            ]
+          ],
+          "10040 ESPADA RD \r\nTX",
+          "#B84A27",
+          "6539 SAN JOSE DR \r\nTX",
+          "#1B5E63",
+          "9101 GRAF RD \r\nTX",
+          "#D97706",
+          "MISSION RD \r\nTX",
+          "#3D7A5A",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "mission-protection-overlay-district-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "mission-protection-overlay-district",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

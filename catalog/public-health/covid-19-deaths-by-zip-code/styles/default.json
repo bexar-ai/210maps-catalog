@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "COVID-19 Deaths by ZIP Code — By Equity Score",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../covid-19-deaths-by-zip-code.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "covid-19-deaths-by-zip-code-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "covid-19-deaths-by-zip-code",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Equity_Score"
+            ]
+          ],
+          "3",
+          "#2C5282",
+          "10",
+          "#D97706",
+          "7",
+          "#2F6F4E",
+          "5",
+          "#B84A27",
+          "8",
+          "#7C3AED",
+          "6",
+          "#0D9488",
+          "9",
+          "#DC2626",
+          "2",
+          "#CA8A04",
+          "4",
+          "#4F46E5",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "covid-19-deaths-by-zip-code-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "covid-19-deaths-by-zip-code",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

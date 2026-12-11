@@ -1,0 +1,252 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "severe-pedestrian-injury-areas",
+  "title": "Vision Zero Severe Pedestrian Injury Areas",
+  "description": "Severe Pedestrian injury crashes occurred on San Antonio roadways. One may think that these crashes would appear to be random, however, upon initial analysis, this is not the case. The City of San Antonio Public Works (PW) Department, as part of Vision Zero, initiated this study to identify locations with high concentrations of severe pedestrian injuries.Established the goal of eliminating all traffic deaths and serious injuries.This data supports Vision Zero by identifying areas of concern for future study or safety improvement. Published by the City of San Antonio Transportation Department and Public Works Department (PWD) supporting the Major Thoroughfare Plan (MTP), Vision Zero San Antonio, pavement management, and bicycle/pedestrian infrastructure. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/e1f91af9955b4ea28bc2fe8670ff8d35_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/transportation/severe-pedestrian-injury-areas/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Severe Pedestrian Injury Vision Zero",
+    "Traffic Accidents",
+    "Transportation",
+    "transportation"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/e1f91af9955b4ea28bc2fe8670ff8d35_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.711047,
+          29.310181,
+          -98.357962,
+          29.585705
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:39Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "CorridorID",
+      "type": "integer",
+      "description": "Publisher field `CorridorID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "StreetName",
+      "type": "string",
+      "description": "Publisher field `StreetName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FromStreet",
+      "type": "string",
+      "description": "Publisher field `FromStreet` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ToStreet",
+      "type": "string",
+      "description": "Publisher field `ToStreet` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Incapacitated_Injuries",
+      "type": "integer",
+      "description": "Publisher field `Incapacitated_Injuries` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Fatal_Injuries",
+      "type": "integer",
+      "description": "Publisher field `Fatal_Injuries` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_Injuries",
+      "type": "integer",
+      "description": "Publisher field `Total_Injuries` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "SPIA_Year",
+      "type": "integer",
+      "description": "Publisher field `SPIA_Year` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 166,
+  "assets": {
+    "data": {
+      "href": "./severe-pedestrian-injury-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Vision Zero Severe Pedestrian Injury Areas (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Vision Zero Severe Pedestrian Injury Areas.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 32819,
+      "file:checksum": "12200a17b914e00e775259cd3ad8686fe90d0a95d074c4aeab0778f732ea4d4891af"
+    },
+    "visual": {
+      "href": "./severe-pedestrian-injury-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Vision Zero Severe Pedestrian Injury Areas Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Vision Zero Severe Pedestrian Injury Areas.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 125762,
+      "file:checksum": "12202b7a6429245dca397ed4fce9eede129b9515d0e142eb79513cd7ae1cc516d72c"
+    },
+    "thumbnail": {
+      "href": "./severe-pedestrian-injury-areas.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Vision Zero Severe Pedestrian Injury Areas Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Vision Zero Severe Pedestrian Injury Areas.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 37387,
+      "file:checksum": "1220f4a57ce832601816d7f89fffc83629a9db0969e9284eb28015fd29ab373ce503"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Fatal Injuries",
+      "description": "Data-driven MapLibre `match` style colored by `Fatal_Injuries`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1163,
+      "file:checksum": "1220f9f911f7b4aeee6a1e2a1688192809cd285df5f3f34d965e6f4598b35ae43ce1"
+    },
+    "style-by-corridorid": {
+      "href": "./styles/by-corridorid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Corridorid",
+      "description": "Graduated MapLibre `step` style on `CorridorID` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 998,
+      "file:checksum": "122098f1b454869d8b68a896ac1971b537a96efeb79414e5aad0c683e85a25adfd09"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Vision Zero Severe Pedestrian Injury Areas README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Vision Zero Severe Pedestrian Injury Areas agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/e1f91af9955b4ea28bc2fe8670ff8d35_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./severe-pedestrian-injury-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Vision Zero Severe Pedestrian Injury Areas PMTiles",
+      "pmtiles:layers": [
+        "severe-pedestrian-injury-areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/transportation/severe-pedestrian-injury-areas/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 166,
+  "proj:code": "EPSG:2278"
+}

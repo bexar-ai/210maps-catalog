@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Building Permits Issued — By X Coord",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../building-permits.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "building-permits-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "building-permits",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "X_COORD"
+            ],
+            -98.842912
+          ],
+          "#DCFCE7",
+          -98.4471,
+          "#86EFAC",
+          2103207.8,
+          "#22C55E",
+          2133848.8,
+          "#15803D"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

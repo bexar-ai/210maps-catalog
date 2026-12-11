@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "IMP Alley Projects (Lines) — By Smpprojectid",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-alleys.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-alleys-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "imp-alleys",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SMPProjectID"
+            ],
+            10012.0
+          ],
+          "#DCFCE7",
+          10433.75,
+          "#86EFAC",
+          10976.5,
+          "#22C55E",
+          12417.25,
+          "#15803D"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

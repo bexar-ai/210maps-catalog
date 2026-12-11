@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "Military Lighting Overlay District (MLOD) — By Name",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../military-lighting-overlay-district.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "military-lighting-overlay-district-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "military-lighting-overlay-district",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Name"
+            ]
+          ],
+          "MLOD-1 - Camp Bullis",
+          "#B84A27",
+          "MLOD-2 - Lackland AFB Annex",
+          "#1B5E63",
+          "MLOD-3 - Martindale Army Air Field",
+          "#D97706",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "military-lighting-overlay-district-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "military-lighting-overlay-district",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

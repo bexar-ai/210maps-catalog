@@ -1,0 +1,137 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "city-services-permits",
+  "title": "City Services & Permits",
+  "description": "SA311 service requests, address points, Development Services building permits and plan reviews, Board of Adjustment cases, public libraries, schools, and animal shelter intake. Browse collections in the [210maps data browser](https://210maps.com/#/city-services-permits/catalog.json) or read [AGENTS.md](AGENTS.md) for DuckDB query conventions.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "City Services & Permits README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "City Services & Permits agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/catalog.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./addresses/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Address Points"
+    },
+    {
+      "rel": "child",
+      "href": "./board-of-adjustments/collection.json",
+      "type": "application/json",
+      "title": "Board of Adjustment Cases"
+    },
+    {
+      "rel": "child",
+      "href": "./building-permit-applications/collection.json",
+      "type": "application/json",
+      "title": "Building Permit Applications Submitted"
+    },
+    {
+      "rel": "child",
+      "href": "./building-permits/collection.json",
+      "type": "application/json",
+      "title": "Building Permits Issued"
+    },
+    {
+      "rel": "child",
+      "href": "./daily-shelter-intake/collection.json",
+      "type": "application/json",
+      "title": "Animal Care Services Daily Shelter Intake"
+    },
+    {
+      "rel": "child",
+      "href": "./hhsc-bexar-childcare/collection.json",
+      "type": "application/json",
+      "title": "TX HHSC Licensed Childcare Facilities (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./libraries/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Public Libraries"
+    },
+    {
+      "rel": "child",
+      "href": "./library-branches/collection.json",
+      "type": "application/json",
+      "title": "San Antonio Public Library Branches with Amenities"
+    },
+    {
+      "rel": "child",
+      "href": "./preliminary-plan-reviews/collection.json",
+      "type": "application/json",
+      "title": "Preliminary Plan Review Meetings"
+    },
+    {
+      "rel": "child",
+      "href": "./service-calls-311/collection.json",
+      "type": "application/json",
+      "title": "311 Service Calls"
+    },
+    {
+      "rel": "child",
+      "href": "./tea-bexar-school-ratings/collection.json",
+      "type": "application/json",
+      "title": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025)"
+    },
+    {
+      "rel": "child",
+      "href": "./tea-public-schools/collection.json",
+      "type": "application/json",
+      "title": "Texas Education Agency Public & Charter Schools (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./tree-variance-requests/collection.json",
+      "type": "application/json",
+      "title": "Tree Variance Requests"
+    }
+  ],
+  "updated": "2026-12-06T23:54:30Z"
+}

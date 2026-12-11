@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Vision Zero Severe Bicyclist Injury Areas — By Incapacitated Injuries",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../severe-bicyclist-injury-areas.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "severe-bicyclist-injury-areas-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "severe-bicyclist-injury-areas",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Incapacitated_Injuries"
+            ]
+          ],
+          "2",
+          "#2C5282",
+          "3",
+          "#D97706",
+          "1",
+          "#2F6F4E",
+          "4",
+          "#B84A27",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

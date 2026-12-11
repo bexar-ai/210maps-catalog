@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Traffic Speed Humps — By Quantity",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../traffic-speed-humps.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "traffic-speed-humps-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "traffic-speed-humps",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Quantity"
+            ],
+            0.0
+          ],
+          "#E0E7FF",
+          3.0,
+          "#A5B4FC"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

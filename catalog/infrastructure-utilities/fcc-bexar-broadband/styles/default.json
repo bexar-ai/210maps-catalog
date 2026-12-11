@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8) \u2014 By Broadband Service Tier",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../fcc-bexar-broadband.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "fcc-bexar-broadband-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "fcc-bexar-broadband",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "broadband_tier"
+            ]
+          ],
+          "Fiber Served (>=80%)",
+          "#15803D",
+          "Partial Fiber (1-79%)",
+          "#0D9488",
+          "Cable / Fixed Wireless Only",
+          "#D97706",
+          "Underserved / Unserved Gap",
+          "#B91C1C",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "fcc-bexar-broadband-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "fcc-bexar-broadband",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

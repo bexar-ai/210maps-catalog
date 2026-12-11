@@ -1,0 +1,283 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sapd-calls-recent-7d",
+  "title": "SAPD Calls for Service — Rolling 7-Day Geocoded Points",
+  "description": "Rolling 7-day snapshot of geocoded San Antonio Police Department (SAPD) calls for service from CoSA's public ArcGIS Online FeatureServer (`CFS_SAPD_7Days`). Unlike the multi-year ZIP-only tabular `sapd-calls-for-service` archive, this layer provides block-level point coordinates for recent police dispatch activity. Mirrored from [San Antonio Police Department (SAPD) / CoSA GIS](https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/sapd-calls-recent-7d/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "sapd",
+    "police",
+    "calls for service",
+    "public safety",
+    "dispatch",
+    "san antonio",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "San Antonio Police Department (SAPD) / CoSA GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sa.gov/Directory/Departments/SAPD"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805017,
+          29.126815,
+          -98.232305,
+          29.829307
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:03Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 21913,
+  "table:row_count": 21913,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "CADID",
+      "type": "integer",
+      "description": "Upstream field `CADID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "ResponseDate",
+      "type": "integer",
+      "description": "Upstream field `ResponseDate` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "IncidentNumber",
+      "type": "string",
+      "description": "Upstream field `IncidentNumber` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Category",
+      "type": "string",
+      "description": "Upstream field `Category` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Color",
+      "type": "string",
+      "description": "Upstream field `Color` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ProblemType",
+      "type": "string",
+      "description": "Upstream field `ProblemType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ResponseDateText",
+      "type": "string",
+      "description": "Upstream field `ResponseDateText` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Upstream field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zipcode",
+      "type": "string",
+      "description": "Upstream field `Zipcode` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Substation",
+      "type": "string",
+      "description": "Upstream field `Substation` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PatrolDistrict",
+      "type": "string",
+      "description": "Upstream field `PatrolDistrict` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LAT",
+      "type": "double",
+      "description": "Upstream field `LAT` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LON",
+      "type": "double",
+      "description": "Upstream field `LON` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "URL",
+      "type": "string",
+      "description": "Upstream field `URL` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "About",
+      "type": "string",
+      "description": "Upstream field `About` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./sapd-calls-recent-7d.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAPD Calls for Service — Rolling 7-Day Geocoded Points (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1132212,
+      "file:checksum": "122061e3867cbc10f99fea35c36f2b73734d2395a35c673ed056d8ad861bb91eb001"
+    },
+    "visual": {
+      "href": "./sapd-calls-recent-7d.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAPD Calls for Service — Rolling 7-Day Geocoded Points Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SAPD Calls for Service — Rolling 7-Day Geocoded Points.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2776306,
+      "file:checksum": "12205225ddde77876075b31a7af508cb7cc52449237cfed38cbb31569761ce69acc1"
+    },
+    "thumbnail": {
+      "href": "./sapd-calls-recent-7d.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SAPD Calls for Service — Rolling 7-Day Geocoded Points Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SAPD Calls for Service — Rolling 7-Day Geocoded Points.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 61370,
+      "file:checksum": "1220666c0ab8b43dfc01432bb82d30f21f5debf5cf7627b58a5359e4c0bee7fbbec9"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Call Category",
+      "description": "Data-verified MapLibre GL v8 style (By Call Category) for SAPD Calls for Service — Rolling 7-Day Geocoded Points.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1158,
+      "file:checksum": "122024f8ac45df47a2b372f9ef5941b44893493c9c620b039cdedd94daaac51cdd93"
+    },
+    "style-substation": {
+      "href": "./styles/substation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By SAPD Substation",
+      "description": "Data-verified MapLibre GL v8 style (By SAPD Substation) for SAPD Calls for Service — Rolling 7-Day Geocoded Points.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1366,
+      "file:checksum": "1220c2924b4717e11bd309b56bce5d4f715fff80e82d80e6f0755d66b5e2db533348"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAPD Calls for Service — Rolling 7-Day Geocoded Points README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAPD Calls for Service — Rolling 7-Day Geocoded Points agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data",
+      "type": "text/html",
+      "title": "Upstream San Antonio Police Department (SAPD) / CoSA GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sapd-calls-recent-7d.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAPD Calls for Service — Rolling 7-Day Geocoded Points PMTiles",
+      "pmtiles:layers": [
+        "sapd-calls-recent-7d"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/sapd-calls-recent-7d/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

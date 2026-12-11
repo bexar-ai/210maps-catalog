@@ -1,0 +1,265 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "fbi-nibrs-bexar-arrests",
+  "title": "FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025)",
+  "description": "Incident-linked FBI NIBRS Group A and Group B arrestee records from annual Texas statewide extracts (2018–2025), filtered to all 42 verified Bexar County and Bexar-straddling law enforcement ORIs. Includes decoded arrest type (On View, Summoned/Cited, Taken Into Custody), offense classification, arrestee age, sex, race, ethnicity, residency indicator, and weapon at arrest across SAPD, BCSO, suburban municipal police departments, ISD PDs, and university PDs. Published by the Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer) in the U.S. Federal Public Domain (17 U.S.C. § 105). Mirrored as cloud-native ZSTD Parquet (sorted by `(ori, arrest_date, arrestee_id)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression for fast agency-pruned HTTP range queries). Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/fbi-nibrs-bexar-arrests/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "fbi",
+    "nibrs",
+    "arrests",
+    "arrestees",
+    "crime",
+    "public safety",
+    "law enforcement",
+    "police",
+    "bexar county",
+    "san antonio",
+    "suburbs"
+  ],
+  "providers": [
+    {
+      "name": "Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cde.ucr.cjis.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2018-01-02T00:00:00Z",
+          "2026-02-05T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:48:28Z",
+  "table:row_count": 133547,
+  "table:columns": [
+    {
+      "name": "ori",
+      "type": "string",
+      "description": "9-character FBI Originating Agency Identifier (ORI) for the arresting Bexar County or straddling-county agency (primary Parquet sort key)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Canonical FBI Crime Data Explorer law enforcement agency name."
+    },
+    {
+      "name": "agency_type",
+      "type": "string",
+      "description": "FBI agency classification (`City`, `County`, `University or College`, or `Other`)."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Normalized Bexar-area municipality, unincorporated county (`Unincorporated Bexar County`), or school district label."
+    },
+    {
+      "name": "counties",
+      "type": "string",
+      "description": "Comma-separated Texas county name(s) served by the agency."
+    },
+    {
+      "name": "straddles_county_line",
+      "type": "boolean",
+      "description": "Boolean flag indicating whether the agency jurisdiction straddles Bexar County and an adjacent county."
+    },
+    {
+      "name": "arrestee_id",
+      "type": "integer",
+      "description": "Unique FBI NIBRS arrestee record identifier."
+    },
+    {
+      "name": "incident_id",
+      "type": "integer",
+      "description": "FBI NIBRS incident identifier linking this arrestee back to `fbi-nibrs-bexar-incidents`."
+    },
+    {
+      "name": "arrest_date",
+      "type": "datetime",
+      "description": "Calendar date of arrest (`YYYY-MM-DD`, secondary Parquet sort key; late arrests for Dec 2025 incidents may carry early-2026 arrest dates)."
+    },
+    {
+      "name": "year",
+      "type": "integer",
+      "description": "Calendar year extracted from `arrest_date`."
+    },
+    {
+      "name": "month",
+      "type": "integer",
+      "description": "Calendar month (1–12) extracted from `arrest_date`."
+    },
+    {
+      "name": "arrest_group",
+      "type": "string",
+      "description": "NIBRS offense group for the arrest offense: `'A'` (Group A incident-linked arrest) or `'B'` (Group B incident-linked arrest)."
+    },
+    {
+      "name": "arrest_type",
+      "type": "string",
+      "description": "Decoded FBI arrest type (`On View`, `Summoned / Cited`, or `Taken INTO Custody`)."
+    },
+    {
+      "name": "offense_code",
+      "type": "string",
+      "description": "Standard 3-character FBI NIBRS offense code for the arrest charge."
+    },
+    {
+      "name": "offense_name",
+      "type": "string",
+      "description": "Decoded FBI NIBRS offense description for the arrest charge."
+    },
+    {
+      "name": "offense_category",
+      "type": "string",
+      "description": "Decoded FBI NIBRS offense category (e.g., `Drug/Narcotic Offenses`, `Assault Offenses`, `Larceny/Theft Offenses`)."
+    },
+    {
+      "name": "crime_against",
+      "type": "string",
+      "description": "NIBRS target classification (`Person`, `Property`, `Society`, or `Not a Crime`)."
+    },
+    {
+      "name": "age_num",
+      "type": "integer",
+      "description": "Arrestee age in years at time of arrest, or null when reported as non-numeric/unknown."
+    },
+    {
+      "name": "sex_code",
+      "type": "string",
+      "description": "Arrestee sex code (`M` Male, `F` Female, `U` Unknown)."
+    },
+    {
+      "name": "race_desc",
+      "type": "string",
+      "description": "Decoded FBI arrestee race description (`White`, `Black or African American`, `Asian`, `American Indian or Alaska Native`, `Native Hawaiian or Other Pacific Islander`, `Unknown`)."
+    },
+    {
+      "name": "ethnicity_desc",
+      "type": "string",
+      "description": "Decoded FBI arrestee ethnicity description (`Hispanic or Latino`, `Not Hispanic or Latino`, `Unknown`)."
+    },
+    {
+      "name": "resident_code",
+      "type": "string",
+      "description": "Jurisdiction residency status code (`R` Resident, `N` Nonresident, `U` Unknown)."
+    },
+    {
+      "name": "weapon_types",
+      "type": "string",
+      "description": "Semicolon-delimited list of decoded weapons possessed by the arrestee at time of arrest (e.g., `Unarmed`, `Handgun`), or null when unreported."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./fbi-nibrs-bexar-arrests.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by `(ori, arrest_date, arrestee_id)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression for fast agency-pruned HTTP range queries.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1052072,
+      "file:checksum": "12204aa0b915593806ba3aa301f5164654a584bc2de430be4a0835ff983a7fac4030"
+    },
+    "thumbnail": {
+      "href": "./fbi-nibrs-bexar-arrests.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025) Area of Interest Preview",
+      "description": "3:2 (900x600) Bexar County area-of-interest choropleth preview for FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 64458,
+      "file:checksum": "12200ec0deaed7434a0b07ca785bcb44aad93db7cd1deb85f5ef93941ea0d98c483c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads",
+      "type": "text/html",
+      "title": "Upstream FBI Crime Data Explorer Downloads Portal"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/fbi-nibrs-bexar-arrests/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

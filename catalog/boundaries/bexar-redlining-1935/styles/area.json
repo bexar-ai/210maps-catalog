@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "San Antonio Historic 1935 HOLC Redlining & Racial Concentration Map \u2014 By Polygon Area (Sq. Miles)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-redlining-1935.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-redlining-1935-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-redlining-1935",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "area_sq_miles"
+            ],
+            0.086
+          ],
+          "#FDE68A",
+          0.268,
+          "#F59E0B",
+          0.459,
+          "#D97706",
+          2.3727,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-redlining-1935-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-redlining-1935",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

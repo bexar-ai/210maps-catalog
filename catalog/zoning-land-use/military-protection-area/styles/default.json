@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "name": "Military Protection Area (MPA) — By Overlaycode",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../military-protection-area.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "military-protection-area-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "military-protection-area",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "OverlayCode"
+            ]
+          ],
+          "ETJMPA-1 ",
+          "#B84A27",
+          "ETJMPA-2",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "military-protection-area-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "military-protection-area",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

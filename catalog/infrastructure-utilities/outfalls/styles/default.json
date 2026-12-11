@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Stormwater Outfalls — By Outfalltype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../outfalls.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "outfalls-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "outfalls",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "OutfallType"
+            ]
+          ],
+          "Sidewalk Bridge",
+          "#2C5282",
+          "Pipe",
+          "#D97706",
+          "Flume",
+          "#2F6F4E",
+          "Chute",
+          "#B84A27",
+          "Multi Box Culvert",
+          "#7C3AED",
+          "Single Box Culvert",
+          "#0D9488",
+          "Other",
+          "#DC2626",
+          "Unknown",
+          "#CA8A04",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

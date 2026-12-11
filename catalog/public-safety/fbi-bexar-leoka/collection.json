@@ -1,0 +1,268 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "fbi-bexar-leoka",
+  "title": "FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025)",
+  "description": "Annual agency-by-activity counts of law enforcement officers assaulted in the line of duty from the FBI Crime Data Explorer Law Enforcement Officers Killed and Assaulted (LEOKA, `LEOKA_1995_2025.zip`, 1995–2025), filtered to all 42 verified Bexar County and Bexar-straddling ORIs. Breaks down assaults by officer activity (disturbance calls, traffic stops, arrest attempts, ambushes, prisoner transport), patrol assignment type, weapon used, and clearance count across 33 reporting Bexar-area agencies. Published by the Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer) in the U.S. Federal Public Domain (17 U.S.C. § 105). Mirrored as cloud-native ZSTD Parquet (sorted by `(ori, data_year, activity_code)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression). Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/fbi-bexar-leoka/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "fbi",
+    "leoka",
+    "officer assaults",
+    "law enforcement",
+    "police",
+    "public safety",
+    "bexar county",
+    "san antonio",
+    "suburbs"
+  ],
+  "providers": [
+    {
+      "name": "Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cde.ucr.cjis.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1995-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:48:28Z",
+  "table:row_count": 941,
+  "table:columns": [
+    {
+      "name": "ori",
+      "type": "string",
+      "description": "9-character FBI Originating Agency Identifier (ORI) mapped deterministically to the verified Bexar County agency directory (primary Parquet sort key)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Canonical FBI Crime Data Explorer law enforcement agency name."
+    },
+    {
+      "name": "agency_type",
+      "type": "string",
+      "description": "FBI agency classification (`City`, `County`, `University or College`, or `Other`)."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Normalized Bexar-area municipality, unincorporated county (`Unincorporated Bexar County`), or school district label."
+    },
+    {
+      "name": "counties",
+      "type": "string",
+      "description": "Comma-separated Texas county name(s) served by the agency."
+    },
+    {
+      "name": "straddles_county_line",
+      "type": "boolean",
+      "description": "Boolean flag indicating whether the agency jurisdiction straddles Bexar County and an adjacent county."
+    },
+    {
+      "name": "data_year",
+      "type": "integer",
+      "description": "Annual LEOKA reporting year (1995–2025, secondary Parquet sort key)."
+    },
+    {
+      "name": "population_group_desc",
+      "type": "string",
+      "description": "FBI population-size stratum description for the agency."
+    },
+    {
+      "name": "activity_code",
+      "type": "string",
+      "description": "2-digit FBI LEOKA officer activity code (`01` through `11`)."
+    },
+    {
+      "name": "activity_name",
+      "type": "string",
+      "description": "Decoded FBI LEOKA officer activity description (e.g., `Responding to Disturbance Calls`, `Traffic Pursuits and Stops`, `Attempting Other Arrests`)."
+    },
+    {
+      "name": "two_officer_vehicle",
+      "type": "integer",
+      "description": "Assaults on officers assigned to a two-officer patrol vehicle."
+    },
+    {
+      "name": "one_officer_alone",
+      "type": "integer",
+      "description": "Assaults on officers assigned to a one-officer vehicle operating alone."
+    },
+    {
+      "name": "one_officer_assisted",
+      "type": "integer",
+      "description": "Assaults on officers assigned to a one-officer vehicle operating with assistance."
+    },
+    {
+      "name": "det_spe_alone",
+      "type": "integer",
+      "description": "Assaults on detectives or special-assignment officers operating alone."
+    },
+    {
+      "name": "det_spe_assisted",
+      "type": "integer",
+      "description": "Assaults on detectives or special-assignment officers operating with assistance."
+    },
+    {
+      "name": "other_alone",
+      "type": "integer",
+      "description": "Assaults on officers in other assignments operating alone."
+    },
+    {
+      "name": "other_assisted",
+      "type": "integer",
+      "description": "Assaults on officers in other assignments operating with assistance."
+    },
+    {
+      "name": "total_assaults_by_assignment",
+      "type": "integer",
+      "description": "Sum of assaults across all 7 patrol/assignment columns for this agency, year, and activity."
+    },
+    {
+      "name": "weapon_firearm",
+      "type": "integer",
+      "description": "Assaults involving a firearm."
+    },
+    {
+      "name": "weapon_knife",
+      "type": "integer",
+      "description": "Assaults involving a knife or other cutting instrument."
+    },
+    {
+      "name": "weapon_hands_fists_feet",
+      "type": "integer",
+      "description": "Assaults involving personal weapons (hands, fists, feet)."
+    },
+    {
+      "name": "weapon_other",
+      "type": "integer",
+      "description": "Assaults involving another dangerous weapon."
+    },
+    {
+      "name": "total_assaults_by_weapon",
+      "type": "integer",
+      "description": "Sum of assaults across all 4 weapon columns for this agency, year, and activity."
+    },
+    {
+      "name": "cleared_count",
+      "type": "integer",
+      "description": "Number of officer assaults cleared by arrest or exceptional means for this agency, year, and activity."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./fbi-bexar-leoka.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by `(ori, data_year, activity_code)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15311,
+      "file:checksum": "1220d1477e96d1b6e37309b325be8fde1a8aac6cf7dd05193ae83c9b108aaebc8b97"
+    },
+    "thumbnail": {
+      "href": "./fbi-bexar-leoka.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025) Area of Interest Preview",
+      "description": "3:2 (900x600) Bexar County area-of-interest choropleth preview for FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 60800,
+      "file:checksum": "122027164d2822f56ad042a2507748b1a8ef05a3905f2e03be4ef9cd085e2d69e86b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads",
+      "type": "text/html",
+      "title": "Upstream FBI Crime Data Explorer Downloads Portal"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/fbi-bexar-leoka/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

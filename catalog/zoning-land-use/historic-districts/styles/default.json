@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Historic Districts — By Historic District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../historic-districts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "historic-districts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "historic-districts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "NAME"
+            ]
+          ],
+          "Alamo Plaza",
+          "#2F6F4E",
+          "Arsenal",
+          "#B84A27",
+          "Auditorium Circle",
+          "#2B6CB0",
+          "Brooks School of Aerospace Medicine",
+          "#C05621",
+          "Cattleman Square",
+          "#6B46C1",
+          "Dignowity Hill",
+          "#0F766E",
+          "E French Place",
+          "#B91C1C",
+          "Fulton",
+          "#A16207",
+          "Government Hill",
+          "#1D4ED8",
+          "Greenlawn Estates",
+          "#9D174D",
+          "Healy-Murphy",
+          "#4D7C0F",
+          "Hemisfair",
+          "#52525B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "historic-districts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "historic-districts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

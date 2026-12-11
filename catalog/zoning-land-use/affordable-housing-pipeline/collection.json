@@ -1,0 +1,609 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "affordable-housing-pipeline",
+  "title": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline",
+  "description": "Geocoded affordable housing projects and strategic housing implementation pipeline tracked by the City of San Antonio Neighborhood and Housing Services Department (`NHSDPipeline_Geocoded_PROD`). Documents project locations, funding programs, unit counts, affordability tiers, and development status. Mirrored from [CoSA Neighborhood and Housing Services Department (NHSD)](https://www.sa.gov/Directory/Departments/NHSD) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/affordable-housing-pipeline/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "housing",
+    "affordable housing",
+    "nhsd",
+    "development",
+    "equity",
+    "san antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "CoSA Neighborhood and Housing Services Department (NHSD)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sa.gov/Directory/Departments/NHSD"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.787727,
+          29.23201,
+          -98.281502,
+          29.710696
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:04Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 4532,
+  "table:row_count": 4532,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "RecordNumber",
+      "type": "double",
+      "description": "Upstream field `RecordNumber` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Last_Update_Date",
+      "type": "string",
+      "description": "Upstream field `Last_Update_Date` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lastest_Contributor",
+      "type": "string",
+      "description": "Upstream field `Lastest_Contributor` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Development_Name",
+      "type": "string",
+      "description": "Upstream field `Development_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Developer",
+      "type": "string",
+      "description": "Upstream field `Developer` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Development_Type",
+      "type": "string",
+      "description": "Upstream field `Development_Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Tenure_Type",
+      "type": "string",
+      "description": "Upstream field `Tenure_Type` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Category",
+      "type": "string",
+      "description": "Upstream field `Category` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FY_Added",
+      "type": "integer",
+      "description": "Upstream field `FY_Added` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "FY_In_Pre_Pipeline",
+      "type": "integer",
+      "description": "Upstream field `FY_In_Pre_Pipeline` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "FY_In_Pipeline",
+      "type": "integer",
+      "description": "Upstream field `FY_In_Pipeline` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "FY_In_Construction",
+      "type": "string",
+      "description": "Upstream field `FY_In_Construction` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FY_Completed",
+      "type": "integer",
+      "description": "Upstream field `FY_Completed` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "FY_Cancelled",
+      "type": "integer",
+      "description": "Upstream field `FY_Cancelled` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Upstream field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "Upstream field `City` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "Upstream field `State` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zip",
+      "type": "double",
+      "description": "Upstream field `Zip` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Council_Dist",
+      "type": "integer",
+      "description": "Upstream field `Council_Dist` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Full_Address",
+      "type": "string",
+      "description": "Upstream field `Full_Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_Units",
+      "type": "integer",
+      "description": "Upstream field `Total_Units` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Num_Affordable_Units",
+      "type": "integer",
+      "description": "Upstream field `Num_Affordable_Units` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "F30_Perct_AMI_And_Below",
+      "type": "integer",
+      "description": "30_Perct_AMI_And_Below (upstream field `F30_Perct_AMI_And_Below`)."
+    },
+    {
+      "name": "F50_Perct_AMI_And_Below",
+      "type": "integer",
+      "description": "50_Perct_AMI_And_Below (upstream field `F50_Perct_AMI_And_Below`)."
+    },
+    {
+      "name": "F60_Perct_AMI_And_Below",
+      "type": "integer",
+      "description": "60_Perct_AMI_And_Below (upstream field `F60_Perct_AMI_And_Below`)."
+    },
+    {
+      "name": "F80_Perct_AMI_And_Below",
+      "type": "integer",
+      "description": "80_Perct_AMI_And_Below (upstream field `F80_Perct_AMI_And_Below`)."
+    },
+    {
+      "name": "F100_Perct_AMI_And_Below",
+      "type": "integer",
+      "description": "100_Perct_AMI_And_Below (upstream field `F100_Perct_AMI_And_Below`)."
+    },
+    {
+      "name": "F120_Perct_AMI_And_Below",
+      "type": "integer",
+      "description": "120_Perct_AMI_And_Below (upstream field `F120_Perct_AMI_And_Below`)."
+    },
+    {
+      "name": "Market_Rate",
+      "type": "integer",
+      "description": "Upstream field `Market_Rate` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "PSH",
+      "type": "integer",
+      "description": "Upstream field `PSH` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Perct_Affordable_Units",
+      "type": "double",
+      "description": "Upstream field `Perct_Affordable_Units` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Studio",
+      "type": "integer",
+      "description": "Upstream field `Studio` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "One_Bedroom",
+      "type": "integer",
+      "description": "Upstream field `One_Bedroom` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Two_Bedroom",
+      "type": "integer",
+      "description": "Upstream field `Two_Bedroom` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Three_Bedroom",
+      "type": "integer",
+      "description": "Upstream field `Three_Bedroom` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Four_Or_More_Bedroom",
+      "type": "integer",
+      "description": "Upstream field `Four_Or_More_Bedroom` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Target_Pop",
+      "type": "string",
+      "description": "Upstream field `Target_Pop` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Affordable_Convenants_Exp_Yr",
+      "type": "string",
+      "description": "Upstream field `Affordable_Convenants_Exp_Yr` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Regional_Center",
+      "type": "string",
+      "description": "Upstream field `Regional_Center` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIRZ_Name",
+      "type": "string",
+      "description": "Upstream field `TIRZ_Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Est_Year_Complete",
+      "type": "string",
+      "description": "Upstream field `Est_Year_Complete` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "First_Fund_Award_Date_Yr",
+      "type": "string",
+      "description": "Upstream field `First_Fund_Award_Date_Yr` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_Project_Cost",
+      "type": "double",
+      "description": "Upstream field `Total_Project_Cost` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Total_Investment",
+      "type": "double",
+      "description": "Upstream field `Total_Investment` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Major_Rehab",
+      "type": "integer",
+      "description": "Upstream field `Major_Rehab` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Minor_Rehab",
+      "type": "integer",
+      "description": "Upstream field `Minor_Rehab` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Under_1_Roof",
+      "type": "integer",
+      "description": "Upstream field `Under_1_Roof` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Minor_Home_Repair",
+      "type": "integer",
+      "description": "Upstream field `Minor_Home_Repair` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "SA_Green_And_Healthy_Homes",
+      "type": "double",
+      "description": "Upstream field `SA_Green_And_Healthy_Homes` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Bond_Home_Rehab",
+      "type": "double",
+      "description": "Upstream field `Bond_Home_Rehab` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Rehaborama",
+      "type": "integer",
+      "description": "Upstream field `Rehaborama` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "SAAH",
+      "type": "double",
+      "description": "Upstream field `SAAH` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "RenewSA",
+      "type": "integer",
+      "description": "Upstream field `RenewSA` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "CDBG",
+      "type": "double",
+      "description": "Upstream field `CDBG` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "HOME",
+      "type": "string",
+      "description": "Upstream field `HOME` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "F2022_City_Bond_Funds",
+      "type": "double",
+      "description": "2022_City_Bond_Funds (upstream field `F2022_City_Bond_Funds`)."
+    },
+    {
+      "name": "NIB",
+      "type": "string",
+      "description": "Upstream field `NIB` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "TIRZ",
+      "type": "string",
+      "description": "Upstream field `TIRZ` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CCDO_Loans",
+      "type": "string",
+      "description": "Upstream field `CCDO_Loans` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SAWS_Fee_Waiver",
+      "type": "string",
+      "description": "Upstream field `SAWS_Fee_Waiver` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "City_Fee_Waiver_Program",
+      "type": "string",
+      "description": "Upstream field `City_Fee_Waiver_Program` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CCDO_Tax_Exemption",
+      "type": "string",
+      "description": "Upstream field `CCDO_Tax_Exemption` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "HUD_221_D_4",
+      "type": "string",
+      "description": "Upstream field `HUD_221_D_4` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PFC_Loan_Amt",
+      "type": "string",
+      "description": "Upstream field `PFC_Loan_Amt` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PFC_Funding_Contrib_Amt",
+      "type": "string",
+      "description": "Upstream field `PFC_Funding_Contrib_Amt` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Other_Funding_Amt",
+      "type": "string",
+      "description": "Upstream field `Other_Funding_Amt` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Historic_Tax_Credit_Amt",
+      "type": "string",
+      "description": "Upstream field `Historic_Tax_Credit_Amt` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SAHT_4Perct_Bonds",
+      "type": "string",
+      "description": "Upstream field `SAHT_4Perct_Bonds` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LIHTC_Amt",
+      "type": "integer",
+      "description": "Upstream field `LIHTC_Amt` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "LIHTC_Perct",
+      "type": "string",
+      "description": "Upstream field `LIHTC_Perct` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LIHTC_Award_Yr",
+      "type": "string",
+      "description": "Upstream field `LIHTC_Award_Yr` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PFC_Org",
+      "type": "string",
+      "description": "Upstream field `PFC_Org` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PFC_Award_Date",
+      "type": "string",
+      "description": "Upstream field `PFC_Award_Date` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CCDO_Award_Date",
+      "type": "string",
+      "description": "Upstream field `CCDO_Award_Date` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Project_Note",
+      "type": "string",
+      "description": "Upstream field `Project_Note` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SHIP_O_SHIP_R",
+      "type": "string",
+      "description": "Upstream field `SHIP_O_SHIP_R` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "x",
+      "type": "integer",
+      "description": "Upstream field `x` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "y",
+      "type": "integer",
+      "description": "Upstream field `y` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./affordable-housing-pipeline.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 313129,
+      "file:checksum": "12206d75342e9400ca28e26395dbee623153d7980fdaef7542479c44186176464f5a"
+    },
+    "visual": {
+      "href": "./affordable-housing-pipeline.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 929626,
+      "file:checksum": "1220318779e0fab0dd7819f2d2b0ec01c32933cf76bbc7d3587e56f63a03b8b948bd"
+    },
+    "thumbnail": {
+      "href": "./affordable-housing-pipeline.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 48287,
+      "file:checksum": "12205afbb8a087f73ad71cd2b7e7e615f3e3f31bb6ddba089677f7e7f967a2692d13"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Pipeline Stage",
+      "description": "Data-verified MapLibre GL v8 style (By Pipeline Stage) for Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1379,
+      "file:checksum": "1220d6102912531805bf4ddac5241193ff5627879610bafda8ce704a84b7b921cab3"
+    },
+    "style-tenure": {
+      "href": "./styles/tenure.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Tenure Type (Owner vs Rental)",
+      "description": "Data-verified MapLibre GL v8 style (By Tenure Type (Owner vs Rental)) for Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1075,
+      "file:checksum": "122063c123c99d50ea9d10c845cf8737d463ddfd6b603d9b49eb511e9c3b7ff2166f"
+    },
+    "style-units": {
+      "href": "./styles/units.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Total Housing Units",
+      "description": "Data-verified MapLibre GL v8 style (By Total Housing Units) for Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1036,
+      "file:checksum": "1220957fbac827d00483ab0d2dc59a2e66c8e7bec9f39734012a6b81a97469acc879"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.sa.gov/Directory/Departments/NHSD",
+      "type": "text/html",
+      "title": "Upstream CoSA Neighborhood and Housing Services Department (NHSD) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./affordable-housing-pipeline.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline PMTiles",
+      "pmtiles:layers": [
+        "affordable-housing-pipeline"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/affordable-housing-pipeline/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

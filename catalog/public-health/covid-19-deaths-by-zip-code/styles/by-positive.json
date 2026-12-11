@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "COVID-19 Deaths by ZIP Code — By Positive",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../covid-19-deaths-by-zip-code.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "covid-19-deaths-by-zip-code-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "covid-19-deaths-by-zip-code",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Positive"
+            ],
+            504.0
+          ],
+          "#CCFBF1",
+          3472.25,
+          "#5EEAD4",
+          7611.0,
+          "#14B8A6",
+          12896.75,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "covid-19-deaths-by-zip-code-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "covid-19-deaths-by-zip-code",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

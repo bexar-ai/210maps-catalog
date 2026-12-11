@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones \u2014 By Publishing Agency",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../jbsa-military-compatibility.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "jbsa-military-compatibility-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "jbsa-military-compatibility",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "source_agency"
+            ]
+          ],
+          "City of San Antonio",
+          "#B84A27",
+          "City of Universal City",
+          "#1B5E63",
+          "Bexar County Public Works",
+          "#D97706",
+          "Bexar County GIS",
+          "#3D7A5A",
+          "Kendall County GIS",
+          "#5B4B8A",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "jbsa-military-compatibility-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "jbsa-military-compatibility",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

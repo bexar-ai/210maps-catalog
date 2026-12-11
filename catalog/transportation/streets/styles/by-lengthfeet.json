@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Street Centerlines — By Lengthfeet",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../streets.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "streets-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "streets",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "LengthFeet"
+            ],
+            3.50891019
+          ],
+          "#FDE68A",
+          254.7636,
+          "#F59E0B",
+          362.2804,
+          "#D97706",
+          670.5626,
+          "#B84A27"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

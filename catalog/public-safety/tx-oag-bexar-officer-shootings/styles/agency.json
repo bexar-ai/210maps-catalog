@@ -1,0 +1,71 @@
+{
+  "version": 8,
+  "name": "Texas OAG Officer-Involved Shootings (Bexar County, 2015\u20132024) \u2014 By Law Enforcement Agency",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tx-oag-bexar-officer-shootings.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tx-oag-bexar-officer-shootings-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "tx-oag-bexar-officer-shootings",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "agency_name"
+            ]
+          ],
+          "San Antonio Police Department",
+          "#2C5282",
+          "Bexar County Sheriff's Office",
+          "#D97706",
+          "Texas Department of Public Safety",
+          "#2F6F4E",
+          "Balcones Heights Police Department",
+          "#B84A27",
+          "VIA Metropolitan Transit PD",
+          "#7C3AED",
+          "Universal City Police Department",
+          "#0D9488",
+          "Leon Valley Police Department",
+          "#DC2626",
+          "Texas Office of the Attorney General",
+          "#CA8A04",
+          "Northside ISD Police Department",
+          "#4F46E5",
+          "Alamo Community College Dist Police Dept",
+          "#BE185D",
+          "San Antonio ISD Police Department",
+          "#15803D",
+          "Alamo Heights Police Department",
+          "#4B5563",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

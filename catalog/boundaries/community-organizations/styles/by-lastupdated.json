@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Community Organizations — By Lastupdated",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../community-organizations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "community-organizations-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "community-organizations",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "LastUpdated"
+            ],
+            1677595394000.0
+          ],
+          "#E0E7FF",
+          1769519337000.0,
+          "#A5B4FC",
+          1774973436000.0,
+          "#6366F1",
+          1777577714000.0,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "community-organizations-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "community-organizations",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

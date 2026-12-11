@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "Traffic Signs — By Arrows",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../traffic-signs.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "traffic-signs-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "traffic-signs",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Arrows"
+            ]
+          ],
+          "None",
+          "#1B5E63",
+          "Right",
+          "#C8643B",
+          "Left",
+          "#2F6F4E",
+          "Double",
+          "#9B2C2C",
+          "Multiple",
+          "#B7791F",
+          "Straight",
+          "#4C51BF",
+          "Modified",
+          "#0E7490",
+          "Diagonal",
+          "#9D174D",
+          "U Turn",
+          "#65A30D",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

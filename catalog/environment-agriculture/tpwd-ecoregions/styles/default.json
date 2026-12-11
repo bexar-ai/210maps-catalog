@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "TPWD Ecological Regions of Texas (Gould) — Bexar County — By Texas Ecoregion",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tpwd-ecoregions.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tpwd-ecoregions-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "tpwd-ecoregions",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ecoregion"
+            ]
+          ],
+          "Blackland Prairie",
+          "#2F6F4E",
+          "Edwards Plateau",
+          "#B7791F",
+          "Post Oak Savannah",
+          "#1B5E63",
+          "South Texas Plains",
+          "#C8643B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "tpwd-ecoregions-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "tpwd-ecoregions",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

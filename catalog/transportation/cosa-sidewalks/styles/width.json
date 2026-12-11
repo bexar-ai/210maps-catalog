@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "CoSA Sidewalks — By Sidewalk Width",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../cosa-sidewalks.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "cosa-sidewalks-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "cosa-sidewalks",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "Width"
+            ],
+            0.0
+          ],
+          "#E0E7FF",
+          2.7,
+          "#A5B4FC",
+          4.0,
+          "#6366F1"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

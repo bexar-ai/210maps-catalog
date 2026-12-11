@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Neighborhood, Community, and Perimeter Plans — By Ordinancedate",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-community-perimeter-plans.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-community-perimeter-plans-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-community-perimeter-plans",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "OrdinanceDate"
+            ],
+            584236800000.0
+          ],
+          "#FDE68A",
+          993988800000.0,
+          "#F59E0B",
+          1126137600000.0,
+          "#D97706",
+          1204156800000.0,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-community-perimeter-plans-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-community-perimeter-plans",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

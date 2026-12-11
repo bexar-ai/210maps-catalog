@@ -1,0 +1,33 @@
+{
+  "version": 8,
+  "name": "Limited Purpose Annexation Areas — Limited Purpose Annexation Areas — Civic Palette",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../limited-annexation.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "limited-annexation-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "limited-annexation",
+      "paint": {
+        "fill-color": "#2C5282",
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "limited-annexation-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "limited-annexation",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

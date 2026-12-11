@@ -1,0 +1,215 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "environment-agriculture",
+  "title": "Environment, Water & Agriculture",
+  "description": "FEMA floodplains, Edwards Aquifer zones, creeks and watersheds, USDA soils and cropland, ecoregions, TxGIO bare-earth LiDAR elevation, and 60 cm NAIP aerial imagery for Bexar County, Texas. Browse collections in the [210maps data browser](https://210maps.com/#/environment-agriculture/catalog.json) or read [AGENTS.md](AGENTS.md) for DuckDB query conventions.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Environment, Water & Agriculture README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Environment, Water & Agriculture agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/catalog.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-halt-flood-sensors/collection.json",
+      "type": "application/json",
+      "title": "Bexar County HALT Flood Warning Sensors"
+    },
+    {
+      "rel": "child",
+      "href": "./edwards-aquifer-wells-springs/collection.json",
+      "type": "application/json",
+      "title": "Edwards Aquifer Monitoring Wells, Springs & Gauges"
+    },
+    {
+      "rel": "child",
+      "href": "./edwards-aquifer-zones/collection.json",
+      "type": "application/json",
+      "title": "Edwards Aquifer Recharge, Contributing & Artesian Zones"
+    },
+    {
+      "rel": "child",
+      "href": "./epa-bexar-ejscreen-walkability/collection.json",
+      "type": "application/json",
+      "title": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups)"
+    },
+    {
+      "rel": "child",
+      "href": "./fema-floodplains/collection.json",
+      "type": "application/json",
+      "title": "FEMA National Flood Hazard Layer (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./flood-fatalities-bexar/collection.json",
+      "type": "application/json",
+      "title": "Flood-Related Fatalities in Bexar County (1993–Present)"
+    },
+    {
+      "rel": "child",
+      "href": "./rrc-bexar-oil-gas-wells/collection.json",
+      "type": "application/json",
+      "title": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./rrc-bexar-pipelines/collection.json",
+      "type": "application/json",
+      "title": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./sara-creeks-rivers/collection.json",
+      "type": "application/json",
+      "title": "SARA Creeks & Rivers (San Antonio River Basin)"
+    },
+    {
+      "rel": "child",
+      "href": "./sara-flood-damage-centers/collection.json",
+      "type": "application/json",
+      "title": "SARA Watershed Master Plan Flood Damage Centers (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./sara-lomr-flood-revisions/collection.json",
+      "type": "application/json",
+      "title": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./sara-river-parks-paddling/collection.json",
+      "type": "application/json",
+      "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./sara-water-quality-stations/collection.json",
+      "type": "application/json",
+      "title": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./sara-watersheds/collection.json",
+      "type": "application/json",
+      "title": "SARA Major Watersheds (San Antonio River Basin)"
+    },
+    {
+      "rel": "child",
+      "href": "./structures-in-floodplain/collection.json",
+      "type": "application/json",
+      "title": "Structures in the Floodplain (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./tceq-remediation-lpst/collection.json",
+      "type": "application/json",
+      "title": "TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./tpwd-ecoregions/collection.json",
+      "type": "application/json",
+      "title": "TPWD Ecological Regions of Texas (Gould) — Bexar County"
+    },
+    {
+      "rel": "child",
+      "href": "./txgio-bexar-lidar-dem/collection.json",
+      "type": "application/json",
+      "title": "TxGIO 2021 Bexar County LiDAR Bare-Earth DEM (5m)"
+    },
+    {
+      "rel": "child",
+      "href": "./txgio-bexar-naip-2024/collection.json",
+      "type": "application/json",
+      "title": "TxGIO / USDA NAIP 2024 Aerial Imagery Mosaic (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./txgio-wbd-watersheds/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Watershed Boundaries (USGS WBD HUC12)"
+    },
+    {
+      "rel": "child",
+      "href": "./usace-bexar-dams/collection.json",
+      "type": "application/json",
+      "title": "USACE National Inventory of Dams (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./usda-cropland-2024/collection.json",
+      "type": "application/json",
+      "title": "USDA NASS Cropland Data Layer 2024 (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./usda-ssurgo-soils/collection.json",
+      "type": "application/json",
+      "title": "USDA NRCS SSURGO Soil Survey (Bexar County TX029)"
+    },
+    {
+      "rel": "child",
+      "href": "./usfws-bexar-critical-habitat/collection.json",
+      "type": "application/json",
+      "title": "USFWS Endangered Species Final Critical Habitat (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./usfws-bexar-wetlands/collection.json",
+      "type": "application/json",
+      "title": "USFWS National Wetlands Inventory (Bexar County)"
+    },
+    {
+      "rel": "child",
+      "href": "./usgs-bexar-geology-karst/collection.json",
+      "type": "application/json",
+      "title": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County)"
+    }
+  ],
+  "updated": "2026-12-06T23:56:59Z"
+}

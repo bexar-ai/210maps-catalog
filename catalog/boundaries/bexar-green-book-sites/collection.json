@@ -1,0 +1,244 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-green-book-sites",
+  "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966)",
+  "description": "Geocoded archive of 288 historical San Antonio listings from *The Negro Motorist Green Book* (1938–1966) published by Bexar County GIS (`SA_GreenBook_new`). Documents tourist homes, hotels, restaurants, night clubs, barber and beauty shops, service stations, and garages that welcomed Black travelers across San Antonio during the Jim Crow era, heavily concentrated along the historic East Side. Mirrored from [Bexar County GIS / Bexar County Heritage & Parks](https://gis-bexar.opendata.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/boundaries/bexar-green-book-sites/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "green book",
+    "historic",
+    "heritage",
+    "african american history",
+    "east side",
+    "san antonio",
+    "bexar county",
+    "boundaries"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County GIS / Bexar County Heritage & Parks",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://gis-bexar.opendata.arcgis.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.535704,
+          29.391844,
+          -98.42562,
+          29.457956
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:35Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 287,
+  "table:row_count": 287,
+  "table:columns": [
+    {
+      "name": "ObjectID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Match_addr",
+      "type": "string",
+      "description": "Modern geocoded street address matched by Bexar County GIS."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Historic business, hotel, tourist home, restaurant, or service establishment name listed in The Negro Motorist Green Book."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Historic San Antonio street address as printed in the Green Book directory."
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "description": "Establishment category (`Tourist Home`, `Hotel`, `Restaurant`, `Barber Shops`, `Beauty Shop`, `Service Station`, `Garage`, `Night Club`, etc.)."
+    },
+    {
+      "name": "Year",
+      "type": "integer",
+      "description": "Green Book edition year in which the listing appeared (1938–1966)."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "City name (`San Antonio`)."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "State name (`Texas`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-green-book-sites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11878,
+      "file:checksum": "12203ce10906f12cc37f1f663ffb9c7690b2d9fc5726eeee2874c6ced73daa32c6fb"
+    },
+    "visual": {
+      "href": "./bexar-green-book-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of San Antonio Historic Negro Motorist Green Book Sites (1938–1966).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 37203,
+      "file:checksum": "1220e797ffe7c8781406004c00f0c9d61312de5b98922a72b0c29d2f23c6dd6d3357"
+    },
+    "thumbnail": {
+      "href": "./bexar-green-book-sites.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for San Antonio Historic Negro Motorist Green Book Sites (1938–1966).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 62778,
+      "file:checksum": "12208416633db95b585e0a1efef34d5a2ec5e08ea486ae831ab630e1bac878d8c70e"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Historic Establishment Type",
+      "description": "Data-verified MapLibre GL v8 style (By Historic Establishment Type) for San Antonio Historic Negro Motorist Green Book Sites (1938–1966).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1523,
+      "file:checksum": "1220835c2aeb11b16c2d8da1ed558d9daefa880ee055219821dc5a2561eb1ca4a33d"
+    },
+    "style-year": {
+      "href": "./styles/year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Green Book Edition Year",
+      "description": "Data-verified MapLibre GL v8 style (By Green Book Edition Year) for San Antonio Historic Negro Motorist Green Book Sites (1938–1966).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1105,
+      "file:checksum": "1220b546d322f07294954015e1f352ec0df9ac9355ae0c4eb1823cc5f9210ddca690"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Bexar County GIS / Bexar County Heritage & Parks source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-green-book-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966) PMTiles",
+      "pmtiles:layers": [
+        "bexar-green-book-sites"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/boundaries/bexar-green-book-sites/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

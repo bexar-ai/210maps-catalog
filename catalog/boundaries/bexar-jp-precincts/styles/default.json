@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Bexar County Justice of the Peace (JP) Precincts & Court Locations \u2014 By Justice of the Peace Precinct",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-jp-precincts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-jp-precincts-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-jp-precincts",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Precinct"
+            ]
+          ],
+          "Precinct 1",
+          "#1B5E63",
+          "Precinct 4",
+          "#4C51BF",
+          "Precinct 3",
+          "#2F6F4E",
+          "Precinct 2",
+          "#C8643B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-jp-precincts-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-jp-precincts",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

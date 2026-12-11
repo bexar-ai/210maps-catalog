@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Traffic Sign Supports — By District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../traffic-supports.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "traffic-supports-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "traffic-supports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "District"
+            ],
+            0.0
+          ],
+          "#CCFBF1",
+          2.0,
+          "#5EEAD4",
+          4.0,
+          "#14B8A6",
+          7.0,
+          "#1B5E63"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

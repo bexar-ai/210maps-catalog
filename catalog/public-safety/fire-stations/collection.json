@@ -1,0 +1,258 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "fire-stations",
+  "title": "San Antonio Fire Stations",
+  "description": "Locations of San Antonio Fire Department (SAFD) fire stations across San Antonio, published on CoSA ArcGIS Online. Published by the San Antonio Fire Department (SAFD) and the Integrated Community Safety Office (ICSO) covering fire/EMS response demand, fire station locations, response zones, inspections, and arson investigations. Mirrored from [City of San Antonio Open Data](https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Fire_Stations/FeatureServer/0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/fire-stations/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "SAFD",
+    "San Antonio",
+    "emergency response",
+    "fire stations",
+    "public safety",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "San Antonio Fire Department / CoSA GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Fire_Stations/FeatureServer/0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.69001,
+          29.273889,
+          -98.361349,
+          29.649092
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:47Z",
+  "table:columns": [
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Publisher field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "Publisher field `City` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "State",
+      "type": "string",
+      "description": "Publisher field `State` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Zip",
+      "type": "integer",
+      "description": "Publisher field `Zip` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "LAT",
+      "type": "double",
+      "description": "Latitude (ArcGIS field `LAT`)."
+    },
+    {
+      "name": "LON",
+      "type": "double",
+      "description": "Longitude (ArcGIS field `LON`)."
+    },
+    {
+      "name": "BATTALION",
+      "type": "integer",
+      "description": "Publisher field `BATTALION` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "District",
+      "type": "integer",
+      "description": "Publisher field `District` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "CouncilPerson",
+      "type": "string",
+      "description": "Council Person (ArcGIS field `CouncilPerson`)."
+    },
+    {
+      "name": "ObjectId",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:3857`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 54,
+  "assets": {
+    "data": {
+      "href": "./fire-stations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "San Antonio Fire Stations (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:3857 for San Antonio Fire Stations.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9660,
+      "file:checksum": "1220b2ade8eefe0484f474fa93504024e6a11bdb1b9e7ef5d9c067fa99572da5ffaa"
+    },
+    "visual": {
+      "href": "./fire-stations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Fire Stations Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of San Antonio Fire Stations.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 40405,
+      "file:checksum": "12209d0bc1a1073a0b711f336f258f16c0b2152c93895ceb5bfe7831967c3f842c86"
+    },
+    "thumbnail": {
+      "href": "./fire-stations.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "San Antonio Fire Stations Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for San Antonio Fire Stations.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 31248,
+      "file:checksum": "12205e3fbf1532b9009f033a4d96094991ceb717d557b48891b379d76aaf5e11fcb7"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Battalion",
+      "description": "Data-driven MapLibre `match` style colored by `BATTALION`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1174,
+      "file:checksum": "1220d91006a1e0be67906c661eea4551e9ca3cdbc5b5f6899e8eb350748c232748f8"
+    },
+    "style-by-zip": {
+      "href": "./styles/by-zip.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Zip",
+      "description": "Graduated MapLibre `step` style on `Zip` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1015,
+      "file:checksum": "1220ecdde488d76f0966f726fba2ac6209950f36e6cd200f41f7ddaaba9197c10157"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "San Antonio Fire Stations README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "San Antonio Fire Stations agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Fire_Stations/FeatureServer/0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./fire-stations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Fire Stations PMTiles",
+      "pmtiles:layers": [
+        "fire-stations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/fire-stations/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 54,
+  "proj:code": "EPSG:3857"
+}

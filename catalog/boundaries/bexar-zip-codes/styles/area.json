@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County ZIP Code Areas \u2014 By Area (Sq. Miles)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-zip-codes.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-zip-codes-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-zip-codes",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SQMI"
+            ],
+            1.0
+          ],
+          "#CCFBF1",
+          7.705,
+          "#5EEAD4",
+          14.51,
+          "#14B8A6",
+          38.015,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-zip-codes-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-zip-codes",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Edwards Aquifer Monitoring Wells, Springs & Gauges — By Monitoring Site Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../edwards-aquifer-wells-springs.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "edwards-aquifer-wells-springs-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "edwards-aquifer-wells-springs",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SiteType"
+            ]
+          ],
+          "Index Spring",
+          "#DC2626",
+          "Spring",
+          "#0891B2",
+          "Water Well",
+          "#1D4ED8",
+          "Stream",
+          "#0F766E",
+          "Rain Gauge",
+          "#D97706",
+          "Weather Station",
+          "#7C3AED",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          4.2,
+          14,
+          7.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 1.0,
+        "circle-opacity": 0.92
+      }
+    }
+  ]
+}

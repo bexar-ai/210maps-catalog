@@ -1,0 +1,71 @@
+{
+  "version": 8,
+  "name": "San Antonio Historic Negro Motorist Green Book Sites (1938\u20131966) \u2014 By Historic Establishment Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-green-book-sites.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-green-book-sites-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bexar-green-book-sites",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Type"
+            ]
+          ],
+          "Beauty Shop",
+          "#2F6F4E",
+          "Restaurant",
+          "#B84A27",
+          "Hotel",
+          "#2B6CB0",
+          "Night Club",
+          "#C05621",
+          "Tourist Home",
+          "#6B46C1",
+          "Dry Cleaning",
+          "#0F766E",
+          "Service Station",
+          "#B91C1C",
+          "Motel",
+          "#A16207",
+          "Garage/Service Station",
+          "#1D4ED8",
+          "Barber Shops",
+          "#9D174D",
+          "Drug Store",
+          "#4D7C0F",
+          "Garage",
+          "#52525B",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sara-river-parks-paddling",
+  "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County)",
+  "description": "Unified San Antonio River Authority (SARA) river recreation dataset for Bexar County combining 9 river park polygons, 8 official paddling trail segments from SARA's enterprise GIS (`WPO/Paddling_Trails`), 45 Mission Reach trail segments, 9 kayak/canoe river access points, 4 Mission portals, and 45 trailhead parking, pavilion, restroom, and water fountain points. Mirrored as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/environment-agriculture/sara-river-parks-paddling/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "SARA",
+    "San Antonio River",
+    "Mission Reach",
+    "Museum Reach",
+    "paddling trails",
+    "kayaking",
+    "river parks",
+    "environment-agriculture"
+  ],
+  "providers": [
+    {
+      "name": "San Antonio River Authority (SARA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.sariverauthority.org/parks-trails/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.742499,
+          29.20872,
+          -98.316521,
+          29.448047
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:47Z",
+  "table:columns": [
+    {
+      "name": "feature_category",
+      "type": "string",
+      "description": "Normalized recreation layer category (`River Park`, `Paddling Trail`, `Mission Reach Trail`, `River Access Point`, `Mission Portal`, `Parking & Amenities`)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string",
+      "description": "Originating SARA ArcGIS service layer name."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Park, paddling trail, Mission portal, or amenity name."
+    },
+    {
+      "name": "segment_or_subtype",
+      "type": "string",
+      "description": "Paddling trail reach segment, park status, or Mission Reach amenity subtype."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Operational status (`Existing`, etc.)."
+    },
+    {
+      "name": "difficulty",
+      "type": "string",
+      "description": "Paddling trail difficulty rating (e.g., `Beginner Friendly`) where applicable."
+    },
+    {
+      "name": "float_time",
+      "type": "string",
+      "description": "Estimated paddling float duration string (e.g., `1-2 hours`) for paddling trail reaches."
+    },
+    {
+      "name": "stream_miles",
+      "type": "double",
+      "description": "Paddling trail reach length in river miles."
+    },
+    {
+      "name": "acreage",
+      "type": "double",
+      "description": "Published park acreage for `River Park` polygon features."
+    },
+    {
+      "name": "owner_maintainer",
+      "type": "string",
+      "description": "Owning or maintaining agency (`River Authority`, `San Antonio River Authority`, etc.)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Narrative description, trail notes, or amenity type."
+    },
+    {
+      "name": "website",
+      "type": "string",
+      "description": "Official SARA park or paddling trail web page."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Mixed (Polygon, LineString, Point)) stored in `EPSG:4326` (WGS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (`xmin`, `ymin`, `xmax`, `ymax`) enabling DuckDB row-group pruning."
+    }
+  ],
+  "table:row_count": 120,
+  "assets": {
+    "data": {
+      "href": "./sara-river-parks-paddling.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County) (GeoParquet)",
+      "description": "Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column, ZSTD compression, and 8,192-row groups in EPSG:4326 for SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 131916,
+      "file:checksum": "12206ed78599ca5ab6dfd29a36076127da6a11f24d636c583e22e192e0336a4a36a4"
+    },
+    "visual": {
+      "href": "./sara-river-parks-paddling.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles, z8–z14) for interactive browser rendering of SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 113060,
+      "file:checksum": "1220bb8e4e5307fd64b9c801d25d5177ecb0061e5181a6f4a4e75f40fd27e08f93be"
+    },
+    "thumbnail": {
+      "href": "./sara-river-parks-paddling.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 38577,
+      "file:checksum": "1220181e9f47078a822e790a8aca0188b9a7fedcd40da427a22d602cfafcb4954d50"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Recreation Feature Category",
+      "description": "Data-driven MapLibre `match` style distinguishing River Parks (polygons), Paddling Trails & Mission Reach Trails (lines), and River Access Points, Portals & Amenities (points) by `feature_category`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3642,
+      "file:checksum": "12209fb14c3b9ae88735e006a4041cfd4eabf5e65d5be3879547a2cfc2a78dc15e65"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services2.arcgis.com/Eb8y2VjBgkqbQJwk/ArcGIS/rest/services/Park_Boundaries/FeatureServer/0",
+      "type": "text/html",
+      "title": "SARA Park_Boundaries, WPO/Paddling_Trails & SARAMissionReachData FeatureServers"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sariverauthority.org/data-hub/",
+      "type": "text/html",
+      "title": "San Antonio River Authority Public Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sara-river-parks-paddling.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "sara-river-parks-paddling"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/environment-agriculture/sara-river-parks-paddling/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 120,
+  "proj:code": "EPSG:4326"
+}

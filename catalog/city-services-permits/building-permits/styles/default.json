@@ -1,0 +1,71 @@
+{
+  "version": 8,
+  "name": "Building Permits Issued — By Permit Type",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../building-permits.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "building-permits-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "building-permits",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "PERMIT TYPE"
+            ]
+          ],
+          "Mechanical Permit",
+          "#2F6F4E",
+          "Plumbing General Permit",
+          "#B84A27",
+          "Electrical General Permit",
+          "#2B6CB0",
+          "Residential Repair Permit",
+          "#C05621",
+          "Re-Roof Permit",
+          "#6B46C1",
+          "Res New Building Permit",
+          "#0F766E",
+          "Plumbing Irrigation Permit",
+          "#B91C1C",
+          "Garage Sale",
+          "#A16207",
+          "Foundation Repair Permit",
+          "#1D4ED8",
+          "LSR Plumbing Permit",
+          "#9D174D",
+          "Plumbing Sewer Permit",
+          "#4D7C0F",
+          "Plumbing Gas Permit",
+          "#52525B",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

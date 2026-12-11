@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "IMP Alley Projects (Lines) — By Segmentcount",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../imp-alleys.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "imp-alleys-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "imp-alleys",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "SegmentCount"
+            ]
+          ],
+          "1",
+          "#B84A27",
+          "2",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

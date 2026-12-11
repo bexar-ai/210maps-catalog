@@ -1,0 +1,323 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "imp-drainage",
+  "title": "IMP Drainage Projects (Lines)",
+  "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure. Service needs are identified city wide and are scheduled for street maintenance, alley maintenance, drainage maintenance, sidewalks, traffic signals, pavement markings and Advanced Transportation District (ATD) related projects.Drainage Maintenance ProgramDrainage maintenance addresses debris removal within our Natural Creeks and restores the shape of constructed channels to ensure proper water flow. Criteria for projects to be placed on the list for drainage maintenance are dependent upon: imminent danger to private property and safety to citizens, impact to infrastructure, debris volume, number of citizen service requests, and density of development. Published by the City of San Antonio Public Works Department (PWD) and Capital Delivery Department (CDD) tracking voter-approved municipal Bond programs and the Infrastructure Management Program (IMP). Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/edac26099f1e43f1b3f90e10a7acd706_1) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/imp-drainage/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Drainage",
+    "IMP",
+    "Infrastructure Management Program",
+    "PWD",
+    "San Antonio",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/edac26099f1e43f1b3f90e10a7acd706_1"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.805782,
+          29.232503,
+          -98.261168,
+          29.676735
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:47Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "ProjectID",
+      "type": "integer",
+      "description": "Publisher field `ProjectID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "SegmentCount",
+      "type": "integer",
+      "description": "Segment Count (ArcGIS field `SegmentCount`)."
+    },
+    {
+      "name": "FiscalYear",
+      "type": "integer",
+      "description": "Fiscal Year (ArcGIS field `FiscalYear`)."
+    },
+    {
+      "name": "ChannelType",
+      "type": "string",
+      "description": "Channel Type (ArcGIS field `ChannelType`)."
+    },
+    {
+      "name": "ProjectCategory",
+      "type": "integer",
+      "description": "Project Category (ArcGIS field `ProjectCategory`)."
+    },
+    {
+      "name": "ProjectType",
+      "type": "string",
+      "description": "Project Type (ArcGIS field `ProjectType`)."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "UpperLimit",
+      "type": "string",
+      "description": "Upper Limit (ArcGIS field `UpperLimit`)."
+    },
+    {
+      "name": "LowerLimit",
+      "type": "string",
+      "description": "Lower Limit (ArcGIS field `LowerLimit`)."
+    },
+    {
+      "name": "Watershed",
+      "type": "string",
+      "description": "Publisher field `Watershed` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "CouncilDistrict",
+      "type": "integer",
+      "description": "Council District (ArcGIS field `CouncilDistrict`)."
+    },
+    {
+      "name": "EstTotalCost",
+      "type": "double",
+      "description": "Estimated Total Cost (ArcGIS field `EstTotalCost`)."
+    },
+    {
+      "name": "ScheduleStart",
+      "type": "double",
+      "description": "Schedule Start (ArcGIS field `ScheduleStart`)."
+    },
+    {
+      "name": "ScheduleFinish",
+      "type": "double",
+      "description": "Schedule Finish (ArcGIS field `ScheduleFinish`)."
+    },
+    {
+      "name": "ActualStart",
+      "type": "double",
+      "description": "Actual Start (ArcGIS field `ActualStart`)."
+    },
+    {
+      "name": "ActualFinish",
+      "type": "double",
+      "description": "Actual Finish (ArcGIS field `ActualFinish`)."
+    },
+    {
+      "name": "PercentComplete",
+      "type": "double",
+      "description": "Percent Complete (ArcGIS field `PercentComplete`)."
+    },
+    {
+      "name": "ProjectManager",
+      "type": "string",
+      "description": "Project Manager (ArcGIS field `ProjectManager`)."
+    },
+    {
+      "name": "Contact",
+      "type": "string",
+      "description": "Publisher field `Contact` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Classification",
+      "type": "integer",
+      "description": "Publisher field `Classification` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "INSIDE_X",
+      "type": "double",
+      "description": "Publisher field `INSIDE_X` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "INSIDE_Y",
+      "type": "double",
+      "description": "Publisher field `INSIDE_Y` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LineString) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 628,
+  "assets": {
+    "data": {
+      "href": "./imp-drainage.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "IMP Drainage Projects (Lines) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for IMP Drainage Projects (Lines).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 615145,
+      "file:checksum": "1220dfac6e94f38e1be27e9c3be47f7851bb56d8942e9b28ec9e89c210108b2513d1"
+    },
+    "visual": {
+      "href": "./imp-drainage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IMP Drainage Projects (Lines) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of IMP Drainage Projects (Lines).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 763107,
+      "file:checksum": "12205d09d1ce7e22253476e5b7ad4f2036bdd92af68831cbf3556952756bae465382"
+    },
+    "thumbnail": {
+      "href": "./imp-drainage.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "IMP Drainage Projects (Lines) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for IMP Drainage Projects (Lines).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 52397,
+      "file:checksum": "1220913c15aa81b58dba135efea60e8da79b70a4844baf8115c2248476cd894ece2c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Segmentcount",
+      "description": "Data-driven MapLibre `match` style colored by `SegmentCount`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1165,
+      "file:checksum": "12207e2e0962c3388426611d1144dcff680197017002ce4d46d115f29cc17c7d4175"
+    },
+    "style-by-projectid": {
+      "href": "./styles/by-projectid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Projectid",
+      "description": "Graduated MapLibre `step` style on `ProjectID` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 935,
+      "file:checksum": "12208b4b57a54bca915d536a3205e290450855ce97faf7a2b63e7fee2152a336c412"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "IMP Drainage Projects (Lines) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "IMP Drainage Projects (Lines) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/edac26099f1e43f1b3f90e10a7acd706_1",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./imp-drainage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IMP Drainage Projects (Lines) PMTiles",
+      "pmtiles:layers": [
+        "imp-drainage"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/imp-drainage/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 628,
+  "proj:code": "EPSG:2278"
+}

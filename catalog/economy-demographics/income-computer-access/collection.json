@@ -1,0 +1,177 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "income-computer-access",
+  "title": "Household Income and Computer Access",
+  "description": "San Antonio and peer city income, poverty, and computer access data. Published by the City of San Antonio Economic Development Department (EDD), Office of Equity, and Planning Department to document workforce, business demographics, Chapter 380 incentives, TIRZ/Opportunity Zones, and census tract equity indicators. Mirrored from [City of San Antonio Open Data](https://data.sanantonio.gov/dataset/income-computer-access) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/economy-demographics/income-computer-access/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "economic development",
+    "economy-demographics",
+    "edd"
+  ],
+  "providers": [
+    {
+      "name": "City Government",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.sanantonio.gov/dataset/income-computer-access"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:36Z",
+  "table:columns": [
+    {
+      "name": "DataType",
+      "type": "string",
+      "description": "Publisher field `DataType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "City",
+      "type": "string",
+      "description": "Publisher field `City` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Year",
+      "type": "integer",
+      "description": "Publisher field `Year` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Totalpopulation",
+      "type": "double",
+      "description": "Publisher field `Totalpopulation` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Whitealoneorincombinationwithoneormoreotherraces",
+      "type": "double",
+      "description": "Publisher field `Whitealoneorincombinationwithoneormoreotherraces` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "BlackorAfricanAmericanaloneorincombinationwithoneormoreotherraces",
+      "type": "double",
+      "description": "Publisher field `BlackorAfricanAmericanaloneorincombinationwithoneormoreotherraces` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "AmericanIndianandAlaskaNativealoneorincombinationwithoneormoreotherraces",
+      "type": "double",
+      "description": "Publisher field `AmericanIndianandAlaskaNativealoneorincombinationwithoneormoreotherraces` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Asianaloneorincombinationwithoneormoreotherraces",
+      "type": "double",
+      "description": "Publisher field `Asianaloneorincombinationwithoneormoreotherraces` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "SomeOtherRacealoneorincombinationwithoneormoreotherraces",
+      "type": "double",
+      "description": "Publisher field `SomeOtherRacealoneorincombinationwithoneormoreotherraces` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "HispanicorLatinoofanyrace",
+      "type": "double",
+      "description": "Publisher field `HispanicorLatinoofanyrace` (`DOUBLE`); no separate upstream field definition published."
+    }
+  ],
+  "table:row_count": 320,
+  "assets": {
+    "data": {
+      "href": "./income-computer-access.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Household Income and Computer Access (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for Household Income and Computer Access.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9405,
+      "file:checksum": "122017c78f73a0d8c9e9ae62b0324eacf5ecd84f75b5ef9522dae5d882638a9b703f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Household Income and Computer Access README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Household Income and Computer Access agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sanantonio.gov/dataset/income-computer-access",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/economy-demographics/income-computer-access/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

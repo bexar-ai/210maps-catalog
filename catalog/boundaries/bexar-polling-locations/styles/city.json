@@ -1,0 +1,71 @@
+{
+  "version": 8,
+  "name": "Bexar County Early Voting & Election Day Polling Locations \u2014 By Municipality",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-polling-locations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-polling-locations-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bexar-polling-locations",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "CITY"
+            ]
+          ],
+          "San Antonio",
+          "#2C5282",
+          "Converse",
+          "#D97706",
+          "Helotes",
+          "#2F6F4E",
+          "Universal City",
+          "#B84A27",
+          "Saint Hedwig",
+          "#7C3AED",
+          "Live Oak",
+          "#0D9488",
+          "Somerset",
+          "#DC2626",
+          "Leon Valley",
+          "#CA8A04",
+          "Kirby",
+          "#4F46E5",
+          "Balcones Heights",
+          "#BE185D",
+          "Schertz",
+          "#15803D",
+          "Windcrest",
+          "#4B5563",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

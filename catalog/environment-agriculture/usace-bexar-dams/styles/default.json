@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "USACE National Inventory of Dams (Bexar County) — By Hazard Potential",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../usace-bexar-dams.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "usace-bexar-dams-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "usace-bexar-dams",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "HAZARD_POTENTIAL"
+            ]
+          ],
+          "High",
+          "#B91C1C",
+          "Significant",
+          "#D97706",
+          "Low",
+          "#0F766E",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          5.0,
+          14,
+          9.5
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

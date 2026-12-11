@@ -1,0 +1,470 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "tea-public-schools",
+  "title": "Texas Education Agency Public & Charter Schools (Bexar County)",
+  "description": "Geocoded public and charter school campuses in Bexar County published by the Texas Education Agency (TEA) for the 2023–2024 school year. Includes campus and district names, school types (elementary, middle, high, charter), grade spans, addresses, and administrative identifiers. Mirrored from [Texas Education Agency (TEA)](https://schoolsdata2-tea-texas.opendata.arcgis.com/) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/tea-public-schools/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "schools",
+    "education",
+    "tea",
+    "campuses",
+    "charter schools",
+    "isd",
+    "bexar county",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "Texas Education Agency (TEA)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://schoolsdata2-tea-texas.opendata.arcgis.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.795088,
+          29.154861,
+          -98.111155,
+          29.826126
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:03Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 550,
+  "table:row_count": 550,
+  "table:columns": [
+    {
+      "name": "ObjectID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "USER_County_Number",
+      "type": "string",
+      "description": "County Number (upstream field `USER_County_Number`)."
+    },
+    {
+      "name": "USER_County_Name",
+      "type": "string",
+      "description": "County Name (upstream field `USER_County_Name`)."
+    },
+    {
+      "name": "USER_ESC_Region_Served",
+      "type": "string",
+      "description": "ESC Region Served (upstream field `USER_ESC_Region_Served`)."
+    },
+    {
+      "name": "USER_ESC_Region_PEIMS",
+      "type": "string",
+      "description": "ESC Region PEIMS (upstream field `USER_ESC_Region_PEIMS`)."
+    },
+    {
+      "name": "USER_ESC_Region_Geographic",
+      "type": "string",
+      "description": "ESC Region Geographic (upstream field `USER_ESC_Region_Geographic`)."
+    },
+    {
+      "name": "USER_District_Number",
+      "type": "string",
+      "description": "District Number (upstream field `USER_District_Number`)."
+    },
+    {
+      "name": "USER_District_Name",
+      "type": "string",
+      "description": "District Name (upstream field `USER_District_Name`)."
+    },
+    {
+      "name": "USER_District_Type",
+      "type": "string",
+      "description": "District Type (upstream field `USER_District_Type`)."
+    },
+    {
+      "name": "USER_NCES_District_ID",
+      "type": "string",
+      "description": "NCES District ID (upstream field `USER_NCES_District_ID`)."
+    },
+    {
+      "name": "USER_District_Street_Address",
+      "type": "string",
+      "description": "District Street Address (upstream field `USER_District_Street_Address`)."
+    },
+    {
+      "name": "USER_District_City",
+      "type": "string",
+      "description": "District City (upstream field `USER_District_City`)."
+    },
+    {
+      "name": "USER_District_State",
+      "type": "string",
+      "description": "District State (upstream field `USER_District_State`)."
+    },
+    {
+      "name": "USER_District_Zip",
+      "type": "string",
+      "description": "District Zip (upstream field `USER_District_Zip`)."
+    },
+    {
+      "name": "USER_District_Site_Street_Addre",
+      "type": "string",
+      "description": "District Site Street Address (upstream field `USER_District_Site_Street_Addre`)."
+    },
+    {
+      "name": "USER_District_Site_City",
+      "type": "string",
+      "description": "District Site City (upstream field `USER_District_Site_City`)."
+    },
+    {
+      "name": "USER_District_Site_State",
+      "type": "string",
+      "description": "District Site State (upstream field `USER_District_Site_State`)."
+    },
+    {
+      "name": "USER_District_Site_Zip",
+      "type": "string",
+      "description": "District Site Zip (upstream field `USER_District_Site_Zip`)."
+    },
+    {
+      "name": "USER_District_Phone",
+      "type": "string",
+      "description": "District Phone (upstream field `USER_District_Phone`)."
+    },
+    {
+      "name": "USER_District_Fax",
+      "type": "string",
+      "description": "District Fax (upstream field `USER_District_Fax`)."
+    },
+    {
+      "name": "USER_District_Email_Address",
+      "type": "string",
+      "description": "District Email Address (upstream field `USER_District_Email_Address`)."
+    },
+    {
+      "name": "USER_District_Web_Page_Address",
+      "type": "string",
+      "description": "District Web Page Address (upstream field `USER_District_Web_Page_Address`)."
+    },
+    {
+      "name": "USER_District_Superintendent",
+      "type": "string",
+      "description": "District Superintendent (upstream field `USER_District_Superintendent`)."
+    },
+    {
+      "name": "USER_District_Enrollment_as_of_",
+      "type": "integer",
+      "description": "District Enrollment as of Oct 2023 (upstream field `USER_District_Enrollment_as_of_`)."
+    },
+    {
+      "name": "USER_School_Number",
+      "type": "string",
+      "description": "School Number (upstream field `USER_School_Number`)."
+    },
+    {
+      "name": "USER_School_Name",
+      "type": "string",
+      "description": "School Name (upstream field `USER_School_Name`)."
+    },
+    {
+      "name": "USER_Instruction_Type",
+      "type": "string",
+      "description": "Instruction Type (upstream field `USER_Instruction_Type`)."
+    },
+    {
+      "name": "USER_Charter_Type",
+      "type": "string",
+      "description": "Charter Type (upstream field `USER_Charter_Type`)."
+    },
+    {
+      "name": "USER_AEA",
+      "type": "string",
+      "description": "AEA (upstream field `USER_AEA`)."
+    },
+    {
+      "name": "USER_Magnet_Status",
+      "type": "string",
+      "description": "Magnet Status (upstream field `USER_Magnet_Status`)."
+    },
+    {
+      "name": "USER_Residential_Facility",
+      "type": "string",
+      "description": "Residential Facility (upstream field `USER_Residential_Facility`)."
+    },
+    {
+      "name": "USER_NCES_School_ID",
+      "type": "string",
+      "description": "NCES School ID (upstream field `USER_NCES_School_ID`)."
+    },
+    {
+      "name": "USER_School_Street_Address",
+      "type": "string",
+      "description": "School Street Address (upstream field `USER_School_Street_Address`)."
+    },
+    {
+      "name": "USER_School_City",
+      "type": "string",
+      "description": "School City (upstream field `USER_School_City`)."
+    },
+    {
+      "name": "USER_School_State",
+      "type": "string",
+      "description": "School State (upstream field `USER_School_State`)."
+    },
+    {
+      "name": "USER_School_Zip",
+      "type": "string",
+      "description": "School Zip (upstream field `USER_School_Zip`)."
+    },
+    {
+      "name": "USER_School_Site_Street_Address",
+      "type": "string",
+      "description": "School Site Street Address (upstream field `USER_School_Site_Street_Address`)."
+    },
+    {
+      "name": "USER_School_Site_City",
+      "type": "string",
+      "description": "School Site City (upstream field `USER_School_Site_City`)."
+    },
+    {
+      "name": "USER_School_Site_State",
+      "type": "string",
+      "description": "School Site State (upstream field `USER_School_Site_State`)."
+    },
+    {
+      "name": "USER_School_Site_Zip",
+      "type": "string",
+      "description": "School Site Zip (upstream field `USER_School_Site_Zip`)."
+    },
+    {
+      "name": "USER_School_Phone",
+      "type": "string",
+      "description": "School Phone (upstream field `USER_School_Phone`)."
+    },
+    {
+      "name": "USER_School_Fax",
+      "type": "string",
+      "description": "School Fax (upstream field `USER_School_Fax`)."
+    },
+    {
+      "name": "USER_School_Email_Address",
+      "type": "string",
+      "description": "School Email Address (upstream field `USER_School_Email_Address`)."
+    },
+    {
+      "name": "USER_School_Web_Page_Address",
+      "type": "string",
+      "description": "School Web Page Address (upstream field `USER_School_Web_Page_Address`)."
+    },
+    {
+      "name": "USER_School_Principal",
+      "type": "string",
+      "description": "School Principal (upstream field `USER_School_Principal`)."
+    },
+    {
+      "name": "USER_Grade_Range",
+      "type": "string",
+      "description": "Grade Range (upstream field `USER_Grade_Range`)."
+    },
+    {
+      "name": "USER_School_Enrollment_as_of_Oc",
+      "type": "integer",
+      "description": "School Enrollment as of Oct 2023 (upstream field `USER_School_Enrollment_as_of_Oc`)."
+    },
+    {
+      "name": "USER_School_Status",
+      "type": "string",
+      "description": "School Status (upstream field `USER_School_Status`)."
+    },
+    {
+      "name": "USER_School_Status_Date",
+      "type": "string",
+      "description": "School Status Date (upstream field `USER_School_Status_Date`)."
+    },
+    {
+      "name": "USER_Update_Date",
+      "type": "string",
+      "description": "Update Date (upstream field `USER_Update_Date`)."
+    },
+    {
+      "name": "School_Type",
+      "type": "string",
+      "description": "School Type (upstream field `School_Type`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POINT) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tea-public-schools.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas Education Agency Public & Charter Schools (Bexar County) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 77103,
+      "file:checksum": "1220f494080232da829181dedc2d2c041d89f1d7d00d9fcd3be1fcab334207467055"
+    },
+    "visual": {
+      "href": "./tea-public-schools.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas Education Agency Public & Charter Schools (Bexar County) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Texas Education Agency Public & Charter Schools (Bexar County).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 537687,
+      "file:checksum": "12202aa9c7c292b8bc58d52d6916f1cc7c4b506ef54fb20fcbc82b842bbe7a03fdfc"
+    },
+    "thumbnail": {
+      "href": "./tea-public-schools.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas Education Agency Public & Charter Schools (Bexar County) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Texas Education Agency Public & Charter Schools (Bexar County).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 46688,
+      "file:checksum": "122031c04915ad7f3b9ede2a66c20f6bc30b7ec61d7e3bdc0e8a90ebeb5d28e9d853"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By School Type",
+      "description": "Data-verified MapLibre GL v8 style (By School Type) for Texas Education Agency Public & Charter Schools (Bexar County).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1239,
+      "file:checksum": "1220e686c848dfbb7145d6ea77176d32c4d33b684409c89911de5e783c56b9bb3473"
+    },
+    "style-district-type": {
+      "href": "./styles/district-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District Type (ISD vs Charter)",
+      "description": "Data-verified MapLibre GL v8 style (By District Type (ISD vs Charter)) for Texas Education Agency Public & Charter Schools (Bexar County).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1059,
+      "file:checksum": "122058b898642e66ca94dfa1a74a2223c61b4546b29994e0acb1eca5dd2ca3121d8f"
+    },
+    "style-enrollment": {
+      "href": "./styles/enrollment.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Campus Enrollment",
+      "description": "Data-verified MapLibre GL v8 style (By Campus Enrollment) for Texas Education Agency Public & Charter Schools (Bexar County).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1103,
+      "file:checksum": "1220ee902bed4c6dddac03fe5a769d80251d9da9fe9a3b2e3fdd0a95a420a83ce42c"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas Education Agency Public & Charter Schools (Bexar County) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas Education Agency Public & Charter Schools (Bexar County) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://schoolsdata2-tea-texas.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Upstream Texas Education Agency (TEA) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://tea.texas.gov/",
+      "type": "text/html",
+      "title": "Texas Education Agency Open Data"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./tea-public-schools.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Texas Education Agency Public & Charter Schools (Bexar County) PMTiles",
+      "pmtiles:layers": [
+        "tea-public-schools"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/tea-public-schools/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

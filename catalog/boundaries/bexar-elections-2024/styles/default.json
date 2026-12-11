@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Bexar County 2024 Presidential Election Results by Precinct \u2014 By Presidential Winner",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-elections-2024.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-elections-2024-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-elections-2024",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Leading_Party"
+            ]
+          ],
+          "Democratic",
+          "#2563EB",
+          "Republican",
+          "#DC2626",
+          "No Votes",
+          "#94A3B8",
+          "Tie",
+          "#7C3AED",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-elections-2024-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-elections-2024",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

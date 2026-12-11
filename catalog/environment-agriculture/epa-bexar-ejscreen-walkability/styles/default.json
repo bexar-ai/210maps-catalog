@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "EPA EJScreen v2.32 & National Walkability Index (Bexar County) — By EJ Demographic Index Percentile",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../epa-bexar-ejscreen-walkability.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "epa-bexar-ejscreen-walkability-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "epa-bexar-ejscreen-walkability",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "P_DEMOGIDX_2"
+            ],
+            0
+          ],
+          "#FEF3C7",
+          25,
+          "#FCD34D",
+          50,
+          "#F59E0B",
+          75,
+          "#EA580C",
+          90,
+          "#991B1B"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "epa-bexar-ejscreen-walkability-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "epa-bexar-ejscreen-walkability",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 0.9,
+        "line-opacity": 0.72
+      }
+    }
+  ]
+}

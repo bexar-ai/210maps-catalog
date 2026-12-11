@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Future Land Use — By SA Tomorrow Center Tier",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../future-land-use.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "future-land-use-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "future-land-use",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "CenterTiers"
+            ]
+          ],
+          "Suburban Tier",
+          "#2F6F4E",
+          "Natural Tier",
+          "#B84A27",
+          "Rural Estate Tier",
+          "#2B6CB0",
+          "General Urban Tier",
+          "#C05621",
+          "Civic Center",
+          "#6B46C1",
+          "Mixed Use Center",
+          "#0F766E",
+          "Regional Center",
+          "#B91C1C",
+          "Specialized Center",
+          "#A16207",
+          "Agribusiness Tier",
+          "#1D4ED8",
+          "Country Tier",
+          "#9D174D",
+          "Agribusiness RIMSE Tier",
+          "#4D7C0F",
+          "Military Center",
+          "#52525B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "future-land-use-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "future-land-use",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

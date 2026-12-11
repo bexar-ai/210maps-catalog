@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Edwards Aquifer Recharge, Contributing & Artesian Zones — By Aquifer Zone",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../edwards-aquifer-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "edwards-aquifer-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "edwards-aquifer-zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Name"
+            ]
+          ],
+          "Recharge Zone",
+          "#0F766E",
+          "Contributing Zone",
+          "#4D7C0F",
+          "Contributing Zone within the Transition Zone",
+          "#D97706",
+          "Artesian Zone",
+          "#1D4ED8",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.58
+      }
+    },
+    {
+      "id": "edwards-aquifer-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "edwards-aquifer-zones",
+      "paint": {
+        "line-color": "#1E293B",
+        "line-width": 1.0,
+        "line-opacity": 0.7
+      }
+    }
+  ]
+}

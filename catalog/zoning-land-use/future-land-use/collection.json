@@ -1,0 +1,236 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "future-land-use",
+  "title": "Future Land Use",
+  "description": "Future Land Use. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/55edb3a137444b2cb48035e57cf18087_4) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/future-land-use/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Future Land Use",
+    "San Antonio",
+    "Zoning",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/55edb3a137444b2cb48035e57cf18087_4"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.901839,
+          29.158326,
+          -98.117008,
+          29.755449
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:48Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "PlanName",
+      "type": "string",
+      "description": "Publisher field `PlanName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LandUse",
+      "type": "string",
+      "description": "Coded values (40): `Business Park`=Business Park, `Commercial`=Commercial, `Community Commercial`=Community Commercial, `Government Educational`=Government Educational, `Heavy Industrial`=Heavy Industrial, `High Density Mixed Use`=High Density Mixed Use (+34 more in AGENTS.md)."
+    },
+    {
+      "name": "CenterTiers",
+      "type": "string",
+      "description": "Coded values (14): `Mixed Use Center`=Mixed Use Center, `Regional Center`=Regional Center, `Specialized Center`=Specialized Center, `Civic Center`=Civic Center, `Military Center`=Military Center, `Natural Tier`=Natural Tier (+8 more in AGENTS.md)."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 115544,
+  "assets": {
+    "data": {
+      "href": "./future-land-use.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Future Land Use (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for Future Land Use.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 36400478,
+      "file:checksum": "1220475fbd03ffd301d1f143ae065dd0ad95f075cfffd76c050dda648e713f4ca341"
+    },
+    "visual": {
+      "href": "./future-land-use.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Future Land Use Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Future Land Use.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 32707456,
+      "file:checksum": "1220aa6c4a10f32ad07d4b75f7404af138b7f130a56e32aac6f4dc8939d6d76461b2"
+    },
+    "thumbnail": {
+      "href": "./future-land-use.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Future Land Use Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Future Land Use.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 207984,
+      "file:checksum": "12201a4ac0ab2765665a33b86517f68d474e1b50df453b5a105533358631ee80acea"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Future Land Use",
+      "description": "Categorical MapLibre `match` style colored by `LandUse` (verified against published values).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1530,
+      "file:checksum": "1220abfad5e9e47403135cbc7b8f2a27f36f7ac858b931b7fe74cef0d33a0fd15407"
+    },
+    "style-center-tiers": {
+      "href": "./styles/center-tiers.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By SA Tomorrow Center Tier",
+      "description": "Categorical MapLibre `match` style colored by `CenterTiers` (verified against published values).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1465,
+      "file:checksum": "122074c1620fcbeab54cb404ca1d4a222c03d0a90f69e6f567f0bc1ac40f9081d419"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Future Land Use README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Future Land Use agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/55edb3a137444b2cb48035e57cf18087_4",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./future-land-use.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Future Land Use PMTiles",
+      "pmtiles:layers": [
+        "future-land-use"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/future-land-use/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 115544,
+  "proj:code": "EPSG:2278"
+}

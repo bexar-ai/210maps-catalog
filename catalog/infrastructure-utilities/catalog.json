@@ -1,0 +1,263 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "infrastructure-utilities",
+  "title": "Infrastructure, Parks & Sensors",
+  "description": "Stormwater drainage networks, Infrastructure Management Program (IMP) projects, municipal bond projects, parks and trails, and SmartSA streetlight sensor data. Browse collections in the [210maps data browser](https://210maps.com/#/infrastructure-utilities/catalog.json) or read [AGENTS.md](AGENTS.md) for DuckDB query conventions.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Infrastructure, Parks & Sensors README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Infrastructure, Parks & Sensors agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/catalog.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "child",
+      "href": "./atlas-14-precipitation-areas/collection.json",
+      "type": "application/json",
+      "title": "NOAA Atlas 14 Precipitation Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./bexar-county-capital-projects/collection.json",
+      "type": "application/json",
+      "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs)"
+    },
+    {
+      "rel": "child",
+      "href": "./bond-project-line/collection.json",
+      "type": "application/json",
+      "title": "Bond Projects (Current Lines)"
+    },
+    {
+      "rel": "child",
+      "href": "./bond-project-lines/collection.json",
+      "type": "application/json",
+      "title": "Bond Project Lines"
+    },
+    {
+      "rel": "child",
+      "href": "./bond-project-lines-2012/collection.json",
+      "type": "application/json",
+      "title": "2012 Bond Project Lines"
+    },
+    {
+      "rel": "child",
+      "href": "./bond-project-points/collection.json",
+      "type": "application/json",
+      "title": "Bond Project Points"
+    },
+    {
+      "rel": "child",
+      "href": "./bond-project-points-2012/collection.json",
+      "type": "application/json",
+      "title": "2012 Bond Project Points"
+    },
+    {
+      "rel": "child",
+      "href": "./bond-projects/collection.json",
+      "type": "application/json",
+      "title": "Bond Projects (Current Points)"
+    },
+    {
+      "rel": "child",
+      "href": "./cchip/collection.json",
+      "type": "application/json",
+      "title": "CCHIP Capital Improvement Projects"
+    },
+    {
+      "rel": "child",
+      "href": "./fcc-bexar-broadband/collection.json",
+      "type": "application/json",
+      "title": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-alley-points/collection.json",
+      "type": "application/json",
+      "title": "IMP Alley Projects (Points)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-alleys/collection.json",
+      "type": "application/json",
+      "title": "IMP Alley Projects (Lines)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-drainage/collection.json",
+      "type": "application/json",
+      "title": "IMP Drainage Projects (Lines)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-drainage-points/collection.json",
+      "type": "application/json",
+      "title": "IMP Drainage Projects (Points)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-sidewalk-points/collection.json",
+      "type": "application/json",
+      "title": "IMP Sidewalk Projects (Points)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-sidewalks/collection.json",
+      "type": "application/json",
+      "title": "IMP Sidewalk Projects (Lines)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-street-points/collection.json",
+      "type": "application/json",
+      "title": "IMP Street Projects (Points)"
+    },
+    {
+      "rel": "child",
+      "href": "./imp-streets/collection.json",
+      "type": "application/json",
+      "title": "IMP Street Projects (Lines)"
+    },
+    {
+      "rel": "child",
+      "href": "./mandatory-detention-areas/collection.json",
+      "type": "application/json",
+      "title": "Mandatory Detention Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./mandatory-lid-areas/collection.json",
+      "type": "application/json",
+      "title": "Mandatory Low Impact Development (LID) Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./manholes/collection.json",
+      "type": "application/json",
+      "title": "Stormwater Manholes"
+    },
+    {
+      "rel": "child",
+      "href": "./neighborhood-improvement-bond-areas/collection.json",
+      "type": "application/json",
+      "title": "Neighborhood Improvement Bond Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./outfalls/collection.json",
+      "type": "application/json",
+      "title": "Stormwater Outfalls"
+    },
+    {
+      "rel": "child",
+      "href": "./park-boundaries/collection.json",
+      "type": "application/json",
+      "title": "City Park Boundaries"
+    },
+    {
+      "rel": "child",
+      "href": "./park-trailheads/collection.json",
+      "type": "application/json",
+      "title": "Park Trailheads"
+    },
+    {
+      "rel": "child",
+      "href": "./park-trails/collection.json",
+      "type": "application/json",
+      "title": "Park Trails"
+    },
+    {
+      "rel": "child",
+      "href": "./smart-streetlights-air-quality/collection.json",
+      "type": "application/json",
+      "title": "SmartSA Street Light Sensors — Air Quality"
+    },
+    {
+      "rel": "child",
+      "href": "./smart-streetlights-flood/collection.json",
+      "type": "application/json",
+      "title": "SmartSA Street Light Sensors — Flood & Water Level"
+    },
+    {
+      "rel": "child",
+      "href": "./smart-streetlights-sound-level/collection.json",
+      "type": "application/json",
+      "title": "SmartSA Street Light Sensors — Ambient Sound Level"
+    },
+    {
+      "rel": "child",
+      "href": "./smart-streetlights-weather/collection.json",
+      "type": "application/json",
+      "title": "SmartSA Street Light Sensors — Weather"
+    },
+    {
+      "rel": "child",
+      "href": "./spark-sites/collection.json",
+      "type": "application/json",
+      "title": "SPark School Park Sites"
+    },
+    {
+      "rel": "child",
+      "href": "./storm-channels/collection.json",
+      "type": "application/json",
+      "title": "Stormwater Channels"
+    },
+    {
+      "rel": "child",
+      "href": "./storm-inlets/collection.json",
+      "type": "application/json",
+      "title": "Stormwater Inlets"
+    },
+    {
+      "rel": "child",
+      "href": "./stormwater-underground/collection.json",
+      "type": "application/json",
+      "title": "Underground Stormwater Pipes"
+    }
+  ],
+  "updated": "2026-12-06T23:52:14Z"
+}

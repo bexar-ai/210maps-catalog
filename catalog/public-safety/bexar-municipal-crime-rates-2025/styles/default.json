@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Bexar County Municipal & Unincorporated Crime Rates (2025) \u2014 By Crime Rate per 100k (2025)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bexar-municipal-crime-rates-2025.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bexar-municipal-crime-rates-2025-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "bexar-municipal-crime-rates-2025",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "rate_per_100k"
+            ],
+            102.4
+          ],
+          "#FDE68A",
+          1086.4,
+          "#F59E0B",
+          1836.1,
+          "#D97706",
+          2835.35,
+          "#B84A27"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "bexar-municipal-crime-rates-2025-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "bexar-municipal-crime-rates-2025",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

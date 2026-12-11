@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "name": "Park Trails — By Trailmiles",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../park-trails.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "park-trails-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "park-trails",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "TrailMiles"
+            ],
+            2.851e-05
+          ],
+          "#E0E7FF",
+          0.01,
+          "#A5B4FC",
+          0.0252,
+          "#6366F1",
+          0.0669,
+          "#4338CA"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.2,
+          14,
+          3.0
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "Tax Increment Reinvestment Zones (TIRZ) — By Tirznumber",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tax-increment-reinvestment-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tax-increment-reinvestment-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "tax-increment-reinvestment-zones",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "TIRZNumber"
+            ],
+            6.0
+          ],
+          "#E0E7FF",
+          15.0,
+          "#A5B4FC",
+          30.0,
+          "#6366F1",
+          36.0,
+          "#4338CA"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "tax-increment-reinvestment-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "tax-increment-reinvestment-zones",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

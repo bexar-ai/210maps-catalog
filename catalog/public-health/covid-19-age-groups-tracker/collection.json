@@ -1,0 +1,246 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "covid-19-age-groups-tracker",
+  "title": "COVID-19 Cases and Deaths by Age Group",
+  "description": "**TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON** CoVID-19 Cases and Deaths reported weekly grouped by Age. This data is contains the data reported on Monday going back to March 23rd, the first date available for the data. The Attribute fields are in groups of 10 years with the exception of the first grouping; 0-19. The counts in each record are cumulative up to the date of the record. Historical pandemic archive published by the San Antonio Metropolitan Health District (SAMHD) and Bexar County via the CoSA COVID-19 Data Hub. Mirrored from [City of San Antonio Open Data](https://cosacovid-cosagis.hub.arcgis.com/maps/931bd887988641a7b467bb338adac895_0) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-health/covid-19-age-groups-tracker/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "CoVID-19",
+    "PSGIS",
+    "SAMHD",
+    "San Antonio",
+    "bexar county",
+    "public-health",
+    "san antonio"
+  ],
+  "providers": [
+    {
+      "name": "COVID-19",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cosacovid-cosagis.hub.arcgis.com/maps/931bd887988641a7b467bb338adac895_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:23:24Z",
+  "table:columns": [
+    {
+      "name": "Date",
+      "type": "double",
+      "description": "The date that the data was reported."
+    },
+    {
+      "name": "Cases_0_19",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 0 and 19 at the time of the event."
+    },
+    {
+      "name": "Cases_20_29",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 20 and 29 at the time of the event."
+    },
+    {
+      "name": "Cases_30_39",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 30 and 39 at the time of the event."
+    },
+    {
+      "name": "Cases_40_49",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 40 and 49 at the time of the event."
+    },
+    {
+      "name": "Cases_50_59",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 50 and 59 at the time of the event."
+    },
+    {
+      "name": "Cases_60_69",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 60 and 69 at the time of the event."
+    },
+    {
+      "name": "Cases_70_79",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 70 and 79 at the time of the event."
+    },
+    {
+      "name": "Cases_80_89",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 80 and 89 at the time of the event."
+    },
+    {
+      "name": "Cases_90_99",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 90 and 99 at the time of the event."
+    },
+    {
+      "name": "Cases_100_109",
+      "type": "double",
+      "description": "Cases where the positive person was between the age of 100 and 109 at the time of the event."
+    },
+    {
+      "name": "Deaths_0_19",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 0 and 19."
+    },
+    {
+      "name": "Deaths_20_29",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 20 and 29."
+    },
+    {
+      "name": "Deaths_30_39",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 30 and 39."
+    },
+    {
+      "name": "Deaths_40_49",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 40 and 49."
+    },
+    {
+      "name": "Deaths_50_59",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 50 and 59."
+    },
+    {
+      "name": "Deaths_60_69",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 60 and 69."
+    },
+    {
+      "name": "Deaths_70_79",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 70 and 79."
+    },
+    {
+      "name": "Deaths_80_89",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 80 and 89."
+    },
+    {
+      "name": "Deaths_Cases_90_99",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 90 and 99."
+    },
+    {
+      "name": "Deaths_Cases_100_109",
+      "type": "double",
+      "description": "Deaths where the positive person was between the age of 100 and 109."
+    },
+    {
+      "name": "ObjectId",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    }
+  ],
+  "table:row_count": 35,
+  "assets": {
+    "data": {
+      "href": "./covid-19-age-groups-tracker.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "COVID-19 Cases and Deaths by Age Group (Parquet)",
+      "description": "Primary ZSTD-compressed Parquet table for COVID-19 Cases and Deaths by Age Group.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15679,
+      "file:checksum": "12203f49787f1c1d89a221dfa3d60323a085db2d9a1b98faaa3ebad551e78ea3a630"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Cases and Deaths by Age Group README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "COVID-19 Cases and Deaths by Age Group agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cosacovid-cosagis.hub.arcgis.com/maps/931bd887988641a7b467bb338adac895_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-health/covid-19-age-groups-tracker/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

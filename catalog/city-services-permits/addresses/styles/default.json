@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "San Antonio Address Points — By Abbrevtype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../addresses.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "addresses-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "AbbrevType"
+            ]
+          ],
+          "DR    ",
+          "#2F6F4E",
+          "ST    ",
+          "#B84A27",
+          "AVE   ",
+          "#2B6CB0",
+          "RD    ",
+          "#C05621",
+          "BLVD",
+          "#6B46C1",
+          "PKWY",
+          "#0F766E",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

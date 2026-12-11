@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Texas Education Agency Public & Charter Schools (Bexar County) \u2014 By Campus Enrollment",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tea-public-schools.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tea-public-schools-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "tea-public-schools",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "USER_School_Enrollment_as_of_Oc"
+            ],
+            -1.0
+          ],
+          "#DCFCE7",
+          269.0,
+          "#86EFAC",
+          502.5,
+          "#22C55E",
+          732.75,
+          "#15803D"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

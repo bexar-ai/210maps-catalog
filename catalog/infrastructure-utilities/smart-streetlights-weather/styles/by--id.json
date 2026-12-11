@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "SmartSA Street Light Sensors — Weather — By  Id",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../smart-streetlights-weather.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "smart-streetlights-weather-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "smart-streetlights-weather",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "_id"
+            ],
+            1.0
+          ],
+          "#FDE68A",
+          203808.0,
+          "#F59E0B",
+          407828.0,
+          "#D97706",
+          611985.0,
+          "#B84A27"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

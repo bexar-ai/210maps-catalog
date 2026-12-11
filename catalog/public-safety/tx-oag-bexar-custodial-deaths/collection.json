@@ -1,0 +1,257 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "tx-oag-bexar-custodial-deaths",
+  "title": "Texas OAG Custodial Deaths Report (Bexar County, 2005–2025)",
+  "description": "Deduplicated statutory Texas Office of the Attorney General (OAG) Custodial Death Reports (Tex. Code Crim. Proc. Art. 49.18) for Bexar County (2005–2025), combining the official `data.texas.gov` Socrata registry (`ypvi-69jj`, deduplicated to latest version per `record_id`) with structured statutory attributes (`manner_of_death`, `means_of_death`, `type_of_custody`, `age`, `race`, `sex`, `location_city`, `location_zip`, `pre_existing_medical_condition`) from the Texas Justice Initiative OAG extract. All deceased individual personal names, dates of birth, and street addresses are omitted for PII hygiene. Mirrored from [Texas Office of the Attorney General (enriched with Texas Justice Initiative)](https://data.texas.gov/dataset/Custodial-Deaths-Report/ypvi-69jj) as cloud-native ZSTD Parquet. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/tx-oag-bexar-custodial-deaths/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "custodial deaths",
+    "oag",
+    "accountability",
+    "jail",
+    "police custody",
+    "bexar county",
+    "san antonio",
+    "public safety"
+  ],
+  "providers": [
+    {
+      "name": "Texas Office of the Attorney General (enriched with Texas Justice Initiative)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.texasattorneygeneral.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:53:03Z",
+  "table:row_count": 544,
+  "table:columns": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "description": "Official Texas Office of the Attorney General Custodial Death Report identifier (`cdr_cdr_name`)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Reporting law enforcement or custodial agency name."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "County of custodial death (`Bexar`, or death location county for Bexar-agency transfers)."
+    },
+    {
+      "name": "death_date",
+      "type": "string",
+      "description": "Date of custodial death (`YYYY-MM-DD`, primary Parquet sort key)."
+    },
+    {
+      "name": "death_year",
+      "type": "integer",
+      "description": "Calendar year of custodial death."
+    },
+    {
+      "name": "report_date",
+      "type": "string",
+      "description": "Date the agency filed the statutory Custodial Death Report with the Texas OAG (`YYYY-MM-DD`)."
+    },
+    {
+      "name": "manner_of_death",
+      "type": "string",
+      "description": "Official manner of death classification (e.g., `NATURAL CAUSES`, `SUICIDE`, `JUSTIFIABLE HOMICIDE`, `ACCIDENTAL INJURY TO SELF`, `ALCOHOL/DRUG INTOXICATION`)."
+    },
+    {
+      "name": "means_of_death",
+      "type": "string",
+      "description": "Reported means or mechanism of death (e.g., `FIREARM`, `HANGING, STRANGULATION, SUFFOCATION`, `NOT APPLICABLE`)."
+    },
+    {
+      "name": "type_of_custody",
+      "type": "string",
+      "description": "Custody status at time of death (e.g., `COUNTY JAIL`, `POLICE CUSTODY (PRE-BOOKING)`, `PRISON`)."
+    },
+    {
+      "name": "custody_facility_type",
+      "type": "string",
+      "description": "Specific facility category reported on the OAG form."
+    },
+    {
+      "name": "age",
+      "type": "integer",
+      "description": "Age of deceased individual at time of death in years (personal names and dates of birth omitted for privacy)."
+    },
+    {
+      "name": "race",
+      "type": "string",
+      "description": "Reported race/ethnicity category of the deceased individual."
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "description": "Reported sex of the deceased individual."
+    },
+    {
+      "name": "location_city",
+      "type": "string",
+      "description": "City where the custodial death occurred or reporting agency city."
+    },
+    {
+      "name": "location_zip",
+      "type": "string",
+      "description": "5-digit reporting agency ZIP code."
+    },
+    {
+      "name": "death_location_type",
+      "type": "string",
+      "description": "Category of location where death occurred (e.g., `HOSPITAL`, `LOCKUP/JAIL`, `CRIME/ARREST SCENE`)."
+    },
+    {
+      "name": "pre_existing_medical_condition",
+      "type": "string",
+      "description": "Indicates whether death resulted from a pre-existing medical condition (`YES` / `NO`)."
+    },
+    {
+      "name": "who_caused_death",
+      "type": "string",
+      "description": "Party recorded as causing death in homicide or accidental death reports."
+    },
+    {
+      "name": "type_of_offense",
+      "type": "string",
+      "description": "Category of alleged offense associated with custody/detention."
+    },
+    {
+      "name": "days_from_custody_to_death",
+      "type": "integer",
+      "description": "Elapsed days between initial custody/booking and death."
+    },
+    {
+      "name": "version_number",
+      "type": "integer",
+      "description": "Highest revision number from `data.texas.gov` Socrata dataset `ypvi-69jj` after deduplicating to the current version."
+    },
+    {
+      "name": "source_match",
+      "type": "string",
+      "description": "Provenance indicator showing whether the record matched both `data.texas.gov` (`ypvi-69jj`) and Texas Justice Initiative's OAG attribute extract."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./tx-oag-bexar-custodial-deaths.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Texas OAG Custodial Deaths Report (Bexar County, 2005–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by (death_date, agency_name, record_id) with ROW_GROUP_SIZE=16384.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 26517,
+      "file:checksum": "1220c8655056e58dc03e821259e17a3f90f47d70fe30b7762579314148cc68a4ec00"
+    },
+    "thumbnail": {
+      "href": "./tx-oag-bexar-custodial-deaths.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Texas OAG Custodial Deaths Report (Bexar County, 2005–2025) Area of Interest Preview",
+      "description": "3:2 Bexar County area-of-interest locator preview for Texas OAG Custodial Deaths Report (Bexar County, 2005–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25992,
+      "file:checksum": "1220981ff3b7974c5cf8b8852ccfe24ecedac794fd70d2d7551cc416a523fe3edd81"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Texas OAG Custodial Deaths Report (Bexar County, 2005–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Texas OAG Custodial Deaths Report (Bexar County, 2005–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.texas.gov/dataset/Custodial-Deaths-Report/ypvi-69jj",
+      "type": "text/html",
+      "title": "Upstream Texas Office of the Attorney General (enriched with Texas Justice Initiative) source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.texas.gov/about",
+      "type": "text/html",
+      "title": "Public Domain (Texas Office of the Attorney General via data.texas.gov)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/tx-oag-bexar-custodial-deaths/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

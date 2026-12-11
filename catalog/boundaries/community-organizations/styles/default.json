@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Community Organizations — By District",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../community-organizations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "community-organizations-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "community-organizations",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "District"
+            ]
+          ],
+          "2",
+          "#2C5282",
+          "10",
+          "#D97706",
+          "Other",
+          "#2F6F4E",
+          "5",
+          "#B84A27",
+          "1",
+          "#7C3AED",
+          "8",
+          "#0D9488",
+          "9",
+          "#DC2626",
+          "7",
+          "#CA8A04",
+          "4",
+          "#4F46E5",
+          "3",
+          "#BE185D",
+          "6",
+          "#15803D",
+          "Other ",
+          "#4B5563",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "community-organizations-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "community-organizations",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

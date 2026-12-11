@@ -1,0 +1,67 @@
+{
+  "version": 8,
+  "name": "Corridor Plans — By Name",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../corridor-plans.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "corridor-plans-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "corridor-plans",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "Name"
+            ]
+          ],
+          "Austin Highway Corridor",
+          "#1B5E63",
+          "Broadway",
+          "#C8643B",
+          "Fredericksburg Rd ",
+          "#2F6F4E",
+          "I 10 West Corridor",
+          "#9B2C2C",
+          "I 35 Corridor",
+          "#B7791F",
+          "Loop 1604 Corridor",
+          "#4C51BF",
+          "Loop 410 Corridor",
+          "#0E7490",
+          "N. St. Marys",
+          "#9D174D",
+          "Nacogdoches Corridor",
+          "#65A30D",
+          "Perrin Beitel Corridor",
+          "#EA580C",
+          "Roosevelt",
+          "#6D28D9",
+          "TX 151 Corridor",
+          "#64748B",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "corridor-plans-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "corridor-plans",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

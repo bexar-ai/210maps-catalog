@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "name": "Neighborhood Associations — By Associationtype",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../neighborhood-associations.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "neighborhood-associations-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "neighborhood-associations",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "AssociationType"
+            ]
+          ],
+          "Homeowner Association",
+          "#B84A27",
+          "Neighborhood Association",
+          "#1B5E63",
+          "#94A3B8"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "neighborhood-associations-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "neighborhood-associations",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

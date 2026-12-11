@@ -1,0 +1,235 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "safd-battalion-aor",
+  "title": "SAFD Battalion Areas of Responsibility",
+  "description": "The administrative boundaries are the product of a Dissolve on the SAFDAreasOfResponsibility Feature Class using the Battalion attribute. These are not still alarm areas for the Battalions. Published by the San Antonio Fire Department (SAFD) and the Integrated Community Safety Office (ICSO) covering fire/EMS response demand, fire station locations, response zones, inspections, and arson investigations. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/fa4cae7dcf7845ef9ba62abf10d939c4_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/safd-battalion-aor/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Public Safety",
+    "SAFD",
+    "San Antonio",
+    "TX",
+    "administrative",
+    "boundaries",
+    "fire department",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/fa4cae7dcf7845ef9ba62abf10d939c4_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813459,
+          29.183859,
+          -98.222964,
+          29.730894
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:55Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "BATTALION",
+      "type": "string",
+      "description": "Publisher field `BATTALION` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SQMILES",
+      "type": "double",
+      "description": "Publisher field `SQMILES` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "created_date",
+      "type": "integer",
+      "description": "Publisher field `created_date` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 8,
+  "assets": {
+    "data": {
+      "href": "./safd-battalion-aor.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SAFD Battalion Areas of Responsibility (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:4326 for SAFD Battalion Areas of Responsibility.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 394759,
+      "file:checksum": "122040dee18b92898485557eb8776a8e1ec98ad37d22067153c3f10c5169951f0d8d"
+    },
+    "visual": {
+      "href": "./safd-battalion-aor.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAFD Battalion Areas of Responsibility Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SAFD Battalion Areas of Responsibility.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 264547,
+      "file:checksum": "122092c3e5298608cde9bbf6d1c7d6bda3ee8aa0961c069c940fdea34bb9ee18d6da"
+    },
+    "thumbnail": {
+      "href": "./safd-battalion-aor.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SAFD Battalion Areas of Responsibility Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SAFD Battalion Areas of Responsibility.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 50614,
+      "file:checksum": "1220f116aa272515a260d760e9baf53dc5891dcff0fe469444cffea02cfe1c0756a4"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Battalion",
+      "description": "Data-driven MapLibre `match` style colored by `BATTALION`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1167,
+      "file:checksum": "122059bee7b996859d61de352dce830b015bd115e18cfaac61fe198615dda9ae1619"
+    },
+    "style-by-sqmiles": {
+      "href": "./styles/by-sqmiles.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Sqmiles",
+      "description": "Graduated MapLibre `step` style on `SQMILES` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1019,
+      "file:checksum": "1220681005f1217da009bc673708055f834f41b0401fc51c5e41518f75b91f15fbb8"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SAFD Battalion Areas of Responsibility README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SAFD Battalion Areas of Responsibility agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/fa4cae7dcf7845ef9ba62abf10d939c4_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./safd-battalion-aor.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SAFD Battalion Areas of Responsibility PMTiles",
+      "pmtiles:layers": [
+        "safd-battalion-aor"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/safd-battalion-aor/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 8,
+  "proj:code": "EPSG:4326"
+}

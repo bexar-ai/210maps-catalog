@@ -1,0 +1,273 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "fbi-bexar-hate-crimes",
+  "title": "FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025)",
+  "description": "Incident-level bias-motivated crime records from the FBI Crime Data Explorer Hate Crime Statistics bulk release (`hate_crime.zip`, 1991–2025), filtered to all 42 verified Bexar County and Bexar-straddling ORIs. Includes incident date, agency, offense type, location type, bias motivation, victim counts/types, and offender counts/demographics across 27 reporting Bexar-area agencies. Published by the Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer) in the U.S. Federal Public Domain (17 U.S.C. § 105). Mirrored as cloud-native ZSTD Parquet (sorted by `(ori, incident_date, incident_id)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression). Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/fbi-bexar-hate-crimes/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "fbi",
+    "hate crimes",
+    "bias motivation",
+    "crime",
+    "public safety",
+    "civil rights",
+    "bexar county",
+    "san antonio",
+    "suburbs"
+  ],
+  "providers": [
+    {
+      "name": "Federal Bureau of Investigation (FBI CJIS / Crime Data Explorer)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://cde.ucr.cjis.gov/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.806,
+          29.114,
+          -98.116,
+          29.761
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1992-02-27T00:00:00Z",
+          "2025-12-13T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:48:28Z",
+  "table:row_count": 704,
+  "table:columns": [
+    {
+      "name": "ori",
+      "type": "string",
+      "description": "9-character FBI Originating Agency Identifier (ORI) for the reporting Bexar County or straddling-county agency (primary Parquet sort key)."
+    },
+    {
+      "name": "agency_name",
+      "type": "string",
+      "description": "Canonical FBI Crime Data Explorer law enforcement agency name."
+    },
+    {
+      "name": "agency_type",
+      "type": "string",
+      "description": "FBI agency classification (`City`, `County`, `University or College`, or `Other`)."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Normalized Bexar-area municipality, unincorporated county (`Unincorporated Bexar County`), or school district label."
+    },
+    {
+      "name": "counties",
+      "type": "string",
+      "description": "Comma-separated Texas county name(s) served by the agency."
+    },
+    {
+      "name": "straddles_county_line",
+      "type": "boolean",
+      "description": "Boolean flag indicating whether the agency jurisdiction straddles Bexar County and an adjacent county."
+    },
+    {
+      "name": "incident_id",
+      "type": "integer",
+      "description": "Unique FBI Hate Crime incident identifier."
+    },
+    {
+      "name": "incident_date",
+      "type": "datetime",
+      "description": "Calendar date of the reported hate crime incident (`YYYY-MM-DD`, secondary Parquet sort key)."
+    },
+    {
+      "name": "data_year",
+      "type": "integer",
+      "description": "FBI reporting year of the incident."
+    },
+    {
+      "name": "population_group_description",
+      "type": "string",
+      "description": "FBI population-size stratum description for the reporting agency."
+    },
+    {
+      "name": "offense_name",
+      "type": "string",
+      "description": "Decoded offense(s) committed in the hate crime incident (semicolon-delimited when multiple offenses occurred)."
+    },
+    {
+      "name": "location_name",
+      "type": "string",
+      "description": "Decoded location type(s) where the incident occurred."
+    },
+    {
+      "name": "bias_desc",
+      "type": "string",
+      "description": "Decoded FBI bias motivation category (e.g., `Anti-Black or African American`, `Anti-Hispanic or Latino`, `Anti-Jewish`, `Anti-Gay (Male)`)."
+    },
+    {
+      "name": "victim_types",
+      "type": "string",
+      "description": "Decoded victim type(s) targeted (`Individual`, `Business`, `Religious Organization`, `Government`, `Society/Public`, etc.)."
+    },
+    {
+      "name": "victim_count",
+      "type": "integer",
+      "description": "Total count of victims in the incident."
+    },
+    {
+      "name": "adult_victim_count",
+      "type": "integer",
+      "description": "Count of adult individual victims (populated in recent NIBRS reporting years; null in legacy SRS years)."
+    },
+    {
+      "name": "juvenile_victim_count",
+      "type": "integer",
+      "description": "Count of juvenile individual victims (populated in recent NIBRS reporting years; null in legacy SRS years)."
+    },
+    {
+      "name": "total_individual_victims",
+      "type": "integer",
+      "description": "Total count of individual (person) victims."
+    },
+    {
+      "name": "total_offender_count",
+      "type": "integer",
+      "description": "Total count of suspected offenders (0 indicates unknown number of offenders in FBI coding)."
+    },
+    {
+      "name": "adult_offender_count",
+      "type": "integer",
+      "description": "Count of adult suspected offenders (populated in recent years; null in legacy years)."
+    },
+    {
+      "name": "juvenile_offender_count",
+      "type": "integer",
+      "description": "Count of juvenile suspected offenders (populated in recent years; null in legacy years)."
+    },
+    {
+      "name": "offender_race",
+      "type": "string",
+      "description": "Reported race of suspected offender(s), or `Unknown`."
+    },
+    {
+      "name": "offender_ethnicity",
+      "type": "string",
+      "description": "Reported ethnicity of suspected offender(s), or `Unknown` / `Not Specified`."
+    },
+    {
+      "name": "multiple_offense",
+      "type": "string",
+      "description": "Single (`S`) vs. multiple (`M`) offense indicator."
+    },
+    {
+      "name": "multiple_bias",
+      "type": "string",
+      "description": "Single (`S`) vs. multiple (`M`) bias motivation indicator."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./fbi-bexar-hate-crimes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025) (Parquet)",
+      "description": "Primary ZSTD-compressed tabular Parquet dataset sorted by `(ori, incident_date, incident_id)` with `ROW_GROUP_SIZE=16384` and `ZSTD` compression.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15650,
+      "file:checksum": "122026517fd7fb5fd2dfc2bd78f13e768480f62f3f1bbb58e161776c7034c821f528"
+    },
+    "thumbnail": {
+      "href": "./fbi-bexar-hate-crimes.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025) Area of Interest Preview",
+      "description": "3:2 (900x600) Bexar County area-of-interest choropleth preview for FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 61356,
+      "file:checksum": "122031327bc390bd6fcfe83fc7c2d6a2c338cc5650374843e07f2990b6edd5e0371e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads",
+      "type": "text/html",
+      "title": "Upstream FBI Crime Data Explorer Downloads Portal"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. Federal Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/fbi-bexar-hate-crimes/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

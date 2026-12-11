@@ -1,0 +1,285 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bcso-patrol-districts",
+  "title": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections",
+  "description": "Authoritative Bexar County Sheriff's Office (BCSO) operational patrol response districts (22 polygons) enriched with parent BCSO patrol sector metadata (`ALPHA`, `BRAVO`, `CHARLIE`, `DELTA`, and `SAN ANTONIO` secondary mutual-aid sectors) from `BCSO_Sections`. Defines unincorporated county patrol territories and CAD response codes (`A10`–`D40`, `AS`–`DS`) complementing City of San Antonio Police Department (SAPD) service areas. Mirrored from [Bexar County Sheriff's Office (BCSO) / Bexar County GIS](https://services1.arcgis.com/8onVmslF2KXErTHT/arcgis/rest/services/BCSOResponseDistricts/FeatureServer/0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/public-safety/bcso-patrol-districts/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "bcso",
+    "sheriff",
+    "patrol districts",
+    "patrol sections",
+    "law enforcement",
+    "bexar county",
+    "unincorporated",
+    "public-safety"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County Sheriff's Office (BCSO) / Bexar County GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/720/Sheriffs-Office"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.80588,
+          29.113139,
+          -98.116903,
+          29.749022
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-07T02:47:03Z",
+  "proj:code": "EPSG:4326",
+  "geoparquet:feature_count": 22,
+  "table:row_count": 22,
+  "table:columns": [
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "BCSO CAD patrol response district short identifier (e.g., `A10`, `B20`, `C10`, `D30`, `AS`)."
+    },
+    {
+      "name": "Nick_Name",
+      "type": "string",
+      "description": "Human-readable patrol response district name (e.g., `Alpha_10`, `Bravo_Secondary`)."
+    },
+    {
+      "name": "Code",
+      "type": "string",
+      "description": "BCSO dispatch zone code (e.g., `AL010`, `BR020`, `CH010`, `DE030`)."
+    },
+    {
+      "name": "External_K",
+      "type": "string",
+      "description": "External CAD system routing key for the patrol district."
+    },
+    {
+      "name": "Battalion",
+      "type": "string",
+      "description": "BCSO patrol battalion code (`ALPHA`, `BRAVO`, `CHAR`, `DELTA`, or `CNTRL`)."
+    },
+    {
+      "name": "Section_",
+      "type": "string",
+      "description": "Parent BCSO patrol sector from `BCSO_Sections` (`ALPHA`, `BRAVO`, `CHARLIE`, `DELTA`, or `SAN ANTONIO`)."
+    },
+    {
+      "name": "Sort_Order",
+      "type": "integer",
+      "description": "CAD dispatch display sort priority order."
+    },
+    {
+      "name": "Active",
+      "type": "integer",
+      "description": "Active operational flag from BCSO GIS (`1` = active)."
+    },
+    {
+      "name": "Area_Miles",
+      "type": "double",
+      "description": "Response district area in square miles."
+    },
+    {
+      "name": "section_primary_unit",
+      "type": "string",
+      "description": "Enriched from `BCSO_Sections`: primary patrol unit identifier for the parent sector."
+    },
+    {
+      "name": "section_battalion",
+      "type": "string",
+      "description": "Enriched from `BCSO_Sections`: parent sector battalion designation."
+    },
+    {
+      "name": "section_area_sq_miles",
+      "type": "double",
+      "description": "Enriched from `BCSO_Sections`: total area of the parent patrol sector in square miles (`EPSG:2278`)."
+    },
+    {
+      "name": "section_district_count",
+      "type": "integer",
+      "description": "Derived count of BCSO response districts within the parent patrol sector."
+    },
+    {
+      "name": "patrol_role",
+      "type": "string",
+      "description": "Derived operational tier (`Primary Unincorporated Patrol` vs `San Antonio Secondary / Mutual Aid`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:4326`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bcso-patrol-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:4326.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 272469,
+      "file:checksum": "1220678455889188c1f14fcd03409709d0f1891460c3cc0904af24f5db6fb84d60af"
+    },
+    "visual": {
+      "href": "./bcso-patrol-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 529832,
+      "file:checksum": "1220a1ea5780abd6e88cd00393efc42d227c4ad20245587867baf252f334b93e7b48"
+    },
+    "thumbnail": {
+      "href": "./bcso-patrol-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 50875,
+      "file:checksum": "1220f863856ac675f7e0ea2d1031cff06de5abbba57aa0fb2003f055ffc70d500cd6"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By BCSO Patrol Section",
+      "description": "Data-verified MapLibre GL v8 style (By BCSO Patrol Section) for Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1140,
+      "file:checksum": "12203febb78f0158c8d477951809e65da28d29583717daa70c778610fa47ae6232ba"
+    },
+    "style-patrol-role": {
+      "href": "./styles/patrol-role.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Patrol Role (Primary vs Secondary)",
+      "description": "Data-verified MapLibre GL v8 style (By Patrol Role (Primary vs Secondary)) for Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1083,
+      "file:checksum": "12202b810056f8bb310a7d9aadf3ff1cc84fe31854ccbd244f8610577e341c3daed4"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By District Area (Sq. Miles)",
+      "description": "Data-verified MapLibre GL v8 style (By District Area (Sq. Miles)) for Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1075,
+      "file:checksum": "1220694e0959740ec34800e5cc85e980b68886123ca2780dea278508db4803d2fdff"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services1.arcgis.com/8onVmslF2KXErTHT/arcgis/rest/services/BCSOResponseDistricts/FeatureServer/0",
+      "type": "text/html",
+      "title": "Upstream Bexar County Sheriff's Office (BCSO) / Bexar County GIS source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bcso-patrol-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections PMTiles",
+      "pmtiles:layers": [
+        "bcso-patrol-districts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/public-safety/bcso-patrol-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

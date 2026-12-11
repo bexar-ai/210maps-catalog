@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "TEA Bexar County A\u2013F School Accountability Ratings (SY 2024\u20132025) \u2014 By School Level",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../tea-bexar-school-ratings.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "tea-bexar-school-ratings-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "tea-bexar-school-ratings",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "school_type"
+            ]
+          ],
+          "Elementary",
+          "#2F6F4E",
+          "Middle School",
+          "#B84A27",
+          "High School",
+          "#2B6CB0",
+          "Elem/Secondary",
+          "#C05621",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

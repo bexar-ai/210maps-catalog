@@ -1,0 +1,10 @@
+# Publish configuration for 210maps (San Antonio Open Data Portolan Catalog).
+# Everything under publish_dir is synced 1:1 to write_prefix on Source Cooperative.
+
+write_prefix: s3://isaaccorley/210maps
+public_base: https://data.source.coop/isaaccorley/210maps
+region: us-west-2
+profile: source-coop-ftw-upload
+publish_dir: catalog
+# Optional separate staging directory for tools/upload_data.py (if data lives outside catalog/).
+# data_dir: staging

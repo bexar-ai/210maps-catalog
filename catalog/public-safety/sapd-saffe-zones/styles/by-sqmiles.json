@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "SAPD SAFFE Zones — By Sqmiles",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sapd-saffe-zones.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sapd-saffe-zones-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "sapd-saffe-zones",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "SqMiles"
+            ],
+            0.53483445
+          ],
+          "#CCFBF1",
+          2.41,
+          "#5EEAD4",
+          4.1335,
+          "#14B8A6",
+          7.8312,
+          "#1B5E63"
+        ],
+        "fill-opacity": 0.62
+      }
+    },
+    {
+      "id": "sapd-saffe-zones-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sapd-saffe-zones",
+      "paint": {
+        "line-color": "#2D3748",
+        "line-width": 1.0,
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

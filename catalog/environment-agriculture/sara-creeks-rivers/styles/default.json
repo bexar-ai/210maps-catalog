@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "SARA Creeks & Rivers (San Antonio River Basin) — By Waterway Length (Miles)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../sara-creeks-rivers.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "sara-creeks-rivers-line",
+      "type": "line",
+      "source": "data",
+      "source-layer": "sara-creeks-rivers",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "LengthMiles"
+            ],
+            0.12
+          ],
+          "#7DD3FC",
+          3.73,
+          "#38BDF8",
+          6.18,
+          "#0284C7",
+          10.27,
+          "#1B5E63",
+          25.0,
+          "#0E3C40"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          1.1,
+          11,
+          2.0,
+          14,
+          3.4
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "sa-tomorrow-subarea-plans",
+  "title": "SA Tomorrow Sub-Area Plans",
+  "description": "As stated in Chapter 17 of the SA Tomorrow Comprehensive Plan, the Comprehensive Planning Program is the city’s coordinated approach and process for public planning that will guide the city’s long range development efforts. Sub-area plans provide detailed strategies regarding land use, transportation, infrastructure and facilities for specific geographies. Regional centers are major activity and employment centers in San Antonio that are expected to capture new housing and job growth in the next 30 years. These plan will take up to 18 months to develop and will updated every 10-15 years. Community plans protect and enhance the city’s neighborhoods. The purpose is to develop actionable strategies at a manageable and implementable scale. Community plans will represent multiple neighborhoods (5-8 generally) and be updated every 10-12 years. Published by the City of San Antonio Development Services Department (DSD), Planning Department, and Office of Historic Preservation (OHP) under the Unified Development Code (UDC Chapter 35) and SA Tomorrow Comprehensive Plan. Mirrored from [City of San Antonio Open Data](https://opendata-cosagis.opendata.arcgis.com/datasets/4e67cbcf249a464cb8cef0738ddbb1b1_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/sa-tomorrow-subarea-plans/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "Development",
+    "SA Tomorrow",
+    "San Antonio",
+    "sub-area planning City of San Antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "GIS Data",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://opendata-cosagis.opendata.arcgis.com/datasets/4e67cbcf249a464cb8cef0738ddbb1b1_0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.813459,
+          29.183859,
+          -98.223012,
+          29.730893
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:24:00Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "description": "Publisher field `Name` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SquareMiles",
+      "type": "double",
+      "description": "Publisher field `SquareMiles` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Phase",
+      "type": "integer",
+      "description": "Publisher field `Phase` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "PlanType",
+      "type": "string",
+      "description": "Publisher field `PlanType` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "SubPlanID",
+      "type": "string",
+      "description": "Publisher field `SubPlanID` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Publisher field `Acres` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "PlanStatus",
+      "type": "string",
+      "description": "Plan Status (ArcGIS field `PlanStatus`)."
+    },
+    {
+      "name": "URL",
+      "type": "string",
+      "description": "Publisher field `URL` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Polygon) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 30,
+  "assets": {
+    "data": {
+      "href": "./sa-tomorrow-subarea-plans.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "SA Tomorrow Sub-Area Plans (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for SA Tomorrow Sub-Area Plans.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 589902,
+      "file:checksum": "122028b20da89bc61b2b61d1eb6abeabb21621150dba97f1607e85db2b8501bc8526"
+    },
+    "visual": {
+      "href": "./sa-tomorrow-subarea-plans.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SA Tomorrow Sub-Area Plans Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of SA Tomorrow Sub-Area Plans.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 460386,
+      "file:checksum": "12205c0f76920868db17e2f4551ce849bb62ce096504cda68b999df927047c391828"
+    },
+    "thumbnail": {
+      "href": "./sa-tomorrow-subarea-plans.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "SA Tomorrow Sub-Area Plans Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for SA Tomorrow Sub-Area Plans.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 50435,
+      "file:checksum": "122046bc34473bbad9f9e55087e357562b4d15bc8e449b73cf0cba1ef75bdd9d9b1f"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Phase",
+      "description": "Data-driven MapLibre `match` style colored by `Phase`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1074,
+      "file:checksum": "1220af78a5a060f4d41432a4d6bb80b5441e0b5f0cd925ab90896033870b550ebd53"
+    },
+    "style-by-squaremiles": {
+      "href": "./styles/by-squaremiles.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Squaremiles",
+      "description": "Graduated MapLibre `step` style on `SquareMiles` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1047,
+      "file:checksum": "12202119481e3de1b5f4312fdabdfbabce14cb411de8f123628fba3402e2acbc3f21"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "SA Tomorrow Sub-Area Plans README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "SA Tomorrow Sub-Area Plans agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata-cosagis.opendata.arcgis.com/datasets/4e67cbcf249a464cb8cef0738ddbb1b1_0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sa-tomorrow-subarea-plans.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "SA Tomorrow Sub-Area Plans PMTiles",
+      "pmtiles:layers": [
+        "sa-tomorrow-subarea-plans"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/sa-tomorrow-subarea-plans/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 30,
+  "proj:code": "EPSG:2278"
+}

@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "2012 Bond Project Points — By Projectstatus",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../bond-project-points-2012.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "bond-project-points-2012-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "bond-project-points-2012",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "to-string",
+            [
+              "get",
+              "ProjectStatus"
+            ]
+          ],
+          "COMPLETE",
+          "#2F6F4E",
+          "UNDER CONSTRUCTION",
+          "#B84A27",
+          "PRE-CONSTRUCTION",
+          "#2B6CB0",
+          "#94A3B8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "bexar-county-capital-projects",
+  "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs)",
+  "description": "Active and completed Bexar County Public Works capital improvement project corridors covering flood-control low-water crossing (LWC) removals, drainage improvements, roadway expansions, road reconstructions, and new signalized intersections across all four Bexar County Commissioner Precincts. Mirrored from [Bexar County Public Works](https://www.bexar.org/1713/Public-Works) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/infrastructure-utilities/bexar-county-capital-projects/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "capital projects",
+    "cip",
+    "flood control",
+    "public works",
+    "roads",
+    "drainage",
+    "bexar county",
+    "infrastructure-utilities"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County Public Works",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.bexar.org/1713/Public-Works"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.808508,
+          29.179288,
+          -98.217557,
+          29.749141
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T23:51:18Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 91,
+  "table:row_count": 91,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS globally unique feature identifier (UUID)."
+    },
+    {
+      "name": "Project_ID",
+      "type": "string",
+      "description": "Bexar County Public Works capital project identifier."
+    },
+    {
+      "name": "Location_Description",
+      "type": "string",
+      "description": "Location Description (upstream field `Location_Description`)."
+    },
+    {
+      "name": "Precinct",
+      "type": "string",
+      "description": "Bexar County Commissioner Precinct number."
+    },
+    {
+      "name": "From_Limit",
+      "type": "string",
+      "description": "From Limit (upstream field `From_Limit`)."
+    },
+    {
+      "name": "To_Limit",
+      "type": "string",
+      "description": "To Limit (upstream field `To_Limit`)."
+    },
+    {
+      "name": "Jurisdiction",
+      "type": "string",
+      "description": "Upstream field `Jurisdiction` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Project_Name",
+      "type": "string",
+      "description": "Public name of the road, bridge, intersection, or flood-control capital project."
+    },
+    {
+      "name": "Project_Phase",
+      "type": "string",
+      "description": "Project Phase (upstream field `Project_Phase`)."
+    },
+    {
+      "name": "Funding_Type_1",
+      "type": "string",
+      "description": "Funding Type 1 (upstream field `Funding_Type_1`)."
+    },
+    {
+      "name": "Funding_Type_2",
+      "type": "string",
+      "description": "Funding Type 2 (upstream field `Funding_Type_2`)."
+    },
+    {
+      "name": "Funding_Type_3",
+      "type": "string",
+      "description": "Funding Type 3 (upstream field `Funding_Type_3`)."
+    },
+    {
+      "name": "Work_Type",
+      "type": "string",
+      "description": "Detailed capital improvement work classification."
+    },
+    {
+      "name": "Scope",
+      "type": "string",
+      "description": "Upstream field `Scope` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Project_Status",
+      "type": "string",
+      "description": "Current lifecycle status (e.g., `Design`, `Bid Phase`, `Construction`, `Completed`)."
+    },
+    {
+      "name": "Project_Status_Notes",
+      "type": "string",
+      "description": "Project Status Notes (upstream field `Project_Status_Notes`)."
+    },
+    {
+      "name": "Project_Progress",
+      "type": "double",
+      "description": "Project Progress (upstream field `Project_Progress`)."
+    },
+    {
+      "name": "Project_Notes",
+      "type": "string",
+      "description": "Project Notes (upstream field `Project_Notes`)."
+    },
+    {
+      "name": "Consultant",
+      "type": "string",
+      "description": "Upstream field `Consultant` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Design_Status",
+      "type": "string",
+      "description": "Design Status (upstream field `Design_Status`)."
+    },
+    {
+      "name": "Design_Progress",
+      "type": "integer",
+      "description": "Design Progress (upstream field `Design_Progress`)."
+    },
+    {
+      "name": "Advertise_Date",
+      "type": "string",
+      "description": "Advertise Date (upstream field `Advertise_Date`)."
+    },
+    {
+      "name": "Bid_Date",
+      "type": "string",
+      "description": "Bid Date (upstream field `Bid_Date`)."
+    },
+    {
+      "name": "Joint_Bid",
+      "type": "string",
+      "description": "Joint Bid (upstream field `Joint_Bid`)."
+    },
+    {
+      "name": "Contractor",
+      "type": "string",
+      "description": "Upstream field `Contractor` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Construction_Cost",
+      "type": "double",
+      "description": "Estimated or contracted construction cost in USD."
+    },
+    {
+      "name": "Const_Cost_Notes",
+      "type": "string",
+      "description": "Construction Cost Notes (upstream field `Const_Cost_Notes`)."
+    },
+    {
+      "name": "Construction_Start",
+      "type": "string",
+      "description": "Construction Start (upstream field `Construction_Start`)."
+    },
+    {
+      "name": "Construction_End",
+      "type": "string",
+      "description": "Construction End (upstream field `Construction_End`)."
+    },
+    {
+      "name": "Construction_Status",
+      "type": "string",
+      "description": "Construction Status (upstream field `Construction_Status`)."
+    },
+    {
+      "name": "Construction_Progress",
+      "type": "integer",
+      "description": "Construction Progress (upstream field `Construction_Progress`)."
+    },
+    {
+      "name": "Warranty_Start",
+      "type": "string",
+      "description": "Warranty Start (upstream field `Warranty_Start`)."
+    },
+    {
+      "name": "Warranty_End",
+      "type": "string",
+      "description": "Warranty End (upstream field `Warranty_End`)."
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "project_category",
+      "type": "string",
+      "description": "Derived high-level capital project category (`Flood Control & Drainage`, `Roadway & Bridge`, `Intersection & Signal`, `Other Capital Project`)."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (LINESTRING) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bexar-county-capital-projects.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 66119,
+      "file:checksum": "1220e164c2164b1ff452b2a26477540d17483f4f5d49caf6fc19c411bb080db876b9"
+    },
+    "visual": {
+      "href": "./bexar-county-capital-projects.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 437630,
+      "file:checksum": "1220d4d1fa96a838aff1042c95b9dd748766b7261b8a55f0c2a78e6e994b614ddde5"
+    },
+    "thumbnail": {
+      "href": "./bexar-county-capital-projects.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 32024,
+      "file:checksum": "1220cd6dd42e04e4580e26c4c8871d8da50c7f705b3baf414c955b3947c5e7535fec"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Project Status",
+      "description": "Data-verified MapLibre GL v8 style (By Project Status) for Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1126,
+      "file:checksum": "1220ecc4000cb0b860f8c12028a7ff60ad8b6330cf6d8e04ee26b0f93178bcc55f6f"
+    },
+    "style-work-type": {
+      "href": "./styles/work-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Project Category",
+      "description": "Data-verified MapLibre GL v8 style (By Project Category) for Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1133,
+      "file:checksum": "12205ef2ed9fd9a4f6a9959eeb40c54927c56941f2bbb38e7ec1c70f960047f68959"
+    },
+    "style-cost": {
+      "href": "./styles/cost.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Construction Cost ($)",
+      "description": "Data-verified MapLibre GL v8 style (By Construction Cost ($)) for Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1067,
+      "file:checksum": "12206e53167ad7aca6c972a0fbdd3d34c0a376d4897c459d9bde38eff4279a504626"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.bexar.org/1713/Public-Works",
+      "type": "text/html",
+      "title": "Upstream Bexar County Public Works source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bexar-county-capital-projects.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs) PMTiles",
+      "pmtiles:layers": [
+        "bexar-county-capital-projects"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/infrastructure-utilities/bexar-county-capital-projects/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

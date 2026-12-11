@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County) \u2014 By Daily Traffic Volume (AADT)",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../txdot-traffic-counts.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "txdot-traffic-counts-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "txdot-traffic-counts",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "AADT_RPT_QTY"
+            ],
+            94.0
+          ],
+          "#DCFCE7",
+          4647.0,
+          "#86EFAC",
+          13384.0,
+          "#22C55E",
+          27577.0,
+          "#15803D"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "historic-san-antonio-1896",
+  "title": "Historic San Antonio Buildings (1896 Sanborn Archive)",
+  "description": "Digitized 1896 historic San Antonio building footprints (`15,349` structures) from the Bexar County GIS historical mapping archive, recording late-19th-century construction materials (`BLDG_TYPE`), land uses (`LANDUSE`), floor counts (`FLOORS`), square footage (`TOTALSQFT`), street addresses, and block numbers. Mirrored from [Bexar County GIS / Historic San Antonio Digital Mapping](https://gis-bexar.opendata.arcgis.com/datasets/3197173a0dca4e3c8d2578e78d86ff45_0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/zoning-land-use/historic-san-antonio-1896/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "historic",
+    "1896",
+    "sanborn",
+    "buildings",
+    "heritage",
+    "architecture",
+    "san antonio",
+    "zoning-land-use"
+  ],
+  "providers": [
+    {
+      "name": "Bexar County GIS / Historic San Antonio Digital Mapping",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://gis-bexar.opendata.arcgis.com/"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.562661,
+          29.396497,
+          -98.456364,
+          29.453933
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T22:25:04Z",
+  "proj:code": "EPSG:2278",
+  "geoparquet:feature_count": 15349,
+  "table:row_count": 15349,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "Page",
+      "type": "string",
+      "description": "Upstream field `Page` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Remarks",
+      "type": "string",
+      "description": "Upstream field `Remarks` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ColorCode",
+      "type": "string",
+      "description": "Upstream field `ColorCode` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BLDG_TYPE",
+      "type": "string",
+      "description": "Upstream field `BLDG_TYPE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OWNER",
+      "type": "string",
+      "description": "Upstream field `OWNER` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BAD_SEQ",
+      "type": "string",
+      "description": "Upstream field `BAD_SEQ` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "STREETDIR",
+      "type": "string",
+      "description": "Upstream field `STREETDIR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "STREETNAME",
+      "type": "string",
+      "description": "Upstream field `STREETNAME` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "STREETTYPE",
+      "type": "string",
+      "description": "Upstream field `STREETTYPE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BLOCK",
+      "type": "integer",
+      "description": "Upstream field `BLOCK` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "LANDUSE",
+      "type": "string",
+      "description": "Upstream field `LANDUSE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FLOORS",
+      "type": "double",
+      "description": "Upstream field `FLOORS` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "TOTALSQFT",
+      "type": "integer",
+      "description": "Upstream field `TOTALSQFT` (`BIGINT`); no separate upstream field definition published."
+    },
+    {
+      "name": "OTHER_NUM",
+      "type": "string",
+      "description": "Upstream field `OTHER_NUM` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BASEMENT",
+      "type": "string",
+      "description": "Upstream field `BASEMENT` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NUM_ORIG",
+      "type": "string",
+      "description": "Upstream field `NUM_ORIG` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LETTER",
+      "type": "string",
+      "description": "Upstream field `LETTER` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "VACANT",
+      "type": "string",
+      "description": "Upstream field `VACANT` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BLDG_KEY",
+      "type": "string",
+      "description": "Upstream field `BLDG_KEY` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OTHER_BUS",
+      "type": "string",
+      "description": "Upstream field `OTHER_BUS` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BLDG_OTHER",
+      "type": "string",
+      "description": "Upstream field `BLDG_OTHER` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "WRONG_NUMB",
+      "type": "string",
+      "description": "Upstream field `WRONG_NUMB` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NO_NUMB",
+      "type": "string",
+      "description": "Upstream field `NO_NUMB` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "NUMB_1911",
+      "type": "string",
+      "description": "Upstream field `NUMB_1911` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "OTHER_ADDR",
+      "type": "string",
+      "description": "Upstream field `OTHER_ADDR` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "RANGE",
+      "type": "string",
+      "description": "Upstream field `RANGE` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ESTCD97_NU",
+      "type": "string",
+      "description": "Upstream field `ESTCD97_NU` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ESTCD10_NU",
+      "type": "string",
+      "description": "Upstream field `ESTCD10_NU` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "EST96_NU",
+      "type": "string",
+      "description": "Upstream field `EST96_NU` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Year",
+      "type": "string",
+      "description": "Upstream field `Year` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Source",
+      "type": "string",
+      "description": "Upstream field `Source` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "ArcGIS system-computed polygon area in native spatial reference squared units."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "ArcGIS system-computed feature length or perimeter in native spatial reference units."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (POLYGON) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./historic-san-antonio-1896.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Historic San Antonio Buildings (1896 Sanborn Archive) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset (ROW_GROUP_SIZE=8192) with bbox covering column in EPSG:2278.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1693036,
+      "file:checksum": "1220c4ace6ea18c9a50d63612ff1253fb8a4ebdaffef2bbfdf5523d87096ab0c6134"
+    },
+    "visual": {
+      "href": "./historic-san-antonio-1896.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Historic San Antonio Buildings (1896 Sanborn Archive) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of Historic San Antonio Buildings (1896 Sanborn Archive).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3110918,
+      "file:checksum": "12209ea8a5bb9bec0f2b1ee9c9153fbe2f995a35f4eb08e263c5b2dfc113b923175c"
+    },
+    "thumbnail": {
+      "href": "./historic-san-antonio-1896.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Historic San Antonio Buildings (1896 Sanborn Archive) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for Historic San Antonio Buildings (1896 Sanborn Archive).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 92127,
+      "file:checksum": "122069b4b658476e87048c01a15b08fb49c301f54f9e4f7dfede5f0e22125b0b12ce"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By 1896 Land Use",
+      "description": "Data-verified MapLibre GL v8 style (By 1896 Land Use) for Historic San Antonio Buildings (1896 Sanborn Archive).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1404,
+      "file:checksum": "1220611f25b6ee3096f89ecbe7fe04816a7285d42cb734eacc991c0a69daa5d74f55"
+    },
+    "style-floors": {
+      "href": "./styles/floors.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Building Stories (1896)",
+      "description": "Data-verified MapLibre GL v8 style (By Building Stories (1896)) for Historic San Antonio Buildings (1896 Sanborn Archive).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 995,
+      "file:checksum": "12204bee25891d5e423e73725a218131eb96c4ecd36e021327166313a595ac3d1db7"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Historic San Antonio Buildings (1896 Sanborn Archive) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Historic San Antonio Buildings (1896 Sanborn Archive) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-bexar.opendata.arcgis.com/datasets/3197173a0dca4e3c8d2578e78d86ff45_0",
+      "type": "text/html",
+      "title": "Upstream Bexar County GIS / Historic San Antonio Digital Mapping source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis-bexar.opendata.arcgis.com/",
+      "type": "text/html",
+      "title": "Bexar County GIS Open Data Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./historic-san-antonio-1896.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Historic San Antonio Buildings (1896 Sanborn Archive) PMTiles",
+      "pmtiles:layers": [
+        "historic-san-antonio-1896"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/zoning-land-use/historic-san-antonio-1896/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ]
+}

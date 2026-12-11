@@ -1,0 +1,328 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "library-branches",
+  "title": "San Antonio Public Library Branches with Amenities",
+  "description": "San Antonio Public Library (SAPL) branch locations (31 branches) from CoSA ArcGIS Online. Published by the San Antonio Public Library (SAPL) and CoSA GIS documenting public library branches, locations, and branch amenities across Bexar County. Mirrored from [City of San Antonio Open Data](https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/LibraryBranches/FeatureServer/0) as cloud-native GeoParquet and PMTiles. Explore and download on the [210maps data browser](https://210maps.com/#/city-services-permits/library-branches/collection.json) or read [AGENTS.md](AGENTS.md) for DuckDB recipes and schema details.",
+  "license": "other",
+  "keywords": [
+    "Bexar County",
+    "SAPL",
+    "San Antonio",
+    "city services",
+    "city-services-permits",
+    "civic facilities",
+    "libraries"
+  ],
+  "providers": [
+    {
+      "name": "San Antonio Public Library / CoSA GIS",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/LibraryBranches/FeatureServer/0"
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "host"
+      ],
+      "url": "https://isaac.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -98.662703,
+          29.334881,
+          -98.365783,
+          29.636809
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-06T15:22:32Z",
+  "table:columns": [
+    {
+      "name": "OBJECTID_1",
+      "type": "integer",
+      "description": "Secondary ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "OBJECTID",
+      "type": "integer",
+      "description": "ArcGIS internal sequential object identifier."
+    },
+    {
+      "name": "LibraryID",
+      "type": "integer",
+      "description": "Publisher field `LibraryID` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "LibraryStatus",
+      "type": "string",
+      "description": "Publisher field `LibraryStatus` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "LibraryName",
+      "type": "string",
+      "description": "Publisher field `LibraryName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "AliasName",
+      "type": "string",
+      "description": "Publisher field `AliasName` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Publisher field `Address` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ZipCode",
+      "type": "integer",
+      "description": "Publisher field `ZipCode` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Phone",
+      "type": "string",
+      "description": "Publisher field `Phone` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Fax",
+      "type": "string",
+      "description": "Publisher field `Fax` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "Manager",
+      "type": "string",
+      "description": "Publisher field `Manager` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "ManagerTitle",
+      "type": "string",
+      "description": "Publisher field `ManagerTitle` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "PublicServicesAdmin",
+      "type": "string",
+      "description": "Publisher field `PublicServicesAdmin` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BranchPhoto",
+      "type": "string",
+      "description": "Publisher field `BranchPhoto` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "BranchDetailLink",
+      "type": "string",
+      "description": "Publisher field `BranchDetailLink` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "FitnessStations",
+      "type": "integer",
+      "description": "Publisher field `FitnessStations` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "AssociatedTrails",
+      "type": "integer",
+      "description": "Publisher field `AssociatedTrails` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Playgrounds",
+      "type": "integer",
+      "description": "Publisher field `Playgrounds` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "MeetingRooms",
+      "type": "double",
+      "description": "Publisher field `MeetingRooms` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "ManagerPhoto",
+      "type": "string",
+      "description": "Publisher field `ManagerPhoto` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "DrivingDirections",
+      "type": "string",
+      "description": "Publisher field `DrivingDirections` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "VitalRecords",
+      "type": "integer",
+      "description": "Publisher field `VitalRecords` (`INTEGER`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lat",
+      "type": "double",
+      "description": "Publisher field `Lat` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "Lon",
+      "type": "double",
+      "description": "Publisher field `Lon` (`DOUBLE`); no separate upstream field definition published."
+    },
+    {
+      "name": "LibraryNumIcon",
+      "type": "string",
+      "description": "Publisher field `LibraryNumIcon` (`VARCHAR`); no separate upstream field definition published."
+    },
+    {
+      "name": "geometry",
+      "type": "string",
+      "description": "Feature geometry (Point) stored in native CRS `EPSG:2278`."
+    },
+    {
+      "name": "bbox",
+      "type": "double",
+      "description": "GeoParquet 1.1 per-feature bounding box struct (xmin, ymin, xmax, ymax) enabling row-group pruning."
+    }
+  ],
+  "table:row_count": 31,
+  "assets": {
+    "data": {
+      "href": "./library-branches.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "San Antonio Public Library Branches (AGOL) (GeoParquet)",
+      "description": "Primary Hilbert-sorted GeoParquet 1.1 dataset with bbox covering column in EPSG:2278 for San Antonio Public Library Branches (AGOL).",
+      "roles": [
+        "data"
+      ],
+      "file:size": 18450,
+      "file:checksum": "122086a4d395dbb20b5b67fd1441ddba2d87caf66ce02790224aa1731ac4eaf40137"
+    },
+    "visual": {
+      "href": "./library-branches.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Public Library Branches (AGOL) Vector Tiles (PMTiles)",
+      "description": "Web Mercator vector tile archive (PMTiles) for interactive browser rendering of San Antonio Public Library Branches (AGOL).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 79357,
+      "file:checksum": "12206ed4e3579f81b7e9ff3021f7e99723d6f58c61702e43550abbd3e38e971f209f"
+    },
+    "thumbnail": {
+      "href": "./library-branches.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "San Antonio Public Library Branches (AGOL) Preview",
+      "description": "3:2 map preview thumbnail rendered from the default style for San Antonio Public Library Branches (AGOL).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 27789,
+      "file:checksum": "12207b6e4d28383362c3840e236c353f077fd79af02fd261865352290340378a43eb"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Librarystatus",
+      "description": "Data-driven MapLibre `match` style colored by `LibraryStatus`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1045,
+      "file:checksum": "12207ea38e00978cae0ef5bb984c7c5ac5122f7ff15c4da0461e9d474db5d1773e19"
+    },
+    "style-by-libraryid": {
+      "href": "./styles/by-libraryid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By Libraryid",
+      "description": "Graduated MapLibre `step` style on `LibraryID` using measured quartiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1038,
+      "file:checksum": "12204334656d12463e871d060e889d17ecdb1d9dd47517d0358c9c35693c8e014118"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "San Antonio Public Library Branches (AGOL) README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "San Antonio Public Library Branches (AGOL) agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/LibraryBranches/FeatureServer/0",
+      "type": "text/html",
+      "title": "Upstream City of San Antonio source page"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.sa.gov/Disclaimer",
+      "type": "text/html",
+      "title": "City of San Antonio Privacy Policy, GIS Disclaimer, and Terms"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./library-branches.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "San Antonio Public Library Branches (AGOL) PMTiles",
+      "pmtiles:layers": [
+        "library-branches"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://210maps.com/#/city-services-permits/library-branches/collection.json",
+      "type": "text/html",
+      "title": "Open in 210maps data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/isaaccorley/210maps-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/isaaccorley/210maps-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/isaaccorley/210maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    }
+  ],
+  "geoparquet:feature_count": 31,
+  "proj:code": "EPSG:2278"
+}

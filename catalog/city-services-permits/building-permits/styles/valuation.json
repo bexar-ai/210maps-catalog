@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "name": "Building Permits Issued — By Declared Valuation",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../building-permits.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "building-permits-circle",
+      "type": "circle",
+      "source": "data",
+      "source-layer": "building-permits",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "to-number",
+            [
+              "get",
+              "DECLARED VALUATION"
+            ],
+            0.0
+          ],
+          "#DCFCE7",
+          46000.0,
+          "#86EFAC",
+          300000.0,
+          "#22C55E",
+          1962400.0,
+          "#15803D"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          3.0,
+          14,
+          6.0
+        ],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 0.9,
+        "circle-opacity": 0.9
+      }
+    }
+  ]
+}
